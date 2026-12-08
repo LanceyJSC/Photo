@@ -104,3 +104,7 @@ pytest      # colour maths, RAW decode (synthetic DNGs), geometry, every style, 
 * Face detection uses OpenCV's bundled Haar cascade (frontal faces only); sky detection is colour/gradient based. If nothing is detected, those local steps are skipped.
 * Auto-upright needs visible straight lines; with too few lines or low confidence it does nothing.
 * A 24 MP RAW takes about 40 s and ~3 GB RAM on 4 cores; previews take 1–2 s.
+
+## Also in this repository
+
+* [`recorder/`](recorder/README.md) — **Minutes**, a phone meeting recorder: records, transcribes, and has Claude write the summary, notes, decisions and action items.
