@@ -3,13 +3,13 @@ import { ActivityIndicator, Keyboard, Linking, Platform, Pressable, StyleSheet, 
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import MapView, { Circle, Polyline } from 'react-native-maps';
-import * as Speech from 'expo-speech';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 
 import { LatLng, bearing, distance, pointAlong } from './src/geo';
 import { CategoryId, Place, fetchPlaces } from './src/places';
 import { Mode, Route, fetchRoute, straightLine } from './src/routing';
 import { useLocation } from './src/useLocation';
+import { clearTurnAlerts, isExpoGo, prepareTurnAlerts, speak, stopSpeaking } from './src/background';
 import { useNavigator } from './src/useNavigator';
 import { useTheme } from './src/theme';
 import { Sheet } from './src/components/Sheet';
@@ -40,7 +40,15 @@ function Main() {
 
   const [screen, setScreen] = useState<Screen>('browse');
   const navigating = screen === 'navigate' || screen === 'arrived';
-  const { permission, fix, compass, retry } = useLocation(navigating || screen === 'preview');
+  const [selected, setSelected] = useState<Place | null>(null);
+  const [mode, setMode] = useState<Mode>('walk');
+  const [route, setRoute] = useState<Route | null>(null);
+  // While guiding, location comes from a background task so it keeps going when the phone locks.
+  const { permission, fix, compass, retry, lockedOk } = useLocation(
+    navigating || screen === 'preview',
+    screen === 'navigate' && selected ? selected.name : null,
+    route?.mode === 'drive',
+  );
 
   // ---------------------------------------------------------------- places around you
   const [radius, setRadius] = useState(500);
@@ -139,9 +147,6 @@ function Main() {
   );
 
   // ---------------------------------------------------------------- selection & directions
-  const [selected, setSelected] = useState<Place | null>(null);
-  const [mode, setMode] = useState<Mode>('walk');
-  const [route, setRoute] = useState<Route | null>(null);
   const [routeLoading, setRouteLoading] = useState(false);
   const [routeError, setRouteError] = useState<string | null>(null);
   const [rerouting, setRerouting] = useState(false);
@@ -235,11 +240,13 @@ function Main() {
   const start = useCallback(() => {
     setScreen('navigate');
     setFollowing(true);
-    if (voice && route?.steps[0]) Speech.speak(route.steps[0].speech);
+    if (voice && route?.steps[0]) speak(route.steps[0].speech);
+    if (!isExpoGo) prepareTurnAlerts(); // asks once, for turn alerts on the lock screen
   }, [voice, route]);
 
   const endNavigation = useCallback(() => {
-    Speech.stop().catch(() => {});
+    stopSpeaking();
+    clearTurnAlerts();
     routeReq.current++;
     setRoute(null);
     setRerouting(false);
@@ -250,7 +257,8 @@ function Main() {
   }, [selected]);
 
   const finish = useCallback(() => {
-    Speech.stop().catch(() => {});
+    stopSpeaking();
+    clearTurnAlerts();
     routeReq.current++;
     setRoute(null);
     setSelected(null);
@@ -535,11 +543,12 @@ function Main() {
             progress={progress}
             voice={voice}
             onVoice={() => {
-              if (voice) Speech.stop().catch(() => {});
+              if (voice) stopSpeaking();
               setVoice(!voice);
             }}
             onOverview={overview}
             onEnd={endNavigation}
+            locked={lockedOk ? 'yes' : isExpoGo ? 'expo-go' : 'no'}
             bottomInset={insets.bottom}
           />
         </>

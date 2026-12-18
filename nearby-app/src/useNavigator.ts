@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import * as Haptics from 'expo-haptics';
-import * as Speech from 'expo-speech';
-import { LatLng, distance, snapToLine } from './geo';
+import { LatLng, distance, fmtDistance, snapToLine } from './geo';
+import { showTurnAlert, speak } from './background';
 import { Route, Step, announce } from './routing';
 import { Fix } from './useLocation';
 
@@ -106,7 +106,8 @@ export function useNavigator(opts: {
       if (!arrivedRef.current) {
         arrivedRef.current = true;
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-        if (voice) Speech.speak('You have arrived.');
+        if (voice) speak('You have arrived.');
+        showTurnAlert('🏁 You have arrived', 'Open Nearby to finish.', !voice);
         onArrive();
       }
       return;
@@ -120,7 +121,7 @@ export function useNavigator(opts: {
     if (offCount.current >= 3 && Date.now() - lastReroute.current > 12000) {
       offCount.current = 0;
       lastReroute.current = Date.now();
-      if (voice) Speech.speak('Rerouting.');
+      if (voice) speak('Rerouting.');
       onReroute();
       return;
     }
@@ -136,10 +137,13 @@ export function useNavigator(opts: {
       if (key === 'now') spoken.current.add(`${nextIndex}:prep`).add(`${nextIndex}:early`);
       if (key === 'prep') spoken.current.add(`${nextIndex}:early`);
       if (buzz) Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
-      if (voice) {
-        Speech.stop().catch(() => {});
-        Speech.speak(text, { rate: 1.0 });
-      }
+      if (voice) speak(text);
+      // With the phone locked or another app open, also put the turn on the lock screen.
+      showTurnAlert(
+        `${next.arrow}  ${next.text}`,
+        key === 'now' ? 'Now' : `In ${fmtDistance(distToNext)}`,
+        !voice,
+      );
     };
     if (distToNext <= now) say('now', announce(next, 0), true);
     else if (distToNext <= prep) say('prep', announce(next, distToNext), false);

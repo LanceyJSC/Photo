@@ -15,7 +15,11 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.example.nearby",
       "infoPlist": {
-        "NSLocationWhenInUseUsageDescription": "Nearby uses your location to show shops, restaurants and places around you and to give you directions to them."
+        "NSLocationWhenInUseUsageDescription": "Nearby uses your location to show shops, restaurants and places around you and to give you directions to them, including while your phone is locked during navigation.",
+        "UIBackgroundModes": [
+          "location",
+          "audio"
+        ]
       }
     },
     "android": {
@@ -25,8 +29,15 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "permissions": ["ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION"],
-      "predictiveBackGestureEnabled": false
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION",
+        "POST_NOTIFICATIONS"
+      ],
+      "predictiveBackGestureEnabled": false,
+      "package": "com.example.nearby"
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -35,7 +46,17 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Nearby uses your location to show shops, restaurants and places around you and to give you directions to them."
+          "locationWhenInUsePermission": "Nearby uses your location to show shops, restaurants and places around you and to give you directions to them, including while your phone is locked during navigation.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true,
+          "locationAlwaysAndWhenInUsePermission": "Nearby uses your location during navigation so it can keep guiding you while your phone is locked. It only asks for access while you use the app.",
+          "locationAlwaysPermission": "Nearby uses your location during navigation so it can keep guiding you while your phone is locked. It only asks for access while you use the app."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#0E7A57"
         }
       ]
     ]

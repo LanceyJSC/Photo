@@ -61,10 +61,16 @@ export function NavFooter(props: {
   onVoice: () => void;
   onOverview: () => void;
   onEnd: () => void;
+  /** Whether guidance carries on with the phone locked, and if not, why. */
+  locked: 'yes' | 'expo-go' | 'no';
   bottomInset: number;
 }) {
   const { theme: t, progress: p } = props;
   const now = useNow();
+  const lockedText =
+    props.locked === 'yes' ? '🔒 Keeps guiding when locked'
+    : props.locked === 'expo-go' ? 'Keep the app open (Expo Go stops when locked)'
+    : 'Keep the app open to keep guiding';
   const eta = p ? fmtClock(new Date(now + p.remainingTime * 1000)) : '–';
   return (
     <View style={[styles.footer, { backgroundColor: t.card, paddingBottom: 12 + props.bottomInset, shadowColor: t.shadow }]}>
@@ -73,6 +79,9 @@ export function NavFooter(props: {
         <Text style={[styles.eta, { color: t.text }]}>{eta}</Text>
         <Text style={[styles.statSub, { color: t.sub }]}>
           {p ? `${fmtDuration(p.remainingTime)} · ${fmtDistance(p.remaining)}` : ''}
+        </Text>
+        <Text style={[styles.locked, { color: t.sub }]} numberOfLines={1}>
+          {lockedText}
         </Text>
       </Pressable>
       <Pressable onPress={props.onEnd} style={[styles.end, { backgroundColor: t.danger }]} accessibilityRole="button">
@@ -123,6 +132,7 @@ const styles = StyleSheet.create({
   stats: { flex: 1, alignItems: 'center' },
   eta: { fontSize: 24, fontWeight: '800' },
   statSub: { fontSize: 14, marginTop: 1 },
+  locked: { fontSize: 11, marginTop: 2 },
   end: { height: 46, paddingHorizontal: 22, borderRadius: 23, justifyContent: 'center' },
   endText: { color: '#fff', fontSize: 17, fontWeight: '700' },
   round: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center', ...shadow },

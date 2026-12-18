@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import * as Location from 'expo-location';
 import { LatLng } from './geo';
+import { BgFix, onBackgroundFix, startBackgroundNavigation, stopBackgroundNavigation } from './background';
 
 export type Fix = LatLng & {
   accuracy: number;
@@ -17,12 +18,23 @@ export type Permission = 'checking' | 'granted' | 'denied' | 'off';
 /**
  * Live position + compass. `precise` switches to navigation-grade GPS (more battery) and
  * reports every few metres; otherwise we settle for updates every ~10 m.
+ *
+ * `navigatingTo` (a destination name) asks for updates that carry on when the phone is locked.
+ * That needs an installed build; in Expo Go it quietly falls back to the foreground watch, and
+ * `lockedOk` tells the screen which one it got.
  */
-export function useLocation(precise: boolean) {
+export function useLocation(precise: boolean, navigatingTo: string | null = null, drive = false) {
   const [permission, setPermission] = useState<Permission>('checking');
   const [fix, setFix] = useState<Fix | null>(null);
   const [compass, setCompass] = useState<number | null>(null);
   const lastCompass = useRef<number | null>(null);
+  const bgKey = navigatingTo != null ? `${drive ? 'drive' : 'other'}|${navigatingTo}` : null;
+  const [bgFor, setBgFor] = useState<string | null>(null);
+
+  // If the app was closed mid-navigation, don't leave background GPS running.
+  useEffect(() => {
+    stopBackgroundNavigation();
+  }, []);
 
   const retry = useCallback(() => {
     checkPermission().then(setPermission);
@@ -58,23 +70,42 @@ export function useLocation(precise: boolean) {
   useEffect(() => {
     if (permission !== 'granted') return;
     let sub: Location.LocationSubscription | null = null;
+    let unlisten: (() => void) | null = null;
     let cancelled = false;
-    Location.watchPositionAsync(
-      precise
-        ? { accuracy: Location.Accuracy.BestForNavigation, distanceInterval: 3, timeInterval: 1000 }
-        : { accuracy: Location.Accuracy.High, distanceInterval: 10, timeInterval: 3000 },
-      (p) => setFix(toFix(p)),
-    )
-      .then((s) => {
-        if (cancelled) s.remove();
-        else sub = s;
-      })
-      .catch(() => {});
+    const watchForeground = () =>
+      Location.watchPositionAsync(
+        precise
+          ? { accuracy: Location.Accuracy.BestForNavigation, distanceInterval: 3, timeInterval: 1000 }
+          : { accuracy: Location.Accuracy.High, distanceInterval: 10, timeInterval: 3000 },
+        (p) => setFix(toFix(p)),
+      )
+        .then((s) => {
+          if (cancelled) s.remove();
+          else sub = s;
+        })
+        .catch(() => {});
+
+    if (bgKey) {
+      const [mode, ...name] = bgKey.split('|');
+      startBackgroundNavigation(name.join('|'), mode === 'drive').then((ok) => {
+        if (cancelled) {
+          if (ok) stopBackgroundNavigation();
+          return;
+        }
+        setBgFor(ok ? bgKey : null);
+        if (ok) unlisten = onBackgroundFix((f) => setFix(bgToFix(f)));
+        else watchForeground();
+      });
+    } else {
+      watchForeground();
+    }
     return () => {
       cancelled = true;
       sub?.remove();
+      unlisten?.();
+      if (bgKey) stopBackgroundNavigation();
     };
-  }, [permission, precise]);
+  }, [permission, precise, bgKey]);
 
   useEffect(() => {
     if (permission !== 'granted') return;
@@ -101,7 +132,7 @@ export function useLocation(precise: boolean) {
     };
   }, [permission]);
 
-  return { permission, fix, compass, retry };
+  return { permission, fix, compass, retry, lockedOk: bgKey != null && bgFor === bgKey };
 }
 
 async function checkPermission(): Promise<Permission> {
@@ -112,6 +143,18 @@ async function checkPermission(): Promise<Permission> {
   } catch {
     return 'denied';
   }
+}
+
+function bgToFix(f: BgFix): Fix {
+  const moving = f.speed != null && f.speed > 0.8;
+  return {
+    latitude: f.latitude,
+    longitude: f.longitude,
+    accuracy: f.accuracy,
+    course: moving && f.heading != null && f.heading >= 0 ? f.heading : null,
+    speed: f.speed != null && f.speed >= 0 ? f.speed : null,
+    time: f.time,
+  };
 }
 
 function toFix(p: Location.LocationObject): Fix {
