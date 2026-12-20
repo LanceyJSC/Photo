@@ -7,6 +7,7 @@ import { Caption, EndCard, Word } from './Overlay';
 import { DDaySec3Layers, S3_T0 } from './DDaySec3';
 import { FONT, PX, AMB, CRM, ramp } from './dd/doc';
 import { pixText } from './pixnum';
+import { FrameCtx } from './doc/engine';
 
 const chunks = data.chunks as Word[][];
 export const DDAY_SHORT_LEN = data.duration;
@@ -26,7 +27,7 @@ export const DDayShort: React.FC = () => {
         <div style={{ fontSize: 150, color: CRM, fontWeight: 700, textShadow: `${PX}px ${PX}px 0 #000` }}>{pixText('OF D-DAY', 150)}</div>
       </div>
       <div style={{ position: 'absolute', left: 0, top: 1060, width: 3840, height: 2160, transform: 'scale(0.5625)', transformOrigin: '0 0', overflow: 'hidden', boxShadow: '0 0 0 12px #f4e6c4' }}>
-        <DDaySec3Layers t={Math.min(t, END) + OFF} short />
+        <FrameCtx.Provider value={{ width: 3840, height: 2160 }}><DDaySec3Layers t={Math.min(t, END) + OFF} short /></FrameCtx.Provider>
       </div>
       {t < END ? <Caption t={t} chunks={chunks} portrait /> : null}
       {t >= END ? <EndCard t={t - END} line1="Full documentary on the channel" line2="How D-Day Actually Worked" portrait /> : null}

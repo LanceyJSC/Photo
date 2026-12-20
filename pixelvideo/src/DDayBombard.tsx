@@ -6,6 +6,7 @@
 // Note: "At 05:50 the planned naval bombardment began" (Omaha Beach, Wikipedia; Harrison, Cross-Channel Attack).
 import React from 'react';
 import { AbsoluteFill, Audio, Img, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { useFrame } from './doc/engine';
 import data from '../public/dday.json';
 import { Caption, NoteT, Notes, Word } from './Overlay';
 
@@ -25,7 +26,7 @@ const keys = (ks: [number, WCam][], t: number): WCam => {
 };
 
 export const BombardShot: React.FC<{ t: number }> = ({ t }) => {
-  const { width: OW, height: OH } = useVideoConfig();
+  const { width: OW, height: OH } = useFrame();
   const tW = word('warships', BOMB_T0) - BOMB_T0;
   // wide along the smoke of the night bombing, then in on the destroyer as the warships open fire
   const c = keys([

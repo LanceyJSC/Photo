@@ -35,9 +35,13 @@ export const camKeys = (keys: [number, Cam][], t: number): Cam => {
   for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]) return camLerp(keys[i - 1][1], keys[i][1], (t - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0]));
   return keys[keys.length - 1][1];
 };
+// the frame a scene is laid out in: the video's own size, unless a parent says otherwise
+// (the D-Day Short shows a 16:9 scene scaled inside its 9:16 frame)
+export const FrameCtx = React.createContext<{ width: number; height: number } | null>(null);
+export const useFrame = () => { const v = useVideoConfig(); return React.useContext(FrameCtx) ?? v; };
 export type Proj = { s: number; p: (x: number, y: number) => [number, number]; OW: number; OH: number };
 export const useProj = (cam: Cam): Proj => {
-  const { width: OW, height: OH } = useVideoConfig();
+  const { width: OW, height: OH } = useFrame();
   const s = 3840 / cam.w; // the same scale in the 9:16 Short, which simply shows a narrower, taller window
   return { s, OW, OH, p: (x, y) => [OW / 2 + (x - cam.cx) * s, OH / 2 + (y - cam.cy) * s] };
 };
@@ -70,7 +74,7 @@ export const Vignette: React.FC<{ k?: number }> = ({ k = 0.45 }) => (
 type R = [number, number, number, number];
 // Dim everything except some rectangles, and outline them.
 export const Spotlight: React.FC<{ rects: R[]; a: number; dim?: number; color?: string }> = ({ rects, a, dim = 0.62, color = AMBER }) => {
-  const { width: OW, height: OH } = useVideoConfig();
+  const { width: OW, height: OH } = useFrame();
   if (a <= 0) return null;
   const id = `m${rects.map((r) => r.map(Math.round).join('_')).join('-')}`;
   return (
@@ -192,7 +196,7 @@ export const Strap: React.FC<{ name: string; role: string; a: number; x?: number
 
 // source line, bottom right
 export const Credit: React.FC<{ text: string; a?: number }> = ({ text, a = 1 }) => {
-  const { height } = useVideoConfig();
+  const { height } = useFrame();
   return <div style={{ position: 'absolute', right: 60, top: height - 74, opacity: 0.8 * a, fontFamily: SANS, fontSize: 32, color: '#efe6d6', textShadow: '0 2px 6px rgba(0,0,0,0.9)' }}>{text}</div>;
 };
 
