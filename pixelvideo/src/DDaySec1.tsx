@@ -11,79 +11,15 @@
 //  - Distances: South Foreland - Cap Gris-Nez about 33 km (21 miles); Portsmouth - Arromanches about 166 km.
 import React from 'react';
 import { AbsoluteFill, Audio, Img, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
-import data from '../public/dday.json';
 import BEACHES from './dd/beaches.json';
 import TA from './dd/tide_anchors.json';
-import { HPShots } from './hp/HPShots';
-import { Caption, Heading, NoteT, Notes, Word } from './Overlay';
-import { Plate, Vignette, Credit, Strap, QuoteCard, camKeys, Cam, DocShots, DShot } from './doc/engine';
-import { PixLabel, PixArrow, GeoCam, geoKeys } from './doc/geomap';
-import { degCam, drawMap, proj4k, MapOpts } from './dd/map';
-import { pixText } from './pixnum';
+import { Caption, Heading, NoteT, Notes } from './Overlay';
+import { Strap, QuoteCard, camKeys, Cam, DocShots, DShot } from './doc/engine';
+import { PixLabel, PixArrow, geoKeys } from './doc/geomap';
+import { degCam } from './dd/map';
+import { chunks, at, PX, AMB, CRM, RED, ease, ramp, win, BA, MapView, Photo, Dash, List } from './dd/doc';
 
-const chunks = data.chunks as Word[][];
-const words = chunks.flat();
-const cl = (s: string) => s.toLowerCase().replace(/[^a-z0-9-]/g, '');
-const at = (w: string, after: number) => {
-  const x = words.find((q) => q.s >= after && cl(q.t) === w);
-  if (!x) throw new Error(`word "${w}" after ${after} not found`);
-  return x.s;
-};
 export const S1_T0 = 29.66, S1_T1 = 129.9;
-
-const FONT = "'Pixelify Sans', monospace";
-const PX = 6;
-const AMB = '#ffb347', CRM = '#fff6e0', RED = '#e0402c';
-const ease = (u: number) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
-const ramp = (t: number, t0: number, d = 0.3) => ease((t - t0) / d);
-const win = (t: number, t0: number, t1: number, f = 0.3) => Math.min(ramp(t, t0, f), 1 - ramp(t, t1, f));
-const MAPCREDIT = 'Coastline: GSHHG · Borders: Natural Earth (public domain)';
-const BA = (bild: string, what: string) => `${what} · Bundesarchiv, Bild ${bild} · CC BY-SA 3.0 de`;
-
-// ---------------------------------------------------------------- building blocks
-type P = (lat: number, lon: number) => [number, number];
-const MapView: React.FC<{ cam: GeoCam; o: MapOpts; children?: (p: P) => React.ReactNode }> = ({ cam, o, children }) => {
-  const shots = [{ t0: 0, draw: (f: Parameters<typeof drawMap>[0]) => { drawMap(f, cam, o); return { lamps: [], veils: [] }; } }];
-  return (
-    <AbsoluteFill style={{ background: '#000' }}>
-      <HPShots t={0} shots={shots} />
-      {children ? children(proj4k(cam)) : null}
-      <div style={{ position: 'absolute', right: 56, top: 2160 - 70, opacity: 0.8, fontFamily: "'Inter', sans-serif", fontSize: 30, color: '#f3ead8', textShadow: '0 2px 6px rgba(0,0,0,0.95)' }}>{MAPCREDIT}</div>
-    </AbsoluteFill>
-  );
-};
-const Photo: React.FC<{ src: string; w: number; h: number; cam: Cam; credit: string; children?: (p: (x: number, y: number) => [number, number]) => React.ReactNode }> = ({ src, w, h, cam, credit, children }) => (
-  <AbsoluteFill>
-    <Plate src={src} iw={w} ih={h} cam={cam} desk>{children ? (pr) => children(pr.p) : undefined}</Plate>
-    <Vignette k={0.42} />
-    <Credit text={credit} />
-  </AbsoluteFill>
-);
-// a dashed survey line between two screen points, drawn on as u goes 0..1
-const Dash: React.FC<{ a: [number, number]; b: [number, number]; u: number; color?: string }> = ({ a, b, u, color = CRM }) => {
-  if (u <= 0) return null;
-  const e = ease(u), x1 = a[0] + (b[0] - a[0]) * e, y1 = a[1] + (b[1] - a[1]) * e;
-  return (
-    <svg width={3840} height={2160} style={{ position: 'absolute', inset: 0 }}>
-      <line x1={a[0]} y1={a[1]} x2={x1} y2={y1} stroke="#1a120c" strokeWidth={PX * 5} strokeDasharray={`${PX * 6} ${PX * 4}`} />
-      <line x1={a[0]} y1={a[1]} x2={x1} y2={y1} stroke={color} strokeWidth={PX * 3} strokeDasharray={`${PX * 6} ${PX * 4}`} />
-    </svg>
-  );
-};
-// a checklist that builds line by line, top left
-const List: React.FC<{ t: number; items: [number, string][] }> = ({ t, items }) => (
-  <div style={{ position: 'absolute', left: PX * 30, top: PX * 34, fontFamily: FONT, color: CRM, fontVariantLigatures: 'none' }}>
-    {items.map(([ti, label], i) => {
-      const a = Math.round(ramp(t, ti, 0.25) * 4) / 4;
-      return (
-        <div key={i} style={{ display: 'flex', alignItems: 'center', gap: PX * 5, marginBottom: PX * 6, opacity: a, transform: `translateX(${(1 - a) * -PX * 6}px)` }}>
-          <div style={{ width: PX * 14, height: PX * 14, background: RED, boxShadow: `0 0 0 ${PX}px #1a120c, ${PX}px ${PX}px 0 ${PX}px rgba(0,0,0,0.6)` }} />
-          <div style={{ background: 'rgba(8,8,18,0.86)', border: `${PX}px solid #f4e6c4`, padding: `${PX * 3}px ${PX * 7}px ${PX * 4}px`, fontSize: 84, fontWeight: 700, boxShadow: `${PX}px ${PX}px 0 rgba(0,0,0,0.6)` }}>{pixText(label, 84)}</div>
-        </div>
-      );
-    })}
-  </div>
-);
 
 // ---------------------------------------------------------------- the shots
 const T = {

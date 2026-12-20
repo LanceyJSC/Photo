@@ -2,6 +2,12 @@ import React from 'react';
 import { DDayOpen, OPEN_END as OPEN_END_DD } from './DDayOpen';
 import { DDayBombard, BOMB_T0, BOMB_T1 } from './DDayBombard';
 import { DDaySec1, S1_T0, S1_T1 } from './DDaySec1';
+import { DDayFull, DDayPart, DDAY_LEN, DDayThumb } from './DDayFull';
+import { DDayShort, DDAY_SHORT_LEN } from './DDayShort';
+import { S2_T0, S2_T1 } from './DDaySec2';
+import { S3_T0, S3_T1 } from './DDaySec3';
+import { S4_T0, S4_T1 } from './DDaySec4';
+import { S5_T0, S5_T1 } from './DDaySec5';
 import { Composition } from 'remotion';
 import { RipperMix, DURATION_M } from './RipperMix';
 import { RipperOpen, OPEN_END } from './RipperOpen';
@@ -62,6 +68,12 @@ export const Root: React.FC = () => (
     <Composition id="DDaySec1" component={DDaySec1} durationInFrames={Math.round((S1_T1 - S1_T0) * 30)} fps={30} width={3840} height={2160} />
     <Composition id="DDayBombard" component={DDayBombard} durationInFrames={Math.round((BOMB_T1 - BOMB_T0) * 30)} fps={30} width={3840} height={2160} />
       <Composition id="DDayOpen" component={DDayOpen} durationInFrames={Math.ceil(OPEN_END_DD * 30)} fps={30} width={3840} height={2160} />
+    <Composition id="DDayShort" component={DDayShort} durationInFrames={Math.ceil(DDAY_SHORT_LEN * 30)} fps={30} width={2160} height={3840} />
+    <Composition id="DDayThumb" component={DDayThumb} durationInFrames={1} fps={30} width={3840} height={2160} />
+    <Composition id="DDayFull" component={DDayFull} durationInFrames={Math.round(DDAY_LEN * 30)} fps={30} width={3840} height={2160} />
+    {([[2, S2_T0, S2_T1], [3, S3_T0, S3_T1], [4, S4_T0, S4_T1], [5, S5_T0, S5_T1]] as const).map(([n, a, b]) => (
+      <Composition key={n} id={`DDayS${n}`} component={DDayPart} defaultProps={{ t0: a }} durationInFrames={Math.round((b - a) * 30)} fps={30} width={3840} height={2160} />
+    ))}
     <Composition id="HPTest" component={HPTest} durationInFrames={390} fps={30} width={3840} height={2160} />
   </>
 );
