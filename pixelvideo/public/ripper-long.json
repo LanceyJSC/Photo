@@ -1,0 +1,9641 @@
+{
+ "fps": 30,
+ "duration": 660.2192083333335,
+ "scenes": [
+  {
+   "set": "intro",
+   "chapter": "Intro",
+   "start": 0.0,
+   "end": 22.275208333333335,
+   "lines": [
+    {
+     "text": "In the autumn of 1888, five women were murdered in London's East End, in the space of about ten weeks.",
+     "start": 0.3,
+     "end": 7.200458333333333
+    },
+    {
+     "text": "The killer was never caught. And more than a century later, people are still arguing about who he was.",
+     "start": 7.9204583333333325,
+     "end": 14.286083333333332
+    },
+    {
+     "text": "This is the story of the Whitechapel murders. The streets, the women, the hunt, and why it failed.",
+     "start": 15.006083333333333,
+     "end": 21.725208333333335
+    }
+   ]
+  },
+  {
+   "set": "city",
+   "chapter": "Whitechapel",
+   "start": 22.275208333333335,
+   "end": 59.96654166666667,
+   "lines": [
+    {
+     "text": "In 1888, London was the biggest and richest city in the world. But just east of the banks of the City of London lay Whitechapel and Spitalfields.",
+     "start": 22.575208333333336,
+     "end": 32.656375000000004
+    },
+    {
+     "text": "At about this time, a researcher called Charles Booth was colouring in every street in London by how poor its people were. Red and yellow meant well off. Light blue meant poor, dark blue very poor, and black, what Booth called the lowest class.",
+     "start": 33.376375,
+     "end": 50.76370833333334
+    },
+    {
+     "text": "Around Flower and Dean Street, Thrawl Street and Dorset Street, the heart of Spitalfields, his map turns dark blue and black.",
+     "start": 51.48370833333334,
+     "end": 59.416541666666674
+    }
+   ]
+  },
+  {
+   "set": "lodging",
+   "chapter": null,
+   "start": 59.96654166666667,
+   "end": 86.75416666666668,
+   "lines": [
+    {
+     "text": "Police counted two hundred and thirty-three common lodging houses in Whitechapel, sleeping about eight and a half thousand people every night.",
+     "start": 60.26654166666667,
+     "end": 68.30675000000001
+    },
+    {
+     "text": "A single bed cost fourpence a night. A double cost eightpence. And the money had to be found again every single day.",
+     "start": 69.02675,
+     "end": 76.93937500000001
+    },
+    {
+     "text": "If you couldn't pay, you could go to the workhouse, and break stones the next morning to pay for it. Or you could walk the streets until dawn.",
+     "start": 77.65937500000001,
+     "end": 86.20416666666668
+    }
+   ]
+  },
+  {
+   "set": "beats",
+   "chapter": null,
+   "start": 86.75416666666668,
+   "end": 99.786375,
+   "lines": [
+    {
+     "text": "At night, the back streets were narrow and badly lit. Constables walked fixed beats, passing the same corner every quarter of an hour or so.",
+     "start": 87.05416666666667,
+     "end": 95.84254166666668
+    },
+    {
+     "text": "Remember that. It matters later.",
+     "start": 96.56254166666668,
+     "end": 99.23637500000001
+    }
+   ]
+  },
+  {
+   "set": "five",
+   "chapter": "The five",
+   "start": 99.786375,
+   "end": 108.54091666666666,
+   "lines": [
+    {
+     "text": "Their names were Mary Ann Nichols, Annie Chapman, Elizabeth Stride, Catherine Eddowes, and Mary Jane Kelly.",
+     "start": 100.086375,
+     "end": 107.99091666666666
+    }
+   ]
+  },
+  {
+   "set": "nichols",
+   "chapter": null,
+   "start": 108.54091666666666,
+   "end": 126.90987499999999,
+   "lines": [
+    {
+     "text": "Mary Ann Nichols, known as Polly, was forty-three, and a mother of five.",
+     "start": 108.84091666666666,
+     "end": 114.033875
+    },
+    {
+     "text": "On her last night, she was turned away from a lodging house in Thrawl Street because she didn't have fourpence for a bed. She was killed in Buck's Row in the early hours of the thirty-first of August.",
+     "start": 114.753875,
+     "end": 126.35987499999999
+    }
+   ]
+  },
+  {
+   "set": "chapman",
+   "chapter": null,
+   "start": 126.90987499999999,
+   "end": 145.80770833333332,
+   "lines": [
+    {
+     "text": "Annie Chapman, forty-seven, had once lived in Windsor, married to a coachman. After they separated, she drifted to Spitalfields, already ill.",
+     "start": 127.20987499999998,
+     "end": 136.20254166666666
+    },
+    {
+     "text": "She too was turned away for lack of bed money. She was found in a yard behind twenty-nine Hanbury Street on the eighth of September.",
+     "start": 136.92254166666666,
+     "end": 145.2577083333333
+    }
+   ]
+  },
+  {
+   "set": "stride",
+   "chapter": null,
+   "start": 145.80770833333332,
+   "end": 159.24616666666668,
+   "lines": [
+    {
+     "text": "Elizabeth Stride, forty-four, was born on a farm in Sweden and came to London in her twenties. She was found in Dutfield's Yard, off Berner Street, at one in the morning on the thirtieth of September.",
+     "start": 146.10770833333333,
+     "end": 158.69616666666667
+    }
+   ]
+  },
+  {
+   "set": "eddowes",
+   "chapter": null,
+   "start": 159.24616666666668,
+   "end": 171.20320833333338,
+   "lines": [
+    {
+     "text": "Less than an hour later, Catherine Eddowes, forty-six, was killed in Mitre Square. She had just come back from picking hops in Kent, and had spent the evening in a police cell for being drunk.",
+     "start": 159.5461666666667,
+     "end": 170.65320833333337
+    }
+   ]
+  },
+  {
+   "set": "kelly",
+   "chapter": null,
+   "start": 171.20320833333338,
+   "end": 184.7615833333334,
+   "lines": [
+    {
+     "text": "Mary Jane Kelly was about twenty-five. Little about her past can be confirmed. She was the only one killed indoors, in her rented room in Miller's Court, off Dorset Street, on the ninth of November.",
+     "start": 171.5032083333334,
+     "end": 184.21158333333338
+    }
+   ]
+  },
+  {
+   "set": "fivemap",
+   "chapter": null,
+   "start": 184.7615833333334,
+   "end": 209.76166666666674,
+   "lines": [
+    {
+     "text": "All five places lie within about a mile of each other, a short walk from the lodging houses where the women slept.",
+     "start": 185.0615833333334,
+     "end": 191.76091666666673
+    },
+    {
+     "text": "For more than a century, all five were simply remembered as prostitutes. But historian Hallie Rubenhold has argued that for at least three of them, there's no real evidence of that.",
+     "start": 192.48091666666673,
+     "end": 203.88204166666674
+    },
+    {
+     "text": "What they really shared was poverty, and nowhere safe to sleep.",
+     "start": 204.60204166666674,
+     "end": 209.21166666666673
+    }
+   ]
+  },
+  {
+   "set": "double",
+   "chapter": "The double event",
+   "start": 209.76166666666674,
+   "end": 259.8922916666668,
+   "lines": [
+    {
+     "text": "The night of the thirtieth of September shows how the killer slipped through.",
+     "start": 210.06166666666675,
+     "end": 214.36937500000008
+    },
+    {
+     "text": "At one o'clock, Louis Diemschutz drove his pony and cart into Dutfield's Yard, and found Elizabeth Stride. Police whistles went up all around Berner Street.",
+     "start": 215.08937500000008,
+     "end": 225.3328333333334
+    },
+    {
+     "text": "Three quarters of a mile to the west, Catherine Eddowes had just been let out of Bishopsgate police station.",
+     "start": 226.0528333333334,
+     "end": 231.65233333333342
+    },
+    {
+     "text": "At half past one, a City of London constable, PC Edward Watkins, walked through Mitre Square. It was empty.",
+     "start": 232.37233333333342,
+     "end": 240.32495833333343
+    },
+    {
+     "text": "At about one thirty-five, three men leaving a club saw a woman, probably Eddowes, talking to a man at the end of a passage into the square.",
+     "start": 241.04495833333343,
+     "end": 249.70154166666677
+    },
+    {
+     "text": "At one forty-four, PC Watkins came round again, and found her. The killer had had about fourteen minutes, and walked away unseen.",
+     "start": 250.42154166666677,
+     "end": 259.34229166666677
+    }
+   ]
+  },
+  {
+   "set": "apron",
+   "chapter": null,
+   "start": 259.8922916666668,
+   "end": 300.4951250000002,
+   "lines": [
+    {
+     "text": "Mitre Square was inside the City of London, which had its own police force. So from that night on, two separate forces were hunting the same man.",
+     "start": 260.1922916666668,
+     "end": 269.9490833333335
+    },
+    {
+     "text": "At about five to three, a Metropolitan constable found a torn piece of Eddowes' apron in a doorway in Goulston Street. Above it, a message was chalked on the wall. It mentioned the Jews.",
+     "start": 270.6690833333335,
+     "end": 283.4350833333335
+    },
+    {
+     "text": "City detectives wanted it photographed. But the Metropolitan Police commissioner, Sir Charles Warren, feared it would spark attacks on Jewish people living nearby. At about half past five, before it was light enough to photograph, he had it wiped away.",
+     "start": 284.15508333333355,
+     "end": 299.9451250000002
+    }
+   ]
+  },
+  {
+   "set": "dearboss",
+   "chapter": "The letters",
+   "start": 300.4951250000002,
+   "end": 325.88562500000035,
+   "lines": [
+    {
+     "text": "Three days before that night, a London news agency, the Central News Agency, had received a letter. It was written in red ink, and it began, Dear Boss.",
+     "start": 300.7951250000002,
+     "end": 311.5159166666669
+    },
+    {
+     "text": "I keep on hearing the police have caught me, it said, but they won't fix me just yet. It was signed, Jack the Ripper.",
+     "start": 312.2359166666669,
+     "end": 319.4615000000003
+    },
+    {
+     "text": "After the double event, a postcard in similar handwriting arrived, boasting about it.",
+     "start": 320.1815000000003,
+     "end": 325.33562500000033
+    }
+   ]
+  },
+  {
+   "set": "posters",
+   "chapter": null,
+   "start": 325.88562500000035,
+   "end": 349.5047500000004,
+   "lines": [
+    {
+     "text": "Police printed copies of both on posters, hoping someone would recognise the handwriting. Newspapers printed them too, and the name Jack the Ripper went around the world.",
+     "start": 326.18562500000036,
+     "end": 336.767541666667
+    },
+    {
+     "text": "Hundreds more letters followed, almost all of them hoaxes. And senior police officers later said the first one was a hoax too, written by a journalist to keep the story selling.",
+     "start": 337.487541666667,
+     "end": 348.9547500000004
+    }
+   ]
+  },
+  {
+   "set": "lusk",
+   "chapter": null,
+   "start": 349.5047500000004,
+   "end": 372.24829166666717,
+   "lines": [
+    {
+     "text": "One letter that some do take seriously arrived in a small box.",
+     "start": 349.8047500000004,
+     "end": 353.9806666666671
+    },
+    {
+     "text": "George Lusk was a local builder who chaired the Whitechapel Vigilance Committee, a group of local men who paid volunteers to patrol the streets.",
+     "start": 354.70066666666713,
+     "end": 363.2409583333338
+    },
+    {
+     "text": "On the sixteenth of October, he received a parcel. Inside was a letter headed From Hell, and half of a human kidney.",
+     "start": 363.96095833333385,
+     "end": 371.69829166666716
+    }
+   ]
+  },
+  {
+   "set": "police",
+   "chapter": "The hunt",
+   "start": 372.24829166666717,
+   "end": 394.0963750000006,
+   "lines": [
+    {
+     "text": "The police threw huge resources at the case. Scotland Yard sent Inspector Frederick Abberline, who had served in Whitechapel for years, to lead the detectives on the ground.",
+     "start": 372.5482916666672,
+     "end": 382.6019166666672
+    },
+    {
+     "text": "They went from house to house and questioned butchers and slaughtermen. More than two thousand people were interviewed, over three hundred were investigated, and about eighty were held.",
+     "start": 383.3219166666672,
+     "end": 393.5463750000006
+    }
+   ]
+  },
+  {
+   "set": "hounds",
+   "chapter": null,
+   "start": 394.0963750000006,
+   "end": 406.68904166666726,
+   "lines": [
+    {
+     "text": "In October, they even tested two bloodhounds, Barnaby and Burgho, in Regent's Park. In the frost, the dogs tracked a man for nearly a mile. But they were never used on the case.",
+     "start": 394.3963750000006,
+     "end": 406.13904166666725
+    }
+   ]
+  },
+  {
+   "set": "tools",
+   "chapter": null,
+   "start": 406.68904166666726,
+   "end": 428.7583750000006,
+   "lines": [
+    {
+     "text": "The detectives' real problem was that they had almost nothing to work with.",
+     "start": 406.9890416666673,
+     "end": 411.7607083333339
+    },
+    {
+     "text": "Scotland Yard wouldn't use fingerprints until nineteen oh one. Human blood groups weren't discovered until that same year. There was no DNA testing, no crime lab, and no police radio. A constable who found something could only blow his whistle.",
+     "start": 412.48070833333395,
+     "end": 428.2083750000006
+    }
+   ]
+  },
+  {
+   "set": "witnesses",
+   "chapter": null,
+   "start": 428.7583750000006,
+   "end": 447.19616666666735,
+   "lines": [
+    {
+     "text": "Witnesses didn't help much either. A woman in Hanbury Street saw a man over forty, in a deerstalker hat. The men near Mitre Square saw one of about thirty, in a peaked cap, who looked like a sailor.",
+     "start": 429.05837500000064,
+     "end": 442.832708333334
+    },
+    {
+     "text": "Most saw only a figure in the dark, for a moment.",
+     "start": 443.552708333334,
+     "end": 446.64616666666734
+    }
+   ]
+  },
+  {
+   "set": "suspects",
+   "chapter": "The suspects",
+   "start": 447.19616666666735,
+   "end": 462.28012500000074,
+   "lines": [
+    {
+     "text": "So who was he? Over the years, more than a hundred people have been accused.",
+     "start": 447.49616666666736,
+     "end": 452.8341666666674
+    },
+    {
+     "text": "In 1894, Sir Melville Macnaghten of Scotland Yard wrote a private memo naming three men the police had considered.",
+     "start": 453.5541666666674,
+     "end": 461.7301250000007
+    }
+   ]
+  },
+  {
+   "set": "druitt",
+   "chapter": null,
+   "start": 462.28012500000074,
+   "end": 478.8343333333341,
+   "lines": [
+    {
+     "text": "Montague Druitt was a barrister and teacher, whose body was found in the Thames at the end of 1888. Macnaghten wrote that Druitt's own family suspected him. But Macnaghten got basic facts about him wrong, and nothing places him in Whitechapel.",
+     "start": 462.58012500000075,
+     "end": 478.2843333333341
+    }
+   ]
+  },
+  {
+   "set": "ostrog",
+   "chapter": null,
+   "start": 478.8343333333341,
+   "end": 488.02004166666745,
+   "lines": [
+    {
+     "text": "Michael Ostrog was a Russian-born thief and con man. Researchers later found that he was most likely in a French prison at the time.",
+     "start": 479.1343333333341,
+     "end": 487.47004166666744
+    }
+   ]
+  },
+  {
+   "set": "kosminski",
+   "chapter": null,
+   "start": 488.02004166666745,
+   "end": 506.69408333333416,
+   "lines": [
+    {
+     "text": "Aaron Kosminski was a Polish-born hairdresser who lived in Whitechapel, and was sent to an asylum in 1891.",
+     "start": 488.32004166666746,
+     "end": 495.55037500000077
+    },
+    {
+     "text": "Two senior officers later wrote that a witness had identified him, but refused to testify. No official record of that identification has ever been found.",
+     "start": 496.2703750000008,
+     "end": 506.14408333333415
+    }
+   ]
+  },
+  {
+   "set": "others",
+   "chapter": null,
+   "start": 506.69408333333416,
+   "end": 538.5382083333342,
+   "lines": [
+    {
+     "text": "Others have been named since. Francis Tumblety, an American quack doctor, was arrested in London in November 1888 on a different charge, and fled back to America.",
+     "start": 506.9940833333342,
+     "end": 517.8829166666675
+    },
+    {
+     "text": "The painter Walter Sickert has been accused, but letters suggest he was in France for most of the murders. And a diary said to be by a cotton merchant, James Maybrick, turned up in 1992. Most historians think it's a fake.",
+     "start": 518.6029166666675,
+     "end": 533.5846250000009
+    },
+    {
+     "text": "Not one of them can be tied to the crimes by solid evidence.",
+     "start": 534.3046250000009,
+     "end": 537.9882083333342
+    }
+   ]
+  },
+  {
+   "set": "shawl",
+   "chapter": "The DNA claim",
+   "start": 538.5382083333342,
+   "end": 555.901833333334,
+   "lines": [
+    {
+     "text": "Then, in 2019, two scientists said they had finally solved it.",
+     "start": 538.8382083333341,
+     "end": 544.1376666666674
+    },
+    {
+     "text": "Their evidence was a shawl, said to have been found next to Catherine Eddowes in Mitre Square. An author, Russell Edwards, had bought it at an auction in 2007.",
+     "start": 544.8576666666675,
+     "end": 555.3518333333341
+    }
+   ]
+  },
+  {
+   "set": "mtdna",
+   "chapter": null,
+   "start": 555.901833333334,
+   "end": 584.3707083333339,
+   "lines": [
+    {
+     "text": "Jari Louhelainen and David Miller took DNA from stains on the shawl. They used mitochondrial DNA, which a mother passes to all her children, almost unchanged, for generation after generation.",
+     "start": 556.201833333334,
+     "end": 571.0230416666673
+    },
+    {
+     "text": "That means it can be compared with living relatives. They compared one sample with a descendant of Eddowes, and another with a descendant of Kosminski's sister. Both, they said, matched.",
+     "start": 571.7430416666673,
+     "end": 583.820708333334
+    }
+   ]
+  },
+  {
+   "set": "problems",
+   "chapter": null,
+   "start": 584.3707083333339,
+   "end": 612.9733333333338,
+   "lines": [
+    {
+     "text": "But other experts pointed out three big problems.",
+     "start": 584.6707083333339,
+     "end": 588.2750833333339
+    },
+    {
+     "text": "First, there's no record that links this shawl to Eddowes or to Mitre Square at all.",
+     "start": 588.9950833333339,
+     "end": 594.7487500000005
+    },
+    {
+     "text": "Second, it had been handled by many people over more than a century.",
+     "start": 595.4687500000006,
+     "end": 599.7631666666672
+    },
+    {
+     "text": "And third, mitochondrial DNA isn't unique. Many unrelated people share the same type, so a match can't point to one man.",
+     "start": 600.4831666666672,
+     "end": 609.9439166666672
+    },
+    {
+     "text": "So the case is still open.",
+     "start": 610.6639166666672,
+     "end": 612.4233333333339
+    }
+   ]
+  },
+  {
+   "set": "legacy",
+   "chapter": "The legacy",
+   "start": 612.9733333333338,
+   "end": 639.376791666667,
+   "lines": [
+    {
+     "text": "The killings stopped as suddenly as they began. But the case left its mark.",
+     "start": 613.2733333333338,
+     "end": 618.0199166666671
+    },
+    {
+     "text": "Cheap newspapers sold record numbers of copies on Ripper stories. The press learned that fear sells, and the story went around the world.",
+     "start": 618.7399166666671,
+     "end": 627.6767916666671
+    },
+    {
+     "text": "It also made the rest of London look at the East End. Booth's survey went on for years, reformers campaigned, and some of the worst streets were cleared and rebuilt.",
+     "start": 628.3967916666671,
+     "end": 638.8267916666671
+    }
+   ]
+  },
+  {
+   "set": "takeaway",
+   "chapter": "The takeaway",
+   "start": 639.376791666667,
+   "end": 654.2192083333335,
+   "lines": [
+    {
+     "text": "We will probably never know who Jack the Ripper was.",
+     "start": 639.676791666667,
+     "end": 642.9299166666669
+    },
+    {
+     "text": "But we do know the names of the five women he killed. Mary Ann. Annie. Elizabeth. Catherine. And Mary Jane. And they deserve to be remembered at least as well as he is.",
+     "start": 643.649916666667,
+     "end": 653.6692083333336
+    }
+   ]
+  },
+  {
+   "set": null,
+   "chapter": null,
+   "start": 654.2192083333335,
+   "end": 660.2192083333335,
+   "lines": [
+    {
+     "text": "If you enjoyed this, subscribe for more.",
+     "start": 654.5192083333335,
+     "end": 657.1318750000002
+    }
+   ]
+  }
+ ],
+ "chunks": [
+  [
+   {
+    "t": "In",
+    "s": 0.3,
+    "e": 0.5
+   },
+   {
+    "t": "the",
+    "s": 0.5,
+    "e": 0.756
+   },
+   {
+    "t": "autumn",
+    "s": 0.756,
+    "e": 1.184
+   },
+   {
+    "t": "of",
+    "s": 1.184,
+    "e": 1.384
+   },
+   {
+    "t": "1888,",
+    "s": 1.384,
+    "e": 1.868
+   }
+  ],
+  [
+   {
+    "t": "five",
+    "s": 1.868,
+    "e": 2.182
+   },
+   {
+    "t": "women",
+    "s": 2.182,
+    "e": 2.553
+   },
+   {
+    "t": "were",
+    "s": 2.553,
+    "e": 2.866
+   },
+   {
+    "t": "murdered",
+    "s": 2.866,
+    "e": 3.408
+   },
+   {
+    "t": "in",
+    "s": 3.408,
+    "e": 3.608
+   }
+  ],
+  [
+   {
+    "t": "London's",
+    "s": 3.608,
+    "e": 4.149
+   },
+   {
+    "t": "East",
+    "s": 4.149,
+    "e": 4.463
+   },
+   {
+    "t": "End,",
+    "s": 4.463,
+    "e": 4.891
+   }
+  ],
+  [
+   {
+    "t": "in",
+    "s": 4.891,
+    "e": 5.09
+   },
+   {
+    "t": "the",
+    "s": 5.09,
+    "e": 5.347
+   },
+   {
+    "t": "space",
+    "s": 5.347,
+    "e": 5.718
+   },
+   {
+    "t": "of",
+    "s": 5.718,
+    "e": 5.917
+   },
+   {
+    "t": "about",
+    "s": 5.917,
+    "e": 6.288
+   }
+  ],
+  [
+   {
+    "t": "ten",
+    "s": 6.288,
+    "e": 6.545
+   },
+   {
+    "t": "weeks.",
+    "s": 6.545,
+    "e": 7.2
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 7.92,
+    "e": 8.154
+   },
+   {
+    "t": "killer",
+    "s": 8.154,
+    "e": 8.544
+   },
+   {
+    "t": "was",
+    "s": 8.544,
+    "e": 8.778
+   },
+   {
+    "t": "never",
+    "s": 8.778,
+    "e": 9.116
+   },
+   {
+    "t": "caught.",
+    "s": 9.116,
+    "e": 9.765
+   }
+  ],
+  [
+   {
+    "t": "And",
+    "s": 9.765,
+    "e": 9.999
+   },
+   {
+    "t": "more",
+    "s": 9.999,
+    "e": 10.285
+   },
+   {
+    "t": "than",
+    "s": 10.285,
+    "e": 10.571
+   },
+   {
+    "t": "a",
+    "s": 10.571,
+    "e": 10.701
+   },
+   {
+    "t": "century",
+    "s": 10.701,
+    "e": 11.142
+   }
+  ],
+  [
+   {
+    "t": "later,",
+    "s": 11.142,
+    "e": 11.636
+   }
+  ],
+  [
+   {
+    "t": "people",
+    "s": 11.636,
+    "e": 12.026
+   },
+   {
+    "t": "are",
+    "s": 12.026,
+    "e": 12.259
+   },
+   {
+    "t": "still",
+    "s": 12.259,
+    "e": 12.597
+   },
+   {
+    "t": "arguing",
+    "s": 12.597,
+    "e": 13.039
+   },
+   {
+    "t": "about",
+    "s": 13.039,
+    "e": 13.377
+   }
+  ],
+  [
+   {
+    "t": "who",
+    "s": 13.377,
+    "e": 13.611
+   },
+   {
+    "t": "he",
+    "s": 13.611,
+    "e": 13.792
+   },
+   {
+    "t": "was.",
+    "s": 13.792,
+    "e": 14.286
+   }
+  ],
+  [
+   {
+    "t": "This",
+    "s": 15.006,
+    "e": 15.309
+   },
+   {
+    "t": "is",
+    "s": 15.309,
+    "e": 15.502
+   },
+   {
+    "t": "the",
+    "s": 15.502,
+    "e": 15.75
+   },
+   {
+    "t": "story",
+    "s": 15.75,
+    "e": 16.108
+   },
+   {
+    "t": "of",
+    "s": 16.108,
+    "e": 16.3
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 16.3,
+    "e": 16.548
+   },
+   {
+    "t": "Whitechapel",
+    "s": 16.548,
+    "e": 17.237
+   },
+   {
+    "t": "murders.",
+    "s": 17.237,
+    "e": 17.98
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 17.98,
+    "e": 18.228
+   },
+   {
+    "t": "streets,",
+    "s": 18.228,
+    "e": 18.861
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 18.861,
+    "e": 19.109
+   },
+   {
+    "t": "women,",
+    "s": 19.109,
+    "e": 19.632
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 19.632,
+    "e": 19.88
+   },
+   {
+    "t": "hunt,",
+    "s": 19.88,
+    "e": 20.348
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 20.348,
+    "e": 20.596
+   },
+   {
+    "t": "why",
+    "s": 20.596,
+    "e": 20.844
+   },
+   {
+    "t": "it",
+    "s": 20.844,
+    "e": 21.037
+   },
+   {
+    "t": "failed.",
+    "s": 21.037,
+    "e": 21.725
+   }
+  ],
+  [
+   {
+    "t": "In",
+    "s": 22.575,
+    "e": 22.783
+   },
+   {
+    "t": "1888,",
+    "s": 22.783,
+    "e": 23.289
+   }
+  ],
+  [
+   {
+    "t": "London",
+    "s": 23.289,
+    "e": 23.735
+   },
+   {
+    "t": "was",
+    "s": 23.735,
+    "e": 24.003
+   },
+   {
+    "t": "the",
+    "s": 24.003,
+    "e": 24.27
+   },
+   {
+    "t": "biggest",
+    "s": 24.27,
+    "e": 24.776
+   },
+   {
+    "t": "and",
+    "s": 24.776,
+    "e": 25.043
+   }
+  ],
+  [
+   {
+    "t": "richest",
+    "s": 25.043,
+    "e": 25.549
+   },
+   {
+    "t": "city",
+    "s": 25.549,
+    "e": 25.876
+   },
+   {
+    "t": "in",
+    "s": 25.876,
+    "e": 26.084
+   },
+   {
+    "t": "the",
+    "s": 26.084,
+    "e": 26.352
+   },
+   {
+    "t": "world.",
+    "s": 26.352,
+    "e": 27.036
+   }
+  ],
+  [
+   {
+    "t": "But",
+    "s": 27.036,
+    "e": 27.304
+   },
+   {
+    "t": "just",
+    "s": 27.304,
+    "e": 27.631
+   },
+   {
+    "t": "east",
+    "s": 27.631,
+    "e": 27.958
+   },
+   {
+    "t": "of",
+    "s": 27.958,
+    "e": 28.166
+   },
+   {
+    "t": "the",
+    "s": 28.166,
+    "e": 28.434
+   }
+  ],
+  [
+   {
+    "t": "banks",
+    "s": 28.434,
+    "e": 28.82
+   },
+   {
+    "t": "of",
+    "s": 28.82,
+    "e": 29.028
+   },
+   {
+    "t": "the",
+    "s": 29.028,
+    "e": 29.296
+   },
+   {
+    "t": "City",
+    "s": 29.296,
+    "e": 29.623
+   },
+   {
+    "t": "of",
+    "s": 29.623,
+    "e": 29.831
+   }
+  ],
+  [
+   {
+    "t": "London",
+    "s": 29.831,
+    "e": 30.277
+   },
+   {
+    "t": "lay",
+    "s": 30.277,
+    "e": 30.545
+   },
+   {
+    "t": "Whitechapel",
+    "s": 30.545,
+    "e": 31.288
+   },
+   {
+    "t": "and",
+    "s": 31.288,
+    "e": 31.556
+   },
+   {
+    "t": "Spitalfields.",
+    "s": 31.556,
+    "e": 32.656
+   }
+  ],
+  [
+   {
+    "t": "At",
+    "s": 33.376,
+    "e": 33.588
+   },
+   {
+    "t": "about",
+    "s": 33.588,
+    "e": 33.982
+   },
+   {
+    "t": "this",
+    "s": 33.982,
+    "e": 34.315
+   },
+   {
+    "t": "time,",
+    "s": 34.315,
+    "e": 34.83
+   }
+  ],
+  [
+   {
+    "t": "a",
+    "s": 34.83,
+    "e": 34.982
+   },
+   {
+    "t": "researcher",
+    "s": 34.982,
+    "e": 35.679
+   },
+   {
+    "t": "called",
+    "s": 35.679,
+    "e": 36.133
+   },
+   {
+    "t": "Charles",
+    "s": 36.133,
+    "e": 36.648
+   },
+   {
+    "t": "Booth",
+    "s": 36.648,
+    "e": 37.042
+   }
+  ],
+  [
+   {
+    "t": "was",
+    "s": 37.042,
+    "e": 37.314
+   },
+   {
+    "t": "colouring",
+    "s": 37.314,
+    "e": 37.95
+   },
+   {
+    "t": "in",
+    "s": 37.95,
+    "e": 38.162
+   },
+   {
+    "t": "every",
+    "s": 38.162,
+    "e": 38.556
+   },
+   {
+    "t": "street",
+    "s": 38.556,
+    "e": 39.011
+   }
+  ],
+  [
+   {
+    "t": "in",
+    "s": 39.011,
+    "e": 39.223
+   },
+   {
+    "t": "London",
+    "s": 39.223,
+    "e": 39.677
+   },
+   {
+    "t": "by",
+    "s": 39.677,
+    "e": 39.889
+   },
+   {
+    "t": "how",
+    "s": 39.889,
+    "e": 40.162
+   },
+   {
+    "t": "poor",
+    "s": 40.162,
+    "e": 40.495
+   }
+  ],
+  [
+   {
+    "t": "its",
+    "s": 40.495,
+    "e": 40.768
+   },
+   {
+    "t": "people",
+    "s": 40.768,
+    "e": 41.222
+   },
+   {
+    "t": "were.",
+    "s": 41.222,
+    "e": 41.858
+   }
+  ],
+  [
+   {
+    "t": "Red",
+    "s": 41.858,
+    "e": 42.131
+   },
+   {
+    "t": "and",
+    "s": 42.131,
+    "e": 42.403
+   },
+   {
+    "t": "yellow",
+    "s": 42.403,
+    "e": 42.858
+   },
+   {
+    "t": "meant",
+    "s": 42.858,
+    "e": 43.251
+   },
+   {
+    "t": "well",
+    "s": 43.251,
+    "e": 43.585
+   }
+  ],
+  [
+   {
+    "t": "off.",
+    "s": 43.585,
+    "e": 44.16
+   }
+  ],
+  [
+   {
+    "t": "Light",
+    "s": 44.16,
+    "e": 44.554
+   },
+   {
+    "t": "blue",
+    "s": 44.554,
+    "e": 44.887
+   },
+   {
+    "t": "meant",
+    "s": 44.887,
+    "e": 45.281
+   },
+   {
+    "t": "poor,",
+    "s": 45.281,
+    "e": 45.796
+   }
+  ],
+  [
+   {
+    "t": "dark",
+    "s": 45.796,
+    "e": 46.129
+   },
+   {
+    "t": "blue",
+    "s": 46.129,
+    "e": 46.462
+   },
+   {
+    "t": "very",
+    "s": 46.462,
+    "e": 46.796
+   },
+   {
+    "t": "poor,",
+    "s": 46.796,
+    "e": 47.31
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 47.31,
+    "e": 47.583
+   },
+   {
+    "t": "black,",
+    "s": 47.583,
+    "e": 48.159
+   }
+  ],
+  [
+   {
+    "t": "what",
+    "s": 48.159,
+    "e": 48.492
+   },
+   {
+    "t": "Booth",
+    "s": 48.492,
+    "e": 48.886
+   },
+   {
+    "t": "called",
+    "s": 48.886,
+    "e": 49.34
+   },
+   {
+    "t": "the",
+    "s": 49.34,
+    "e": 49.613
+   },
+   {
+    "t": "lowest",
+    "s": 49.613,
+    "e": 50.067
+   }
+  ],
+  [
+   {
+    "t": "class.",
+    "s": 50.067,
+    "e": 50.764
+   }
+  ],
+  [
+   {
+    "t": "Around",
+    "s": 51.484,
+    "e": 51.89
+   },
+   {
+    "t": "Flower",
+    "s": 51.89,
+    "e": 52.296
+   },
+   {
+    "t": "and",
+    "s": 52.296,
+    "e": 52.54
+   },
+   {
+    "t": "Dean",
+    "s": 52.54,
+    "e": 52.837
+   },
+   {
+    "t": "Street,",
+    "s": 52.837,
+    "e": 53.406
+   }
+  ],
+  [
+   {
+    "t": "Thrawl",
+    "s": 53.406,
+    "e": 53.812
+   },
+   {
+    "t": "Street",
+    "s": 53.812,
+    "e": 54.218
+   },
+   {
+    "t": "and",
+    "s": 54.218,
+    "e": 54.462
+   },
+   {
+    "t": "Dorset",
+    "s": 54.462,
+    "e": 54.868
+   },
+   {
+    "t": "Street,",
+    "s": 54.868,
+    "e": 55.437
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 55.437,
+    "e": 55.68
+   },
+   {
+    "t": "heart",
+    "s": 55.68,
+    "e": 56.032
+   },
+   {
+    "t": "of",
+    "s": 56.032,
+    "e": 56.222
+   },
+   {
+    "t": "Spitalfields,",
+    "s": 56.222,
+    "e": 57.115
+   }
+  ],
+  [
+   {
+    "t": "his",
+    "s": 57.115,
+    "e": 57.359
+   },
+   {
+    "t": "map",
+    "s": 57.359,
+    "e": 57.603
+   },
+   {
+    "t": "turns",
+    "s": 57.603,
+    "e": 57.955
+   },
+   {
+    "t": "dark",
+    "s": 57.955,
+    "e": 58.252
+   },
+   {
+    "t": "blue",
+    "s": 58.252,
+    "e": 58.55
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 58.55,
+    "e": 58.794
+   },
+   {
+    "t": "black.",
+    "s": 58.794,
+    "e": 59.417
+   }
+  ],
+  [
+   {
+    "t": "Police",
+    "s": 60.267,
+    "e": 60.645
+   },
+   {
+    "t": "counted",
+    "s": 60.645,
+    "e": 61.073
+   },
+   {
+    "t": "two",
+    "s": 61.073,
+    "e": 61.3
+   },
+   {
+    "t": "hundred",
+    "s": 61.3,
+    "e": 61.728
+   },
+   {
+    "t": "and",
+    "s": 61.728,
+    "e": 61.955
+   }
+  ],
+  [
+   {
+    "t": "thirty-three",
+    "s": 61.955,
+    "e": 62.636
+   },
+   {
+    "t": "common",
+    "s": 62.636,
+    "e": 63.014
+   },
+   {
+    "t": "lodging",
+    "s": 63.014,
+    "e": 63.442
+   },
+   {
+    "t": "houses",
+    "s": 63.442,
+    "e": 63.82
+   }
+  ],
+  [
+   {
+    "t": "in",
+    "s": 63.82,
+    "e": 63.997
+   },
+   {
+    "t": "Whitechapel,",
+    "s": 63.997,
+    "e": 64.778
+   }
+  ],
+  [
+   {
+    "t": "sleeping",
+    "s": 64.778,
+    "e": 65.257
+   },
+   {
+    "t": "about",
+    "s": 65.257,
+    "e": 65.585
+   },
+   {
+    "t": "eight",
+    "s": 65.585,
+    "e": 65.912
+   },
+   {
+    "t": "and",
+    "s": 65.912,
+    "e": 66.139
+   },
+   {
+    "t": "a",
+    "s": 66.139,
+    "e": 66.265
+   }
+  ],
+  [
+   {
+    "t": "half",
+    "s": 66.265,
+    "e": 66.542
+   },
+   {
+    "t": "thousand",
+    "s": 66.542,
+    "e": 67.021
+   },
+   {
+    "t": "people",
+    "s": 67.021,
+    "e": 67.399
+   },
+   {
+    "t": "every",
+    "s": 67.399,
+    "e": 67.727
+   },
+   {
+    "t": "night.",
+    "s": 67.727,
+    "e": 68.307
+   }
+  ],
+  [
+   {
+    "t": "A",
+    "s": 69.027,
+    "e": 69.168
+   },
+   {
+    "t": "single",
+    "s": 69.168,
+    "e": 69.592
+   },
+   {
+    "t": "bed",
+    "s": 69.592,
+    "e": 69.846
+   },
+   {
+    "t": "cost",
+    "s": 69.846,
+    "e": 70.157
+   },
+   {
+    "t": "fourpence",
+    "s": 70.157,
+    "e": 70.751
+   }
+  ],
+  [
+   {
+    "t": "a",
+    "s": 70.751,
+    "e": 70.892
+   },
+   {
+    "t": "night.",
+    "s": 70.892,
+    "e": 71.542
+   }
+  ],
+  [
+   {
+    "t": "A",
+    "s": 71.542,
+    "e": 71.683
+   },
+   {
+    "t": "double",
+    "s": 71.683,
+    "e": 72.107
+   },
+   {
+    "t": "cost",
+    "s": 72.107,
+    "e": 72.418
+   },
+   {
+    "t": "eightpence.",
+    "s": 72.418,
+    "e": 73.35
+   }
+  ],
+  [
+   {
+    "t": "And",
+    "s": 73.35,
+    "e": 73.605
+   },
+   {
+    "t": "the",
+    "s": 73.605,
+    "e": 73.859
+   },
+   {
+    "t": "money",
+    "s": 73.859,
+    "e": 74.226
+   },
+   {
+    "t": "had",
+    "s": 74.226,
+    "e": 74.481
+   },
+   {
+    "t": "to",
+    "s": 74.481,
+    "e": 74.679
+   }
+  ],
+  [
+   {
+    "t": "be",
+    "s": 74.679,
+    "e": 74.876
+   },
+   {
+    "t": "found",
+    "s": 74.876,
+    "e": 75.244
+   },
+   {
+    "t": "again",
+    "s": 75.244,
+    "e": 75.611
+   },
+   {
+    "t": "every",
+    "s": 75.611,
+    "e": 75.979
+   },
+   {
+    "t": "single",
+    "s": 75.979,
+    "e": 76.402
+   }
+  ],
+  [
+   {
+    "t": "day.",
+    "s": 76.402,
+    "e": 76.939
+   }
+  ],
+  [
+   {
+    "t": "If",
+    "s": 77.659,
+    "e": 77.836
+   },
+   {
+    "t": "you",
+    "s": 77.836,
+    "e": 78.064
+   },
+   {
+    "t": "couldn't",
+    "s": 78.064,
+    "e": 78.544
+   },
+   {
+    "t": "pay,",
+    "s": 78.544,
+    "e": 78.923
+   }
+  ],
+  [
+   {
+    "t": "you",
+    "s": 78.923,
+    "e": 79.151
+   },
+   {
+    "t": "could",
+    "s": 79.151,
+    "e": 79.48
+   },
+   {
+    "t": "go",
+    "s": 79.48,
+    "e": 79.657
+   },
+   {
+    "t": "to",
+    "s": 79.657,
+    "e": 79.833
+   },
+   {
+    "t": "the",
+    "s": 79.833,
+    "e": 80.061
+   }
+  ],
+  [
+   {
+    "t": "workhouse,",
+    "s": 80.061,
+    "e": 80.744
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 80.744,
+    "e": 80.971
+   },
+   {
+    "t": "break",
+    "s": 80.971,
+    "e": 81.3
+   },
+   {
+    "t": "stones",
+    "s": 81.3,
+    "e": 81.679
+   },
+   {
+    "t": "the",
+    "s": 81.679,
+    "e": 81.906
+   },
+   {
+    "t": "next",
+    "s": 81.906,
+    "e": 82.185
+   }
+  ],
+  [
+   {
+    "t": "morning",
+    "s": 82.185,
+    "e": 82.614
+   },
+   {
+    "t": "to",
+    "s": 82.614,
+    "e": 82.791
+   },
+   {
+    "t": "pay",
+    "s": 82.791,
+    "e": 83.019
+   },
+   {
+    "t": "for",
+    "s": 83.019,
+    "e": 83.246
+   },
+   {
+    "t": "it.",
+    "s": 83.246,
+    "e": 83.676
+   }
+  ],
+  [
+   {
+    "t": "Or",
+    "s": 83.676,
+    "e": 83.853
+   },
+   {
+    "t": "you",
+    "s": 83.853,
+    "e": 84.081
+   },
+   {
+    "t": "could",
+    "s": 84.081,
+    "e": 84.409
+   },
+   {
+    "t": "walk",
+    "s": 84.409,
+    "e": 84.687
+   },
+   {
+    "t": "the",
+    "s": 84.687,
+    "e": 84.915
+   }
+  ],
+  [
+   {
+    "t": "streets",
+    "s": 84.915,
+    "e": 85.345
+   },
+   {
+    "t": "until",
+    "s": 85.345,
+    "e": 85.673
+   },
+   {
+    "t": "dawn.",
+    "s": 85.673,
+    "e": 86.204
+   }
+  ],
+  [
+   {
+    "t": "At",
+    "s": 87.054,
+    "e": 87.24
+   },
+   {
+    "t": "night,",
+    "s": 87.24,
+    "e": 87.744
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 87.744,
+    "e": 87.983
+   },
+   {
+    "t": "back",
+    "s": 87.983,
+    "e": 88.276
+   },
+   {
+    "t": "streets",
+    "s": 88.276,
+    "e": 88.727
+   },
+   {
+    "t": "were",
+    "s": 88.727,
+    "e": 89.019
+   },
+   {
+    "t": "narrow",
+    "s": 89.019,
+    "e": 89.417
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 89.417,
+    "e": 89.656
+   },
+   {
+    "t": "badly",
+    "s": 89.656,
+    "e": 90.001
+   },
+   {
+    "t": "lit.",
+    "s": 90.001,
+    "e": 90.506
+   }
+  ],
+  [
+   {
+    "t": "Constables",
+    "s": 90.506,
+    "e": 91.116
+   },
+   {
+    "t": "walked",
+    "s": 91.116,
+    "e": 91.515
+   },
+   {
+    "t": "fixed",
+    "s": 91.515,
+    "e": 91.86
+   },
+   {
+    "t": "beats,",
+    "s": 91.86,
+    "e": 92.364
+   }
+  ],
+  [
+   {
+    "t": "passing",
+    "s": 92.364,
+    "e": 92.816
+   },
+   {
+    "t": "the",
+    "s": 92.816,
+    "e": 93.055
+   },
+   {
+    "t": "same",
+    "s": 93.055,
+    "e": 93.347
+   },
+   {
+    "t": "corner",
+    "s": 93.347,
+    "e": 93.745
+   },
+   {
+    "t": "every",
+    "s": 93.745,
+    "e": 94.09
+   }
+  ],
+  [
+   {
+    "t": "quarter",
+    "s": 94.09,
+    "e": 94.542
+   },
+   {
+    "t": "of",
+    "s": 94.542,
+    "e": 94.727
+   },
+   {
+    "t": "an",
+    "s": 94.727,
+    "e": 94.913
+   },
+   {
+    "t": "hour",
+    "s": 94.913,
+    "e": 95.205
+   },
+   {
+    "t": "or",
+    "s": 95.205,
+    "e": 95.391
+   }
+  ],
+  [
+   {
+    "t": "so.",
+    "s": 95.391,
+    "e": 95.843
+   }
+  ],
+  [
+   {
+    "t": "Remember",
+    "s": 96.563,
+    "e": 97.146
+   },
+   {
+    "t": "that.",
+    "s": 97.146,
+    "e": 97.792
+   }
+  ],
+  [
+   {
+    "t": "It",
+    "s": 97.792,
+    "e": 98.007
+   },
+   {
+    "t": "matters",
+    "s": 98.007,
+    "e": 98.529
+   },
+   {
+    "t": "later.",
+    "s": 98.529,
+    "e": 99.236
+   }
+  ],
+  [
+   {
+    "t": "Their",
+    "s": 100.086,
+    "e": 100.488
+   },
+   {
+    "t": "names",
+    "s": 100.488,
+    "e": 100.889
+   },
+   {
+    "t": "were",
+    "s": 100.889,
+    "e": 101.229
+   },
+   {
+    "t": "Mary",
+    "s": 101.229,
+    "e": 101.568
+   },
+   {
+    "t": "Ann",
+    "s": 101.568,
+    "e": 101.846
+   }
+  ],
+  [
+   {
+    "t": "Nichols,",
+    "s": 101.846,
+    "e": 102.557
+   }
+  ],
+  [
+   {
+    "t": "Annie",
+    "s": 102.557,
+    "e": 102.958
+   },
+   {
+    "t": "Chapman,",
+    "s": 102.958,
+    "e": 103.668
+   }
+  ],
+  [
+   {
+    "t": "Elizabeth",
+    "s": 103.668,
+    "e": 104.317
+   },
+   {
+    "t": "Stride,",
+    "s": 104.317,
+    "e": 104.965
+   }
+  ],
+  [
+   {
+    "t": "Catherine",
+    "s": 104.965,
+    "e": 105.613
+   },
+   {
+    "t": "Eddowes,",
+    "s": 105.613,
+    "e": 106.324
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 106.324,
+    "e": 106.601
+   },
+   {
+    "t": "Mary",
+    "s": 106.601,
+    "e": 106.941
+   },
+   {
+    "t": "Jane",
+    "s": 106.941,
+    "e": 107.281
+   },
+   {
+    "t": "Kelly.",
+    "s": 107.281,
+    "e": 107.991
+   }
+  ],
+  [
+   {
+    "t": "Mary",
+    "s": 108.841,
+    "e": 109.16
+   },
+   {
+    "t": "Ann",
+    "s": 109.16,
+    "e": 109.421
+   },
+   {
+    "t": "Nichols,",
+    "s": 109.421,
+    "e": 110.088
+   }
+  ],
+  [
+   {
+    "t": "known",
+    "s": 110.088,
+    "e": 110.466
+   },
+   {
+    "t": "as",
+    "s": 110.466,
+    "e": 110.669
+   },
+   {
+    "t": "Polly,",
+    "s": 110.669,
+    "e": 111.22
+   }
+  ],
+  [
+   {
+    "t": "was",
+    "s": 111.22,
+    "e": 111.481
+   },
+   {
+    "t": "forty-three,",
+    "s": 111.481,
+    "e": 112.38
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 112.38,
+    "e": 112.641
+   },
+   {
+    "t": "a",
+    "s": 112.641,
+    "e": 112.786
+   },
+   {
+    "t": "mother",
+    "s": 112.786,
+    "e": 113.222
+   },
+   {
+    "t": "of",
+    "s": 113.222,
+    "e": 113.425
+   },
+   {
+    "t": "five.",
+    "s": 113.425,
+    "e": 114.034
+   }
+  ],
+  [
+   {
+    "t": "On",
+    "s": 114.754,
+    "e": 114.93
+   },
+   {
+    "t": "her",
+    "s": 114.93,
+    "e": 115.158
+   },
+   {
+    "t": "last",
+    "s": 115.158,
+    "e": 115.435
+   },
+   {
+    "t": "night,",
+    "s": 115.435,
+    "e": 115.914
+   }
+  ],
+  [
+   {
+    "t": "she",
+    "s": 115.914,
+    "e": 116.142
+   },
+   {
+    "t": "was",
+    "s": 116.142,
+    "e": 116.369
+   },
+   {
+    "t": "turned",
+    "s": 116.369,
+    "e": 116.747
+   },
+   {
+    "t": "away",
+    "s": 116.747,
+    "e": 117.025
+   },
+   {
+    "t": "from",
+    "s": 117.025,
+    "e": 117.302
+   }
+  ],
+  [
+   {
+    "t": "a",
+    "s": 117.302,
+    "e": 117.428
+   },
+   {
+    "t": "lodging",
+    "s": 117.428,
+    "e": 117.857
+   },
+   {
+    "t": "house",
+    "s": 117.857,
+    "e": 118.185
+   },
+   {
+    "t": "in",
+    "s": 118.185,
+    "e": 118.362
+   },
+   {
+    "t": "Thrawl",
+    "s": 118.362,
+    "e": 118.74
+   }
+  ],
+  [
+   {
+    "t": "Street",
+    "s": 118.74,
+    "e": 119.119
+   },
+   {
+    "t": "because",
+    "s": 119.119,
+    "e": 119.548
+   },
+   {
+    "t": "she",
+    "s": 119.548,
+    "e": 119.775
+   },
+   {
+    "t": "didn't",
+    "s": 119.775,
+    "e": 120.153
+   },
+   {
+    "t": "have",
+    "s": 120.153,
+    "e": 120.431
+   }
+  ],
+  [
+   {
+    "t": "fourpence",
+    "s": 120.431,
+    "e": 120.961
+   },
+   {
+    "t": "for",
+    "s": 120.961,
+    "e": 121.188
+   },
+   {
+    "t": "a",
+    "s": 121.188,
+    "e": 121.314
+   },
+   {
+    "t": "bed.",
+    "s": 121.314,
+    "e": 121.793
+   }
+  ],
+  [
+   {
+    "t": "She",
+    "s": 121.793,
+    "e": 122.02
+   },
+   {
+    "t": "was",
+    "s": 122.02,
+    "e": 122.247
+   },
+   {
+    "t": "killed",
+    "s": 122.247,
+    "e": 122.626
+   },
+   {
+    "t": "in",
+    "s": 122.626,
+    "e": 122.802
+   },
+   {
+    "t": "Buck's",
+    "s": 122.802,
+    "e": 123.181
+   }
+  ],
+  [
+   {
+    "t": "Row",
+    "s": 123.181,
+    "e": 123.408
+   },
+   {
+    "t": "in",
+    "s": 123.408,
+    "e": 123.585
+   },
+   {
+    "t": "the",
+    "s": 123.585,
+    "e": 123.812
+   },
+   {
+    "t": "early",
+    "s": 123.812,
+    "e": 124.14
+   },
+   {
+    "t": "hours",
+    "s": 124.14,
+    "e": 124.468
+   }
+  ],
+  [
+   {
+    "t": "of",
+    "s": 124.468,
+    "e": 124.644
+   },
+   {
+    "t": "the",
+    "s": 124.644,
+    "e": 124.871
+   },
+   {
+    "t": "thirty-first",
+    "s": 124.871,
+    "e": 125.553
+   },
+   {
+    "t": "of",
+    "s": 125.553,
+    "e": 125.729
+   },
+   {
+    "t": "August.",
+    "s": 125.729,
+    "e": 126.36
+   }
+  ],
+  [
+   {
+    "t": "Annie",
+    "s": 127.21,
+    "e": 127.553
+   },
+   {
+    "t": "Chapman,",
+    "s": 127.553,
+    "e": 128.159
+   }
+  ],
+  [
+   {
+    "t": "forty-seven,",
+    "s": 128.159,
+    "e": 128.977
+   }
+  ],
+  [
+   {
+    "t": "had",
+    "s": 128.977,
+    "e": 129.214
+   },
+   {
+    "t": "once",
+    "s": 129.214,
+    "e": 129.504
+   },
+   {
+    "t": "lived",
+    "s": 129.504,
+    "e": 129.847
+   },
+   {
+    "t": "in",
+    "s": 129.847,
+    "e": 130.032
+   },
+   {
+    "t": "Windsor,",
+    "s": 130.032,
+    "e": 130.638
+   }
+  ],
+  [
+   {
+    "t": "married",
+    "s": 130.638,
+    "e": 131.086
+   },
+   {
+    "t": "to",
+    "s": 131.086,
+    "e": 131.271
+   },
+   {
+    "t": "a",
+    "s": 131.271,
+    "e": 131.403
+   },
+   {
+    "t": "coachman.",
+    "s": 131.403,
+    "e": 132.168
+   }
+  ],
+  [
+   {
+    "t": "After",
+    "s": 132.168,
+    "e": 132.511
+   },
+   {
+    "t": "they",
+    "s": 132.511,
+    "e": 132.801
+   },
+   {
+    "t": "separated,",
+    "s": 132.801,
+    "e": 133.513
+   }
+  ],
+  [
+   {
+    "t": "she",
+    "s": 133.513,
+    "e": 133.75
+   },
+   {
+    "t": "drifted",
+    "s": 133.75,
+    "e": 134.198
+   },
+   {
+    "t": "to",
+    "s": 134.198,
+    "e": 134.383
+   },
+   {
+    "t": "Spitalfields,",
+    "s": 134.383,
+    "e": 135.253
+   }
+  ],
+  [
+   {
+    "t": "already",
+    "s": 135.253,
+    "e": 135.701
+   },
+   {
+    "t": "ill.",
+    "s": 135.701,
+    "e": 136.203
+   }
+  ],
+  [
+   {
+    "t": "She",
+    "s": 136.923,
+    "e": 137.167
+   },
+   {
+    "t": "too",
+    "s": 137.167,
+    "e": 137.411
+   },
+   {
+    "t": "was",
+    "s": 137.411,
+    "e": 137.656
+   },
+   {
+    "t": "turned",
+    "s": 137.656,
+    "e": 138.063
+   },
+   {
+    "t": "away",
+    "s": 138.063,
+    "e": 138.362
+   }
+  ],
+  [
+   {
+    "t": "for",
+    "s": 138.362,
+    "e": 138.606
+   },
+   {
+    "t": "lack",
+    "s": 138.606,
+    "e": 138.905
+   },
+   {
+    "t": "of",
+    "s": 138.905,
+    "e": 139.095
+   },
+   {
+    "t": "bed",
+    "s": 139.095,
+    "e": 139.339
+   },
+   {
+    "t": "money.",
+    "s": 139.339,
+    "e": 139.963
+   }
+  ],
+  [
+   {
+    "t": "She",
+    "s": 139.963,
+    "e": 140.208
+   },
+   {
+    "t": "was",
+    "s": 140.208,
+    "e": 140.452
+   },
+   {
+    "t": "found",
+    "s": 140.452,
+    "e": 140.805
+   },
+   {
+    "t": "in",
+    "s": 140.805,
+    "e": 140.995
+   },
+   {
+    "t": "a",
+    "s": 140.995,
+    "e": 141.131
+   }
+  ],
+  [
+   {
+    "t": "yard",
+    "s": 141.131,
+    "e": 141.43
+   },
+   {
+    "t": "behind",
+    "s": 141.43,
+    "e": 141.837
+   },
+   {
+    "t": "twenty-nine",
+    "s": 141.837,
+    "e": 142.516
+   },
+   {
+    "t": "Hanbury",
+    "s": 142.516,
+    "e": 142.977
+   }
+  ],
+  [
+   {
+    "t": "Street",
+    "s": 142.977,
+    "e": 143.384
+   },
+   {
+    "t": "on",
+    "s": 143.384,
+    "e": 143.574
+   },
+   {
+    "t": "the",
+    "s": 143.574,
+    "e": 143.819
+   },
+   {
+    "t": "eighth",
+    "s": 143.819,
+    "e": 144.226
+   },
+   {
+    "t": "of",
+    "s": 144.226,
+    "e": 144.416
+   }
+  ],
+  [
+   {
+    "t": "September.",
+    "s": 144.416,
+    "e": 145.258
+   }
+  ],
+  [
+   {
+    "t": "Elizabeth",
+    "s": 146.108,
+    "e": 146.67
+   },
+   {
+    "t": "Stride,",
+    "s": 146.67,
+    "e": 147.233
+   }
+  ],
+  [
+   {
+    "t": "forty-four,",
+    "s": 147.233,
+    "e": 148.009
+   }
+  ],
+  [
+   {
+    "t": "was",
+    "s": 148.009,
+    "e": 148.25
+   },
+   {
+    "t": "born",
+    "s": 148.25,
+    "e": 148.545
+   },
+   {
+    "t": "on",
+    "s": 148.545,
+    "e": 148.733
+   },
+   {
+    "t": "a",
+    "s": 148.733,
+    "e": 148.866
+   },
+   {
+    "t": "farm",
+    "s": 148.866,
+    "e": 149.161
+   }
+  ],
+  [
+   {
+    "t": "in",
+    "s": 149.161,
+    "e": 149.349
+   },
+   {
+    "t": "Sweden",
+    "s": 149.349,
+    "e": 149.75
+   },
+   {
+    "t": "and",
+    "s": 149.75,
+    "e": 149.991
+   },
+   {
+    "t": "came",
+    "s": 149.991,
+    "e": 150.286
+   },
+   {
+    "t": "to",
+    "s": 150.286,
+    "e": 150.473
+   }
+  ],
+  [
+   {
+    "t": "London",
+    "s": 150.473,
+    "e": 150.875
+   },
+   {
+    "t": "in",
+    "s": 150.875,
+    "e": 151.063
+   },
+   {
+    "t": "her",
+    "s": 151.063,
+    "e": 151.304
+   },
+   {
+    "t": "twenties.",
+    "s": 151.304,
+    "e": 152.081
+   }
+  ],
+  [
+   {
+    "t": "She",
+    "s": 152.081,
+    "e": 152.322
+   },
+   {
+    "t": "was",
+    "s": 152.322,
+    "e": 152.563
+   },
+   {
+    "t": "found",
+    "s": 152.563,
+    "e": 152.911
+   },
+   {
+    "t": "in",
+    "s": 152.911,
+    "e": 153.098
+   },
+   {
+    "t": "Dutfield's",
+    "s": 153.098,
+    "e": 153.714
+   }
+  ],
+  [
+   {
+    "t": "Yard,",
+    "s": 153.714,
+    "e": 154.17
+   }
+  ],
+  [
+   {
+    "t": "off",
+    "s": 154.17,
+    "e": 154.411
+   },
+   {
+    "t": "Berner",
+    "s": 154.411,
+    "e": 154.812
+   },
+   {
+    "t": "Street,",
+    "s": 154.812,
+    "e": 155.375
+   }
+  ],
+  [
+   {
+    "t": "at",
+    "s": 155.375,
+    "e": 155.562
+   },
+   {
+    "t": "one",
+    "s": 155.562,
+    "e": 155.803
+   },
+   {
+    "t": "in",
+    "s": 155.803,
+    "e": 155.991
+   },
+   {
+    "t": "the",
+    "s": 155.991,
+    "e": 156.232
+   },
+   {
+    "t": "morning",
+    "s": 156.232,
+    "e": 156.687
+   }
+  ],
+  [
+   {
+    "t": "on",
+    "s": 156.687,
+    "e": 156.875
+   },
+   {
+    "t": "the",
+    "s": 156.875,
+    "e": 157.116
+   },
+   {
+    "t": "thirtieth",
+    "s": 157.116,
+    "e": 157.678
+   },
+   {
+    "t": "of",
+    "s": 157.678,
+    "e": 157.866
+   },
+   {
+    "t": "September.",
+    "s": 157.866,
+    "e": 158.696
+   }
+  ],
+  [
+   {
+    "t": "Less",
+    "s": 159.546,
+    "e": 159.816
+   },
+   {
+    "t": "than",
+    "s": 159.816,
+    "e": 160.086
+   },
+   {
+    "t": "an",
+    "s": 160.086,
+    "e": 160.257
+   },
+   {
+    "t": "hour",
+    "s": 160.257,
+    "e": 160.527
+   },
+   {
+    "t": "later,",
+    "s": 160.527,
+    "e": 160.993
+   }
+  ],
+  [
+   {
+    "t": "Catherine",
+    "s": 160.993,
+    "e": 161.508
+   },
+   {
+    "t": "Eddowes,",
+    "s": 161.508,
+    "e": 162.072
+   }
+  ],
+  [
+   {
+    "t": "forty-six,",
+    "s": 162.072,
+    "e": 162.734
+   }
+  ],
+  [
+   {
+    "t": "was",
+    "s": 162.734,
+    "e": 162.954
+   },
+   {
+    "t": "killed",
+    "s": 162.954,
+    "e": 163.322
+   },
+   {
+    "t": "in",
+    "s": 163.322,
+    "e": 163.494
+   },
+   {
+    "t": "Mitre",
+    "s": 163.494,
+    "e": 163.812
+   },
+   {
+    "t": "Square.",
+    "s": 163.812,
+    "e": 164.425
+   }
+  ],
+  [
+   {
+    "t": "She",
+    "s": 164.425,
+    "e": 164.646
+   },
+   {
+    "t": "had",
+    "s": 164.646,
+    "e": 164.867
+   },
+   {
+    "t": "just",
+    "s": 164.867,
+    "e": 165.136
+   },
+   {
+    "t": "come",
+    "s": 165.136,
+    "e": 165.406
+   },
+   {
+    "t": "back",
+    "s": 165.406,
+    "e": 165.676
+   }
+  ],
+  [
+   {
+    "t": "from",
+    "s": 165.676,
+    "e": 165.946
+   },
+   {
+    "t": "picking",
+    "s": 165.946,
+    "e": 166.362
+   },
+   {
+    "t": "hops",
+    "s": 166.362,
+    "e": 166.632
+   },
+   {
+    "t": "in",
+    "s": 166.632,
+    "e": 166.804
+   },
+   {
+    "t": "Kent,",
+    "s": 166.804,
+    "e": 167.221
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 167.221,
+    "e": 167.441
+   },
+   {
+    "t": "had",
+    "s": 167.441,
+    "e": 167.662
+   },
+   {
+    "t": "spent",
+    "s": 167.662,
+    "e": 167.981
+   },
+   {
+    "t": "the",
+    "s": 167.981,
+    "e": 168.201
+   },
+   {
+    "t": "evening",
+    "s": 168.201,
+    "e": 168.618
+   }
+  ],
+  [
+   {
+    "t": "in",
+    "s": 168.618,
+    "e": 168.79
+   },
+   {
+    "t": "a",
+    "s": 168.79,
+    "e": 168.912
+   },
+   {
+    "t": "police",
+    "s": 168.912,
+    "e": 169.28
+   },
+   {
+    "t": "cell",
+    "s": 169.28,
+    "e": 169.55
+   },
+   {
+    "t": "for",
+    "s": 169.55,
+    "e": 169.771
+   }
+  ],
+  [
+   {
+    "t": "being",
+    "s": 169.771,
+    "e": 170.089
+   },
+   {
+    "t": "drunk.",
+    "s": 170.089,
+    "e": 170.653
+   }
+  ],
+  [
+   {
+    "t": "Mary",
+    "s": 171.503,
+    "e": 171.801
+   },
+   {
+    "t": "Jane",
+    "s": 171.801,
+    "e": 172.099
+   },
+   {
+    "t": "Kelly",
+    "s": 172.099,
+    "e": 172.452
+   },
+   {
+    "t": "was",
+    "s": 172.452,
+    "e": 172.695
+   },
+   {
+    "t": "about",
+    "s": 172.695,
+    "e": 173.048
+   }
+  ],
+  [
+   {
+    "t": "twenty-five.",
+    "s": 173.048,
+    "e": 173.996
+   }
+  ],
+  [
+   {
+    "t": "Little",
+    "s": 173.996,
+    "e": 174.403
+   },
+   {
+    "t": "about",
+    "s": 174.403,
+    "e": 174.755
+   },
+   {
+    "t": "her",
+    "s": 174.755,
+    "e": 174.999
+   },
+   {
+    "t": "past",
+    "s": 174.999,
+    "e": 175.297
+   },
+   {
+    "t": "can",
+    "s": 175.297,
+    "e": 175.541
+   }
+  ],
+  [
+   {
+    "t": "be",
+    "s": 175.541,
+    "e": 175.73
+   },
+   {
+    "t": "confirmed.",
+    "s": 175.73,
+    "e": 176.57
+   }
+  ],
+  [
+   {
+    "t": "She",
+    "s": 176.57,
+    "e": 176.814
+   },
+   {
+    "t": "was",
+    "s": 176.814,
+    "e": 177.058
+   },
+   {
+    "t": "the",
+    "s": 177.058,
+    "e": 177.302
+   },
+   {
+    "t": "only",
+    "s": 177.302,
+    "e": 177.6
+   },
+   {
+    "t": "one",
+    "s": 177.6,
+    "e": 177.844
+   }
+  ],
+  [
+   {
+    "t": "killed",
+    "s": 177.844,
+    "e": 178.25
+   },
+   {
+    "t": "indoors,",
+    "s": 178.25,
+    "e": 178.874
+   }
+  ],
+  [
+   {
+    "t": "in",
+    "s": 178.874,
+    "e": 179.063
+   },
+   {
+    "t": "her",
+    "s": 179.063,
+    "e": 179.307
+   },
+   {
+    "t": "rented",
+    "s": 179.307,
+    "e": 179.714
+   },
+   {
+    "t": "room",
+    "s": 179.714,
+    "e": 180.012
+   },
+   {
+    "t": "in",
+    "s": 180.012,
+    "e": 180.201
+   }
+  ],
+  [
+   {
+    "t": "Miller's",
+    "s": 180.201,
+    "e": 180.716
+   },
+   {
+    "t": "Court,",
+    "s": 180.716,
+    "e": 181.231
+   }
+  ],
+  [
+   {
+    "t": "off",
+    "s": 181.231,
+    "e": 181.475
+   },
+   {
+    "t": "Dorset",
+    "s": 181.475,
+    "e": 181.881
+   },
+   {
+    "t": "Street,",
+    "s": 181.881,
+    "e": 182.45
+   }
+  ],
+  [
+   {
+    "t": "on",
+    "s": 182.45,
+    "e": 182.64
+   },
+   {
+    "t": "the",
+    "s": 182.64,
+    "e": 182.884
+   },
+   {
+    "t": "ninth",
+    "s": 182.884,
+    "e": 183.236
+   },
+   {
+    "t": "of",
+    "s": 183.236,
+    "e": 183.426
+   },
+   {
+    "t": "November.",
+    "s": 183.426,
+    "e": 184.212
+   }
+  ],
+  [
+   {
+    "t": "All",
+    "s": 185.062,
+    "e": 185.29
+   },
+   {
+    "t": "five",
+    "s": 185.29,
+    "e": 185.569
+   },
+   {
+    "t": "places",
+    "s": 185.569,
+    "e": 185.95
+   },
+   {
+    "t": "lie",
+    "s": 185.95,
+    "e": 186.178
+   },
+   {
+    "t": "within",
+    "s": 186.178,
+    "e": 186.559
+   }
+  ],
+  [
+   {
+    "t": "about",
+    "s": 186.559,
+    "e": 186.889
+   },
+   {
+    "t": "a",
+    "s": 186.889,
+    "e": 187.016
+   },
+   {
+    "t": "mile",
+    "s": 187.016,
+    "e": 187.295
+   },
+   {
+    "t": "of",
+    "s": 187.295,
+    "e": 187.472
+   },
+   {
+    "t": "each",
+    "s": 187.472,
+    "e": 187.751
+   }
+  ],
+  [
+   {
+    "t": "other,",
+    "s": 187.751,
+    "e": 188.234
+   }
+  ],
+  [
+   {
+    "t": "a",
+    "s": 188.234,
+    "e": 188.36
+   },
+   {
+    "t": "short",
+    "s": 188.36,
+    "e": 188.69
+   },
+   {
+    "t": "walk",
+    "s": 188.69,
+    "e": 188.97
+   },
+   {
+    "t": "from",
+    "s": 188.97,
+    "e": 189.249
+   },
+   {
+    "t": "the",
+    "s": 189.249,
+    "e": 189.477
+   }
+  ],
+  [
+   {
+    "t": "lodging",
+    "s": 189.477,
+    "e": 189.908
+   },
+   {
+    "t": "houses",
+    "s": 189.908,
+    "e": 190.289
+   },
+   {
+    "t": "where",
+    "s": 190.289,
+    "e": 190.619
+   },
+   {
+    "t": "the",
+    "s": 190.619,
+    "e": 190.847
+   },
+   {
+    "t": "women",
+    "s": 190.847,
+    "e": 191.177
+   }
+  ],
+  [
+   {
+    "t": "slept.",
+    "s": 191.177,
+    "e": 191.761
+   }
+  ],
+  [
+   {
+    "t": "For",
+    "s": 192.481,
+    "e": 192.726
+   },
+   {
+    "t": "more",
+    "s": 192.726,
+    "e": 193.025
+   },
+   {
+    "t": "than",
+    "s": 193.025,
+    "e": 193.324
+   },
+   {
+    "t": "a",
+    "s": 193.324,
+    "e": 193.46
+   },
+   {
+    "t": "century,",
+    "s": 193.46,
+    "e": 194.086
+   }
+  ],
+  [
+   {
+    "t": "all",
+    "s": 194.086,
+    "e": 194.331
+   },
+   {
+    "t": "five",
+    "s": 194.331,
+    "e": 194.631
+   },
+   {
+    "t": "were",
+    "s": 194.631,
+    "e": 194.93
+   },
+   {
+    "t": "simply",
+    "s": 194.93,
+    "e": 195.338
+   },
+   {
+    "t": "remembered",
+    "s": 195.338,
+    "e": 195.964
+   }
+  ],
+  [
+   {
+    "t": "as",
+    "s": 195.964,
+    "e": 196.154
+   },
+   {
+    "t": "prostitutes.",
+    "s": 196.154,
+    "e": 197.107
+   }
+  ],
+  [
+   {
+    "t": "But",
+    "s": 197.107,
+    "e": 197.352
+   },
+   {
+    "t": "historian",
+    "s": 197.352,
+    "e": 197.923
+   },
+   {
+    "t": "Hallie",
+    "s": 197.923,
+    "e": 198.331
+   },
+   {
+    "t": "Rubenhold",
+    "s": 198.331,
+    "e": 198.903
+   }
+  ],
+  [
+   {
+    "t": "has",
+    "s": 198.903,
+    "e": 199.147
+   },
+   {
+    "t": "argued",
+    "s": 199.147,
+    "e": 199.556
+   },
+   {
+    "t": "that",
+    "s": 199.556,
+    "e": 199.855
+   },
+   {
+    "t": "for",
+    "s": 199.855,
+    "e": 200.1
+   },
+   {
+    "t": "at",
+    "s": 200.1,
+    "e": 200.29
+   }
+  ],
+  [
+   {
+    "t": "least",
+    "s": 200.29,
+    "e": 200.644
+   },
+   {
+    "t": "three",
+    "s": 200.644,
+    "e": 200.998
+   },
+   {
+    "t": "of",
+    "s": 200.998,
+    "e": 201.188
+   },
+   {
+    "t": "them,",
+    "s": 201.188,
+    "e": 201.651
+   }
+  ],
+  [
+   {
+    "t": "there's",
+    "s": 201.651,
+    "e": 202.113
+   },
+   {
+    "t": "no",
+    "s": 202.113,
+    "e": 202.304
+   },
+   {
+    "t": "real",
+    "s": 202.304,
+    "e": 202.603
+   },
+   {
+    "t": "evidence",
+    "s": 202.603,
+    "e": 203.12
+   },
+   {
+    "t": "of",
+    "s": 203.12,
+    "e": 203.311
+   }
+  ],
+  [
+   {
+    "t": "that.",
+    "s": 203.311,
+    "e": 203.882
+   }
+  ],
+  [
+   {
+    "t": "What",
+    "s": 204.602,
+    "e": 204.938
+   },
+   {
+    "t": "they",
+    "s": 204.938,
+    "e": 205.274
+   },
+   {
+    "t": "really",
+    "s": 205.274,
+    "e": 205.732
+   },
+   {
+    "t": "shared",
+    "s": 205.732,
+    "e": 206.189
+   },
+   {
+    "t": "was",
+    "s": 206.189,
+    "e": 206.464
+   }
+  ],
+  [
+   {
+    "t": "poverty,",
+    "s": 206.464,
+    "e": 207.166
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 207.166,
+    "e": 207.441
+   },
+   {
+    "t": "nowhere",
+    "s": 207.441,
+    "e": 207.96
+   },
+   {
+    "t": "safe",
+    "s": 207.96,
+    "e": 208.296
+   },
+   {
+    "t": "to",
+    "s": 208.296,
+    "e": 208.51
+   },
+   {
+    "t": "sleep.",
+    "s": 208.51,
+    "e": 209.212
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 210.062,
+    "e": 210.281
+   },
+   {
+    "t": "night",
+    "s": 210.281,
+    "e": 210.597
+   },
+   {
+    "t": "of",
+    "s": 210.597,
+    "e": 210.767
+   },
+   {
+    "t": "the",
+    "s": 210.767,
+    "e": 210.986
+   },
+   {
+    "t": "thirtieth",
+    "s": 210.986,
+    "e": 211.498
+   }
+  ],
+  [
+   {
+    "t": "of",
+    "s": 211.498,
+    "e": 211.668
+   },
+   {
+    "t": "September",
+    "s": 211.668,
+    "e": 212.179
+   },
+   {
+    "t": "shows",
+    "s": 212.179,
+    "e": 212.495
+   },
+   {
+    "t": "how",
+    "s": 212.495,
+    "e": 212.714
+   },
+   {
+    "t": "the",
+    "s": 212.714,
+    "e": 212.933
+   }
+  ],
+  [
+   {
+    "t": "killer",
+    "s": 212.933,
+    "e": 213.299
+   },
+   {
+    "t": "slipped",
+    "s": 213.299,
+    "e": 213.712
+   },
+   {
+    "t": "through.",
+    "s": 213.712,
+    "e": 214.369
+   }
+  ],
+  [
+   {
+    "t": "At",
+    "s": 215.089,
+    "e": 215.287
+   },
+   {
+    "t": "one",
+    "s": 215.287,
+    "e": 215.541
+   },
+   {
+    "t": "o'clock,",
+    "s": 215.541,
+    "e": 216.19
+   }
+  ],
+  [
+   {
+    "t": "Louis",
+    "s": 216.19,
+    "e": 216.557
+   },
+   {
+    "t": "Diemschutz",
+    "s": 216.557,
+    "e": 217.206
+   },
+   {
+    "t": "drove",
+    "s": 217.206,
+    "e": 217.573
+   },
+   {
+    "t": "his",
+    "s": 217.573,
+    "e": 217.827
+   },
+   {
+    "t": "pony",
+    "s": 217.827,
+    "e": 218.137
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 218.137,
+    "e": 218.391
+   },
+   {
+    "t": "cart",
+    "s": 218.391,
+    "e": 218.701
+   },
+   {
+    "t": "into",
+    "s": 218.701,
+    "e": 219.012
+   },
+   {
+    "t": "Dutfield's",
+    "s": 219.012,
+    "e": 219.661
+   },
+   {
+    "t": "Yard,",
+    "s": 219.661,
+    "e": 220.141
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 220.141,
+    "e": 220.395
+   },
+   {
+    "t": "found",
+    "s": 220.395,
+    "e": 220.761
+   },
+   {
+    "t": "Elizabeth",
+    "s": 220.761,
+    "e": 221.354
+   },
+   {
+    "t": "Stride.",
+    "s": 221.354,
+    "e": 222.059
+   }
+  ],
+  [
+   {
+    "t": "Police",
+    "s": 222.059,
+    "e": 222.483
+   },
+   {
+    "t": "whistles",
+    "s": 222.483,
+    "e": 223.019
+   },
+   {
+    "t": "went",
+    "s": 223.019,
+    "e": 223.329
+   },
+   {
+    "t": "up",
+    "s": 223.329,
+    "e": 223.527
+   },
+   {
+    "t": "all",
+    "s": 223.527,
+    "e": 223.781
+   }
+  ],
+  [
+   {
+    "t": "around",
+    "s": 223.781,
+    "e": 224.204
+   },
+   {
+    "t": "Berner",
+    "s": 224.204,
+    "e": 224.627
+   },
+   {
+    "t": "Street.",
+    "s": 224.627,
+    "e": 225.333
+   }
+  ],
+  [
+   {
+    "t": "Three",
+    "s": 226.053,
+    "e": 226.345
+   },
+   {
+    "t": "quarters",
+    "s": 226.345,
+    "e": 226.772
+   },
+   {
+    "t": "of",
+    "s": 226.772,
+    "e": 226.93
+   },
+   {
+    "t": "a",
+    "s": 226.93,
+    "e": 227.042
+   },
+   {
+    "t": "mile",
+    "s": 227.042,
+    "e": 227.29
+   }
+  ],
+  [
+   {
+    "t": "to",
+    "s": 227.29,
+    "e": 227.447
+   },
+   {
+    "t": "the",
+    "s": 227.447,
+    "e": 227.649
+   },
+   {
+    "t": "west,",
+    "s": 227.649,
+    "e": 228.032
+   }
+  ],
+  [
+   {
+    "t": "Catherine",
+    "s": 228.032,
+    "e": 228.504
+   },
+   {
+    "t": "Eddowes",
+    "s": 228.504,
+    "e": 228.886
+   },
+   {
+    "t": "had",
+    "s": 228.886,
+    "e": 229.089
+   },
+   {
+    "t": "just",
+    "s": 229.089,
+    "e": 229.336
+   },
+   {
+    "t": "been",
+    "s": 229.336,
+    "e": 229.583
+   }
+  ],
+  [
+   {
+    "t": "let",
+    "s": 229.583,
+    "e": 229.786
+   },
+   {
+    "t": "out",
+    "s": 229.786,
+    "e": 229.988
+   },
+   {
+    "t": "of",
+    "s": 229.988,
+    "e": 230.146
+   },
+   {
+    "t": "Bishopsgate",
+    "s": 230.146,
+    "e": 230.708
+   },
+   {
+    "t": "police",
+    "s": 230.708,
+    "e": 231.045
+   }
+  ],
+  [
+   {
+    "t": "station.",
+    "s": 231.045,
+    "e": 231.652
+   }
+  ],
+  [
+   {
+    "t": "At",
+    "s": 232.372,
+    "e": 232.584
+   },
+   {
+    "t": "half",
+    "s": 232.584,
+    "e": 232.917
+   },
+   {
+    "t": "past",
+    "s": 232.917,
+    "e": 233.249
+   },
+   {
+    "t": "one,",
+    "s": 233.249,
+    "e": 233.703
+   }
+  ],
+  [
+   {
+    "t": "a",
+    "s": 233.703,
+    "e": 233.854
+   },
+   {
+    "t": "City",
+    "s": 233.854,
+    "e": 234.187
+   },
+   {
+    "t": "of",
+    "s": 234.187,
+    "e": 234.398
+   },
+   {
+    "t": "London",
+    "s": 234.398,
+    "e": 234.852
+   },
+   {
+    "t": "constable,",
+    "s": 234.852,
+    "e": 235.668
+   }
+  ],
+  [
+   {
+    "t": "PC",
+    "s": 235.668,
+    "e": 235.88
+   },
+   {
+    "t": "Edward",
+    "s": 235.88,
+    "e": 236.334
+   },
+   {
+    "t": "Watkins,",
+    "s": 236.334,
+    "e": 237.029
+   }
+  ],
+  [
+   {
+    "t": "walked",
+    "s": 237.029,
+    "e": 237.483
+   },
+   {
+    "t": "through",
+    "s": 237.483,
+    "e": 237.997
+   },
+   {
+    "t": "Mitre",
+    "s": 237.997,
+    "e": 238.39
+   },
+   {
+    "t": "Square.",
+    "s": 238.39,
+    "e": 239.146
+   }
+  ],
+  [
+   {
+    "t": "It",
+    "s": 239.146,
+    "e": 239.357
+   },
+   {
+    "t": "was",
+    "s": 239.357,
+    "e": 239.629
+   },
+   {
+    "t": "empty.",
+    "s": 239.629,
+    "e": 240.325
+   }
+  ],
+  [
+   {
+    "t": "At",
+    "s": 241.045,
+    "e": 241.23
+   },
+   {
+    "t": "about",
+    "s": 241.23,
+    "e": 241.574
+   },
+   {
+    "t": "one",
+    "s": 241.574,
+    "e": 241.813
+   },
+   {
+    "t": "thirty-five,",
+    "s": 241.813,
+    "e": 242.633
+   }
+  ],
+  [
+   {
+    "t": "three",
+    "s": 242.633,
+    "e": 242.977
+   },
+   {
+    "t": "men",
+    "s": 242.977,
+    "e": 243.216
+   },
+   {
+    "t": "leaving",
+    "s": 243.216,
+    "e": 243.666
+   },
+   {
+    "t": "a",
+    "s": 243.666,
+    "e": 243.798
+   },
+   {
+    "t": "club",
+    "s": 243.798,
+    "e": 244.089
+   }
+  ],
+  [
+   {
+    "t": "saw",
+    "s": 244.089,
+    "e": 244.328
+   },
+   {
+    "t": "a",
+    "s": 244.328,
+    "e": 244.46
+   },
+   {
+    "t": "woman,",
+    "s": 244.46,
+    "e": 244.963
+   }
+  ],
+  [
+   {
+    "t": "probably",
+    "s": 244.963,
+    "e": 245.466
+   },
+   {
+    "t": "Eddowes,",
+    "s": 245.466,
+    "e": 246.075
+   }
+  ],
+  [
+   {
+    "t": "talking",
+    "s": 246.075,
+    "e": 246.525
+   },
+   {
+    "t": "to",
+    "s": 246.525,
+    "e": 246.71
+   },
+   {
+    "t": "a",
+    "s": 246.71,
+    "e": 246.842
+   },
+   {
+    "t": "man",
+    "s": 246.842,
+    "e": 247.081
+   },
+   {
+    "t": "at",
+    "s": 247.081,
+    "e": 247.266
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 247.266,
+    "e": 247.504
+   },
+   {
+    "t": "end",
+    "s": 247.504,
+    "e": 247.743
+   },
+   {
+    "t": "of",
+    "s": 247.743,
+    "e": 247.928
+   },
+   {
+    "t": "a",
+    "s": 247.928,
+    "e": 248.06
+   },
+   {
+    "t": "passage",
+    "s": 248.06,
+    "e": 248.51
+   }
+  ],
+  [
+   {
+    "t": "into",
+    "s": 248.51,
+    "e": 248.801
+   },
+   {
+    "t": "the",
+    "s": 248.801,
+    "e": 249.04
+   },
+   {
+    "t": "square.",
+    "s": 249.04,
+    "e": 249.702
+   }
+  ],
+  [
+   {
+    "t": "At",
+    "s": 250.422,
+    "e": 250.623
+   },
+   {
+    "t": "one",
+    "s": 250.623,
+    "e": 250.882
+   },
+   {
+    "t": "forty-four,",
+    "s": 250.882,
+    "e": 251.716
+   }
+  ],
+  [
+   {
+    "t": "PC",
+    "s": 251.716,
+    "e": 251.918
+   },
+   {
+    "t": "Watkins",
+    "s": 251.918,
+    "e": 252.407
+   },
+   {
+    "t": "came",
+    "s": 252.407,
+    "e": 252.724
+   },
+   {
+    "t": "round",
+    "s": 252.724,
+    "e": 253.098
+   },
+   {
+    "t": "again,",
+    "s": 253.098,
+    "e": 253.645
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 253.645,
+    "e": 253.904
+   },
+   {
+    "t": "found",
+    "s": 253.904,
+    "e": 254.278
+   },
+   {
+    "t": "her.",
+    "s": 254.278,
+    "e": 254.824
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 254.824,
+    "e": 255.083
+   },
+   {
+    "t": "killer",
+    "s": 255.083,
+    "e": 255.515
+   },
+   {
+    "t": "had",
+    "s": 255.515,
+    "e": 255.774
+   },
+   {
+    "t": "had",
+    "s": 255.774,
+    "e": 256.033
+   },
+   {
+    "t": "about",
+    "s": 256.033,
+    "e": 256.407
+   }
+  ],
+  [
+   {
+    "t": "fourteen",
+    "s": 256.407,
+    "e": 256.954
+   },
+   {
+    "t": "minutes,",
+    "s": 256.954,
+    "e": 257.616
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 257.616,
+    "e": 257.875
+   },
+   {
+    "t": "walked",
+    "s": 257.875,
+    "e": 258.306
+   },
+   {
+    "t": "away",
+    "s": 258.306,
+    "e": 258.623
+   },
+   {
+    "t": "unseen.",
+    "s": 258.623,
+    "e": 259.342
+   }
+  ],
+  [
+   {
+    "t": "Mitre",
+    "s": 260.192,
+    "e": 260.562
+   },
+   {
+    "t": "Square",
+    "s": 260.562,
+    "e": 260.989
+   },
+   {
+    "t": "was",
+    "s": 260.989,
+    "e": 261.245
+   },
+   {
+    "t": "inside",
+    "s": 261.245,
+    "e": 261.671
+   },
+   {
+    "t": "the",
+    "s": 261.671,
+    "e": 261.927
+   }
+  ],
+  [
+   {
+    "t": "City",
+    "s": 261.927,
+    "e": 262.24
+   },
+   {
+    "t": "of",
+    "s": 262.24,
+    "e": 262.439
+   },
+   {
+    "t": "London,",
+    "s": 262.439,
+    "e": 263.037
+   }
+  ],
+  [
+   {
+    "t": "which",
+    "s": 263.037,
+    "e": 263.407
+   },
+   {
+    "t": "had",
+    "s": 263.407,
+    "e": 263.663
+   },
+   {
+    "t": "its",
+    "s": 263.663,
+    "e": 263.919
+   },
+   {
+    "t": "own",
+    "s": 263.919,
+    "e": 264.175
+   },
+   {
+    "t": "police",
+    "s": 264.175,
+    "e": 264.601
+   }
+  ],
+  [
+   {
+    "t": "force.",
+    "s": 264.601,
+    "e": 265.256
+   }
+  ],
+  [
+   {
+    "t": "So",
+    "s": 265.256,
+    "e": 265.455
+   },
+   {
+    "t": "from",
+    "s": 265.455,
+    "e": 265.768
+   },
+   {
+    "t": "that",
+    "s": 265.768,
+    "e": 266.081
+   },
+   {
+    "t": "night",
+    "s": 266.081,
+    "e": 266.45
+   },
+   {
+    "t": "on,",
+    "s": 266.45,
+    "e": 266.82
+   }
+  ],
+  [
+   {
+    "t": "two",
+    "s": 266.82,
+    "e": 267.076
+   },
+   {
+    "t": "separate",
+    "s": 267.076,
+    "e": 267.617
+   },
+   {
+    "t": "forces",
+    "s": 267.617,
+    "e": 268.043
+   },
+   {
+    "t": "were",
+    "s": 268.043,
+    "e": 268.356
+   },
+   {
+    "t": "hunting",
+    "s": 268.356,
+    "e": 268.84
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 268.84,
+    "e": 269.096
+   },
+   {
+    "t": "same",
+    "s": 269.096,
+    "e": 269.409
+   },
+   {
+    "t": "man.",
+    "s": 269.409,
+    "e": 269.949
+   }
+  ],
+  [
+   {
+    "t": "At",
+    "s": 270.669,
+    "e": 270.873
+   },
+   {
+    "t": "about",
+    "s": 270.873,
+    "e": 271.252
+   },
+   {
+    "t": "five",
+    "s": 271.252,
+    "e": 271.573
+   },
+   {
+    "t": "to",
+    "s": 271.573,
+    "e": 271.777
+   },
+   {
+    "t": "three,",
+    "s": 271.777,
+    "e": 272.33
+   }
+  ],
+  [
+   {
+    "t": "a",
+    "s": 272.33,
+    "e": 272.476
+   },
+   {
+    "t": "Metropolitan",
+    "s": 272.476,
+    "e": 273.263
+   },
+   {
+    "t": "constable",
+    "s": 273.263,
+    "e": 273.875
+   },
+   {
+    "t": "found",
+    "s": 273.875,
+    "e": 274.254
+   }
+  ],
+  [
+   {
+    "t": "a",
+    "s": 274.254,
+    "e": 274.4
+   },
+   {
+    "t": "torn",
+    "s": 274.4,
+    "e": 274.72
+   },
+   {
+    "t": "piece",
+    "s": 274.72,
+    "e": 275.099
+   },
+   {
+    "t": "of",
+    "s": 275.099,
+    "e": 275.303
+   },
+   {
+    "t": "Eddowes'",
+    "s": 275.303,
+    "e": 275.799
+   }
+  ],
+  [
+   {
+    "t": "apron",
+    "s": 275.799,
+    "e": 276.178
+   },
+   {
+    "t": "in",
+    "s": 276.178,
+    "e": 276.382
+   },
+   {
+    "t": "a",
+    "s": 276.382,
+    "e": 276.527
+   },
+   {
+    "t": "doorway",
+    "s": 276.527,
+    "e": 277.023
+   },
+   {
+    "t": "in",
+    "s": 277.023,
+    "e": 277.227
+   }
+  ],
+  [
+   {
+    "t": "Goulston",
+    "s": 277.227,
+    "e": 277.781
+   },
+   {
+    "t": "Street.",
+    "s": 277.781,
+    "e": 278.509
+   }
+  ],
+  [
+   {
+    "t": "Above",
+    "s": 278.509,
+    "e": 278.888
+   },
+   {
+    "t": "it,",
+    "s": 278.888,
+    "e": 279.267
+   }
+  ],
+  [
+   {
+    "t": "a",
+    "s": 279.267,
+    "e": 279.413
+   },
+   {
+    "t": "message",
+    "s": 279.413,
+    "e": 279.908
+   },
+   {
+    "t": "was",
+    "s": 279.908,
+    "e": 280.171
+   },
+   {
+    "t": "chalked",
+    "s": 280.171,
+    "e": 280.666
+   },
+   {
+    "t": "on",
+    "s": 280.666,
+    "e": 280.87
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 280.87,
+    "e": 281.133
+   },
+   {
+    "t": "wall.",
+    "s": 281.133,
+    "e": 281.745
+   }
+  ],
+  [
+   {
+    "t": "It",
+    "s": 281.745,
+    "e": 281.949
+   },
+   {
+    "t": "mentioned",
+    "s": 281.949,
+    "e": 282.561
+   },
+   {
+    "t": "the",
+    "s": 282.561,
+    "e": 282.823
+   },
+   {
+    "t": "Jews.",
+    "s": 282.823,
+    "e": 283.435
+   }
+  ],
+  [
+   {
+    "t": "City",
+    "s": 284.155,
+    "e": 284.451
+   },
+   {
+    "t": "detectives",
+    "s": 284.451,
+    "e": 285.071
+   },
+   {
+    "t": "wanted",
+    "s": 285.071,
+    "e": 285.475
+   },
+   {
+    "t": "it",
+    "s": 285.475,
+    "e": 285.664
+   },
+   {
+    "t": "photographed.",
+    "s": 285.664,
+    "e": 286.661
+   }
+  ],
+  [
+   {
+    "t": "But",
+    "s": 286.661,
+    "e": 286.904
+   },
+   {
+    "t": "the",
+    "s": 286.904,
+    "e": 287.146
+   },
+   {
+    "t": "Metropolitan",
+    "s": 287.146,
+    "e": 287.874
+   },
+   {
+    "t": "Police",
+    "s": 287.874,
+    "e": 288.278
+   },
+   {
+    "t": "commissioner,",
+    "s": 288.278,
+    "e": 289.167
+   }
+  ],
+  [
+   {
+    "t": "Sir",
+    "s": 289.167,
+    "e": 289.409
+   },
+   {
+    "t": "Charles",
+    "s": 289.409,
+    "e": 289.868
+   },
+   {
+    "t": "Warren,",
+    "s": 289.868,
+    "e": 290.433
+   }
+  ],
+  [
+   {
+    "t": "feared",
+    "s": 290.433,
+    "e": 290.838
+   },
+   {
+    "t": "it",
+    "s": 290.838,
+    "e": 291.026
+   },
+   {
+    "t": "would",
+    "s": 291.026,
+    "e": 291.376
+   },
+   {
+    "t": "spark",
+    "s": 291.376,
+    "e": 291.727
+   },
+   {
+    "t": "attacks",
+    "s": 291.727,
+    "e": 292.185
+   }
+  ],
+  [
+   {
+    "t": "on",
+    "s": 292.185,
+    "e": 292.373
+   },
+   {
+    "t": "Jewish",
+    "s": 292.373,
+    "e": 292.778
+   },
+   {
+    "t": "people",
+    "s": 292.778,
+    "e": 293.182
+   },
+   {
+    "t": "living",
+    "s": 293.182,
+    "e": 293.586
+   },
+   {
+    "t": "nearby.",
+    "s": 293.586,
+    "e": 294.26
+   }
+  ],
+  [
+   {
+    "t": "At",
+    "s": 294.26,
+    "e": 294.448
+   },
+   {
+    "t": "about",
+    "s": 294.448,
+    "e": 294.799
+   },
+   {
+    "t": "half",
+    "s": 294.799,
+    "e": 295.095
+   },
+   {
+    "t": "past",
+    "s": 295.095,
+    "e": 295.391
+   },
+   {
+    "t": "five,",
+    "s": 295.391,
+    "e": 295.849
+   }
+  ],
+  [
+   {
+    "t": "before",
+    "s": 295.849,
+    "e": 296.254
+   },
+   {
+    "t": "it",
+    "s": 296.254,
+    "e": 296.442
+   },
+   {
+    "t": "was",
+    "s": 296.442,
+    "e": 296.685
+   },
+   {
+    "t": "light",
+    "s": 296.685,
+    "e": 297.035
+   },
+   {
+    "t": "enough",
+    "s": 297.035,
+    "e": 297.439
+   }
+  ],
+  [
+   {
+    "t": "to",
+    "s": 297.439,
+    "e": 297.628
+   },
+   {
+    "t": "photograph,",
+    "s": 297.628,
+    "e": 298.409
+   }
+  ],
+  [
+   {
+    "t": "he",
+    "s": 298.409,
+    "e": 298.598
+   },
+   {
+    "t": "had",
+    "s": 298.598,
+    "e": 298.84
+   },
+   {
+    "t": "it",
+    "s": 298.84,
+    "e": 299.029
+   },
+   {
+    "t": "wiped",
+    "s": 299.029,
+    "e": 299.379
+   },
+   {
+    "t": "away.",
+    "s": 299.379,
+    "e": 299.945
+   }
+  ],
+  [
+   {
+    "t": "Three",
+    "s": 300.795,
+    "e": 301.174
+   },
+   {
+    "t": "days",
+    "s": 301.174,
+    "e": 301.494
+   },
+   {
+    "t": "before",
+    "s": 301.494,
+    "e": 301.931
+   },
+   {
+    "t": "that",
+    "s": 301.931,
+    "e": 302.252
+   },
+   {
+    "t": "night,",
+    "s": 302.252,
+    "e": 302.805
+   }
+  ],
+  [
+   {
+    "t": "a",
+    "s": 302.805,
+    "e": 302.951
+   },
+   {
+    "t": "London",
+    "s": 302.951,
+    "e": 303.388
+   },
+   {
+    "t": "news",
+    "s": 303.388,
+    "e": 303.708
+   },
+   {
+    "t": "agency,",
+    "s": 303.708,
+    "e": 304.32
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 304.32,
+    "e": 304.582
+   },
+   {
+    "t": "Central",
+    "s": 304.582,
+    "e": 305.078
+   },
+   {
+    "t": "News",
+    "s": 305.078,
+    "e": 305.398
+   },
+   {
+    "t": "Agency,",
+    "s": 305.398,
+    "e": 306.01
+   }
+  ],
+  [
+   {
+    "t": "had",
+    "s": 306.01,
+    "e": 306.272
+   },
+   {
+    "t": "received",
+    "s": 306.272,
+    "e": 306.826
+   },
+   {
+    "t": "a",
+    "s": 306.826,
+    "e": 306.971
+   },
+   {
+    "t": "letter.",
+    "s": 306.971,
+    "e": 307.7
+   }
+  ],
+  [
+   {
+    "t": "It",
+    "s": 307.7,
+    "e": 307.903
+   },
+   {
+    "t": "was",
+    "s": 307.903,
+    "e": 308.166
+   },
+   {
+    "t": "written",
+    "s": 308.166,
+    "e": 308.661
+   },
+   {
+    "t": "in",
+    "s": 308.661,
+    "e": 308.865
+   },
+   {
+    "t": "red",
+    "s": 308.865,
+    "e": 309.127
+   }
+  ],
+  [
+   {
+    "t": "ink,",
+    "s": 309.127,
+    "e": 309.564
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 309.564,
+    "e": 309.826
+   },
+   {
+    "t": "it",
+    "s": 309.826,
+    "e": 310.03
+   },
+   {
+    "t": "began,",
+    "s": 310.03,
+    "e": 310.584
+   }
+  ],
+  [
+   {
+    "t": "Dear",
+    "s": 310.584,
+    "e": 310.904
+   },
+   {
+    "t": "Boss.",
+    "s": 310.904,
+    "e": 311.516
+   }
+  ],
+  [
+   {
+    "t": "I",
+    "s": 312.236,
+    "e": 312.361
+   },
+   {
+    "t": "keep",
+    "s": 312.361,
+    "e": 312.637
+   },
+   {
+    "t": "on",
+    "s": 312.637,
+    "e": 312.813
+   },
+   {
+    "t": "hearing",
+    "s": 312.813,
+    "e": 313.239
+   },
+   {
+    "t": "the",
+    "s": 313.239,
+    "e": 313.465
+   }
+  ],
+  [
+   {
+    "t": "police",
+    "s": 313.465,
+    "e": 313.842
+   },
+   {
+    "t": "have",
+    "s": 313.842,
+    "e": 314.118
+   },
+   {
+    "t": "caught",
+    "s": 314.118,
+    "e": 314.494
+   },
+   {
+    "t": "me,",
+    "s": 314.494,
+    "e": 314.82
+   }
+  ],
+  [
+   {
+    "t": "it",
+    "s": 314.82,
+    "e": 314.996
+   },
+   {
+    "t": "said,",
+    "s": 314.996,
+    "e": 315.422
+   }
+  ],
+  [
+   {
+    "t": "but",
+    "s": 315.422,
+    "e": 315.648
+   },
+   {
+    "t": "they",
+    "s": 315.648,
+    "e": 315.924
+   },
+   {
+    "t": "won't",
+    "s": 315.924,
+    "e": 316.25
+   },
+   {
+    "t": "fix",
+    "s": 316.25,
+    "e": 316.476
+   },
+   {
+    "t": "me",
+    "s": 316.476,
+    "e": 316.652
+   }
+  ],
+  [
+   {
+    "t": "just",
+    "s": 316.652,
+    "e": 316.928
+   },
+   {
+    "t": "yet.",
+    "s": 316.928,
+    "e": 317.404
+   }
+  ],
+  [
+   {
+    "t": "It",
+    "s": 317.404,
+    "e": 317.58
+   },
+   {
+    "t": "was",
+    "s": 317.58,
+    "e": 317.806
+   },
+   {
+    "t": "signed,",
+    "s": 317.806,
+    "e": 318.333
+   }
+  ],
+  [
+   {
+    "t": "Jack",
+    "s": 318.333,
+    "e": 318.608
+   },
+   {
+    "t": "the",
+    "s": 318.608,
+    "e": 318.834
+   },
+   {
+    "t": "Ripper.",
+    "s": 318.834,
+    "e": 319.462
+   }
+  ],
+  [
+   {
+    "t": "After",
+    "s": 320.182,
+    "e": 320.515
+   },
+   {
+    "t": "the",
+    "s": 320.515,
+    "e": 320.746
+   },
+   {
+    "t": "double",
+    "s": 320.746,
+    "e": 321.13
+   },
+   {
+    "t": "event,",
+    "s": 321.13,
+    "e": 321.617
+   }
+  ],
+  [
+   {
+    "t": "a",
+    "s": 321.617,
+    "e": 321.746
+   },
+   {
+    "t": "postcard",
+    "s": 321.746,
+    "e": 322.233
+   },
+   {
+    "t": "in",
+    "s": 322.233,
+    "e": 322.412
+   },
+   {
+    "t": "similar",
+    "s": 322.412,
+    "e": 322.848
+   },
+   {
+    "t": "handwriting",
+    "s": 322.848,
+    "e": 323.489
+   }
+  ],
+  [
+   {
+    "t": "arrived,",
+    "s": 323.489,
+    "e": 324.079
+   }
+  ],
+  [
+   {
+    "t": "boasting",
+    "s": 324.079,
+    "e": 324.566
+   },
+   {
+    "t": "about",
+    "s": 324.566,
+    "e": 324.9
+   },
+   {
+    "t": "it.",
+    "s": 324.9,
+    "e": 325.336
+   }
+  ],
+  [
+   {
+    "t": "Police",
+    "s": 326.186,
+    "e": 326.59
+   },
+   {
+    "t": "printed",
+    "s": 326.59,
+    "e": 327.047
+   },
+   {
+    "t": "copies",
+    "s": 327.047,
+    "e": 327.451
+   },
+   {
+    "t": "of",
+    "s": 327.451,
+    "e": 327.64
+   },
+   {
+    "t": "both",
+    "s": 327.64,
+    "e": 327.936
+   }
+  ],
+  [
+   {
+    "t": "on",
+    "s": 327.936,
+    "e": 328.124
+   },
+   {
+    "t": "posters,",
+    "s": 328.124,
+    "e": 328.744
+   }
+  ],
+  [
+   {
+    "t": "hoping",
+    "s": 328.744,
+    "e": 329.147
+   },
+   {
+    "t": "someone",
+    "s": 329.147,
+    "e": 329.605
+   },
+   {
+    "t": "would",
+    "s": 329.605,
+    "e": 329.955
+   },
+   {
+    "t": "recognise",
+    "s": 329.955,
+    "e": 330.521
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 330.521,
+    "e": 330.763
+   },
+   {
+    "t": "handwriting.",
+    "s": 330.763,
+    "e": 331.705
+   }
+  ],
+  [
+   {
+    "t": "Newspapers",
+    "s": 331.705,
+    "e": 332.325
+   },
+   {
+    "t": "printed",
+    "s": 332.325,
+    "e": 332.782
+   },
+   {
+    "t": "them",
+    "s": 332.782,
+    "e": 333.079
+   },
+   {
+    "t": "too,",
+    "s": 333.079,
+    "e": 333.483
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 333.483,
+    "e": 333.725
+   },
+   {
+    "t": "the",
+    "s": 333.725,
+    "e": 333.967
+   },
+   {
+    "t": "name",
+    "s": 333.967,
+    "e": 334.263
+   },
+   {
+    "t": "Jack",
+    "s": 334.263,
+    "e": 334.56
+   },
+   {
+    "t": "the",
+    "s": 334.56,
+    "e": 334.802
+   }
+  ],
+  [
+   {
+    "t": "Ripper",
+    "s": 334.802,
+    "e": 335.206
+   },
+   {
+    "t": "went",
+    "s": 335.206,
+    "e": 335.502
+   },
+   {
+    "t": "around",
+    "s": 335.502,
+    "e": 335.906
+   },
+   {
+    "t": "the",
+    "s": 335.906,
+    "e": 336.148
+   },
+   {
+    "t": "world.",
+    "s": 336.148,
+    "e": 336.768
+   }
+  ],
+  [
+   {
+    "t": "Hundreds",
+    "s": 337.488,
+    "e": 338.018
+   },
+   {
+    "t": "more",
+    "s": 338.018,
+    "e": 338.325
+   },
+   {
+    "t": "letters",
+    "s": 338.325,
+    "e": 338.799
+   },
+   {
+    "t": "followed,",
+    "s": 338.799,
+    "e": 339.496
+   }
+  ],
+  [
+   {
+    "t": "almost",
+    "s": 339.496,
+    "e": 339.915
+   },
+   {
+    "t": "all",
+    "s": 339.915,
+    "e": 340.166
+   },
+   {
+    "t": "of",
+    "s": 340.166,
+    "e": 340.361
+   },
+   {
+    "t": "them",
+    "s": 340.361,
+    "e": 340.668
+   },
+   {
+    "t": "hoaxes.",
+    "s": 340.668,
+    "e": 341.366
+   }
+  ],
+  [
+   {
+    "t": "And",
+    "s": 341.366,
+    "e": 341.617
+   },
+   {
+    "t": "senior",
+    "s": 341.617,
+    "e": 342.035
+   },
+   {
+    "t": "police",
+    "s": 342.035,
+    "e": 342.454
+   },
+   {
+    "t": "officers",
+    "s": 342.454,
+    "e": 342.984
+   },
+   {
+    "t": "later",
+    "s": 342.984,
+    "e": 343.347
+   }
+  ],
+  [
+   {
+    "t": "said",
+    "s": 343.347,
+    "e": 343.654
+   },
+   {
+    "t": "the",
+    "s": 343.654,
+    "e": 343.905
+   },
+   {
+    "t": "first",
+    "s": 343.905,
+    "e": 344.267
+   },
+   {
+    "t": "one",
+    "s": 344.267,
+    "e": 344.519
+   },
+   {
+    "t": "was",
+    "s": 344.519,
+    "e": 344.77
+   }
+  ],
+  [
+   {
+    "t": "a",
+    "s": 344.77,
+    "e": 344.909
+   },
+   {
+    "t": "hoax",
+    "s": 344.909,
+    "e": 345.216
+   },
+   {
+    "t": "too,",
+    "s": 345.216,
+    "e": 345.635
+   }
+  ],
+  [
+   {
+    "t": "written",
+    "s": 345.635,
+    "e": 346.109
+   },
+   {
+    "t": "by",
+    "s": 346.109,
+    "e": 346.304
+   },
+   {
+    "t": "a",
+    "s": 346.304,
+    "e": 346.444
+   },
+   {
+    "t": "journalist",
+    "s": 346.444,
+    "e": 347.085
+   },
+   {
+    "t": "to",
+    "s": 347.085,
+    "e": 347.281
+   }
+  ],
+  [
+   {
+    "t": "keep",
+    "s": 347.281,
+    "e": 347.588
+   },
+   {
+    "t": "the",
+    "s": 347.588,
+    "e": 347.839
+   },
+   {
+    "t": "story",
+    "s": 347.839,
+    "e": 348.201
+   },
+   {
+    "t": "selling.",
+    "s": 348.201,
+    "e": 348.955
+   }
+  ],
+  [
+   {
+    "t": "One",
+    "s": 349.805,
+    "e": 350.062
+   },
+   {
+    "t": "letter",
+    "s": 350.062,
+    "e": 350.491
+   },
+   {
+    "t": "that",
+    "s": 350.491,
+    "e": 350.806
+   },
+   {
+    "t": "some",
+    "s": 350.806,
+    "e": 351.12
+   },
+   {
+    "t": "do",
+    "s": 351.12,
+    "e": 351.321
+   }
+  ],
+  [
+   {
+    "t": "take",
+    "s": 351.321,
+    "e": 351.635
+   },
+   {
+    "t": "seriously",
+    "s": 351.635,
+    "e": 352.236
+   },
+   {
+    "t": "arrived",
+    "s": 352.236,
+    "e": 352.722
+   },
+   {
+    "t": "in",
+    "s": 352.722,
+    "e": 352.922
+   },
+   {
+    "t": "a",
+    "s": 352.922,
+    "e": 353.065
+   }
+  ],
+  [
+   {
+    "t": "small",
+    "s": 353.065,
+    "e": 353.437
+   },
+   {
+    "t": "box.",
+    "s": 353.437,
+    "e": 353.981
+   }
+  ],
+  [
+   {
+    "t": "George",
+    "s": 354.701,
+    "e": 355.094
+   },
+   {
+    "t": "Lusk",
+    "s": 355.094,
+    "e": 355.382
+   },
+   {
+    "t": "was",
+    "s": 355.382,
+    "e": 355.618
+   },
+   {
+    "t": "a",
+    "s": 355.618,
+    "e": 355.749
+   },
+   {
+    "t": "local",
+    "s": 355.749,
+    "e": 356.089
+   }
+  ],
+  [
+   {
+    "t": "builder",
+    "s": 356.089,
+    "e": 356.534
+   },
+   {
+    "t": "who",
+    "s": 356.534,
+    "e": 356.77
+   },
+   {
+    "t": "chaired",
+    "s": 356.77,
+    "e": 357.216
+   },
+   {
+    "t": "the",
+    "s": 357.216,
+    "e": 357.451
+   },
+   {
+    "t": "Whitechapel",
+    "s": 357.451,
+    "e": 358.106
+   }
+  ],
+  [
+   {
+    "t": "Vigilance",
+    "s": 358.106,
+    "e": 358.656
+   },
+   {
+    "t": "Committee,",
+    "s": 358.656,
+    "e": 359.364
+   }
+  ],
+  [
+   {
+    "t": "a",
+    "s": 359.364,
+    "e": 359.495
+   },
+   {
+    "t": "group",
+    "s": 359.495,
+    "e": 359.835
+   },
+   {
+    "t": "of",
+    "s": 359.835,
+    "e": 360.019
+   },
+   {
+    "t": "local",
+    "s": 360.019,
+    "e": 360.359
+   },
+   {
+    "t": "men",
+    "s": 360.359,
+    "e": 360.595
+   }
+  ],
+  [
+   {
+    "t": "who",
+    "s": 360.595,
+    "e": 360.831
+   },
+   {
+    "t": "paid",
+    "s": 360.831,
+    "e": 361.119
+   },
+   {
+    "t": "volunteers",
+    "s": 361.119,
+    "e": 361.722
+   },
+   {
+    "t": "to",
+    "s": 361.722,
+    "e": 361.905
+   },
+   {
+    "t": "patrol",
+    "s": 361.905,
+    "e": 362.298
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 362.298,
+    "e": 362.534
+   },
+   {
+    "t": "streets.",
+    "s": 362.534,
+    "e": 363.241
+   }
+  ],
+  [
+   {
+    "t": "On",
+    "s": 363.961,
+    "e": 364.154
+   },
+   {
+    "t": "the",
+    "s": 364.154,
+    "e": 364.403
+   },
+   {
+    "t": "sixteenth",
+    "s": 364.403,
+    "e": 364.983
+   },
+   {
+    "t": "of",
+    "s": 364.983,
+    "e": 365.177
+   },
+   {
+    "t": "October,",
+    "s": 365.177,
+    "e": 365.812
+   }
+  ],
+  [
+   {
+    "t": "he",
+    "s": 365.812,
+    "e": 366.006
+   },
+   {
+    "t": "received",
+    "s": 366.006,
+    "e": 366.531
+   },
+   {
+    "t": "a",
+    "s": 366.531,
+    "e": 366.669
+   },
+   {
+    "t": "parcel.",
+    "s": 366.669,
+    "e": 367.36
+   }
+  ],
+  [
+   {
+    "t": "Inside",
+    "s": 367.36,
+    "e": 367.774
+   },
+   {
+    "t": "was",
+    "s": 367.774,
+    "e": 368.023
+   },
+   {
+    "t": "a",
+    "s": 368.023,
+    "e": 368.161
+   },
+   {
+    "t": "letter",
+    "s": 368.161,
+    "e": 368.576
+   },
+   {
+    "t": "headed",
+    "s": 368.576,
+    "e": 368.99
+   }
+  ],
+  [
+   {
+    "t": "From",
+    "s": 368.99,
+    "e": 369.294
+   },
+   {
+    "t": "Hell,",
+    "s": 369.294,
+    "e": 369.764
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 369.764,
+    "e": 370.013
+   },
+   {
+    "t": "half",
+    "s": 370.013,
+    "e": 370.317
+   },
+   {
+    "t": "of",
+    "s": 370.317,
+    "e": 370.51
+   },
+   {
+    "t": "a",
+    "s": 370.51,
+    "e": 370.648
+   },
+   {
+    "t": "human",
+    "s": 370.648,
+    "e": 371.007
+   }
+  ],
+  [
+   {
+    "t": "kidney.",
+    "s": 371.007,
+    "e": 371.698
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 372.548,
+    "e": 372.774
+   },
+   {
+    "t": "police",
+    "s": 372.774,
+    "e": 373.152
+   },
+   {
+    "t": "threw",
+    "s": 373.152,
+    "e": 373.478
+   },
+   {
+    "t": "huge",
+    "s": 373.478,
+    "e": 373.755
+   },
+   {
+    "t": "resources",
+    "s": 373.755,
+    "e": 374.283
+   }
+  ],
+  [
+   {
+    "t": "at",
+    "s": 374.283,
+    "e": 374.458
+   },
+   {
+    "t": "the",
+    "s": 374.458,
+    "e": 374.685
+   },
+   {
+    "t": "case.",
+    "s": 374.685,
+    "e": 375.213
+   }
+  ],
+  [
+   {
+    "t": "Scotland",
+    "s": 375.213,
+    "e": 375.69
+   },
+   {
+    "t": "Yard",
+    "s": 375.69,
+    "e": 375.967
+   },
+   {
+    "t": "sent",
+    "s": 375.967,
+    "e": 376.243
+   },
+   {
+    "t": "Inspector",
+    "s": 376.243,
+    "e": 376.771
+   },
+   {
+    "t": "Frederick",
+    "s": 376.771,
+    "e": 377.299
+   }
+  ],
+  [
+   {
+    "t": "Abberline,",
+    "s": 377.299,
+    "e": 377.977
+   }
+  ],
+  [
+   {
+    "t": "who",
+    "s": 377.977,
+    "e": 378.203
+   },
+   {
+    "t": "had",
+    "s": 378.203,
+    "e": 378.43
+   },
+   {
+    "t": "served",
+    "s": 378.43,
+    "e": 378.807
+   },
+   {
+    "t": "in",
+    "s": 378.807,
+    "e": 378.983
+   },
+   {
+    "t": "Whitechapel",
+    "s": 378.983,
+    "e": 379.611
+   }
+  ],
+  [
+   {
+    "t": "for",
+    "s": 379.611,
+    "e": 379.837
+   },
+   {
+    "t": "years,",
+    "s": 379.837,
+    "e": 380.315
+   }
+  ],
+  [
+   {
+    "t": "to",
+    "s": 380.315,
+    "e": 380.491
+   },
+   {
+    "t": "lead",
+    "s": 380.491,
+    "e": 380.767
+   },
+   {
+    "t": "the",
+    "s": 380.767,
+    "e": 380.993
+   },
+   {
+    "t": "detectives",
+    "s": 380.993,
+    "e": 381.571
+   },
+   {
+    "t": "on",
+    "s": 381.571,
+    "e": 381.747
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 381.747,
+    "e": 381.974
+   },
+   {
+    "t": "ground.",
+    "s": 381.974,
+    "e": 382.602
+   }
+  ],
+  [
+   {
+    "t": "They",
+    "s": 383.322,
+    "e": 383.587
+   },
+   {
+    "t": "went",
+    "s": 383.587,
+    "e": 383.852
+   },
+   {
+    "t": "from",
+    "s": 383.852,
+    "e": 384.118
+   },
+   {
+    "t": "house",
+    "s": 384.118,
+    "e": 384.431
+   },
+   {
+    "t": "to",
+    "s": 384.431,
+    "e": 384.6
+   }
+  ],
+  [
+   {
+    "t": "house",
+    "s": 384.6,
+    "e": 384.913
+   },
+   {
+    "t": "and",
+    "s": 384.913,
+    "e": 385.13
+   },
+   {
+    "t": "questioned",
+    "s": 385.13,
+    "e": 385.685
+   },
+   {
+    "t": "butchers",
+    "s": 385.685,
+    "e": 386.143
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 386.143,
+    "e": 386.36
+   },
+   {
+    "t": "slaughtermen.",
+    "s": 386.36,
+    "e": 387.253
+   }
+  ],
+  [
+   {
+    "t": "More",
+    "s": 387.253,
+    "e": 387.518
+   },
+   {
+    "t": "than",
+    "s": 387.518,
+    "e": 387.783
+   },
+   {
+    "t": "two",
+    "s": 387.783,
+    "e": 388.0
+   },
+   {
+    "t": "thousand",
+    "s": 388.0,
+    "e": 388.458
+   },
+   {
+    "t": "people",
+    "s": 388.458,
+    "e": 388.82
+   }
+  ],
+  [
+   {
+    "t": "were",
+    "s": 388.82,
+    "e": 389.085
+   },
+   {
+    "t": "interviewed,",
+    "s": 389.085,
+    "e": 389.833
+   }
+  ],
+  [
+   {
+    "t": "over",
+    "s": 389.833,
+    "e": 390.098
+   },
+   {
+    "t": "three",
+    "s": 390.098,
+    "e": 390.412
+   },
+   {
+    "t": "hundred",
+    "s": 390.412,
+    "e": 390.821
+   },
+   {
+    "t": "were",
+    "s": 390.821,
+    "e": 391.087
+   },
+   {
+    "t": "investigated,",
+    "s": 391.087,
+    "e": 391.882
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 391.882,
+    "e": 392.1
+   },
+   {
+    "t": "about",
+    "s": 392.1,
+    "e": 392.413
+   },
+   {
+    "t": "eighty",
+    "s": 392.413,
+    "e": 392.775
+   },
+   {
+    "t": "were",
+    "s": 392.775,
+    "e": 393.04
+   },
+   {
+    "t": "held.",
+    "s": 393.04,
+    "e": 393.546
+   }
+  ],
+  [
+   {
+    "t": "In",
+    "s": 394.396,
+    "e": 394.588
+   },
+   {
+    "t": "October,",
+    "s": 394.588,
+    "e": 395.218
+   }
+  ],
+  [
+   {
+    "t": "they",
+    "s": 395.218,
+    "e": 395.519
+   },
+   {
+    "t": "even",
+    "s": 395.519,
+    "e": 395.82
+   },
+   {
+    "t": "tested",
+    "s": 395.82,
+    "e": 396.23
+   },
+   {
+    "t": "two",
+    "s": 396.23,
+    "e": 396.477
+   },
+   {
+    "t": "bloodhounds,",
+    "s": 396.477,
+    "e": 397.325
+   }
+  ],
+  [
+   {
+    "t": "Barnaby",
+    "s": 397.325,
+    "e": 397.791
+   },
+   {
+    "t": "and",
+    "s": 397.791,
+    "e": 398.037
+   },
+   {
+    "t": "Burgho,",
+    "s": 398.037,
+    "e": 398.612
+   }
+  ],
+  [
+   {
+    "t": "in",
+    "s": 398.612,
+    "e": 398.803
+   },
+   {
+    "t": "Regent's",
+    "s": 398.803,
+    "e": 399.323
+   },
+   {
+    "t": "Park.",
+    "s": 399.323,
+    "e": 399.898
+   }
+  ],
+  [
+   {
+    "t": "In",
+    "s": 399.898,
+    "e": 400.09
+   },
+   {
+    "t": "the",
+    "s": 400.09,
+    "e": 400.336
+   },
+   {
+    "t": "frost,",
+    "s": 400.336,
+    "e": 400.856
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 400.856,
+    "e": 401.103
+   },
+   {
+    "t": "dogs",
+    "s": 401.103,
+    "e": 401.404
+   },
+   {
+    "t": "tracked",
+    "s": 401.404,
+    "e": 401.869
+   },
+   {
+    "t": "a",
+    "s": 401.869,
+    "e": 402.006
+   },
+   {
+    "t": "man",
+    "s": 402.006,
+    "e": 402.252
+   }
+  ],
+  [
+   {
+    "t": "for",
+    "s": 402.252,
+    "e": 402.499
+   },
+   {
+    "t": "nearly",
+    "s": 402.499,
+    "e": 402.909
+   },
+   {
+    "t": "a",
+    "s": 402.909,
+    "e": 403.046
+   },
+   {
+    "t": "mile.",
+    "s": 403.046,
+    "e": 403.621
+   }
+  ],
+  [
+   {
+    "t": "But",
+    "s": 403.621,
+    "e": 403.867
+   },
+   {
+    "t": "they",
+    "s": 403.867,
+    "e": 404.168
+   },
+   {
+    "t": "were",
+    "s": 404.168,
+    "e": 404.469
+   },
+   {
+    "t": "never",
+    "s": 404.469,
+    "e": 404.825
+   },
+   {
+    "t": "used",
+    "s": 404.825,
+    "e": 405.126
+   }
+  ],
+  [
+   {
+    "t": "on",
+    "s": 405.126,
+    "e": 405.318
+   },
+   {
+    "t": "the",
+    "s": 405.318,
+    "e": 405.564
+   },
+   {
+    "t": "case.",
+    "s": 405.564,
+    "e": 406.139
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 406.989,
+    "e": 407.24
+   },
+   {
+    "t": "detectives'",
+    "s": 407.24,
+    "e": 407.882
+   },
+   {
+    "t": "real",
+    "s": 407.882,
+    "e": 408.189
+   },
+   {
+    "t": "problem",
+    "s": 408.189,
+    "e": 408.663
+   },
+   {
+    "t": "was",
+    "s": 408.663,
+    "e": 408.914
+   }
+  ],
+  [
+   {
+    "t": "that",
+    "s": 408.914,
+    "e": 409.221
+   },
+   {
+    "t": "they",
+    "s": 409.221,
+    "e": 409.528
+   },
+   {
+    "t": "had",
+    "s": 409.528,
+    "e": 409.779
+   },
+   {
+    "t": "almost",
+    "s": 409.779,
+    "e": 410.198
+   },
+   {
+    "t": "nothing",
+    "s": 410.198,
+    "e": 410.672
+   }
+  ],
+  [
+   {
+    "t": "to",
+    "s": 410.672,
+    "e": 410.868
+   },
+   {
+    "t": "work",
+    "s": 410.868,
+    "e": 411.175
+   },
+   {
+    "t": "with.",
+    "s": 411.175,
+    "e": 411.761
+   }
+  ],
+  [
+   {
+    "t": "Scotland",
+    "s": 412.481,
+    "e": 413.005
+   },
+   {
+    "t": "Yard",
+    "s": 413.005,
+    "e": 413.308
+   },
+   {
+    "t": "wouldn't",
+    "s": 413.308,
+    "e": 413.833
+   },
+   {
+    "t": "use",
+    "s": 413.833,
+    "e": 414.081
+   },
+   {
+    "t": "fingerprints",
+    "s": 414.081,
+    "e": 414.826
+   }
+  ],
+  [
+   {
+    "t": "until",
+    "s": 414.826,
+    "e": 415.185
+   },
+   {
+    "t": "nineteen",
+    "s": 415.185,
+    "e": 415.709
+   },
+   {
+    "t": "oh",
+    "s": 415.709,
+    "e": 415.902
+   },
+   {
+    "t": "one.",
+    "s": 415.902,
+    "e": 416.426
+   }
+  ],
+  [
+   {
+    "t": "Human",
+    "s": 416.426,
+    "e": 416.785
+   },
+   {
+    "t": "blood",
+    "s": 416.785,
+    "e": 417.144
+   },
+   {
+    "t": "groups",
+    "s": 417.144,
+    "e": 417.558
+   },
+   {
+    "t": "weren't",
+    "s": 417.558,
+    "e": 418.027
+   },
+   {
+    "t": "discovered",
+    "s": 418.027,
+    "e": 418.661
+   }
+  ],
+  [
+   {
+    "t": "until",
+    "s": 418.661,
+    "e": 419.02
+   },
+   {
+    "t": "that",
+    "s": 419.02,
+    "e": 419.324
+   },
+   {
+    "t": "same",
+    "s": 419.324,
+    "e": 419.627
+   },
+   {
+    "t": "year.",
+    "s": 419.627,
+    "e": 420.207
+   }
+  ],
+  [
+   {
+    "t": "There",
+    "s": 420.207,
+    "e": 420.565
+   },
+   {
+    "t": "was",
+    "s": 420.565,
+    "e": 420.814
+   },
+   {
+    "t": "no",
+    "s": 420.814,
+    "e": 421.007
+   },
+   {
+    "t": "DNA",
+    "s": 421.007,
+    "e": 421.255
+   },
+   {
+    "t": "testing,",
+    "s": 421.255,
+    "e": 421.89
+   }
+  ],
+  [
+   {
+    "t": "no",
+    "s": 421.89,
+    "e": 422.083
+   },
+   {
+    "t": "crime",
+    "s": 422.083,
+    "e": 422.442
+   },
+   {
+    "t": "lab,",
+    "s": 422.442,
+    "e": 422.855
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 422.855,
+    "e": 423.104
+   },
+   {
+    "t": "no",
+    "s": 423.104,
+    "e": 423.297
+   },
+   {
+    "t": "police",
+    "s": 423.297,
+    "e": 423.711
+   },
+   {
+    "t": "radio.",
+    "s": 423.711,
+    "e": 424.345
+   }
+  ],
+  [
+   {
+    "t": "A",
+    "s": 424.345,
+    "e": 424.483
+   },
+   {
+    "t": "constable",
+    "s": 424.483,
+    "e": 425.063
+   },
+   {
+    "t": "who",
+    "s": 425.063,
+    "e": 425.311
+   },
+   {
+    "t": "found",
+    "s": 425.311,
+    "e": 425.67
+   },
+   {
+    "t": "something",
+    "s": 425.67,
+    "e": 426.249
+   }
+  ],
+  [
+   {
+    "t": "could",
+    "s": 426.249,
+    "e": 426.608
+   },
+   {
+    "t": "only",
+    "s": 426.608,
+    "e": 426.912
+   },
+   {
+    "t": "blow",
+    "s": 426.912,
+    "e": 427.215
+   },
+   {
+    "t": "his",
+    "s": 427.215,
+    "e": 427.463
+   },
+   {
+    "t": "whistle.",
+    "s": 427.463,
+    "e": 428.208
+   }
+  ],
+  [
+   {
+    "t": "Witnesses",
+    "s": 429.058,
+    "e": 429.671
+   },
+   {
+    "t": "didn't",
+    "s": 429.671,
+    "e": 430.109
+   },
+   {
+    "t": "help",
+    "s": 430.109,
+    "e": 430.43
+   },
+   {
+    "t": "much",
+    "s": 430.43,
+    "e": 430.751
+   },
+   {
+    "t": "either.",
+    "s": 430.751,
+    "e": 431.481
+   }
+  ],
+  [
+   {
+    "t": "A",
+    "s": 431.481,
+    "e": 431.626
+   },
+   {
+    "t": "woman",
+    "s": 431.626,
+    "e": 432.006
+   },
+   {
+    "t": "in",
+    "s": 432.006,
+    "e": 432.21
+   },
+   {
+    "t": "Hanbury",
+    "s": 432.21,
+    "e": 432.706
+   },
+   {
+    "t": "Street",
+    "s": 432.706,
+    "e": 433.144
+   }
+  ],
+  [
+   {
+    "t": "saw",
+    "s": 433.144,
+    "e": 433.407
+   },
+   {
+    "t": "a",
+    "s": 433.407,
+    "e": 433.553
+   },
+   {
+    "t": "man",
+    "s": 433.553,
+    "e": 433.815
+   },
+   {
+    "t": "over",
+    "s": 433.815,
+    "e": 434.136
+   },
+   {
+    "t": "forty,",
+    "s": 434.136,
+    "e": 434.691
+   }
+  ],
+  [
+   {
+    "t": "in",
+    "s": 434.691,
+    "e": 434.895
+   },
+   {
+    "t": "a",
+    "s": 434.895,
+    "e": 435.041
+   },
+   {
+    "t": "deerstalker",
+    "s": 435.041,
+    "e": 435.77
+   },
+   {
+    "t": "hat.",
+    "s": 435.77,
+    "e": 436.325
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 436.325,
+    "e": 436.588
+   },
+   {
+    "t": "men",
+    "s": 436.588,
+    "e": 436.85
+   },
+   {
+    "t": "near",
+    "s": 436.85,
+    "e": 437.171
+   },
+   {
+    "t": "Mitre",
+    "s": 437.171,
+    "e": 437.551
+   },
+   {
+    "t": "Square",
+    "s": 437.551,
+    "e": 437.988
+   }
+  ],
+  [
+   {
+    "t": "saw",
+    "s": 437.988,
+    "e": 438.251
+   },
+   {
+    "t": "one",
+    "s": 438.251,
+    "e": 438.514
+   },
+   {
+    "t": "of",
+    "s": 438.514,
+    "e": 438.718
+   },
+   {
+    "t": "about",
+    "s": 438.718,
+    "e": 439.097
+   },
+   {
+    "t": "thirty,",
+    "s": 439.097,
+    "e": 439.71
+   }
+  ],
+  [
+   {
+    "t": "in",
+    "s": 439.71,
+    "e": 439.914
+   },
+   {
+    "t": "a",
+    "s": 439.914,
+    "e": 440.06
+   },
+   {
+    "t": "peaked",
+    "s": 440.06,
+    "e": 440.498
+   },
+   {
+    "t": "cap,",
+    "s": 440.498,
+    "e": 440.936
+   }
+  ],
+  [
+   {
+    "t": "who",
+    "s": 440.936,
+    "e": 441.198
+   },
+   {
+    "t": "looked",
+    "s": 441.198,
+    "e": 441.636
+   },
+   {
+    "t": "like",
+    "s": 441.636,
+    "e": 441.957
+   },
+   {
+    "t": "a",
+    "s": 441.957,
+    "e": 442.103
+   },
+   {
+    "t": "sailor.",
+    "s": 442.103,
+    "e": 442.833
+   }
+  ],
+  [
+   {
+    "t": "Most",
+    "s": 443.553,
+    "e": 443.829
+   },
+   {
+    "t": "saw",
+    "s": 443.829,
+    "e": 444.056
+   },
+   {
+    "t": "only",
+    "s": 444.056,
+    "e": 444.332
+   },
+   {
+    "t": "a",
+    "s": 444.332,
+    "e": 444.458
+   },
+   {
+    "t": "figure",
+    "s": 444.458,
+    "e": 444.835
+   }
+  ],
+  [
+   {
+    "t": "in",
+    "s": 444.835,
+    "e": 445.011
+   },
+   {
+    "t": "the",
+    "s": 445.011,
+    "e": 445.238
+   },
+   {
+    "t": "dark,",
+    "s": 445.238,
+    "e": 445.665
+   }
+  ],
+  [
+   {
+    "t": "for",
+    "s": 445.665,
+    "e": 445.892
+   },
+   {
+    "t": "a",
+    "s": 445.892,
+    "e": 446.017
+   },
+   {
+    "t": "moment.",
+    "s": 446.017,
+    "e": 446.646
+   }
+  ],
+  [
+   {
+    "t": "So",
+    "s": 447.496,
+    "e": 447.694
+   },
+   {
+    "t": "who",
+    "s": 447.694,
+    "e": 447.948
+   },
+   {
+    "t": "was",
+    "s": 447.948,
+    "e": 448.202
+   },
+   {
+    "t": "he?",
+    "s": 448.202,
+    "e": 448.682
+   }
+  ],
+  [
+   {
+    "t": "Over",
+    "s": 448.682,
+    "e": 448.993
+   },
+   {
+    "t": "the",
+    "s": 448.993,
+    "e": 449.247
+   },
+   {
+    "t": "years,",
+    "s": 449.247,
+    "e": 449.784
+   }
+  ],
+  [
+   {
+    "t": "more",
+    "s": 449.784,
+    "e": 450.095
+   },
+   {
+    "t": "than",
+    "s": 450.095,
+    "e": 450.405
+   },
+   {
+    "t": "a",
+    "s": 450.405,
+    "e": 450.546
+   },
+   {
+    "t": "hundred",
+    "s": 450.546,
+    "e": 451.027
+   },
+   {
+    "t": "people",
+    "s": 451.027,
+    "e": 451.45
+   }
+  ],
+  [
+   {
+    "t": "have",
+    "s": 451.45,
+    "e": 451.761
+   },
+   {
+    "t": "been",
+    "s": 451.761,
+    "e": 452.072
+   },
+   {
+    "t": "accused.",
+    "s": 452.072,
+    "e": 452.834
+   }
+  ],
+  [
+   {
+    "t": "In",
+    "s": 453.554,
+    "e": 453.773
+   },
+   {
+    "t": "1894,",
+    "s": 453.773,
+    "e": 454.306
+   }
+  ],
+  [
+   {
+    "t": "Sir",
+    "s": 454.306,
+    "e": 454.588
+   },
+   {
+    "t": "Melville",
+    "s": 454.588,
+    "e": 455.183
+   },
+   {
+    "t": "Macnaghten",
+    "s": 455.183,
+    "e": 455.904
+   },
+   {
+    "t": "of",
+    "s": 455.904,
+    "e": 456.123
+   },
+   {
+    "t": "Scotland",
+    "s": 456.123,
+    "e": 456.718
+   }
+  ],
+  [
+   {
+    "t": "Yard",
+    "s": 456.718,
+    "e": 457.063
+   },
+   {
+    "t": "wrote",
+    "s": 457.063,
+    "e": 457.47
+   },
+   {
+    "t": "a",
+    "s": 457.47,
+    "e": 457.626
+   },
+   {
+    "t": "private",
+    "s": 457.626,
+    "e": 458.159
+   },
+   {
+    "t": "memo",
+    "s": 458.159,
+    "e": 458.504
+   }
+  ],
+  [
+   {
+    "t": "naming",
+    "s": 458.504,
+    "e": 458.973
+   },
+   {
+    "t": "three",
+    "s": 458.973,
+    "e": 459.381
+   },
+   {
+    "t": "men",
+    "s": 459.381,
+    "e": 459.663
+   },
+   {
+    "t": "the",
+    "s": 459.663,
+    "e": 459.945
+   },
+   {
+    "t": "police",
+    "s": 459.945,
+    "e": 460.414
+   }
+  ],
+  [
+   {
+    "t": "had",
+    "s": 460.414,
+    "e": 460.696
+   },
+   {
+    "t": "considered.",
+    "s": 460.696,
+    "e": 461.73
+   }
+  ],
+  [
+   {
+    "t": "Montague",
+    "s": 462.58,
+    "e": 463.112
+   },
+   {
+    "t": "Druitt",
+    "s": 463.112,
+    "e": 463.532
+   },
+   {
+    "t": "was",
+    "s": 463.532,
+    "e": 463.784
+   },
+   {
+    "t": "a",
+    "s": 463.784,
+    "e": 463.924
+   },
+   {
+    "t": "barrister",
+    "s": 463.924,
+    "e": 464.512
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 464.512,
+    "e": 464.764
+   },
+   {
+    "t": "teacher,",
+    "s": 464.764,
+    "e": 465.407
+   }
+  ],
+  [
+   {
+    "t": "whose",
+    "s": 465.407,
+    "e": 465.771
+   },
+   {
+    "t": "body",
+    "s": 465.771,
+    "e": 466.079
+   },
+   {
+    "t": "was",
+    "s": 466.079,
+    "e": 466.331
+   },
+   {
+    "t": "found",
+    "s": 466.331,
+    "e": 466.695
+   },
+   {
+    "t": "in",
+    "s": 466.695,
+    "e": 466.891
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 466.891,
+    "e": 467.143
+   },
+   {
+    "t": "Thames",
+    "s": 467.143,
+    "e": 467.563
+   },
+   {
+    "t": "at",
+    "s": 467.563,
+    "e": 467.759
+   },
+   {
+    "t": "the",
+    "s": 467.759,
+    "e": 468.011
+   },
+   {
+    "t": "end",
+    "s": 468.011,
+    "e": 468.263
+   }
+  ],
+  [
+   {
+    "t": "of",
+    "s": 468.263,
+    "e": 468.459
+   },
+   {
+    "t": "1888.",
+    "s": 468.459,
+    "e": 469.047
+   }
+  ],
+  [
+   {
+    "t": "Macnaghten",
+    "s": 469.047,
+    "e": 469.69
+   },
+   {
+    "t": "wrote",
+    "s": 469.69,
+    "e": 470.054
+   },
+   {
+    "t": "that",
+    "s": 470.054,
+    "e": 470.362
+   },
+   {
+    "t": "Druitt's",
+    "s": 470.362,
+    "e": 470.894
+   }
+  ],
+  [
+   {
+    "t": "own",
+    "s": 470.894,
+    "e": 471.146
+   },
+   {
+    "t": "family",
+    "s": 471.146,
+    "e": 471.566
+   },
+   {
+    "t": "suspected",
+    "s": 471.566,
+    "e": 472.154
+   },
+   {
+    "t": "him.",
+    "s": 472.154,
+    "e": 472.686
+   }
+  ],
+  [
+   {
+    "t": "But",
+    "s": 472.686,
+    "e": 472.938
+   },
+   {
+    "t": "Macnaghten",
+    "s": 472.938,
+    "e": 473.581
+   },
+   {
+    "t": "got",
+    "s": 473.581,
+    "e": 473.833
+   },
+   {
+    "t": "basic",
+    "s": 473.833,
+    "e": 474.197
+   },
+   {
+    "t": "facts",
+    "s": 474.197,
+    "e": 474.561
+   }
+  ],
+  [
+   {
+    "t": "about",
+    "s": 474.561,
+    "e": 474.925
+   },
+   {
+    "t": "him",
+    "s": 474.925,
+    "e": 475.177
+   },
+   {
+    "t": "wrong,",
+    "s": 475.177,
+    "e": 475.709
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 475.709,
+    "e": 475.961
+   },
+   {
+    "t": "nothing",
+    "s": 475.961,
+    "e": 476.437
+   },
+   {
+    "t": "places",
+    "s": 476.437,
+    "e": 476.857
+   },
+   {
+    "t": "him",
+    "s": 476.857,
+    "e": 477.109
+   },
+   {
+    "t": "in",
+    "s": 477.109,
+    "e": 477.305
+   }
+  ],
+  [
+   {
+    "t": "Whitechapel.",
+    "s": 477.305,
+    "e": 478.284
+   }
+  ],
+  [
+   {
+    "t": "Michael",
+    "s": 479.134,
+    "e": 479.597
+   },
+   {
+    "t": "Ostrog",
+    "s": 479.597,
+    "e": 480.006
+   },
+   {
+    "t": "was",
+    "s": 480.006,
+    "e": 480.251
+   },
+   {
+    "t": "a",
+    "s": 480.251,
+    "e": 480.387
+   },
+   {
+    "t": "Russian-born",
+    "s": 480.387,
+    "e": 481.123
+   }
+  ],
+  [
+   {
+    "t": "thief",
+    "s": 481.123,
+    "e": 481.477
+   },
+   {
+    "t": "and",
+    "s": 481.477,
+    "e": 481.722
+   },
+   {
+    "t": "con",
+    "s": 481.722,
+    "e": 481.967
+   },
+   {
+    "t": "man.",
+    "s": 481.967,
+    "e": 482.485
+   }
+  ],
+  [
+   {
+    "t": "Researchers",
+    "s": 482.485,
+    "e": 483.166
+   },
+   {
+    "t": "later",
+    "s": 483.166,
+    "e": 483.52
+   },
+   {
+    "t": "found",
+    "s": 483.52,
+    "e": 483.874
+   },
+   {
+    "t": "that",
+    "s": 483.874,
+    "e": 484.174
+   },
+   {
+    "t": "he",
+    "s": 484.174,
+    "e": 484.365
+   }
+  ],
+  [
+   {
+    "t": "was",
+    "s": 484.365,
+    "e": 484.61
+   },
+   {
+    "t": "most",
+    "s": 484.61,
+    "e": 484.909
+   },
+   {
+    "t": "likely",
+    "s": 484.909,
+    "e": 485.318
+   },
+   {
+    "t": "in",
+    "s": 485.318,
+    "e": 485.509
+   },
+   {
+    "t": "a",
+    "s": 485.509,
+    "e": 485.645
+   }
+  ],
+  [
+   {
+    "t": "French",
+    "s": 485.645,
+    "e": 486.054
+   },
+   {
+    "t": "prison",
+    "s": 486.054,
+    "e": 486.462
+   },
+   {
+    "t": "at",
+    "s": 486.462,
+    "e": 486.653
+   },
+   {
+    "t": "the",
+    "s": 486.653,
+    "e": 486.898
+   },
+   {
+    "t": "time.",
+    "s": 486.898,
+    "e": 487.47
+   }
+  ],
+  [
+   {
+    "t": "Aaron",
+    "s": 488.32,
+    "e": 488.705
+   },
+   {
+    "t": "Kosminski",
+    "s": 488.705,
+    "e": 489.328
+   },
+   {
+    "t": "was",
+    "s": 489.328,
+    "e": 489.594
+   },
+   {
+    "t": "a",
+    "s": 489.594,
+    "e": 489.742
+   },
+   {
+    "t": "Polish-born",
+    "s": 489.742,
+    "e": 490.483
+   }
+  ],
+  [
+   {
+    "t": "hairdresser",
+    "s": 490.483,
+    "e": 491.224
+   },
+   {
+    "t": "who",
+    "s": 491.224,
+    "e": 491.491
+   },
+   {
+    "t": "lived",
+    "s": 491.491,
+    "e": 491.876
+   },
+   {
+    "t": "in",
+    "s": 491.876,
+    "e": 492.083
+   },
+   {
+    "t": "Whitechapel,",
+    "s": 492.083,
+    "e": 493.002
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 493.002,
+    "e": 493.269
+   },
+   {
+    "t": "was",
+    "s": 493.269,
+    "e": 493.535
+   },
+   {
+    "t": "sent",
+    "s": 493.535,
+    "e": 493.861
+   },
+   {
+    "t": "to",
+    "s": 493.861,
+    "e": 494.069
+   },
+   {
+    "t": "an",
+    "s": 494.069,
+    "e": 494.276
+   }
+  ],
+  [
+   {
+    "t": "asylum",
+    "s": 494.276,
+    "e": 494.721
+   },
+   {
+    "t": "in",
+    "s": 494.721,
+    "e": 494.928
+   },
+   {
+    "t": "1891.",
+    "s": 494.928,
+    "e": 495.55
+   }
+  ],
+  [
+   {
+    "t": "Two",
+    "s": 496.27,
+    "e": 496.522
+   },
+   {
+    "t": "senior",
+    "s": 496.522,
+    "e": 496.942
+   },
+   {
+    "t": "officers",
+    "s": 496.942,
+    "e": 497.473
+   },
+   {
+    "t": "later",
+    "s": 497.473,
+    "e": 497.837
+   },
+   {
+    "t": "wrote",
+    "s": 497.837,
+    "e": 498.2
+   }
+  ],
+  [
+   {
+    "t": "that",
+    "s": 498.2,
+    "e": 498.508
+   },
+   {
+    "t": "a",
+    "s": 498.508,
+    "e": 498.648
+   },
+   {
+    "t": "witness",
+    "s": 498.648,
+    "e": 499.123
+   },
+   {
+    "t": "had",
+    "s": 499.123,
+    "e": 499.375
+   },
+   {
+    "t": "identified",
+    "s": 499.375,
+    "e": 500.018
+   }
+  ],
+  [
+   {
+    "t": "him,",
+    "s": 500.018,
+    "e": 500.438
+   }
+  ],
+  [
+   {
+    "t": "but",
+    "s": 500.438,
+    "e": 500.69
+   },
+   {
+    "t": "refused",
+    "s": 500.69,
+    "e": 501.165
+   },
+   {
+    "t": "to",
+    "s": 501.165,
+    "e": 501.361
+   },
+   {
+    "t": "testify.",
+    "s": 501.361,
+    "e": 502.116
+   }
+  ],
+  [
+   {
+    "t": "No",
+    "s": 502.116,
+    "e": 502.312
+   },
+   {
+    "t": "official",
+    "s": 502.312,
+    "e": 502.844
+   },
+   {
+    "t": "record",
+    "s": 502.844,
+    "e": 503.263
+   },
+   {
+    "t": "of",
+    "s": 503.263,
+    "e": 503.459
+   },
+   {
+    "t": "that",
+    "s": 503.459,
+    "e": 503.767
+   }
+  ],
+  [
+   {
+    "t": "identification",
+    "s": 503.767,
+    "e": 504.634
+   },
+   {
+    "t": "has",
+    "s": 504.634,
+    "e": 504.885
+   },
+   {
+    "t": "ever",
+    "s": 504.885,
+    "e": 505.193
+   },
+   {
+    "t": "been",
+    "s": 505.193,
+    "e": 505.501
+   },
+   {
+    "t": "found.",
+    "s": 505.501,
+    "e": 506.144
+   }
+  ],
+  [
+   {
+    "t": "Others",
+    "s": 506.994,
+    "e": 507.423
+   },
+   {
+    "t": "have",
+    "s": 507.423,
+    "e": 507.737
+   },
+   {
+    "t": "been",
+    "s": 507.737,
+    "e": 508.052
+   },
+   {
+    "t": "named",
+    "s": 508.052,
+    "e": 508.423
+   },
+   {
+    "t": "since.",
+    "s": 508.423,
+    "e": 509.08
+   }
+  ],
+  [
+   {
+    "t": "Francis",
+    "s": 509.08,
+    "e": 509.566
+   },
+   {
+    "t": "Tumblety,",
+    "s": 509.566,
+    "e": 510.281
+   }
+  ],
+  [
+   {
+    "t": "an",
+    "s": 510.281,
+    "e": 510.481
+   },
+   {
+    "t": "American",
+    "s": 510.481,
+    "e": 511.024
+   },
+   {
+    "t": "quack",
+    "s": 511.024,
+    "e": 511.395
+   },
+   {
+    "t": "doctor,",
+    "s": 511.395,
+    "e": 511.996
+   }
+  ],
+  [
+   {
+    "t": "was",
+    "s": 511.996,
+    "e": 512.253
+   },
+   {
+    "t": "arrested",
+    "s": 512.253,
+    "e": 512.796
+   },
+   {
+    "t": "in",
+    "s": 512.796,
+    "e": 512.996
+   },
+   {
+    "t": "London",
+    "s": 512.996,
+    "e": 513.424
+   },
+   {
+    "t": "in",
+    "s": 513.424,
+    "e": 513.625
+   }
+  ],
+  [
+   {
+    "t": "November",
+    "s": 513.625,
+    "e": 514.168
+   },
+   {
+    "t": "1888",
+    "s": 514.168,
+    "e": 514.482
+   },
+   {
+    "t": "on",
+    "s": 514.482,
+    "e": 514.682
+   },
+   {
+    "t": "a",
+    "s": 514.682,
+    "e": 514.825
+   },
+   {
+    "t": "different",
+    "s": 514.825,
+    "e": 515.425
+   }
+  ],
+  [
+   {
+    "t": "charge,",
+    "s": 515.425,
+    "e": 516.025
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 516.025,
+    "e": 516.282
+   },
+   {
+    "t": "fled",
+    "s": 516.282,
+    "e": 516.597
+   },
+   {
+    "t": "back",
+    "s": 516.597,
+    "e": 516.911
+   },
+   {
+    "t": "to",
+    "s": 516.911,
+    "e": 517.111
+   },
+   {
+    "t": "America.",
+    "s": 517.111,
+    "e": 517.883
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 518.603,
+    "e": 518.862
+   },
+   {
+    "t": "painter",
+    "s": 518.862,
+    "e": 519.351
+   },
+   {
+    "t": "Walter",
+    "s": 519.351,
+    "e": 519.782
+   },
+   {
+    "t": "Sickert",
+    "s": 519.782,
+    "e": 520.271
+   },
+   {
+    "t": "has",
+    "s": 520.271,
+    "e": 520.53
+   }
+  ],
+  [
+   {
+    "t": "been",
+    "s": 520.53,
+    "e": 520.846
+   },
+   {
+    "t": "accused,",
+    "s": 520.846,
+    "e": 521.507
+   }
+  ],
+  [
+   {
+    "t": "but",
+    "s": 521.507,
+    "e": 521.766
+   },
+   {
+    "t": "letters",
+    "s": 521.766,
+    "e": 522.255
+   },
+   {
+    "t": "suggest",
+    "s": 522.255,
+    "e": 522.744
+   },
+   {
+    "t": "he",
+    "s": 522.744,
+    "e": 522.945
+   },
+   {
+    "t": "was",
+    "s": 522.945,
+    "e": 523.204
+   }
+  ],
+  [
+   {
+    "t": "in",
+    "s": 523.204,
+    "e": 523.405
+   },
+   {
+    "t": "France",
+    "s": 523.405,
+    "e": 523.836
+   },
+   {
+    "t": "for",
+    "s": 523.836,
+    "e": 524.095
+   },
+   {
+    "t": "most",
+    "s": 524.095,
+    "e": 524.412
+   },
+   {
+    "t": "of",
+    "s": 524.412,
+    "e": 524.613
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 524.613,
+    "e": 524.872
+   },
+   {
+    "t": "murders.",
+    "s": 524.872,
+    "e": 525.648
+   }
+  ],
+  [
+   {
+    "t": "And",
+    "s": 525.648,
+    "e": 525.907
+   },
+   {
+    "t": "a",
+    "s": 525.907,
+    "e": 526.051
+   },
+   {
+    "t": "diary",
+    "s": 526.051,
+    "e": 526.424
+   },
+   {
+    "t": "said",
+    "s": 526.424,
+    "e": 526.741
+   },
+   {
+    "t": "to",
+    "s": 526.741,
+    "e": 526.942
+   }
+  ],
+  [
+   {
+    "t": "be",
+    "s": 526.942,
+    "e": 527.143
+   },
+   {
+    "t": "by",
+    "s": 527.143,
+    "e": 527.345
+   },
+   {
+    "t": "a",
+    "s": 527.345,
+    "e": 527.488
+   },
+   {
+    "t": "cotton",
+    "s": 527.488,
+    "e": 527.92
+   },
+   {
+    "t": "merchant,",
+    "s": 527.92,
+    "e": 528.639
+   }
+  ],
+  [
+   {
+    "t": "James",
+    "s": 528.639,
+    "e": 529.012
+   },
+   {
+    "t": "Maybrick,",
+    "s": 529.012,
+    "e": 529.731
+   }
+  ],
+  [
+   {
+    "t": "turned",
+    "s": 529.731,
+    "e": 530.163
+   },
+   {
+    "t": "up",
+    "s": 530.163,
+    "e": 530.364
+   },
+   {
+    "t": "in",
+    "s": 530.364,
+    "e": 530.565
+   },
+   {
+    "t": "1992.",
+    "s": 530.565,
+    "e": 531.169
+   }
+  ],
+  [
+   {
+    "t": "Most",
+    "s": 531.169,
+    "e": 531.485
+   },
+   {
+    "t": "historians",
+    "s": 531.485,
+    "e": 532.147
+   },
+   {
+    "t": "think",
+    "s": 532.147,
+    "e": 532.521
+   },
+   {
+    "t": "it's",
+    "s": 532.521,
+    "e": 532.837
+   },
+   {
+    "t": "a",
+    "s": 532.837,
+    "e": 532.981
+   }
+  ],
+  [
+   {
+    "t": "fake.",
+    "s": 532.981,
+    "e": 533.585
+   }
+  ],
+  [
+   {
+    "t": "Not",
+    "s": 534.305,
+    "e": 534.536
+   },
+   {
+    "t": "one",
+    "s": 534.536,
+    "e": 534.768
+   },
+   {
+    "t": "of",
+    "s": 534.768,
+    "e": 534.949
+   },
+   {
+    "t": "them",
+    "s": 534.949,
+    "e": 535.232
+   },
+   {
+    "t": "can",
+    "s": 535.232,
+    "e": 535.464
+   }
+  ],
+  [
+   {
+    "t": "be",
+    "s": 535.464,
+    "e": 535.644
+   },
+   {
+    "t": "tied",
+    "s": 535.644,
+    "e": 535.927
+   },
+   {
+    "t": "to",
+    "s": 535.927,
+    "e": 536.108
+   },
+   {
+    "t": "the",
+    "s": 536.108,
+    "e": 536.34
+   },
+   {
+    "t": "crimes",
+    "s": 536.34,
+    "e": 536.726
+   }
+  ],
+  [
+   {
+    "t": "by",
+    "s": 536.726,
+    "e": 536.906
+   },
+   {
+    "t": "solid",
+    "s": 536.906,
+    "e": 537.241
+   },
+   {
+    "t": "evidence.",
+    "s": 537.241,
+    "e": 537.988
+   }
+  ],
+  [
+   {
+    "t": "Then,",
+    "s": 538.838,
+    "e": 539.427
+   }
+  ],
+  [
+   {
+    "t": "in",
+    "s": 539.427,
+    "e": 539.669
+   },
+   {
+    "t": "2019,",
+    "s": 539.669,
+    "e": 540.258
+   }
+  ],
+  [
+   {
+    "t": "two",
+    "s": 540.258,
+    "e": 540.57
+   },
+   {
+    "t": "scientists",
+    "s": 540.57,
+    "e": 541.367
+   },
+   {
+    "t": "said",
+    "s": 541.367,
+    "e": 541.748
+   },
+   {
+    "t": "they",
+    "s": 541.748,
+    "e": 542.129
+   },
+   {
+    "t": "had",
+    "s": 542.129,
+    "e": 542.44
+   }
+  ],
+  [
+   {
+    "t": "finally",
+    "s": 542.44,
+    "e": 543.029
+   },
+   {
+    "t": "solved",
+    "s": 543.029,
+    "e": 543.549
+   },
+   {
+    "t": "it.",
+    "s": 543.549,
+    "e": 544.138
+   }
+  ],
+  [
+   {
+    "t": "Their",
+    "s": 544.858,
+    "e": 545.22
+   },
+   {
+    "t": "evidence",
+    "s": 545.22,
+    "e": 545.748
+   },
+   {
+    "t": "was",
+    "s": 545.748,
+    "e": 545.999
+   },
+   {
+    "t": "a",
+    "s": 545.999,
+    "e": 546.138
+   },
+   {
+    "t": "shawl,",
+    "s": 546.138,
+    "e": 546.667
+   }
+  ],
+  [
+   {
+    "t": "said",
+    "s": 546.667,
+    "e": 546.973
+   },
+   {
+    "t": "to",
+    "s": 546.973,
+    "e": 547.168
+   },
+   {
+    "t": "have",
+    "s": 547.168,
+    "e": 547.474
+   },
+   {
+    "t": "been",
+    "s": 547.474,
+    "e": 547.78
+   },
+   {
+    "t": "found",
+    "s": 547.78,
+    "e": 548.142
+   }
+  ],
+  [
+   {
+    "t": "next",
+    "s": 548.142,
+    "e": 548.449
+   },
+   {
+    "t": "to",
+    "s": 548.449,
+    "e": 548.643
+   },
+   {
+    "t": "Catherine",
+    "s": 548.643,
+    "e": 549.228
+   },
+   {
+    "t": "Eddowes",
+    "s": 549.228,
+    "e": 549.701
+   },
+   {
+    "t": "in",
+    "s": 549.701,
+    "e": 549.896
+   }
+  ],
+  [
+   {
+    "t": "Mitre",
+    "s": 549.896,
+    "e": 550.258
+   },
+   {
+    "t": "Square.",
+    "s": 550.258,
+    "e": 550.954
+   }
+  ],
+  [
+   {
+    "t": "An",
+    "s": 550.954,
+    "e": 551.149
+   },
+   {
+    "t": "author,",
+    "s": 551.149,
+    "e": 551.733
+   }
+  ],
+  [
+   {
+    "t": "Russell",
+    "s": 551.733,
+    "e": 552.206
+   },
+   {
+    "t": "Edwards,",
+    "s": 552.206,
+    "e": 552.847
+   }
+  ],
+  [
+   {
+    "t": "had",
+    "s": 552.847,
+    "e": 553.097
+   },
+   {
+    "t": "bought",
+    "s": 553.097,
+    "e": 553.515
+   },
+   {
+    "t": "it",
+    "s": 553.515,
+    "e": 553.71
+   },
+   {
+    "t": "at",
+    "s": 553.71,
+    "e": 553.904
+   },
+   {
+    "t": "an",
+    "s": 553.904,
+    "e": 554.099
+   }
+  ],
+  [
+   {
+    "t": "auction",
+    "s": 554.099,
+    "e": 554.572
+   },
+   {
+    "t": "in",
+    "s": 554.572,
+    "e": 554.767
+   },
+   {
+    "t": "2007.",
+    "s": 554.767,
+    "e": 555.352
+   }
+  ],
+  [
+   {
+    "t": "Jari",
+    "s": 556.202,
+    "e": 556.571
+   },
+   {
+    "t": "Louhelainen",
+    "s": 556.571,
+    "e": 557.409
+   },
+   {
+    "t": "and",
+    "s": 557.409,
+    "e": 557.711
+   },
+   {
+    "t": "David",
+    "s": 557.711,
+    "e": 558.147
+   },
+   {
+    "t": "Miller",
+    "s": 558.147,
+    "e": 558.65
+   }
+  ],
+  [
+   {
+    "t": "took",
+    "s": 558.65,
+    "e": 559.019
+   },
+   {
+    "t": "DNA",
+    "s": 559.019,
+    "e": 559.32
+   },
+   {
+    "t": "from",
+    "s": 559.32,
+    "e": 559.689
+   },
+   {
+    "t": "stains",
+    "s": 559.689,
+    "e": 560.192
+   },
+   {
+    "t": "on",
+    "s": 560.192,
+    "e": 560.427
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 560.427,
+    "e": 560.729
+   },
+   {
+    "t": "shawl.",
+    "s": 560.729,
+    "e": 561.5
+   }
+  ],
+  [
+   {
+    "t": "They",
+    "s": 561.5,
+    "e": 561.869
+   },
+   {
+    "t": "used",
+    "s": 561.869,
+    "e": 562.238
+   },
+   {
+    "t": "mitochondrial",
+    "s": 562.238,
+    "e": 563.21
+   },
+   {
+    "t": "DNA,",
+    "s": 563.21,
+    "e": 563.713
+   }
+  ],
+  [
+   {
+    "t": "which",
+    "s": 563.713,
+    "e": 564.149
+   },
+   {
+    "t": "a",
+    "s": 564.149,
+    "e": 564.317
+   },
+   {
+    "t": "mother",
+    "s": 564.317,
+    "e": 564.82
+   },
+   {
+    "t": "passes",
+    "s": 564.82,
+    "e": 565.323
+   },
+   {
+    "t": "to",
+    "s": 565.323,
+    "e": 565.557
+   }
+  ],
+  [
+   {
+    "t": "all",
+    "s": 565.557,
+    "e": 565.859
+   },
+   {
+    "t": "her",
+    "s": 565.859,
+    "e": 566.161
+   },
+   {
+    "t": "children,",
+    "s": 566.161,
+    "e": 566.999
+   }
+  ],
+  [
+   {
+    "t": "almost",
+    "s": 566.999,
+    "e": 567.502
+   },
+   {
+    "t": "unchanged,",
+    "s": 567.502,
+    "e": 568.408
+   }
+  ],
+  [
+   {
+    "t": "for",
+    "s": 568.408,
+    "e": 568.709
+   },
+   {
+    "t": "generation",
+    "s": 568.709,
+    "e": 569.481
+   },
+   {
+    "t": "after",
+    "s": 569.481,
+    "e": 569.916
+   },
+   {
+    "t": "generation.",
+    "s": 569.916,
+    "e": 571.023
+   }
+  ],
+  [
+   {
+    "t": "That",
+    "s": 571.743,
+    "e": 572.045
+   },
+   {
+    "t": "means",
+    "s": 572.045,
+    "e": 572.402
+   },
+   {
+    "t": "it",
+    "s": 572.402,
+    "e": 572.594
+   },
+   {
+    "t": "can",
+    "s": 572.594,
+    "e": 572.841
+   },
+   {
+    "t": "be",
+    "s": 572.841,
+    "e": 573.033
+   }
+  ],
+  [
+   {
+    "t": "compared",
+    "s": 573.033,
+    "e": 573.555
+   },
+   {
+    "t": "with",
+    "s": 573.555,
+    "e": 573.857
+   },
+   {
+    "t": "living",
+    "s": 573.857,
+    "e": 574.268
+   },
+   {
+    "t": "relatives.",
+    "s": 574.268,
+    "e": 575.119
+   }
+  ],
+  [
+   {
+    "t": "They",
+    "s": 575.119,
+    "e": 575.421
+   },
+   {
+    "t": "compared",
+    "s": 575.421,
+    "e": 575.943
+   },
+   {
+    "t": "one",
+    "s": 575.943,
+    "e": 576.19
+   },
+   {
+    "t": "sample",
+    "s": 576.19,
+    "e": 576.602
+   },
+   {
+    "t": "with",
+    "s": 576.602,
+    "e": 576.903
+   }
+  ],
+  [
+   {
+    "t": "a",
+    "s": 576.903,
+    "e": 577.041
+   },
+   {
+    "t": "descendant",
+    "s": 577.041,
+    "e": 577.672
+   },
+   {
+    "t": "of",
+    "s": 577.672,
+    "e": 577.864
+   },
+   {
+    "t": "Eddowes,",
+    "s": 577.864,
+    "e": 578.496
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 578.496,
+    "e": 578.743
+   },
+   {
+    "t": "another",
+    "s": 578.743,
+    "e": 579.209
+   },
+   {
+    "t": "with",
+    "s": 579.209,
+    "e": 579.511
+   },
+   {
+    "t": "a",
+    "s": 579.511,
+    "e": 579.648
+   },
+   {
+    "t": "descendant",
+    "s": 579.648,
+    "e": 580.28
+   }
+  ],
+  [
+   {
+    "t": "of",
+    "s": 580.28,
+    "e": 580.472
+   },
+   {
+    "t": "Kosminski's",
+    "s": 580.472,
+    "e": 581.158
+   },
+   {
+    "t": "sister.",
+    "s": 581.158,
+    "e": 581.844
+   }
+  ],
+  [
+   {
+    "t": "Both,",
+    "s": 581.844,
+    "e": 582.311
+   }
+  ],
+  [
+   {
+    "t": "they",
+    "s": 582.311,
+    "e": 582.613
+   },
+   {
+    "t": "said,",
+    "s": 582.613,
+    "e": 583.08
+   },
+   {
+    "t": "matched.",
+    "s": 583.08,
+    "e": 583.821
+   }
+  ],
+  [
+   {
+    "t": "But",
+    "s": 584.671,
+    "e": 584.95
+   },
+   {
+    "t": "other",
+    "s": 584.95,
+    "e": 585.354
+   },
+   {
+    "t": "experts",
+    "s": 585.354,
+    "e": 585.883
+   },
+   {
+    "t": "pointed",
+    "s": 585.883,
+    "e": 586.411
+   },
+   {
+    "t": "out",
+    "s": 586.411,
+    "e": 586.69
+   }
+  ],
+  [
+   {
+    "t": "three",
+    "s": 586.69,
+    "e": 587.094
+   },
+   {
+    "t": "big",
+    "s": 587.094,
+    "e": 587.374
+   },
+   {
+    "t": "problems.",
+    "s": 587.374,
+    "e": 588.275
+   }
+  ],
+  [
+   {
+    "t": "First,",
+    "s": 588.995,
+    "e": 589.547
+   }
+  ],
+  [
+   {
+    "t": "there's",
+    "s": 589.547,
+    "e": 590.041
+   },
+   {
+    "t": "no",
+    "s": 590.041,
+    "e": 590.245
+   },
+   {
+    "t": "record",
+    "s": 590.245,
+    "e": 590.681
+   },
+   {
+    "t": "that",
+    "s": 590.681,
+    "e": 591.0
+   },
+   {
+    "t": "links",
+    "s": 591.0,
+    "e": 591.378
+   }
+  ],
+  [
+   {
+    "t": "this",
+    "s": 591.378,
+    "e": 591.698
+   },
+   {
+    "t": "shawl",
+    "s": 591.698,
+    "e": 592.075
+   },
+   {
+    "t": "to",
+    "s": 592.075,
+    "e": 592.279
+   },
+   {
+    "t": "Eddowes",
+    "s": 592.279,
+    "e": 592.773
+   },
+   {
+    "t": "or",
+    "s": 592.773,
+    "e": 592.976
+   }
+  ],
+  [
+   {
+    "t": "to",
+    "s": 592.976,
+    "e": 593.18
+   },
+   {
+    "t": "Mitre",
+    "s": 593.18,
+    "e": 593.557
+   },
+   {
+    "t": "Square",
+    "s": 593.557,
+    "e": 593.993
+   },
+   {
+    "t": "at",
+    "s": 593.993,
+    "e": 594.197
+   },
+   {
+    "t": "all.",
+    "s": 594.197,
+    "e": 594.749
+   }
+  ],
+  [
+   {
+    "t": "Second,",
+    "s": 595.469,
+    "e": 596.022
+   }
+  ],
+  [
+   {
+    "t": "it",
+    "s": 596.022,
+    "e": 596.206
+   },
+   {
+    "t": "had",
+    "s": 596.206,
+    "e": 596.444
+   },
+   {
+    "t": "been",
+    "s": 596.444,
+    "e": 596.733
+   },
+   {
+    "t": "handled",
+    "s": 596.733,
+    "e": 597.181
+   },
+   {
+    "t": "by",
+    "s": 597.181,
+    "e": 597.366
+   }
+  ],
+  [
+   {
+    "t": "many",
+    "s": 597.366,
+    "e": 597.655
+   },
+   {
+    "t": "people",
+    "s": 597.655,
+    "e": 598.051
+   },
+   {
+    "t": "over",
+    "s": 598.051,
+    "e": 598.34
+   },
+   {
+    "t": "more",
+    "s": 598.34,
+    "e": 598.63
+   },
+   {
+    "t": "than",
+    "s": 598.63,
+    "e": 598.92
+   }
+  ],
+  [
+   {
+    "t": "a",
+    "s": 598.92,
+    "e": 599.052
+   },
+   {
+    "t": "century.",
+    "s": 599.052,
+    "e": 599.763
+   }
+  ],
+  [
+   {
+    "t": "And",
+    "s": 600.483,
+    "e": 600.78
+   },
+   {
+    "t": "third,",
+    "s": 600.78,
+    "e": 601.406
+   }
+  ],
+  [
+   {
+    "t": "mitochondrial",
+    "s": 601.406,
+    "e": 602.362
+   },
+   {
+    "t": "DNA",
+    "s": 602.362,
+    "e": 602.659
+   },
+   {
+    "t": "isn't",
+    "s": 602.659,
+    "e": 603.087
+   },
+   {
+    "t": "unique.",
+    "s": 603.087,
+    "e": 603.911
+   }
+  ],
+  [
+   {
+    "t": "Many",
+    "s": 603.911,
+    "e": 604.274
+   },
+   {
+    "t": "unrelated",
+    "s": 604.274,
+    "e": 604.966
+   },
+   {
+    "t": "people",
+    "s": 604.966,
+    "e": 605.461
+   },
+   {
+    "t": "share",
+    "s": 605.461,
+    "e": 605.889
+   },
+   {
+    "t": "the",
+    "s": 605.889,
+    "e": 606.186
+   }
+  ],
+  [
+   {
+    "t": "same",
+    "s": 606.186,
+    "e": 606.549
+   },
+   {
+    "t": "type,",
+    "s": 606.549,
+    "e": 607.109
+   }
+  ],
+  [
+   {
+    "t": "so",
+    "s": 607.109,
+    "e": 607.34
+   },
+   {
+    "t": "a",
+    "s": 607.34,
+    "e": 607.505
+   },
+   {
+    "t": "match",
+    "s": 607.505,
+    "e": 607.933
+   },
+   {
+    "t": "can't",
+    "s": 607.933,
+    "e": 608.362
+   },
+   {
+    "t": "point",
+    "s": 608.362,
+    "e": 608.79
+   }
+  ],
+  [
+   {
+    "t": "to",
+    "s": 608.79,
+    "e": 609.021
+   },
+   {
+    "t": "one",
+    "s": 609.021,
+    "e": 609.318
+   },
+   {
+    "t": "man.",
+    "s": 609.318,
+    "e": 609.944
+   }
+  ],
+  [
+   {
+    "t": "So",
+    "s": 610.664,
+    "e": 610.845
+   },
+   {
+    "t": "the",
+    "s": 610.845,
+    "e": 611.078
+   },
+   {
+    "t": "case",
+    "s": 611.078,
+    "e": 611.363
+   },
+   {
+    "t": "is",
+    "s": 611.363,
+    "e": 611.544
+   },
+   {
+    "t": "still",
+    "s": 611.544,
+    "e": 611.88
+   }
+  ],
+  [
+   {
+    "t": "open.",
+    "s": 611.88,
+    "e": 612.423
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 613.273,
+    "e": 613.508
+   },
+   {
+    "t": "killings",
+    "s": 613.508,
+    "e": 614.004
+   },
+   {
+    "t": "stopped",
+    "s": 614.004,
+    "e": 614.447
+   },
+   {
+    "t": "as",
+    "s": 614.447,
+    "e": 614.63
+   },
+   {
+    "t": "suddenly",
+    "s": 614.63,
+    "e": 615.125
+   }
+  ],
+  [
+   {
+    "t": "as",
+    "s": 615.125,
+    "e": 615.308
+   },
+   {
+    "t": "they",
+    "s": 615.308,
+    "e": 615.594
+   },
+   {
+    "t": "began.",
+    "s": 615.594,
+    "e": 616.194
+   }
+  ],
+  [
+   {
+    "t": "But",
+    "s": 616.194,
+    "e": 616.429
+   },
+   {
+    "t": "the",
+    "s": 616.429,
+    "e": 616.664
+   },
+   {
+    "t": "case",
+    "s": 616.664,
+    "e": 616.951
+   },
+   {
+    "t": "left",
+    "s": 616.951,
+    "e": 617.238
+   },
+   {
+    "t": "its",
+    "s": 617.238,
+    "e": 617.472
+   }
+  ],
+  [
+   {
+    "t": "mark.",
+    "s": 617.472,
+    "e": 618.02
+   }
+  ],
+  [
+   {
+    "t": "Cheap",
+    "s": 618.74,
+    "e": 619.104
+   },
+   {
+    "t": "newspapers",
+    "s": 619.104,
+    "e": 619.748
+   },
+   {
+    "t": "sold",
+    "s": 619.748,
+    "e": 620.057
+   },
+   {
+    "t": "record",
+    "s": 620.057,
+    "e": 620.477
+   },
+   {
+    "t": "numbers",
+    "s": 620.477,
+    "e": 620.953
+   }
+  ],
+  [
+   {
+    "t": "of",
+    "s": 620.953,
+    "e": 621.149
+   },
+   {
+    "t": "copies",
+    "s": 621.149,
+    "e": 621.569
+   },
+   {
+    "t": "on",
+    "s": 621.569,
+    "e": 621.766
+   },
+   {
+    "t": "Ripper",
+    "s": 621.766,
+    "e": 622.186
+   },
+   {
+    "t": "stories.",
+    "s": 622.186,
+    "e": 622.942
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 622.942,
+    "e": 623.194
+   },
+   {
+    "t": "press",
+    "s": 623.194,
+    "e": 623.559
+   },
+   {
+    "t": "learned",
+    "s": 623.559,
+    "e": 624.035
+   },
+   {
+    "t": "that",
+    "s": 624.035,
+    "e": 624.343
+   },
+   {
+    "t": "fear",
+    "s": 624.343,
+    "e": 624.651
+   }
+  ],
+  [
+   {
+    "t": "sells,",
+    "s": 624.651,
+    "e": 625.183
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 625.183,
+    "e": 625.436
+   },
+   {
+    "t": "the",
+    "s": 625.436,
+    "e": 625.688
+   },
+   {
+    "t": "story",
+    "s": 625.688,
+    "e": 626.052
+   },
+   {
+    "t": "went",
+    "s": 626.052,
+    "e": 626.36
+   },
+   {
+    "t": "around",
+    "s": 626.36,
+    "e": 626.78
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 626.78,
+    "e": 627.032
+   },
+   {
+    "t": "world.",
+    "s": 627.032,
+    "e": 627.677
+   }
+  ],
+  [
+   {
+    "t": "It",
+    "s": 628.397,
+    "e": 628.586
+   },
+   {
+    "t": "also",
+    "s": 628.586,
+    "e": 628.883
+   },
+   {
+    "t": "made",
+    "s": 628.883,
+    "e": 629.18
+   },
+   {
+    "t": "the",
+    "s": 629.18,
+    "e": 629.424
+   },
+   {
+    "t": "rest",
+    "s": 629.424,
+    "e": 629.721
+   }
+  ],
+  [
+   {
+    "t": "of",
+    "s": 629.721,
+    "e": 629.91
+   },
+   {
+    "t": "London",
+    "s": 629.91,
+    "e": 630.315
+   },
+   {
+    "t": "look",
+    "s": 630.315,
+    "e": 630.612
+   },
+   {
+    "t": "at",
+    "s": 630.612,
+    "e": 630.802
+   },
+   {
+    "t": "the",
+    "s": 630.802,
+    "e": 631.045
+   }
+  ],
+  [
+   {
+    "t": "East",
+    "s": 631.045,
+    "e": 631.342
+   },
+   {
+    "t": "End.",
+    "s": 631.342,
+    "e": 631.855
+   }
+  ],
+  [
+   {
+    "t": "Booth's",
+    "s": 631.855,
+    "e": 632.315
+   },
+   {
+    "t": "survey",
+    "s": 632.315,
+    "e": 632.72
+   },
+   {
+    "t": "went",
+    "s": 632.72,
+    "e": 633.017
+   },
+   {
+    "t": "on",
+    "s": 633.017,
+    "e": 633.206
+   },
+   {
+    "t": "for",
+    "s": 633.206,
+    "e": 633.45
+   }
+  ],
+  [
+   {
+    "t": "years,",
+    "s": 633.45,
+    "e": 633.963
+   }
+  ],
+  [
+   {
+    "t": "reformers",
+    "s": 633.963,
+    "e": 634.53
+   },
+   {
+    "t": "campaigned,",
+    "s": 634.53,
+    "e": 635.314
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 635.314,
+    "e": 635.557
+   },
+   {
+    "t": "some",
+    "s": 635.557,
+    "e": 635.855
+   },
+   {
+    "t": "of",
+    "s": 635.855,
+    "e": 636.044
+   },
+   {
+    "t": "the",
+    "s": 636.044,
+    "e": 636.287
+   },
+   {
+    "t": "worst",
+    "s": 636.287,
+    "e": 636.638
+   }
+  ],
+  [
+   {
+    "t": "streets",
+    "s": 636.638,
+    "e": 637.097
+   },
+   {
+    "t": "were",
+    "s": 637.097,
+    "e": 637.395
+   },
+   {
+    "t": "cleared",
+    "s": 637.395,
+    "e": 637.854
+   },
+   {
+    "t": "and",
+    "s": 637.854,
+    "e": 638.097
+   },
+   {
+    "t": "rebuilt.",
+    "s": 638.097,
+    "e": 638.827
+   }
+  ],
+  [
+   {
+    "t": "We",
+    "s": 639.677,
+    "e": 639.86
+   },
+   {
+    "t": "will",
+    "s": 639.86,
+    "e": 640.149
+   },
+   {
+    "t": "probably",
+    "s": 640.149,
+    "e": 640.647
+   },
+   {
+    "t": "never",
+    "s": 640.647,
+    "e": 640.989
+   },
+   {
+    "t": "know",
+    "s": 640.989,
+    "e": 641.277
+   }
+  ],
+  [
+   {
+    "t": "who",
+    "s": 641.277,
+    "e": 641.513
+   },
+   {
+    "t": "Jack",
+    "s": 641.513,
+    "e": 641.802
+   },
+   {
+    "t": "the",
+    "s": 641.802,
+    "e": 642.038
+   },
+   {
+    "t": "Ripper",
+    "s": 642.038,
+    "e": 642.431
+   },
+   {
+    "t": "was.",
+    "s": 642.431,
+    "e": 642.93
+   }
+  ],
+  [
+   {
+    "t": "But",
+    "s": 643.65,
+    "e": 643.861
+   },
+   {
+    "t": "we",
+    "s": 643.861,
+    "e": 644.025
+   },
+   {
+    "t": "do",
+    "s": 644.025,
+    "e": 644.19
+   },
+   {
+    "t": "know",
+    "s": 644.19,
+    "e": 644.448
+   },
+   {
+    "t": "the",
+    "s": 644.448,
+    "e": 644.659
+   }
+  ],
+  [
+   {
+    "t": "names",
+    "s": 644.659,
+    "e": 644.964
+   },
+   {
+    "t": "of",
+    "s": 644.964,
+    "e": 645.128
+   },
+   {
+    "t": "the",
+    "s": 645.128,
+    "e": 645.339
+   },
+   {
+    "t": "five",
+    "s": 645.339,
+    "e": 645.597
+   },
+   {
+    "t": "women",
+    "s": 645.597,
+    "e": 645.902
+   }
+  ],
+  [
+   {
+    "t": "he",
+    "s": 645.902,
+    "e": 646.067
+   },
+   {
+    "t": "killed.",
+    "s": 646.067,
+    "e": 646.653
+   }
+  ],
+  [
+   {
+    "t": "Mary",
+    "s": 646.653,
+    "e": 646.911
+   },
+   {
+    "t": "Ann.",
+    "s": 646.911,
+    "e": 647.357
+   }
+  ],
+  [
+   {
+    "t": "Annie.",
+    "s": 647.357,
+    "e": 647.897
+   }
+  ],
+  [
+   {
+    "t": "Elizabeth.",
+    "s": 647.897,
+    "e": 648.624
+   }
+  ],
+  [
+   {
+    "t": "Catherine.",
+    "s": 648.624,
+    "e": 649.352
+   }
+  ],
+  [
+   {
+    "t": "And",
+    "s": 649.352,
+    "e": 649.563
+   },
+   {
+    "t": "Mary",
+    "s": 649.563,
+    "e": 649.821
+   },
+   {
+    "t": "Jane.",
+    "s": 649.821,
+    "e": 650.314
+   }
+  ],
+  [
+   {
+    "t": "And",
+    "s": 650.314,
+    "e": 650.525
+   },
+   {
+    "t": "they",
+    "s": 650.525,
+    "e": 650.783
+   },
+   {
+    "t": "deserve",
+    "s": 650.783,
+    "e": 651.182
+   },
+   {
+    "t": "to",
+    "s": 651.182,
+    "e": 651.346
+   },
+   {
+    "t": "be",
+    "s": 651.346,
+    "e": 651.51
+   }
+  ],
+  [
+   {
+    "t": "remembered",
+    "s": 651.51,
+    "e": 652.05
+   },
+   {
+    "t": "at",
+    "s": 652.05,
+    "e": 652.214
+   },
+   {
+    "t": "least",
+    "s": 652.214,
+    "e": 652.519
+   },
+   {
+    "t": "as",
+    "s": 652.519,
+    "e": 652.684
+   },
+   {
+    "t": "well",
+    "s": 652.684,
+    "e": 652.942
+   }
+  ],
+  [
+   {
+    "t": "as",
+    "s": 652.942,
+    "e": 653.106
+   },
+   {
+    "t": "he",
+    "s": 653.106,
+    "e": 653.27
+   },
+   {
+    "t": "is.",
+    "s": 653.27,
+    "e": 653.669
+   }
+  ],
+  [
+   {
+    "t": "If",
+    "s": 654.519,
+    "e": 654.7
+   },
+   {
+    "t": "you",
+    "s": 654.7,
+    "e": 654.933
+   },
+   {
+    "t": "enjoyed",
+    "s": 654.933,
+    "e": 655.373
+   },
+   {
+    "t": "this,",
+    "s": 655.373,
+    "e": 655.813
+   }
+  ],
+  [
+   {
+    "t": "subscribe",
+    "s": 655.813,
+    "e": 656.356
+   },
+   {
+    "t": "for",
+    "s": 656.356,
+    "e": 656.589
+   },
+   {
+    "t": "more.",
+    "s": 656.589,
+    "e": 657.132
+   }
+  ]
+ ]
+}

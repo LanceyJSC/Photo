@@ -1,0 +1,180 @@
+title: How a Zipper Actually Works
+youtube_title: How a Zipper Actually Works (the clever part is the slider)
+slug: zipper
+description: >-
+  A zipper is just two rows of teeth and a slider, but the slider is doing something clever.
+  Here is how it locks dozens of teeth together, why pulling on a zipper makes it hold tighter,
+  and how it got its name.
+tags: [zipper, how zippers work, how it works, engineering, everyday engineering, mechanisms,
+       explained, science, design, invention history, YKK, Gideon Sundback]
+thumbnail:
+  text: [THE SECRET, IN THE SLIDER]
+sources:
+  - Whitcomb L. Judson, US patent 504,038 "Shoe-Fastening" (clasp locker), 1893
+  - Gideon Sundback, US patent 1,219,881 "Separable Fastener", 1917
+  - "Smithsonian Magazine: the history of the zipper (B. F. Goodrich named it in 1923)"
+
+scenes:
+  # ---------------------------------------------------------------- 1. Hook
+  - chapter: Intro
+    heading: false
+    short: true
+    say:
+      - You probably used a zipper today without thinking about it.
+      - But inside that little slider is one of the cleverest bits of engineering you own.
+      - In the next three minutes, you'll see exactly how it works, and why it hardly ever fails.
+    shapes:
+      - {kind: line, points: [[735, 790], [735, 470], [620, 40]], width: 26, color: dim}
+      - {kind: line, points: [[865, 790], [865, 470], [980, 40]], width: 26, color: dim}
+      - {kind: rect, x: 752, y: 490, w: 56, h: 18, r: 5, repeat: {n: 7, dy: 40, stagger: 0.05}}
+      - {kind: rect, x: 792, y: 510, w: 56, h: 18, r: 5, repeat: {n: 7, dy: 40, stagger: 0.05}}
+      - {kind: rect, x: 744, y: 360, w: 56, h: 18, r: 5, repeat: {n: 8, dx: -16, dy: -40, stagger: 0.05}}
+      - {kind: rect, x: 800, y: 380, w: 56, h: 18, r: 5, repeat: {n: 8, dx: 16, dy: -40, stagger: 0.05}}
+      - {kind: poly, points: [[715, 400], [885, 400], [860, 490], [740, 490]], accent: true, solid: true, at: 1}
+      - {kind: rect, x: 778, y: 478, w: 44, h: 110, r: 16, accent: true, fill: 0.35, at: 1.2}
+      - {kind: label, text: the slider, x: 1180, y: 445, to: [885, 445], accent: true, at: 1.3}
+
+  # ---------------------------------------------------------------- 2. Parts
+  - chapter: The parts
+    say:
+      - A zipper has just three main parts.
+      - Two strips of fabric tape, each lined with a row of small teeth.
+      - The teeth can be metal, moulded plastic, or a continuous coil of nylon, but they all work the same way.
+      - And the slider, the piece you actually pull.
+      - Look closely, and each tooth has a little bump on top, and a hollow underneath.
+      - That shape is the whole secret.
+    shapes:
+      - {kind: line, points: [[415, 790], [415, 470], [300, 40]], width: 26, color: dim, at: 1}
+      - {kind: line, points: [[545, 790], [545, 470], [660, 40]], width: 26, color: dim, at: 1}
+      - {kind: rect, x: 432, y: 490, w: 56, h: 18, r: 5, at: 1.3, repeat: {n: 7, dy: 40, stagger: 0.04}}
+      - {kind: rect, x: 472, y: 510, w: 56, h: 18, r: 5, at: 1.3, repeat: {n: 7, dy: 40, stagger: 0.04}}
+      - {kind: rect, x: 424, y: 360, w: 56, h: 18, r: 5, at: 1.3, repeat: {n: 8, dx: -16, dy: -40, stagger: 0.04}}
+      - {kind: rect, x: 480, y: 380, w: 56, h: 18, r: 5, at: 1.3, repeat: {n: 8, dx: 16, dy: -40, stagger: 0.04}}
+      - {kind: label, text: tape, x: 150, y: 650, to: [400, 650], at: 1}
+      - {kind: label, text: teeth, x: 150, y: 290, to: [380, 290], at: 1.5}
+      - {kind: poly, points: [[395, 400], [565, 400], [540, 490], [420, 490]], accent: true, solid: true, at: 3}
+      - {kind: rect, x: 458, y: 478, w: 44, h: 110, r: 16, accent: true, fill: 0.35, at: 3.1}
+      - {kind: label, text: slider, x: 760, y: 445, to: [565, 445], accent: true, at: 3.2}
+      # magnified tooth
+      - {kind: line, points: [[505, 515], [1000, 330]], dash: true, color: dim, width: 3, at: 4}
+      - {kind: line, points: [[505, 515], [1000, 470]], dash: true, color: dim, width: 3, at: 4}
+      - {kind: rect, x: 1000, y: 330, w: 400, h: 140, r: 30, solid: true, at: 4}
+      - {kind: circle, x: 1200, y: 330, r: 36, accent: true, fill: 0.5, at: 4.4}
+      - {kind: circle, x: 1200, y: 470, r: 36, solid: true, color: cyan, at: 4.7}
+      - {kind: label, text: bump, x: 1460, y: 220, to: [1225, 300], accent: true, at: 4.4}
+      - {kind: label, text: hollow, x: 1460, y: 600, to: [1225, 495], color: cyan, at: 4.7}
+      - {kind: text, text: the bump fits the next tooth's hollow, x: 1200, y: 720, size: 34, accent: true, at: 5}
+
+  # ---------------------------------------------------------------- 3. How it closes
+  - chapter: How it closes
+    thumbnail: true
+    say:
+      - When you pull the slider up, the two rows of teeth enter it from the top, still spread apart.
+      - Inside, the slider is shaped like a letter Y.
+      - Its two arms guide each row in at an angle.
+      - And the channel narrows, squeezing the rows toward each other.
+      - That angle tilts each tooth just enough for its bump to slip into the hollow of the tooth on the other side.
+      - Out of the bottom, the two rows come out locked together.
+    shapes:
+      - {kind: rect, x: 560, y: 90, w: 70, h: 22, r: 6, repeat: {n: 6, dx: 26, dy: 62, stagger: 0.06}}
+      - {kind: rect, x: 970, y: 121, w: 70, h: 22, r: 6, repeat: {n: 6, dx: -26, dy: 62, stagger: 0.06}}
+      - {kind: line, points: [[420, 60], [680, 440], [680, 770]], width: 9, at: 1}
+      - {kind: line, points: [[1180, 60], [920, 440], [920, 770]], width: 9, at: 1}
+      - {kind: poly, points: [[740, 60], [860, 60], [800, 330]], color: dim, fill: 0.25, at: 1.3}
+      - {kind: label, text: Y-shaped channel, x: 1390, y: 60, to: [1172, 80], at: 1.4}
+      - {kind: arrow, points: [[330, 150], [520, 430]], accent: true, width: 6, at: 2}
+      - {kind: arrow, points: [[1270, 150], [1080, 430]], accent: true, width: 6, at: 2.2}
+      - {kind: arrow, points: [[455, 300], [560, 300]], color: cyan, width: 6, at: 3}
+      - {kind: arrow, points: [[1145, 300], [1040, 300]], color: cyan, width: 6, at: 3}
+      - {kind: rect, x: 705, y: 455, w: 100, h: 22, r: 6, accent: true, at: 4, repeat: {n: 8, dy: 40, stagger: 0.07}}
+      - {kind: rect, x: 795, y: 475, w: 100, h: 22, r: 6, accent: true, at: 4, repeat: {n: 8, dy: 40, stagger: 0.07}}
+      - {kind: arrow, points: [[1010, 540], [1010, 760]], accent: true, width: 6, at: 5}
+      - {kind: label, text: locked, x: 1180, y: 650, accent: true, at: 5}
+      - {kind: arrow, points: [[1450, 700], [1450, 420]], width: 6, at: 0.3}
+      - {kind: text, text: slider moves up, x: 1450, y: 740, size: 30, color: dim, at: 0.3}
+
+  # ---------------------------------------------------------------- 4. The clever bit
+  - chapter: Why it holds
+    short: true
+    say:
+      - Here's the clever part.
+      - Once the teeth are locked, pulling the two sides straight apart doesn't open them.
+      - The pull just presses each bump harder against the walls of its hollow.
+      - The only way to separate them is to tilt them back to that same angle, and that's exactly what the slider does in reverse.
+      - Pull it down, and a small wedge in the middle of the Y pushes the two rows apart again.
+    shapes:
+      - {kind: rect, x: 300, y: 420, w: 420, h: 100, r: 24, solid: true}
+      - {kind: rect, x: 500, y: 320, w: 420, h: 100, r: 24, solid: true, delay: 0.1}
+      - {kind: rect, x: 300, y: 220, w: 420, h: 100, r: 24, solid: true, delay: 0.2}
+      - {kind: circle, x: 610, y: 420, r: 30, fill: 0.4}
+      - {kind: circle, x: 610, y: 320, r: 30, fill: 0.4}
+      - {kind: arrow, points: [[290, 470], [100, 470]], color: red, width: 8, at: 1}
+      - {kind: arrow, points: [[290, 270], [100, 270]], color: red, width: 8, at: 1}
+      - {kind: arrow, points: [[930, 370], [1060, 370]], color: red, width: 8, at: 1}
+      - {kind: circle, x: 610, y: 420, r: 30, accent: true, fill: 0.9, at: 2}
+      - {kind: circle, x: 610, y: 320, r: 30, accent: true, fill: 0.9, at: 2}
+      - {kind: text, text: pulling makes it hold tighter, x: 610, y: 640, size: 36, accent: true, at: 2.3}
+      - {kind: text, text: only a tilt can unlock it, x: 610, y: 700, size: 32, color: dim, at: 3.4}
+      # the wedge, opening
+      - {kind: poly, points: [[1220, 230], [1420, 230], [1320, 520]], accent: true, fill: 0.3, at: 4}
+      - {kind: rect, x: 1150, y: 560, w: 60, h: 20, r: 5, at: 4.2, repeat: {n: 4, dx: -22, dy: 45}}
+      - {kind: rect, x: 1430, y: 560, w: 60, h: 20, r: 5, at: 4.2, repeat: {n: 4, dx: 22, dy: 45}}
+      - {kind: arrow, points: [[1250, 470], [1150, 520]], color: cyan, width: 6, at: 4.4}
+      - {kind: arrow, points: [[1390, 470], [1490, 520]], color: cyan, width: 6, at: 4.4}
+      - {kind: text, text: wedge, x: 1320, y: 190, size: 34, accent: true, at: 4}
+
+  # ---------------------------------------------------------------- 5. Common failure
+  - chapter: Why zippers split
+    say:
+      - And here's something most people don't know.
+      - When a zipper keeps splitting open behind the slider, the teeth are usually fine. The slider is the problem.
+      - With use, its arms slowly spread apart, so it no longer squeezes the teeth to the right angle, and they don't lock.
+      - That's why gently squeezing a worn slider with pliers can sometimes bring a zipper back to life.
+    shapes:
+      - {kind: poly, points: [[290, 200], [570, 200], [520, 420], [340, 420]], accent: true, solid: true, at: 1}
+      - {kind: rect, x: 380, y: 440, w: 70, h: 20, r: 5, at: 1, repeat: {n: 6, dy: 44, stagger: 0.04}}
+      - {kind: rect, x: 420, y: 462, w: 70, h: 20, r: 5, at: 1, repeat: {n: 6, dy: 44, stagger: 0.04}}
+      - {kind: text, text: new slider, x: 430, y: 150, size: 34, color: dim, at: 1}
+      - {kind: poly, points: [[990, 200], [1310, 200], [1300, 420], [1000, 420]], color: red, solid: true, at: 1.5}
+      - {kind: rect, x: 1040, y: 440, w: 70, h: 20, r: 5, at: 1.5, repeat: {n: 6, dx: -14, dy: 44, stagger: 0.04}}
+      - {kind: rect, x: 1190, y: 462, w: 70, h: 20, r: 5, at: 1.5, repeat: {n: 6, dx: 14, dy: 44, stagger: 0.04}}
+      - {kind: text, text: worn slider, x: 1150, y: 150, size: 34, color: red, at: 1.5}
+      - {kind: arrow, points: [[1000, 330], [900, 330]], color: red, width: 6, at: 2}
+      - {kind: arrow, points: [[1300, 330], [1400, 330]], color: red, width: 6, at: 2}
+      - {kind: text, text: "arms spread: teeth don't lock", x: 1150, y: 760, size: 32, color: red, at: 2.4}
+      - {kind: arrow, points: [[820, 260], [975, 260]], accent: true, width: 9, at: 3}
+      - {kind: arrow, points: [[1480, 260], [1325, 260]], accent: true, width: 9, at: 3}
+      - {kind: text, text: squeeze gently, x: 1150, y: 66, size: 38, accent: true, at: 3}
+
+  # ---------------------------------------------------------------- 6. History
+  - chapter: A bit of history
+    say:
+      - The first version, called a clasp locker, was patented by Whitcomb Judson in 1893. It was clumsy and unreliable.
+      - The design we use today came from an engineer named Gideon Sundback, who patented it in 1917.
+      - And it wasn't called a zipper until 1923, when the B. F. Goodrich company used the name for a line of rubber boots.
+    shapes:
+      - {kind: line, points: [[180, 420], [1420, 420]], color: dim, width: 4}
+      - {kind: circle, x: 300, y: 420, r: 22, accent: true, fill: 1}
+      - {kind: text, text: "1893", x: 300, y: 320, size: 84, weight: black, accent: true}
+      - {kind: text, text: "Judson's\nclasp locker", x: 300, y: 540, size: 36}
+      - {kind: circle, x: 800, y: 420, r: 22, accent: true, fill: 1, at: 1}
+      - {kind: text, text: "1917", x: 800, y: 320, size: 84, weight: black, accent: true, at: 1}
+      - {kind: text, text: "Sundback's\nmodern design", x: 800, y: 540, size: 36, at: 1}
+      - {kind: circle, x: 1300, y: 420, r: 22, accent: true, fill: 1, at: 2}
+      - {kind: text, text: "1923", x: 1300, y: 320, size: 84, weight: black, accent: true, at: 2}
+      - {kind: text, text: "named \"zipper\"\nfor rubber boots", x: 1300, y: 540, size: 36, at: 2}
+
+  # ---------------------------------------------------------------- 7. Payoff
+  - chapter: The takeaway
+    say:
+      - So next time you zip up a jacket, remember what's happening inside that little slider.
+      - It's tilting dozens of teeth, one pair at a time, hooking each bump into a hollow, and locking them so that pulling only makes them hold tighter.
+    big:
+      - {text: Tilt., at: 1}
+      - {text: Hook., at: 1.35}
+      - {text: Lock., at: 1.7, accent: true}
+
+  # ---------------------------------------------------------------- 8. End card
+  - end: {next: Why Microwaves Don't Cook From the Inside Out}
+    say:
+      - Next, why your microwave heats leftovers from the outside in. Subscribe so you catch it.

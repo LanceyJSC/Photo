@@ -5,3 +5,10 @@ __pycache__/
 darkroom_data/
 out/
 *.darkroom.json
+node_modules/
+videos/
+channel/out/
+pixelvideo/public/**/*.wav
+pixelvideo/public/dday/dawn/
+pixelvideo/public/dday/bomb/
+pixelvideo/out/

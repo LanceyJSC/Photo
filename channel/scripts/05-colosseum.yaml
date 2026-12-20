@@ -1,0 +1,103 @@
+title: The Colosseum
+youtube_title: The Colosseum Had Lifts, Tickets and a Roof
+slug: colosseum
+look: art          # hand-built animated pixel-art sets
+art: colosseum_px  # the sets live in explainer/art/colosseum_px.py (hand-made pixel look)
+pronounce: {velarium: vellarium, harena: hah-RAY-nah}   # how the voice should say this word
+description: >-
+  Almost two thousand years ago, Rome built a stadium for about fifty thousand people in roughly ten years.
+  It had numbered gates and tickets, a giant sunshade worked by sailors, and lifts that raised animals
+  through trapdoors in the floor. Here is how the Colosseum was built, how it worked on a day at the
+  games, and what happened to it after.
+tags: [colosseum, roman colosseum, ancient rome, flavian amphitheatre, gladiators, hypogeum, velarium,
+       roman engineering, history, vespasian, titus, ancient engineering, pixel art]
+thumbnail:
+  text: [IT HAD, LIFTS]
+sources:
+  - "Colosseum; Hypogeum; Velarium (Wikipedia, with its cited sources)"
+  - "Parco archeologico del Colosseo (colosseo.it): history of the amphitheatre"
+  - "Cassius Dio, Roman History 66.25, on the inaugural games of AD 80"
+  - "Hopkins, K. & Beard, M., The Colosseum (2005)"
+  - "PBS NOVA, 'Colosseum: Roman Death Trap' (2014), the reconstructed lift"
+# Tone: the games were violent; show crowds, animals and gladiators sparring, never wounds or deaths.
+
+soundtrack: {mood: colosseum}   # chiptune score and effects, made in code (explainer/sound.py)
+
+scenes:
+
+  - chapter: Intro
+    set: intro
+    sfx: ["fanfare@0.3", "crowd@L1+1:d=6,gain=0.8"]
+    heading: false
+    short: true
+    thumbnail: true
+    say:
+      - Almost two thousand years ago, Rome built a stadium for about fifty thousand people.
+      - It had numbered tickets, a giant roof made of cloth, and lifts hidden under the floor. And it took only about ten years to build.
+
+  - chapter: A lake
+    set: lake
+    sfx: ["water@L1:d=6"]
+    say:
+      - The spot was chosen to make a point. Emperor Nero had built a private palace in the middle of Rome, with its own artificial lake.
+      - After Nero fell, the new emperor, Vespasian, drained the lake and built a place for the people instead. It was paid for with treasure taken in the war in Judaea, and very likely built with the labour of prisoners from that war.
+      - It opened in the year 80, under his son Titus, with a hundred days of games.
+
+  - chapter: The build
+    set: build
+    sfx: ["clink@L2:d=3,every=0.6"]
+    say:
+      - The outer wall was made of travertine, a hard white limestone. Around a hundred thousand cubic metres of it, cut into blocks and laid without mortar.
+      - Instead, the blocks were held together with iron clamps. Inside, the walls were brick and Roman concrete.
+      - Four storeys of arches rose almost fifty metres high, around an oval about a hundred and ninety metres long.
+
+  - chapter: Getting in
+    set: gates
+    sfx: ["steps@L1:d=3,every=0.3", "crowd@L3:d=5,gain=0.7"]
+    say:
+      - Getting fifty thousand people in and out was an engineering problem too.
+      - There were eighty arches at ground level, and seventy six of them were numbered. Your ticket told you which gate, which stairway, and which row.
+      - Passages called vomitoria let the crowd pour in and out, and you sat by rank. Senators at the front, ordinary citizens in the middle, and women and the poor at the very top.
+
+  - chapter: The roof
+    set: roof
+    sfx: ["wind@L1:d=6"]
+    say:
+      - On hot days, a huge awning called the velarium was stretched over the seats.
+      - It hung from two hundred and forty wooden masts around the top of the wall, and it was worked by sailors from the Roman navy, who knew how to handle ropes and sails.
+
+  - chapter: Under the floor
+    set: under
+    sfx: ["scrape@L3:d=3.5"]
+    short: true
+    say:
+      - The arena floor was wood, covered in sand. In Latin, sand is harena, which is where we get the word arena.
+      - Under it, the emperor Domitian added the hypogeum, two levels of tunnels, cages and workshops.
+      - Dozens of lifts, worked by teams turning wooden capstans, could raise animals, fighters and even scenery up through trapdoors, so they seemed to appear out of the sand.
+
+  - chapter: The games
+    set: games
+    sfx: ["fanfare@L1", "crowd@L1+2.4:d=5"]
+    say:
+      - A day at the games ran on a schedule. Animal hunts in the morning, executions at midday, and gladiators in the afternoon.
+      - Entry was free. The games were a gift from the emperor, and a way to keep the crowd on his side.
+      - And most gladiator fights did not end in death. Gladiators were expensive to train, and many walked out alive.
+
+  - chapter: After Rome
+    set: after
+    sfx: ["rumble@L1+3:d=5", "clink@L3:d=2.5,every=0.7,gain=0.7"]
+    say:
+      - The last gladiator fights were held in the fifth century. Then earthquakes brought down part of the outer wall.
+      - For centuries, the Colosseum was used as a quarry. Its stone went into churches and palaces all over Rome.
+      - Those holes you see in its walls today are where people dug out the iron clamps to melt them down.
+
+  - chapter: The takeaway
+    set: takeaway
+    sfx: ["crowd@L1:d=4,gain=0.5"]
+    say:
+      - Today, millions of people visit every year.
+      - And next time you find your seat in a stadium, using a gate number, a stairway and a row, remember that the Romans got there first.
+
+  - end: true
+    say:
+      - If you enjoyed this, subscribe for more.

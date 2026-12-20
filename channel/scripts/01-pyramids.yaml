@@ -1,0 +1,98 @@
+title: How the Pyramids Were Built
+youtube_title: How the Pyramids Were Actually Built
+slug: pyramids
+look: art          # hand-built animated pixel-art sets
+art: pyramids_px   # the sets live in explainer/art/pyramids_px.py (hand-made pixel look)
+pronounce: {Merer: Mair-er, Tura: Too-rah}   # how the voice should say these names
+description: >-
+  No aliens, no lost technology: just copper tools, wet sand, boats, ramps and tens of thousands of
+  organised workers. Here is how the Great Pyramid of Giza was really built, and the discoveries
+  that told us.
+tags: [pyramids, how the pyramids were built, great pyramid of giza, ancient egypt, khufu,
+       egyptology, history, archaeology, engineering, merer diary, wadi al-jarf, hatnub ramp, pixel art]
+thumbnail:
+  text: [HOW THEY, BUILT IT]
+sources:
+  - "Great Pyramid of Giza: height, block count, construction time (Encyclopaedia Britannica; Wikipedia)"
+  - "Fall et al., 'Sliding Friction on Wet and Dry Sand', Physical Review Letters, 2014 (University of Amsterdam)"
+  - "Tallet, P., The Red Sea Scrolls (2021): the Diary of Merer, papyri found at Wadi al-Jarf in 2013"
+  - "IFAO / University of Liverpool, Hatnub quarry ramp, announced 2018 (Archaeology magazine, 31 Oct 2018)"
+  - "Lehner, M., NOVA interview 'Who Built the Pyramids?' (workers' town, gang names)"
+
+soundtrack: {mood: pyramids}   # chiptune score and effects, made in code (explainer/sound.py)
+
+scenes:
+
+  - chapter: Intro
+    set: intro
+    sfx: ["wind@0:d=9"]
+    heading: false
+    short: true
+    say:
+      - About four and a half thousand years ago, with copper tools, rope, and muscle, people stacked more than two million stone blocks into one of the biggest buildings on Earth.
+      - So how did they actually do it? The real answer is cleverer than any myth.
+
+  - chapter: The Great Pyramid
+    set: great
+    say:
+      - This is the Great Pyramid of Giza, built for the pharaoh Khufu.
+      - It took roughly twenty years to build.
+      - It's made of around 2.3 million blocks, and the average one weighs about two and a half tonnes. That's heavier than a car.
+      - At about 146 metres tall, it was the tallest building on Earth for around 3,800 years.
+
+  - chapter: Cutting the stone
+    set: quarry
+    sfx: ["clink@L2:d=3.5,every=0.5"]
+    say:
+      - Most of the stone came from right next door, a quarry on the Giza plateau itself.
+      - Workers used copper chisels and stone hammers to cut trenches around each block, then levered it free.
+      - Finer white limestone for the smooth outer casing came from Tura, across the river.
+      - And granite for the king's burial chamber came from Aswan, around 800 kilometres up the Nile.
+
+  - chapter: Moving the blocks
+    set: haul
+    sfx: ["scrape@L2+0.5:d=3", "splash@L2+4:d=0.9,gain=0.6", "scrape@L3:d=3.5"]
+    short: true
+    thumbnail: true
+    say:
+      - Moving them was the hard part.
+      - Blocks were dragged on wooden sledges. And here's the trick. A worker poured water on the sand in front of the sledge.
+      - Damp sand is stiffer, so the sledge doesn't plough into it. In 2014, physicists tested this, and found the right amount of water can cut the pulling force roughly in half.
+      - And an Egyptian tomb painting seems to show exactly this, a man pouring water in front of a giant statue on a sledge.
+
+  - chapter: By boat
+    set: boats
+    sfx: ["water@L1:d=7"]
+    say:
+      - For longer trips, they used the Nile.
+      - In 2013, archaeologists found the oldest inscribed papyri ever discovered, the logbook of an official named Merer.
+      - It records his crew ferrying limestone blocks from Tura to Giza by boat, during Khufu's reign.
+
+  - chapter: Up the ramps
+    set: ramps
+    sfx: ["scrape@L4:d=3,gain=0.7"]
+    say:
+      - Then the blocks had to go up.
+      - Nobody knows exactly how. The leading idea is ramps, either one long straight ramp, or ramps that zigzag up a face, or wrap around the pyramid as it rises.
+      - In 2018, archaeologists found a steep ramp from Khufu's time at an ancient quarry, with staircases and post holes on both sides.
+      - There's no proof it was used on the pyramids themselves, but ropes looped around posts like these could have helped haul heavy loads up steep slopes.
+
+  - chapter: Who built it
+    set: workers
+    sfx: ["crowd@L3:d=5,gain=0.5"]
+    say:
+      - And who did the work? Not slaves, as the old story goes.
+      - Near the pyramids, archaeologists found the remains of the workers' town, with bakeries, and the bones of the cattle and sheep that fed them.
+      - They worked in organised teams, probably skilled builders plus farmers on rotating shifts, a kind of labour tax.
+      - The teams even left graffiti with their names, like Friends of Khufu, and from a later pyramid, Drunkards of Menkaure.
+
+  - chapter: The takeaway
+    set: takeaway
+    say:
+      - So the pyramids weren't built by magic, or aliens.
+      - They were built by organised, well-fed teams, with copper tools, wet sand, boats and ramps, one block at a time.
+
+  - end: true
+    set: end
+    say:
+      - If you enjoyed this, subscribe for more.

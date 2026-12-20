@@ -1,0 +1,227 @@
+title: D-Day
+youtube_title: How D-Day Actually Worked
+slug: d-day
+look: art
+art: dday_px
+description: >-
+  On the 6th of June 1944, more than 150,000 Allied troops crossed the English Channel and landed in Normandy.
+  This is how D-Day was planned and carried out: why Normandy, the Atlantic Wall, the deception that fooled Hitler,
+  the weather forecast that decided the date, the paratroopers and gliders in the night, the five beaches one by one,
+  the floating Mulberry harbours, and what it cost. Explained step by step with real maps and documents.
+tags: [d-day, dday, normandy, normandy landings, "1944", ww2, world war 2, operation overlord, omaha beach,
+       utah beach, gold beach, juno beach, sword beach, pegasus bridge, mulberry harbour, operation fortitude,
+       eisenhower, rommel, atlantic wall, history, pixel art, explained]
+sources:
+  - "US Army Center of Military History: Omaha Beachhead (1945), Utah Beach to Cherbourg (1947), Cross-Channel Attack (Harrison, 1951)"
+  - "Imperial War Museums (iwm.org.uk): How D-Day was delayed by a weather forecast; the Mulberry harbours"
+  - "The National Archives (UK): James Stagg, the weatherman who turned the tide of D-Day"
+  - "National D-Day Memorial Foundation: Allied fatalities on 6 June 1944 (4,414 confirmed)"
+  - "The National WWII Museum, New Orleans: D-Day fact sheets"
+  - "Eisenhower Presidential Library: the Order of the Day, and the 'in case of failure' note"
+  - "Ambrose, S. E., Pegasus Bridge (1985) and D-Day June 6, 1944 (1994); Beevor, A., D-Day: The Battle for Normandy (2009)"
+  - "Fact-checked line by line (Dec 2026) against Wikipedia: Normandy landings, Operation Overlord, Operation Neptune, Atlantic Wall, Erwin Rommel, The Longest Day (book), Operation Fortitude, First United States Army Group, Juan Pujol Garcia, James Stagg, Dwight D. Eisenhower, Operation Deadstick, Operation Mallard, American airborne landings in Normandy, Sainte-Mere-Eglise, Utah Beach, Theodore Roosevelt Jr., Omaha Beach, USS Augusta (CA-31), Gold Beach, Hobart's Funnies, Percy Hobart, Juno Beach, 1st Hussars, Sword Beach, Bill Millin, Lord Lovat, 21st Panzer Division, Battle for Caen, Mulberry harbour, Operation Cobra, Falaise pocket, Liberation of Paris"
+  - "Eisenhower's 'in case of failure' note: original manuscript (dated 'July 5' in error), Eisenhower Presidential Library"
+# Tone: show the action, but no gore: no blood, wounds or bodies on screen.
+pronounce:
+  Arromanches: Arro-mahnsh
+  Ouistreham: Wee-streh-am
+  Caen: Kahn
+  Cotentin: Koh-ton-tan
+  Merville: Mair-veel
+  Bénouville: Bay-noo-veel
+  Sainte-Mère-Église: Sant-Mair-Ay-gleez
+  Pujol: Poo-hol
+  Herrlingen: Hair-ling-en
+  Falaise: Fa-lez
+  Bayeux: Bye-yer
+  Lovat: Luvvat
+  Luc-sur-Mer: Look-soor-Mair
+  Pas-de-Calais: Pah-de-Calay
+  Pointe: Pwant
+  Hoc: Ock
+  Dieppe: Dee-ep
+  Southwick: Suthick
+  Mulberry: Mull-berry
+  Mulberries: Mull-berries
+
+soundtrack: {mood: dday}
+
+scenes:
+
+  - chapter: Intro
+    set: intro
+    sfx: ["wind@0.0:d=8", "rumble@L1:d=6"]
+    heading: false
+    thumbnail: true
+    say:
+      - Just before dawn on the sixth of June, 1944, the Germans watching the coast of Normandy saw something they could hardly believe. The sea was full of ships, from one end of the horizon to the other.
+      - By nightfall, more than a hundred and fifty thousand Allied soldiers had landed in France. It was the biggest seaborne invasion in history.
+      - This is how D-Day was planned, how the enemy was fooled, and what happened on each of the five beaches.
+
+  - chapter: Fortress Europe
+    set: europe
+    sfx: ["paper@L0+0.4"]
+    say:
+      - By 1944, Nazi Germany had held France for four years. Since Germany invaded the Soviet Union in 1941, Stalin had been pressing Britain and America to open a second front in the west.
+      - Britain and America agreed. They would cross the English Channel and land an army in France. The plan was called Operation Overlord.
+
+  - set: wall
+    sfx: ["wind@L0:d=6"]
+    say:
+      - But Hitler had seen it coming. Along the coast, the Germans built the Atlantic Wall. Concrete bunkers, gun batteries, and millions of mines.
+      - Field Marshal Erwin Rommel was put in charge of much of it. He covered the beaches with steel obstacles, stakes and tripods with mines on top, set just below the high tide line to rip the bottoms out of landing craft.
+      - Rommel believed the invasion had to be stopped on the beaches. He told his aide that the first twenty-four hours would decide everything. It would be, he said, the longest day.
+
+  - chapter: Where to land
+    set: choice
+    say:
+      - The obvious place to land was the Pas-de-Calais. It was the closest point to Britain. The Germans thought so too, and made it the most heavily fortified part of the coast.
+      - So the planners chose Normandy. It was further away, but still in range of fighter planes from England, and a broad landing there could threaten the port of Cherbourg and open the road to Paris.
+      - There was one big problem. An army needs a port. And in 1942, a raid on the port of Dieppe had shown that attacking a defended harbour head-on was a disaster.
+      - So the Allies decided to bring their own harbours with them. More on that later.
+
+  - chapter: The plan
+    set: plan
+    sfx: ["paper@L0+0.4"]
+    say:
+      - The plan was to land on fifty miles of Normandy coast, on five beaches with code names. From west to east, Utah, Omaha, Gold, Juno and Sword.
+      - The Americans would take Utah and Omaha. The British would take Gold and Sword, and the Canadians, Juno.
+      - In the night before, three airborne divisions would drop inland to guard the two ends of the landing. The Americans in the west, behind Utah, and the British in the east.
+
+  - chapter: The deception
+    set: fortitude
+    say:
+      - To make it work, the Germans had to be looking the wrong way. So the Allies invented an army.
+      - It was called the First United States Army Group, and its commander was General George Patton, an American general the Germans rated very highly. It was based in south-east England, right opposite Calais. And it didn't exist.
+      - Its radio traffic was fake. Dummy landing craft made of wood and canvas were moored in the harbours, and Patton visited them with a photographer.
+      - And the German spies in Britain backed it all up. Many of them had been caught, and turned into double agents. The best of them, a Spaniard called Juan Pujol, codenamed Garbo, sent the Germans more than five hundred radio messages, all written with his British handler.
+
+  - set: buildup
+    sfx: ["crowd@L0:d=6"]
+    say:
+      - Meanwhile, the real army gathered in England. By May 1944, a million and a half American troops alone had arrived in Britain, most of them living in temporary camps.
+      - At the end of May, the troops were sealed inside their camps, with no contact with the outside world.
+
+  - chapter: The weather
+    set: stagg
+    music: calm
+    sfx: ["clock@L0:d=10", "wind@L2:d=6"]
+    say:
+      - The landing needed the right moment. A tide coming in just after dawn, low enough to show the beach obstacles. And a bright moon in the night, so the pilots and paratroopers could see.
+      - That only happened on a few days each month. The first chance was the fifth of June.
+      - But the chief weather forecaster, Group Captain James Stagg, warned that the fifth would bring a storm. General Dwight Eisenhower, the supreme commander, put the invasion off by one day. Some ships had already sailed and had to turn back.
+      - Then Stagg spotted a short gap in the weather for the sixth. Eisenhower decided to go. If he waited, the next chance was two weeks away.
+
+  - set: failure
+    music: calm
+    sfx: ["paper@L0+0.3"]
+    say:
+      - "That day, Eisenhower wrote a short note, in case it all went wrong. Our landings in the Cherbourg-Havre area have failed to gain a satisfactory foothold, it began. And it ended, if any blame or fault attaches to the attempt, it is mine alone."
+      - He dated it July the fifth by mistake. He never needed it.
+
+  - chapter: The night
+    set: pegasus
+    short: true
+    sfx: ["wind@0.0:d=6", "boom@L2+0.5"]
+    say:
+      - The first troops into France came by glider, in the dark, without engines.
+      - Six wooden gliders carried a hundred and eighty-one men under Major John Howard. Their target was two bridges, over the Caen canal and the River Orne. Hold them, and German tanks couldn't cross to attack the landings.
+      - At sixteen minutes past midnight, the first glider crashed into the barbed wire around the canal bridge. The Germans guarding it were taken completely by surprise.
+      - After a short, sharp fight, both bridges were captured. The canal bridge is still called Pegasus Bridge, after the badge of the British airborne troops.
+
+  - set: paras
+    sfx: ["engine@0.0:d=7", "rumble@L1:d=6"]
+    say:
+      - Behind Utah Beach, more than thirteen thousand American paratroopers jumped in the dark. Cloud and anti-aircraft fire broke up the formations, and many men landed miles from where they should have been.
+      - They gathered in small groups, cut telephone lines and fought whoever they found. The confusion spread to the Germans too. Reports came in of paratroopers everywhere.
+      - By early morning, the town of Sainte-Mère-Église was in American hands, one of the first towns in France to be liberated.
+
+  - chapter: The armada
+    set: armada
+    sfx: ["boom@L1:d=1", "boom@L1+1.5", "rumble@L1:d=8"]
+    say:
+      - At sea, nearly seven thousand vessels were crossing the Channel. Battleships, cruisers and destroyers, minesweepers to clear the way, and more than four thousand landing craft.
+      - In the dark, more than two thousand bombers had already struck the coast. At first light, the warships opened fire.
+
+  - chapter: Utah
+    set: utah
+    sfx: ["splash@L0", "boom@L1:d=1"]
+    say:
+      - The first beaches were hit at six thirty. At Utah, the current pushed the landing craft more than a mile south of their target.
+      - It was a lucky mistake. The defences there were weaker. Brigadier General Theodore Roosevelt Junior, the son of a former president, checked the ground, and decided to start the war from right there.
+      - Utah had the fewest losses of the day, about two hundred casualties from twenty-one thousand men landed.
+
+  - chapter: Omaha
+    set: omaha
+    sfx: ["splash@L0", "boom@L1:d=1", "boom@L2:d=1"]
+    say:
+      - Omaha was different. It was a curved beach under bluffs over a hundred feet high, and the defenders looked straight down onto it.
+      - Almost everything went wrong. The bombers, flying above cloud, dropped their bombs too far inland. Twenty-nine swimming tanks were launched far out at sea, and twenty-seven of them sank in the waves.
+      - The first wave came ashore into machine-gun and artillery fire, with almost no cover. For hours, men sheltered behind the obstacles and a low sea wall.
+
+  - set: omaha2
+    sfx: ["boom@L1:d=1"]
+    say:
+      - Watching from a cruiser offshore, the American commander, General Omar Bradley, at one point thought about pulling his men off the beach.
+      - But small groups of men, led by whoever was nearby, started climbing the bluffs between the German positions. Destroyers came so close that they scraped the bottom, to fire straight at the bunkers.
+      - By nightfall, the Americans held two small footholds on Omaha. It had cost about two thousand four hundred casualties.
+
+  - chapter: Gold, Juno, Sword
+    set: gold
+    sfx: ["splash@L0", "rumble@L1:d=5"]
+    say:
+      - In the British sector, the landings started about an hour later, because the tide came in later there.
+      - At Gold, the British had some strange tanks. They were called Hobart's Funnies, after the general whose division developed them. Tanks that beat the ground with chains to set off mines, tanks that laid carpets over soft sand, and tanks that carried little bridges.
+      - The old town of Bayeux was taken the next day.
+
+  - set: juno
+    sfx: ["splash@L0", "boom@L1:d=1"]
+    say:
+      - At Juno, the Canadians landed late, and the rising tide was already hiding the obstacles. The first waves took heavy losses.
+      - But once they were through, they pushed further inland than any other force that day. One troop of Canadian tanks crossed the Caen to Bayeux railway, its final objective. It was the only Allied unit known to reach one that day.
+
+  - set: sword
+    sfx: ["splash@L0"]
+    say:
+      - At Sword, the British third division landed near Ouistreham. With them came commandos led by Lord Lovat, and his personal piper, Bill Millin, who played the bagpipes as they came ashore.
+      - The commandos marched inland and reached the airborne troops at Pegasus Bridge in the early afternoon.
+
+  - chapter: The German reaction
+    set: reaction
+    sfx: ["clock@L0:d=8"]
+    say:
+      - On the German side, the bad weather had made everyone relax. Rommel had gone home to Germany for his wife's birthday, which was on the sixth of June.
+      - And the reserve tank divisions could only move on Hitler's direct orders. Hitler was asleep, and his staff wouldn't wake him.
+      - That evening, part of a German tank division drove through the gap between Juno and Sword, and reached the coast. But it pulled back, as more than two hundred and fifty gliders flew in over its head.
+
+  - chapter: The cost
+    set: cost
+    music: calm
+    say:
+      - By midnight, nearly a hundred and sixty thousand Allied soldiers had crossed to France. None of the beaches had reached all their targets. The city of Caen, meant to fall on the first day, would hold out for over a month.
+      - At least ten thousand Allied soldiers were killed, wounded or missing on D-Day. More than four thousand of them were dead. German losses are estimated at between four and nine thousand.
+
+  - chapter: The Mulberry harbours
+    set: mulberry
+    sfx: ["water@L0:d=8"]
+    say:
+      - And now, those harbours. Within days, huge concrete blocks, each the size of a building, were towed across the Channel and sunk in a line off the beaches. Old ships were scuttled to make breakwaters.
+      - Inside, floating piers and steel roadways rose and fell with the tide, so ships could unload at any time.
+      - There were two. The American one, at Omaha, was wrecked by a storm two weeks later. But the British one, at Arromanches, kept working for months. Its blocks are still there today.
+
+  - chapter: What happened next
+    set: next
+    sfx: ["rumble@L1:d=6"]
+    say:
+      - The Germans held on in the hedgerows of Normandy through June and July. At the end of July, the Americans broke out. And in August, much of the German army in Normandy was trapped near Falaise.
+      - On the twenty-fifth of August, 1944, Paris was liberated. Less than a year after D-Day, Germany surrendered.
+
+  - chapter: The takeaway
+    set: takeaway
+    music: calm
+    say:
+      - D-Day worked because of years of planning, a brilliant lie, and a short gap in the weather. But in the end, it came down to the men on the beaches, who kept going when the plan fell apart.
+
+  - end: true
+    say:
+      - If you enjoyed this, subscribe for more.

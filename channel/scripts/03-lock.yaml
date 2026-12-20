@@ -1,0 +1,208 @@
+title: How a Key Opens a Lock
+youtube_title: How a Key Opens a Lock (the code hidden in your key)
+slug: lock
+description: >-
+  Your house key is a row of numbers cut into metal. Here is how a pin tumbler lock reads that code,
+  why the wrong key gets stuck, and how old the idea really is.
+tags: [lock, how locks work, pin tumbler, key, locksmith, mechanism, how it works,
+       everyday engineering, explained, Linus Yale, security]
+thumbnail:
+  text: [YOUR KEY IS, A CODE]
+sources:
+  - "Encyclopaedia Britannica: lock (pin tumbler, Linus Yale Sr. and Jr.)"
+  - "Wikipedia: Pin tumbler lock (shear line, key pins and driver pins, ancient Egyptian wooden pin locks)"
+
+# Pin stacks sit at x = 480, 620, 760, 900, 1040. Key pin lengths 60, 100, 80, 120, 70; driver pins 90.
+# The right key lifts each stack by (key pin length - 140) so every gap lands on the shear line at y = 350.
+
+scenes:
+  # ---------------------------------------------------------------- 1. Hook
+  - chapter: Intro
+    heading: false
+    say:
+      - Your house key is really a short row of numbers, cut into metal.
+      - Here's how the lock reads that code, in about three minutes.
+    shapes:
+      - {kind: circle, x: 170, y: 470, r: 110, fill: 0.12}
+      - {kind: circle, x: 170, y: 470, r: 34, solid: true}
+      - {kind: poly, points: [[280, 400], [430, 390], [480, 410], [550, 385], [620, 450], [690, 405], [760, 430], [830, 405], [900, 470], [970, 395], [1040, 420], [1090, 400], [1150, 470], [1150, 560], [280, 560]], fill: 0.12}
+      - {kind: text, text: "2", x: 480, y: 300, size: 80, weight: black, accent: true, at: 0.5}
+      - {kind: text, text: "6", x: 620, y: 300, size: 80, weight: black, accent: true, at: 0.6}
+      - {kind: text, text: "4", x: 760, y: 300, size: 80, weight: black, accent: true, at: 0.7}
+      - {kind: text, text: "8", x: 900, y: 300, size: 80, weight: black, accent: true, at: 0.8}
+      - {kind: text, text: "3", x: 1040, y: 300, size: 80, weight: black, accent: true, at: 0.9}
+      - {kind: line, points: [[480, 330], [480, 400]], dash: true, color: dim, width: 3, at: 0.5}
+      - {kind: line, points: [[620, 330], [620, 440]], dash: true, color: dim, width: 3, at: 0.6}
+      - {kind: line, points: [[760, 330], [760, 420]], dash: true, color: dim, width: 3, at: 0.7}
+      - {kind: line, points: [[900, 330], [900, 460]], dash: true, color: dim, width: 3, at: 0.8}
+      - {kind: line, points: [[1040, 330], [1040, 410]], dash: true, color: dim, width: 3, at: 0.9}
+
+  # ---------------------------------------------------------------- 2. Parts
+  - chapter: Inside the lock
+    say:
+      - A standard door lock has two main parts.
+      - An outer housing that stays put, and a cylinder inside it, called the plug, which turns when you unlock the door.
+      - Drilled down through both are five or six narrow holes, each holding a stack of pins.
+      - A key pin at the bottom, a driver pin above it, and a small spring on top.
+    shapes:
+      - {kind: rect, x: 380, y: 130, w: 840, h: 220, r: 8, fill: 0.08, at: 1}
+      - {kind: rect, x: 380, y: 350, w: 840, h: 220, r: 8, color: cyan, fill: 0.10, at: 1.4}
+      - {kind: label, text: housing, x: 220, y: 240, to: [380, 240], at: 1}
+      - {kind: label, text: plug, x: 220, y: 460, to: [380, 460], color: cyan, at: 1.4}
+      # springs, driver pins, key pins (pin 1..5)
+      - {kind: spring, x: 480, y1: 140, y2: 340, w: 34, at: 2}
+      - {kind: spring, x: 620, y1: 140, y2: 300, w: 34, at: 2.05}
+      - {kind: spring, x: 760, y1: 140, y2: 320, w: 34, at: 2.1}
+      - {kind: spring, x: 900, y1: 140, y2: 280, w: 34, at: 2.15}
+      - {kind: spring, x: 1040, y1: 140, y2: 330, w: 34, at: 2.2}
+      - {kind: rect, x: 455, y: 340, w: 50, h: 90, r: 8, solid: true, at: 2}
+      - {kind: rect, x: 595, y: 300, w: 50, h: 90, r: 8, solid: true, at: 2.05}
+      - {kind: rect, x: 735, y: 320, w: 50, h: 90, r: 8, solid: true, at: 2.1}
+      - {kind: rect, x: 875, y: 280, w: 50, h: 90, r: 8, solid: true, at: 2.15}
+      - {kind: rect, x: 1015, y: 330, w: 50, h: 90, r: 8, solid: true, at: 2.2}
+      - {kind: rect, x: 455, y: 430, w: 50, h: 60, r: 8, accent: true, fill: 0.25, at: 2}
+      - {kind: rect, x: 595, y: 390, w: 50, h: 100, r: 8, accent: true, fill: 0.25, at: 2.05}
+      - {kind: rect, x: 735, y: 410, w: 50, h: 80, r: 8, accent: true, fill: 0.25, at: 2.1}
+      - {kind: rect, x: 875, y: 370, w: 50, h: 120, r: 8, accent: true, fill: 0.25, at: 2.15}
+      - {kind: rect, x: 1015, y: 420, w: 50, h: 70, r: 8, accent: true, fill: 0.25, at: 2.2}
+      - {kind: label, text: spring, x: 1390, y: 210, to: [1060, 210], at: 3}
+      - {kind: label, text: driver pin, x: 1390, y: 360, to: [1065, 375], at: 3.3}
+      - {kind: label, text: key pin, x: 1390, y: 470, to: [1065, 455], accent: true, at: 3.6}
+
+  # ---------------------------------------------------------------- 3. Locked
+  - chapter: Locked
+    short: true
+    say:
+      - With no key in the lock, the springs push every stack down as far as it will go.
+      - Now each driver pin sits half in the plug and half in the housing, like a bolt through both.
+      - So the plug can't turn.
+    shapes:
+      - {kind: rect, x: 380, y: 130, w: 840, h: 220, r: 8, fill: 0.08}
+      - {kind: rect, x: 380, y: 350, w: 840, h: 220, r: 8, color: cyan, fill: 0.10}
+      - {kind: spring, x: 480, y1: 140, y2: 340, w: 34}
+      - {kind: spring, x: 620, y1: 140, y2: 300, w: 34}
+      - {kind: spring, x: 760, y1: 140, y2: 320, w: 34}
+      - {kind: spring, x: 900, y1: 140, y2: 280, w: 34}
+      - {kind: spring, x: 1040, y1: 140, y2: 330, w: 34}
+      - {kind: rect, x: 455, y: 430, w: 50, h: 60, r: 8, accent: true, fill: 0.25}
+      - {kind: rect, x: 595, y: 390, w: 50, h: 100, r: 8, accent: true, fill: 0.25}
+      - {kind: rect, x: 735, y: 410, w: 50, h: 80, r: 8, accent: true, fill: 0.25}
+      - {kind: rect, x: 875, y: 370, w: 50, h: 120, r: 8, accent: true, fill: 0.25}
+      - {kind: rect, x: 1015, y: 420, w: 50, h: 70, r: 8, accent: true, fill: 0.25}
+      - {kind: rect, x: 455, y: 340, w: 50, h: 90, r: 8, solid: true}
+      - {kind: rect, x: 595, y: 300, w: 50, h: 90, r: 8, solid: true}
+      - {kind: rect, x: 735, y: 320, w: 50, h: 90, r: 8, solid: true}
+      - {kind: rect, x: 875, y: 280, w: 50, h: 90, r: 8, solid: true}
+      - {kind: rect, x: 1015, y: 330, w: 50, h: 90, r: 8, solid: true}
+      - {kind: arrow, points: [[1300, 160], [1300, 300]], color: dim, width: 6, at: 0.3}
+      - {kind: line, points: [[340, 350], [1260, 350]], dash: true, color: red, width: 4, at: 1}
+      - {kind: rect, x: 455, y: 340, w: 50, h: 90, r: 8, color: red, fill: 0.4, at: 1.2}
+      - {kind: rect, x: 595, y: 300, w: 50, h: 90, r: 8, color: red, fill: 0.4, at: 1.3}
+      - {kind: rect, x: 735, y: 320, w: 50, h: 90, r: 8, color: red, fill: 0.4, at: 1.4}
+      - {kind: rect, x: 875, y: 280, w: 50, h: 90, r: 8, color: red, fill: 0.4, at: 1.5}
+      - {kind: rect, x: 1015, y: 330, w: 50, h: 90, r: 8, color: red, fill: 0.4, at: 1.6}
+      - {kind: text, text: LOCKED, x: 800, y: 680, size: 64, weight: black, color: red, at: 2}
+
+  # ---------------------------------------------------------------- 4. The right key
+  - chapter: The right key
+    short: true
+    thumbnail: true
+    say:
+      - Now slide in the right key.
+      - Each cut lifts its pin stack to an exact height, because the key pins come in different lengths, matched to your key.
+      - At the right height, the gap between each key pin and its driver pin lines up perfectly with the edge of the plug.
+      - That edge is called the shear line.
+      - When every gap sits on it, nothing crosses between the plug and the housing, and the plug is free to turn.
+    shapes:
+      - {kind: rect, x: 380, y: 130, w: 840, h: 220, r: 8, fill: 0.08}
+      - {kind: rect, x: 380, y: 350, w: 840, h: 220, r: 8, color: cyan, fill: 0.10}
+      - {kind: poly, points: [[200, 400], [350, 390], [400, 410], [470, 385], [540, 450], [610, 405], [680, 430], [750, 405], [820, 470], [890, 395], [960, 420], [1010, 400], [1070, 470], [1070, 560], [200, 560]], fill: 0.2, move: {by: [80, 0], dur: 0.9}}
+      - {kind: spring, x: 480, y1: 140, y2: 340, w: 34, move: {by: [0, -80], at: 1, dur: 1.2}}
+      - {kind: spring, x: 620, y1: 140, y2: 300, w: 34, move: {by: [0, -40], at: 1, dur: 1.2}}
+      - {kind: spring, x: 760, y1: 140, y2: 320, w: 34, move: {by: [0, -60], at: 1, dur: 1.2}}
+      - {kind: spring, x: 900, y1: 140, y2: 280, w: 34, move: {by: [0, -20], at: 1, dur: 1.2}}
+      - {kind: spring, x: 1040, y1: 140, y2: 330, w: 34, move: {by: [0, -70], at: 1, dur: 1.2}}
+      - {kind: rect, x: 455, y: 430, w: 50, h: 60, r: 8, accent: true, fill: 0.25, move: {by: [0, -80], at: 1, dur: 1.2}}
+      - {kind: rect, x: 595, y: 390, w: 50, h: 100, r: 8, accent: true, fill: 0.25, move: {by: [0, -40], at: 1, dur: 1.2}}
+      - {kind: rect, x: 735, y: 410, w: 50, h: 80, r: 8, accent: true, fill: 0.25, move: {by: [0, -60], at: 1, dur: 1.2}}
+      - {kind: rect, x: 875, y: 370, w: 50, h: 120, r: 8, accent: true, fill: 0.25, move: {by: [0, -20], at: 1, dur: 1.2}}
+      - {kind: rect, x: 1015, y: 420, w: 50, h: 70, r: 8, accent: true, fill: 0.25, move: {by: [0, -70], at: 1, dur: 1.2}}
+      - {kind: rect, x: 455, y: 340, w: 50, h: 90, r: 8, solid: true, move: {by: [0, -80], at: 1, dur: 1.2}}
+      - {kind: rect, x: 595, y: 300, w: 50, h: 90, r: 8, solid: true, move: {by: [0, -40], at: 1, dur: 1.2}}
+      - {kind: rect, x: 735, y: 320, w: 50, h: 90, r: 8, solid: true, move: {by: [0, -60], at: 1, dur: 1.2}}
+      - {kind: rect, x: 875, y: 280, w: 50, h: 90, r: 8, solid: true, move: {by: [0, -20], at: 1, dur: 1.2}}
+      - {kind: rect, x: 1015, y: 330, w: 50, h: 90, r: 8, solid: true, move: {by: [0, -70], at: 1, dur: 1.2}}
+      - {kind: text, text: different lengths, x: 800, y: 620, size: 34, accent: true, at: 1.4}
+      - {kind: line, points: [[340, 350], [1260, 350]], dash: true, color: green, width: 5, at: 2}
+      - {kind: label, text: shear line, x: 1400, y: 350, to: [1265, 350], color: green, at: 3}
+      - {kind: text, text: UNLOCKED, x: 800, y: 700, size: 64, weight: black, color: green, at: 4}
+      - {kind: arc, x: 1400, y: 560, r: 90, start: 200, end: 480, color: green, width: 7, arrow: true, at: 4.2}
+
+  # ---------------------------------------------------------------- 5. The wrong key
+  - chapter: The wrong key
+    say:
+      - With the wrong key, at least one pin stack stops at the wrong height.
+      - Too high, and the key pin crosses the shear line. Too low, and the driver pin does.
+      - Either way, a single pin is enough to block the whole lock.
+      - With five pins and several possible depths for each one, there are thousands of different keys.
+    shapes:
+      - {kind: rect, x: 380, y: 130, w: 840, h: 220, r: 8, fill: 0.08}
+      - {kind: rect, x: 380, y: 350, w: 840, h: 220, r: 8, color: cyan, fill: 0.10}
+      - {kind: poly, points: [[280, 400], [430, 390], [480, 410], [550, 385], [620, 420], [690, 400], [760, 430], [830, 420], [900, 490], [970, 400], [1040, 420], [1090, 400], [1150, 470], [1150, 560], [280, 560]], color: red, fill: 0.15}
+      - {kind: spring, x: 480, y1: 140, y2: 260, w: 34}
+      - {kind: spring, x: 620, y1: 140, y2: 230, w: 34}
+      - {kind: spring, x: 760, y1: 140, y2: 260, w: 34}
+      - {kind: spring, x: 900, y1: 140, y2: 280, w: 34}
+      - {kind: spring, x: 1040, y1: 140, y2: 260, w: 34}
+      - {kind: rect, x: 455, y: 350, w: 50, h: 60, r: 8, accent: true, fill: 0.25}
+      - {kind: rect, x: 595, y: 320, w: 50, h: 100, r: 8, accent: true, fill: 0.25}
+      - {kind: rect, x: 735, y: 350, w: 50, h: 80, r: 8, accent: true, fill: 0.25}
+      - {kind: rect, x: 875, y: 370, w: 50, h: 120, r: 8, accent: true, fill: 0.25}
+      - {kind: rect, x: 1015, y: 350, w: 50, h: 70, r: 8, accent: true, fill: 0.25}
+      - {kind: rect, x: 455, y: 260, w: 50, h: 90, r: 8, solid: true}
+      - {kind: rect, x: 595, y: 230, w: 50, h: 90, r: 8, solid: true}
+      - {kind: rect, x: 735, y: 260, w: 50, h: 90, r: 8, solid: true}
+      - {kind: rect, x: 875, y: 280, w: 50, h: 90, r: 8, solid: true}
+      - {kind: rect, x: 1015, y: 260, w: 50, h: 90, r: 8, solid: true}
+      - {kind: line, points: [[340, 350], [1260, 350]], dash: true, color: dim, width: 4}
+      - {kind: ring, x: 620, y: 350, r: 62, color: red, width: 7, at: 1}
+      - {kind: text, text: too high, x: 620, y: 650, size: 34, color: red, at: 1}
+      - {kind: ring, x: 900, y: 350, r: 62, color: red, width: 7, at: 1.5}
+      - {kind: text, text: too low, x: 900, y: 650, size: 34, color: red, at: 1.5}
+      - {kind: text, text: BLOCKED, x: 1400, y: 350, size: 54, weight: black, color: red, at: 2}
+      - {kind: text, text: thousands of possible keys, x: 800, y: 740, size: 40, accent: true, at: 3}
+
+  # ---------------------------------------------------------------- 6. History
+  - chapter: 4,000 years old
+    say:
+      - This design is called a pin tumbler lock.
+      - Linus Yale Senior built one in the 1840s, and his son, Linus Yale Junior, patented the modern version, with a small flat key, in the 1860s.
+      - But the basic idea is far older. Wooden locks with pins that dropped into a bolt were used in ancient Egypt, around four thousand years ago.
+    shapes:
+      - {kind: line, points: [[160, 420], [1440, 420]], color: dim, width: 4}
+      - {kind: circle, x: 900, y: 420, r: 22, accent: true, fill: 1, at: 1}
+      - {kind: text, text: 1840s, x: 900, y: 320, size: 80, weight: black, accent: true, at: 1}
+      - {kind: text, text: "Linus Yale Sr.", x: 900, y: 520, size: 36, at: 1}
+      - {kind: circle, x: 1300, y: 420, r: 22, accent: true, fill: 1, at: 1.5}
+      - {kind: text, text: 1860s, x: 1300, y: 320, size: 80, weight: black, accent: true, at: 1.5}
+      - {kind: text, text: "Yale Jr.:\nsmall flat key", x: 1300, y: 540, size: 36, at: 1.5}
+      - {kind: circle, x: 300, y: 420, r: 22, color: cyan, fill: 1, at: 2}
+      - {kind: text, text: "~4,000 years ago", x: 300, y: 320, size: 56, weight: black, color: cyan, at: 2}
+      - {kind: text, text: "wooden pin locks,\nancient Egypt", x: 300, y: 540, size: 36, at: 2}
+      - {kind: line, points: [[560, 410], [620, 430]], color: dim, width: 4, at: 2}
+      - {kind: line, points: [[590, 410], [650, 430]], color: dim, width: 4, at: 2}
+
+  # ---------------------------------------------------------------- 7. Payoff
+  - chapter: The takeaway
+    say:
+      - So your key really is a code. Five or six heights, cut into metal.
+      - And every time you turn it, the lock checks all of them at once.
+    big:
+      - {text: Five heights., at: 0.5}
+      - {text: One shear line., at: 0.9}
+      - {text: Checked at once., at: 1.2, accent: true}
+
+  # ---------------------------------------------------------------- 8. End card
+  - end: {next: How a Ballpoint Pen Doesn't Leak}
+    say:
+      - Next, how a tiny ball keeps your pen from leaking. Subscribe so you catch it.

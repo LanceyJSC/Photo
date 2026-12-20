@@ -1,0 +1,228 @@
+title: Jack the Ripper
+youtube_title: Why Jack the Ripper Was Never Caught
+slug: jack-the-ripper-long
+look: art
+art: ripper_px
+description: >-
+  In the autumn of 1888, five women were murdered in London's East End and the killer was never caught.
+  This is the full story of the Whitechapel murders: the streets and the poverty, the five women and who
+  they really were, the night of the "double event", the letters, the police hunt and why it failed,
+  the suspects, and the 2019 DNA claim, explained step by step.
+tags: [jack the ripper, whitechapel, whitechapel murders, victorian london, "1888", true crime, history,
+       unsolved mystery, the five, hallie rubenhold, from hell letter, dear boss letter, goulston street,
+       macnaghten memorandum, aaron kosminski, pixel art, explained]
+sources:
+  - "Casebook: Jack the Ripper (casebook.org): victim timelines, inquest and press reports, Macnaghten memorandum"
+  - "Rubenhold, H., The Five: The Untold Lives of the Women Killed by Jack the Ripper (2019)"
+  - "London Museum and LSE Charles Booth's London (booth.lse.ac.uk): the 1889 poverty map"
+  - "The National Archives (MEPO) and its Whitechapel resource pack: the Dear Boss letter, lodging-house figures"
+  - "Louhelainen & Miller, Journal of Forensic Sciences (2019), and critics in Live Science and Smithsonian"
+# Tone: no blood, no bodies, no re-enactments of the killings. The killer is only ever a silhouette.
+# The women are named and remembered.
+pronounce:
+  Diemschutz: Deem-shoots
+  Goulston: Goal-ston
+  Macnaghten: Mac-nawton
+  Druitt: Drew-it
+  Burgho: Bur-go
+  Tumblety: Tumble-tee
+  Louhelainen: Lo-heh-lie-nen
+  Eddowes: Eddows
+  Eddowes': Eddows'
+
+soundtrack: {mood: ripper}
+
+scenes:
+
+  - chapter: Intro
+    set: intro
+    sfx: ["bell@0.2:d=6,f=196"]
+    heading: false
+    thumbnail: true
+    say:
+      - In the autumn of 1888, five women were murdered in London's East End, in the space of about ten weeks.
+      - The killer was never caught. And more than a century later, people are still arguing about who he was.
+      - This is the story of the Whitechapel murders. The streets, the women, the hunt, and why it failed.
+
+  - chapter: Whitechapel
+    set: city
+    sfx: ["steps@L0:d=4,every=0.55"]
+    say:
+      - In 1888, London was the biggest and richest city in the world. But just east of the banks of the City of London lay Whitechapel and Spitalfields.
+      - At about this time, a researcher called Charles Booth was colouring in every street in London by how poor its people were. Red and yellow meant well off. Light blue meant poor, dark blue very poor, and black, what Booth called the lowest class.
+      - Around Flower and Dean Street, Thrawl Street and Dorset Street, the heart of Spitalfields, his map turns dark blue and black.
+
+  - set: lodging
+    say:
+      - Police counted two hundred and thirty-three common lodging houses in Whitechapel, sleeping about eight and a half thousand people every night.
+      - A single bed cost fourpence a night. A double cost eightpence. And the money had to be found again every single day.
+      - If you couldn't pay, you could go to the workhouse, and break stones the next morning to pay for it. Or you could walk the streets until dawn.
+
+  - set: beats
+    sfx: ["steps@L1:d=3,every=0.6"]
+    say:
+      - At night, the back streets were narrow and badly lit. Constables walked fixed beats, passing the same corner every quarter of an hour or so.
+      - Remember that. It matters later.
+
+  - chapter: The five
+    set: five
+    music: calm
+    say:
+      - Their names were Mary Ann Nichols, Annie Chapman, Elizabeth Stride, Catherine Eddowes, and Mary Jane Kelly.
+
+  - set: nichols
+    music: calm
+    say:
+      - Mary Ann Nichols, known as Polly, was forty-three, and a mother of five.
+      - On her last night, she was turned away from a lodging house in Thrawl Street because she didn't have fourpence for a bed. She was killed in Buck's Row in the early hours of the thirty-first of August.
+
+  - set: chapman
+    music: calm
+    say:
+      - Annie Chapman, forty-seven, had once lived in Windsor, married to a coachman. After they separated, she drifted to Spitalfields, already ill.
+      - She too was turned away for lack of bed money. She was found in a yard behind twenty-nine Hanbury Street on the eighth of September.
+
+  - set: stride
+    music: calm
+    say:
+      - Elizabeth Stride, forty-four, was born on a farm in Sweden and came to London in her twenties. She was found in Dutfield's Yard, off Berner Street, at one in the morning on the thirtieth of September.
+
+  - set: eddowes
+    music: calm
+    say:
+      - Less than an hour later, Catherine Eddowes, forty-six, was killed in Mitre Square. She had just come back from picking hops in Kent, and had spent the evening in a police cell for being drunk.
+
+  - set: kelly
+    music: calm
+    say:
+      - Mary Jane Kelly was about twenty-five. Little about her past can be confirmed. She was the only one killed indoors, in her rented room in Miller's Court, off Dorset Street, on the ninth of November.
+
+  - set: fivemap
+    music: calm
+    say:
+      - All five places lie within about a mile of each other, a short walk from the lodging houses where the women slept.
+      - For more than a century, all five were simply remembered as prostitutes. But historian Hallie Rubenhold has argued that for at least three of them, there's no real evidence of that.
+      - What they really shared was poverty, and nowhere safe to sleep.
+
+  - chapter: The double event
+    set: double
+    short: true
+    sfx: ["clock@L1:d=10"]
+    say:
+      - The night of the thirtieth of September shows how the killer slipped through.
+      - At one o'clock, Louis Diemschutz drove his pony and cart into Dutfield's Yard, and found Elizabeth Stride. Police whistles went up all around Berner Street.
+      - Three quarters of a mile to the west, Catherine Eddowes had just been let out of Bishopsgate police station.
+      - At half past one, a City of London constable, PC Edward Watkins, walked through Mitre Square. It was empty.
+      - At about one thirty-five, three men leaving a club saw a woman, probably Eddowes, talking to a man at the end of a passage into the square.
+      - At one forty-four, PC Watkins came round again, and found her. The killer had had about fourteen minutes, and walked away unseen.
+
+  - set: apron
+    sfx: ["steps@L0:d=2.5,every=0.6"]
+    say:
+      - Mitre Square was inside the City of London, which had its own police force. So from that night on, two separate forces were hunting the same man.
+      - At about five to three, a Metropolitan constable found a torn piece of Eddowes' apron in a doorway in Goulston Street. Above it, a message was chalked on the wall. It mentioned the Jews.
+      - City detectives wanted it photographed. But the Metropolitan Police commissioner, Sir Charles Warren, feared it would spark attacks on Jewish people living nearby. At about half past five, before it was light enough to photograph, he had it wiped away.
+
+  - chapter: The letters
+    set: dearboss
+    sfx: ["paper@L0+0.4"]
+    say:
+      - Three days before that night, a London news agency, the Central News Agency, had received a letter. It was written in red ink, and it began, Dear Boss.
+      - I keep on hearing the police have caught me, it said, but they won't fix me just yet. It was signed, Jack the Ripper.
+      - After the double event, a postcard in similar handwriting arrived, boasting about it.
+
+  - set: posters
+    sfx: ["paper@L1+0.3"]
+    say:
+      - Police printed copies of both on posters, hoping someone would recognise the handwriting. Newspapers printed them too, and the name Jack the Ripper went around the world.
+      - Hundreds more letters followed, almost all of them hoaxes. And senior police officers later said the first one was a hoax too, written by a journalist to keep the story selling.
+
+  - set: lusk
+    say:
+      - One letter that some do take seriously arrived in a small box.
+      - George Lusk was a local builder who chaired the Whitechapel Vigilance Committee, a group of local men who paid volunteers to patrol the streets.
+      - On the sixteenth of October, he received a parcel. Inside was a letter headed From Hell, and half of a human kidney.
+
+  - chapter: The hunt
+    set: police
+    sfx: ["steps@L0+0.3:d=2.5,every=0.32"]
+    say:
+      - The police threw huge resources at the case. Scotland Yard sent Inspector Frederick Abberline, who had served in Whitechapel for years, to lead the detectives on the ground.
+      - They went from house to house and questioned butchers and slaughtermen. More than two thousand people were interviewed, over three hundred were investigated, and about eighty were held.
+
+  - set: hounds
+    say:
+      - In October, they even tested two bloodhounds, Barnaby and Burgho, in Regent's Park. In the frost, the dogs tracked a man for nearly a mile. But they were never used on the case.
+
+  - set: tools
+    say:
+      - The detectives' real problem was that they had almost nothing to work with.
+      - Scotland Yard wouldn't use fingerprints until nineteen oh one. Human blood groups weren't discovered until that same year. There was no DNA testing, no crime lab, and no police radio. A constable who found something could only blow his whistle.
+
+  - set: witnesses
+    say:
+      - Witnesses didn't help much either. A woman in Hanbury Street saw a man over forty, in a deerstalker hat. The men near Mitre Square saw one of about thirty, in a peaked cap, who looked like a sailor.
+      - Most saw only a figure in the dark, for a moment.
+
+  - chapter: The suspects
+    set: suspects
+    say:
+      - So who was he? Over the years, more than a hundred people have been accused.
+      - In 1894, Sir Melville Macnaghten of Scotland Yard wrote a private memo naming three men the police had considered.
+
+  - set: druitt
+    say:
+      - Montague Druitt was a barrister and teacher, whose body was found in the Thames at the end of 1888. Macnaghten wrote that Druitt's own family suspected him. But Macnaghten got basic facts about him wrong, and nothing places him in Whitechapel.
+
+  - set: ostrog
+    say:
+      - Michael Ostrog was a Russian-born thief and con man. Researchers later found that he was most likely in a French prison at the time.
+
+  - set: kosminski
+    say:
+      - Aaron Kosminski was a Polish-born hairdresser who lived in Whitechapel, and was sent to an asylum in 1891.
+      - Two senior officers later wrote that a witness had identified him, but refused to testify. No official record of that identification has ever been found.
+
+  - set: others
+    say:
+      - Others have been named since. Francis Tumblety, an American quack doctor, was arrested in London in November 1888 on a different charge, and fled back to America.
+      - The painter Walter Sickert has been accused, but letters suggest he was in France for most of the murders. And a diary said to be by a cotton merchant, James Maybrick, turned up in 1992. Most historians think it's a fake.
+      - Not one of them can be tied to the crimes by solid evidence.
+
+  - chapter: The DNA claim
+    set: shawl
+    say:
+      - Then, in 2019, two scientists said they had finally solved it.
+      - Their evidence was a shawl, said to have been found next to Catherine Eddowes in Mitre Square. An author, Russell Edwards, had bought it at an auction in 2007.
+
+  - set: mtdna
+    say:
+      - Jari Louhelainen and David Miller took DNA from stains on the shawl. They used mitochondrial DNA, which a mother passes to all her children, almost unchanged, for generation after generation.
+      - That means it can be compared with living relatives. They compared one sample with a descendant of Eddowes, and another with a descendant of Kosminski's sister. Both, they said, matched.
+
+  - set: problems
+    say:
+      - But other experts pointed out three big problems.
+      - First, there's no record that links this shawl to Eddowes or to Mitre Square at all.
+      - Second, it had been handled by many people over more than a century.
+      - And third, mitochondrial DNA isn't unique. Many unrelated people share the same type, so a match can't point to one man.
+      - So the case is still open.
+
+  - chapter: The legacy
+    set: legacy
+    sfx: ["paper@L1"]
+    say:
+      - The killings stopped as suddenly as they began. But the case left its mark.
+      - Cheap newspapers sold record numbers of copies on Ripper stories. The press learned that fear sells, and the story went around the world.
+      - It also made the rest of London look at the East End. Booth's survey went on for years, reformers campaigned, and some of the worst streets were cleared and rebuilt.
+
+  - chapter: The takeaway
+    set: takeaway
+    sfx: ["bell@L1+0.5:d=6,f=262,gain=0.6"]
+    say:
+      - We will probably never know who Jack the Ripper was.
+      - But we do know the names of the five women he killed. Mary Ann. Annie. Elizabeth. Catherine. And Mary Jane. And they deserve to be remembered at least as well as he is.
+
+  - end: true
+    say:
+      - If you enjoyed this, subscribe for more.

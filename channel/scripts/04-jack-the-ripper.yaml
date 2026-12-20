@@ -1,0 +1,94 @@
+title: Jack the Ripper
+youtube_title: Why Jack the Ripper Was Never Caught
+slug: jack-the-ripper
+look: art          # hand-built animated pixel-art sets
+art: ripper_px     # the sets live in explainer/art/ripper_px.py (hand-made pixel look)
+description: >-
+  In the autumn of 1888, five women were murdered in London's East End and the killer was never
+  caught. Here is the real story of the Whitechapel murders: the streets, the women, the letters,
+  the investigation, and why the case is still argued over today.
+tags: [jack the ripper, whitechapel, whitechapel murders, victorian london, "1888", true crime, history,
+       unsolved mystery, the five, hallie rubenhold, from hell letter, aaron kosminski, pixel art]
+thumbnail:
+  text: [NEVER, CAUGHT]
+sources:
+  - "Whitechapel murders; Jack the Ripper; Jack the Ripper suspects (Wikipedia, with its cited sources)"
+  - "Rubenhold, H., The Five: The Untold Lives of the Women Killed by Jack the Ripper (2019)"
+  - "'From Hell' letter, received by George Lusk 16 October 1888 (Wikipedia; casebook.org)"
+  - "Louhelainen & Miller, Journal of Forensic Sciences (2019), and its published critics, on the shawl DNA"
+  - "London Museum, 'Jack the Ripper' (londonmuseum.org.uk)"
+# Tone: no blood, no bodies, no re-enactments of the killings. The women are named and remembered.
+
+soundtrack: {mood: ripper}   # chiptune score and effects, made in code (explainer/sound.py)
+
+scenes:
+
+  - chapter: Intro
+    set: intro
+    sfx: ["bell@0.2:d=6,f=196"]
+    heading: false
+    short: true
+    thumbnail: true
+    say:
+      - In the autumn of 1888, in the crowded streets of London's East End, five women were murdered in about ten weeks.
+      - The killer was never caught. And more than a century later, people are still arguing about who he was.
+
+  - chapter: Whitechapel
+    set: streets
+    sfx: ["steps@L1:d=4,every=0.55", "wind@L3:d=7"]
+    say:
+      - This is Whitechapel. In 1888, it was one of the poorest corners of the richest city on Earth.
+      - Thousands of people slept in cheap lodging houses, paying about fourpence a night for a bed. Those who couldn't pay walked the streets until morning.
+      - The alleys were narrow, gas lamps were few, and on many nights, fog rolled in off the river.
+
+  - chapter: The five
+    set: five
+    music: calm               # quiet while the women are named
+    say:
+      - Their names were Mary Ann Nichols, Annie Chapman, Elizabeth Stride, Catherine Eddowes, and Mary Jane Kelly.
+      - For more than a century, they were mostly remembered as prostitutes.
+      - But historian Hallie Rubenhold argues that for most of them, there's little evidence of that. What they really had in common was poverty, and nowhere safe to sleep.
+
+  - chapter: The letters
+    set: letters
+    sfx: ["paper@L2+0.2", "paper@L4+1.5"]
+    short: true
+    say:
+      - Then the letters started.
+      - In late September, a London news agency received a letter written in red ink, signed with a name the world would never forget. Jack the Ripper.
+      - Newspapers printed it, and hundreds of copycat letters followed. Many historians think the original was a hoax, written by a journalist to sell papers.
+      - In October, George Lusk, who led a local vigilance committee, received a small box. Inside was a letter headed From Hell, and half a human kidney.
+
+  - chapter: The hunt
+    set: hunt
+    sfx: ["steps@L1+0.3:d=2.5,every=0.32"]
+    say:
+      - The police threw everything they had at the case. More than two thousand people were questioned, and about eighty were held. They even tried bloodhounds.
+      - One clue, a chalk message on a wall above a torn piece of a victim's apron, was washed away on the commissioner's orders, before it could be photographed. He feared it would start a riot.
+      - And detectives had almost nothing to work with. No fingerprints, British police didn't use them until 1901. No blood types, no DNA, no cameras. Just witnesses who glimpsed a man in the dark.
+
+  - chapter: The suspects
+    set: suspects
+    say:
+      - So who was he? Over the years, more than a hundred suspects have been named, from a local barber to a famous painter.
+      - In 1894, a senior police officer wrote a memo naming three men, including a Polish-born barber called Aaron Kosminski.
+      - In 2019, scientists claimed DNA from a shawl linked Kosminski to the crimes. But other experts say neither the shawl's history nor the testing can be trusted.
+
+  - chapter: The legacy
+    set: legacy
+    sfx: ["paper@L2"]
+    say:
+      - The killings stopped as suddenly as they began. But the case left its mark.
+      - Newspapers learned that fear sells, and the story went around the world.
+      - And it forced Londoners to look at the misery of the East End, where some of the worst slums were cleared in the years that followed.
+
+  - chapter: The takeaway
+    set: takeaway
+    sfx: ["bell@L2+0.5:d=6,f=262,gain=0.6"]
+    say:
+      - We will probably never know who Jack the Ripper was.
+      - But we do know the names of the five women he killed. And they deserve to be remembered at least as well as he is.
+
+  - end: true
+    say:
+      - If you enjoyed this, subscribe for more.

@@ -1,0 +1,31 @@
+# Channel-wide settings. Every script renders with these unless it overrides them.
+look: pixel             # pixel | diagram
+name: Explained in Pixels
+tagline: The whole world in pixel art
+voice_engine: chatterbox # chatterbox (natural, checked line by line) or kokoro (fast, robotic)
+voice: bm_lewis          # chatterbox: reference clip voices/ref_<voice>.wav; kokoro: a Kokoro voice name
+speed: 0.95              # 1.0 = Kokoro default pace (~165 words/min)
+chatterbox:              # the voice picked by the channel owner (sample D): full model, calm delivery
+  model: full            # full (natural, slower to make) or turbo (quicker to make)
+  exaggeration: 0.45     # 0.5 = neutral; higher = more dramatic
+  cfg_weight: 0.3        # lower = slower, more deliberate pace
+line_gap: 0.6            # seconds of pause between lines (plus a little more after a full stop)
+fps: 30
+resolution: 4k       # 4k (3840x2160, Shorts 2160x3840) for all new videos; a script can set resolution: 1080
+end_card: New explainer every week
+music: null              # path to a royalty-free track; mixed quietly under the voice
+music_volume: 0.08
+
+# Violence (house rule for all future videos, set by the channel owner):
+#   Show real action when the story has it: fights, hunts, defeats, someone knocked down.
+#   No gore: no blood, wounds or bodies on screen.
+#   Do not water it down to "sparring only" or put events only in captions unless the owner asks.
+
+# Artwork (house rule, set by the channel owner): no AI-generated images, ever.
+#   All art is hand-made pixel art drawn in code (explainer/art/*_px.py), or licensed packs made by human artists.
+
+# Research (house rule, set by the channel owner): never work from memory, always research first.
+#   Before drawing anything (people, uniforms, equipment, vehicles, ships, aircraft, buildings, places), look at
+#   real photographs or drawings of it and take the proportions, pose and details from them.
+#   Before writing or keeping any fact, date, number, name or quote, check it against a reliable source.
+#   Before matching a style, study the reference closely (zoom in, measure its pixel size, outlines, colours).

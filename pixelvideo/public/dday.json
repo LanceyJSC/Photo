@@ -1,0 +1,10179 @@
+{
+ "fps": 30,
+ "duration": 697.1928333333335,
+ "scenes": [
+  {
+   "set": "intro",
+   "chapter": "Intro",
+   "start": 0.0,
+   "end": 29.655624999999997,
+   "lines": [
+    {
+     "text": "Just before dawn on the sixth of June, 1944, the Germans watching the coast of Normandy saw something they could hardly believe. The sea was full of ships, from one end of the horizon to the other.",
+     "start": 0.3,
+     "end": 12.491875
+    },
+    {
+     "text": "By nightfall, more than a hundred and fifty thousand Allied soldiers had landed in France. It was the biggest seaborne invasion in history.",
+     "start": 13.211875000000001,
+     "end": 21.583666666666666
+    },
+    {
+     "text": "This is how D-Day was planned, how the enemy was fooled, and what happened on each of the five beaches.",
+     "start": 22.303666666666665,
+     "end": 29.105624999999996
+    }
+   ]
+  },
+  {
+   "set": "europe",
+   "chapter": "Fortress Europe",
+   "start": 29.655624999999997,
+   "end": 54.173375,
+   "lines": [
+    {
+     "text": "By 1944, Nazi Germany had held France for four years. Since Germany invaded the Soviet Union in 1941, Stalin had been pressing Britain and America to open a second front in the west.",
+     "start": 29.955624999999998,
+     "end": 44.32004166666667
+    },
+    {
+     "text": "Britain and America agreed. They would cross the English Channel and land an army in France. The plan was called Operation Overlord.",
+     "start": 45.04004166666667,
+     "end": 53.623375
+    }
+   ]
+  },
+  {
+   "set": "wall",
+   "chapter": null,
+   "start": 54.173375,
+   "end": 88.54558333333333,
+   "lines": [
+    {
+     "text": "But Hitler had seen it coming. Along the coast, the Germans built the Atlantic Wall. Concrete bunkers, gun batteries, and millions of mines.",
+     "start": 54.473375,
+     "end": 63.33262499999999
+    },
+    {
+     "text": "Field Marshal Erwin Rommel was put in charge of much of it. He covered the beaches with steel obstacles, stakes and tripods with mines on top, set just below the high tide line to rip the bottoms out of landing craft.",
+     "start": 64.05262499999999,
+     "end": 76.35
+    },
+    {
+     "text": "Rommel believed the invasion had to be stopped on the beaches. He told his aide that the first twenty-four hours would decide everything. It would be, he said, the longest day.",
+     "start": 77.07,
+     "end": 87.99558333333333
+    }
+   ]
+  },
+  {
+   "set": "choice",
+   "chapter": "Where to land",
+   "start": 88.54558333333333,
+   "end": 129.894,
+   "lines": [
+    {
+     "text": "The obvious place to land was the Pas-de-Calais. It was the closest point to Britain. The Germans thought so too, and made it the most heavily fortified part of the coast.",
+     "start": 88.84558333333332,
+     "end": 99.38591666666666
+    },
+    {
+     "text": "So the planners chose Normandy. It was further away, but still in range of fighter planes from England, and a broad landing there could threaten the port of Cherbourg and open the road to Paris.",
+     "start": 100.10591666666666,
+     "end": 111.88004166666666
+    },
+    {
+     "text": "There was one big problem. An army needs a port. And in 1942, a raid on the port of Dieppe had shown that attacking a defended harbour head-on was a disaster.",
+     "start": 112.60004166666666,
+     "end": 124.08012499999998
+    },
+    {
+     "text": "So the Allies decided to bring their own harbours with them. More on that later.",
+     "start": 124.80012499999998,
+     "end": 129.344
+    }
+   ]
+  },
+  {
+   "set": "plan",
+   "chapter": "The plan",
+   "start": 129.894,
+   "end": 160.44587500000003,
+   "lines": [
+    {
+     "text": "The plan was to land on fifty miles of Normandy coast, on five beaches with code names. From west to east, Utah, Omaha, Gold, Juno and Sword.",
+     "start": 130.19400000000002,
+     "end": 140.55212500000002
+    },
+    {
+     "text": "The Americans would take Utah and Omaha. The British would take Gold and Sword, and the Canadians, Juno.",
+     "start": 141.27212500000002,
+     "end": 148.60454166666668
+    },
+    {
+     "text": "In the night before, three airborne divisions would drop inland to guard the two ends of the landing. The Americans in the west, behind Utah, and the British in the east.",
+     "start": 149.32454166666668,
+     "end": 159.89587500000002
+    }
+   ]
+  },
+  {
+   "set": "fortitude",
+   "chapter": "The deception",
+   "start": 160.44587500000003,
+   "end": 211.9252083333334,
+   "lines": [
+    {
+     "text": "To make it work, the Germans had to be looking the wrong way. So the Allies invented an army.",
+     "start": 160.74587500000004,
+     "end": 166.46058333333337
+    },
+    {
+     "text": "It was called the First United States Army Group, and its commander was General George Patton, an American general the Germans rated very highly. It was based in south-east England, right opposite Calais. And it didn't exist.",
+     "start": 167.18058333333337,
+     "end": 183.1597916666667
+    },
+    {
+     "text": "Its radio traffic was fake. Dummy landing craft made of wood and canvas were moored in the harbours, and Patton visited them with a photographer.",
+     "start": 183.8797916666667,
+     "end": 192.86045833333338
+    },
+    {
+     "text": "And the German spies in Britain backed it all up. Many of them had been caught, and turned into double agents. The best of them, a Spaniard called Juan Pujol, codenamed Garbo, sent the Germans more than five hundred radio messages, all written with his British handler.",
+     "start": 193.58045833333338,
+     "end": 211.37520833333338
+    }
+   ]
+  },
+  {
+   "set": "buildup",
+   "chapter": null,
+   "start": 211.9252083333334,
+   "end": 230.77325000000008,
+   "lines": [
+    {
+     "text": "Meanwhile, the real army gathered in England. By May 1944, a million and a half American troops alone had arrived in Britain, most of them living in temporary camps.",
+     "start": 212.2252083333334,
+     "end": 223.37391666666673
+    },
+    {
+     "text": "At the end of May, the troops were sealed inside their camps, with no contact with the outside world.",
+     "start": 224.09391666666673,
+     "end": 230.22325000000006
+    }
+   ]
+  },
+  {
+   "set": "stagg",
+   "chapter": "The weather",
+   "start": 230.77325000000008,
+   "end": 275.4963750000001,
+   "lines": [
+    {
+     "text": "The landing needed the right moment. A tide coming in just after dawn, low enough to show the beach obstacles. And a bright moon in the night, so the pilots and paratroopers could see.",
+     "start": 231.0732500000001,
+     "end": 242.2592500000001
+    },
+    {
+     "text": "That only happened on a few days each month. The first chance was the fifth of June.",
+     "start": 242.9792500000001,
+     "end": 248.64358333333342
+    },
+    {
+     "text": "But the chief weather forecaster, Group Captain James Stagg, warned that the fifth would bring a storm. General Dwight Eisenhower, the supreme commander, put the invasion off by one day. Some ships had already sailed and had to turn back.",
+     "start": 249.36358333333342,
+     "end": 265.36279166666674
+    },
+    {
+     "text": "Then Stagg spotted a short gap in the weather for the sixth. Eisenhower decided to go. If he waited, the next chance was two weeks away.",
+     "start": 266.08279166666676,
+     "end": 274.9463750000001
+    }
+   ]
+  },
+  {
+   "set": "failure",
+   "chapter": null,
+   "start": 275.4963750000001,
+   "end": 298.59775000000013,
+   "lines": [
+    {
+     "text": "That day, Eisenhower wrote a short note, in case it all went wrong. Our landings in the Cherbourg-Havre area have failed to gain a satisfactory foothold, it began. And it ended, if any blame or fault attaches to the attempt, it is mine alone.",
+     "start": 275.7963750000001,
+     "end": 293.07420833333344
+    },
+    {
+     "text": "He dated it July the fifth by mistake. He never needed it.",
+     "start": 293.7942083333335,
+     "end": 298.0477500000001
+    }
+   ]
+  },
+  {
+   "set": "pegasus",
+   "chapter": "The night",
+   "start": 298.59775000000013,
+   "end": 341.73412500000023,
+   "lines": [
+    {
+     "text": "The first troops into France came by glider, in the dark, without engines.",
+     "start": 298.89775000000014,
+     "end": 303.42850000000016
+    },
+    {
+     "text": "Six wooden gliders carried a hundred and eighty-one men under Major John Howard. Their target was two bridges, over the Caen canal and the River Orne. Hold them, and German tanks couldn't cross to attack the landings.",
+     "start": 304.1485000000002,
+     "end": 319.4052083333335
+    },
+    {
+     "text": "At sixteen minutes past midnight, the first glider crashed into the barbed wire around the canal bridge. The Germans guarding it were taken completely by surprise.",
+     "start": 320.12520833333355,
+     "end": 330.48504166666686
+    },
+    {
+     "text": "After a short, sharp fight, both bridges were captured. The canal bridge is still called Pegasus Bridge, after the badge of the British airborne troops.",
+     "start": 331.2050416666669,
+     "end": 341.1841250000002
+    }
+   ]
+  },
+  {
+   "set": "paras",
+   "chapter": null,
+   "start": 341.73412500000023,
+   "end": 375.42087500000036,
+   "lines": [
+    {
+     "text": "Behind Utah Beach, more than thirteen thousand American paratroopers jumped in the dark. Cloud and anti-aircraft fire broke up the formations, and many men landed miles from where they should have been.",
+     "start": 342.03412500000024,
+     "end": 354.1678333333336
+    },
+    {
+     "text": "They gathered in small groups, cut telephone lines and fought whoever they found. The confusion spread to the Germans too. Reports came in of paratroopers everywhere.",
+     "start": 354.8878333333336,
+     "end": 365.8536250000003
+    },
+    {
+     "text": "By early morning, the town of Sainte-M\u00e8re-\u00c9glise was in American hands, one of the first towns in France to be liberated.",
+     "start": 366.57362500000033,
+     "end": 374.87087500000035
+    }
+   ]
+  },
+  {
+   "set": "armada",
+   "chapter": "The armada",
+   "start": 375.42087500000036,
+   "end": 396.31012500000037,
+   "lines": [
+    {
+     "text": "At sea, nearly seven thousand vessels were crossing the Channel. Battleships, cruisers and destroyers, minesweepers to clear the way, and more than four thousand landing craft.",
+     "start": 375.7208750000004,
+     "end": 387.367791666667
+    },
+    {
+     "text": "In the dark, more than two thousand bombers had already struck the coast. At first light, the warships opened fire.",
+     "start": 388.08779166666704,
+     "end": 395.76012500000036
+    }
+   ]
+  },
+  {
+   "set": "utah",
+   "chapter": "Utah",
+   "start": 396.31012500000037,
+   "end": 425.4365000000004,
+   "lines": [
+    {
+     "text": "The first beaches were hit at six thirty. At Utah, the current pushed the landing craft more than a mile south of their target.",
+     "start": 396.6101250000004,
+     "end": 404.3646250000004
+    },
+    {
+     "text": "It was a lucky mistake. The defences there were weaker. Brigadier General Theodore Roosevelt Junior, the son of a former president, checked the ground, and decided to start the war from right there.",
+     "start": 405.0846250000004,
+     "end": 417.63166666666706
+    },
+    {
+     "text": "Utah had the fewest losses of the day, about two hundred casualties from twenty-one thousand men landed.",
+     "start": 418.3516666666671,
+     "end": 424.8865000000004
+    }
+   ]
+  },
+  {
+   "set": "omaha",
+   "chapter": "Omaha",
+   "start": 425.4365000000004,
+   "end": 458.49879166666716,
+   "lines": [
+    {
+     "text": "Omaha was different. It was a curved beach under bluffs over a hundred feet high, and the defenders looked straight down onto it.",
+     "start": 425.73650000000043,
+     "end": 433.6370416666671
+    },
+    {
+     "text": "Almost everything went wrong. The bombers, flying above cloud, dropped their bombs too far inland. Twenty-nine swimming tanks were launched far out at sea, and twenty-seven of them sank in the waves.",
+     "start": 434.3570416666671,
+     "end": 447.67100000000045
+    },
+    {
+     "text": "The first wave came ashore into machine-gun and artillery fire, with almost no cover. For hours, men sheltered behind the obstacles and a low sea wall.",
+     "start": 448.3910000000005,
+     "end": 457.94879166666715
+    }
+   ]
+  },
+  {
+   "set": "omaha2",
+   "chapter": null,
+   "start": 458.49879166666716,
+   "end": 490.3726666666672,
+   "lines": [
+    {
+     "text": "Watching from a cruiser offshore, the American commander, General Omar Bradley, at one point thought about pulling his men off the beach.",
+     "start": 458.79879166666717,
+     "end": 467.1070000000005
+    },
+    {
+     "text": "But small groups of men, led by whoever was nearby, started climbing the bluffs between the German positions. Destroyers came so close that they scraped the bottom, to fire straight at the bunkers.",
+     "start": 467.8270000000005,
+     "end": 480.8997500000005
+    },
+    {
+     "text": "By nightfall, the Americans held two small footholds on Omaha. It had cost about two thousand four hundred casualties.",
+     "start": 481.6197500000005,
+     "end": 489.8226666666672
+    }
+   ]
+  },
+  {
+   "set": "gold",
+   "chapter": "Gold, Juno, Sword",
+   "start": 490.3726666666672,
+   "end": 517.5804166666672,
+   "lines": [
+    {
+     "text": "In the British sector, the landings started about an hour later, because the tide came in later there.",
+     "start": 490.6726666666672,
+     "end": 496.3139583333339
+    },
+    {
+     "text": "At Gold, the British had some strange tanks. They were called Hobart's Funnies, after the general whose division developed them. Tanks that beat the ground with chains to set off mines, tanks that laid carpets over soft sand, and tanks that carried little bridges.",
+     "start": 497.03395833333394,
+     "end": 513.251458333334
+    },
+    {
+     "text": "The old town of Bayeux was taken the next day.",
+     "start": 513.971458333334,
+     "end": 517.0304166666673
+    }
+   ]
+  },
+  {
+   "set": "juno",
+   "chapter": null,
+   "start": 517.5804166666672,
+   "end": 541.0950833333338,
+   "lines": [
+    {
+     "text": "At Juno, the Canadians landed late, and the rising tide was already hiding the obstacles. The first waves took heavy losses.",
+     "start": 517.8804166666672,
+     "end": 526.2371250000006
+    },
+    {
+     "text": "But once they were through, they pushed further inland than any other force that day. One troop of Canadian tanks crossed the Caen to Bayeux railway, its final objective. It was the only Allied unit known to reach one that day.",
+     "start": 526.9571250000006,
+     "end": 540.5450833333339
+    }
+   ]
+  },
+  {
+   "set": "sword",
+   "chapter": null,
+   "start": 541.0950833333338,
+   "end": 561.0822083333337,
+   "lines": [
+    {
+     "text": "At Sword, the British third division landed near Ouistreham. With them came commandos led by Lord Lovat, and his personal piper, Bill Millin, who played the bagpipes as they came ashore.",
+     "start": 541.3950833333338,
+     "end": 553.9229166666671
+    },
+    {
+     "text": "The commandos marched inland and reached the airborne troops at Pegasus Bridge in the early afternoon.",
+     "start": 554.6429166666671,
+     "end": 560.5322083333338
+    }
+   ]
+  },
+  {
+   "set": "reaction",
+   "chapter": "The German reaction",
+   "start": 561.0822083333337,
+   "end": 592.1371666666671,
+   "lines": [
+    {
+     "text": "On the German side, the bad weather had made everyone relax. Rommel had gone home to Germany for his wife's birthday, which was on the sixth of June.",
+     "start": 561.3822083333337,
+     "end": 570.457541666667
+    },
+    {
+     "text": "And the reserve tank divisions could only move on Hitler's direct orders. Hitler was asleep, and his staff wouldn't wake him.",
+     "start": 571.177541666667,
+     "end": 578.8473750000004
+    },
+    {
+     "text": "That evening, part of a German tank division drove through the gap between Juno and Sword, and reached the coast. But it pulled back, as more than two hundred and fifty gliders flew in over its head.",
+     "start": 579.5673750000004,
+     "end": 591.5871666666671
+    }
+   ]
+  },
+  {
+   "set": "cost",
+   "chapter": "The cost",
+   "start": 592.1371666666671,
+   "end": 621.1321250000004,
+   "lines": [
+    {
+     "text": "By midnight, nearly a hundred and sixty thousand Allied soldiers had crossed to France. None of the beaches had reached all their targets. The city of Caen, meant to fall on the first day, would hold out for over a month.",
+     "start": 592.437166666667,
+     "end": 606.5500833333338
+    },
+    {
+     "text": "At least ten thousand Allied soldiers were killed, wounded or missing on D-Day. More than four thousand of them were dead. German losses are estimated at between four and nine thousand.",
+     "start": 607.2700833333338,
+     "end": 620.5821250000005
+    }
+   ]
+  },
+  {
+   "set": "mulberry",
+   "chapter": "The Mulberry harbours",
+   "start": 621.1321250000004,
+   "end": 656.5166250000003,
+   "lines": [
+    {
+     "text": "And now, those harbours. Within days, huge concrete blocks, each the size of a building, were towed across the Channel and sunk in a line off the beaches. Old ships were scuttled to make breakwaters.",
+     "start": 621.4321250000004,
+     "end": 634.8883750000003
+    },
+    {
+     "text": "Inside, floating piers and steel roadways rose and fell with the tide, so ships could unload at any time.",
+     "start": 635.6083750000004,
+     "end": 643.245666666667
+    },
+    {
+     "text": "There were two. The American one, at Omaha, was wrecked by a storm two weeks later. But the British one, at Arromanches, kept working for months. Its blocks are still there today.",
+     "start": 643.9656666666671,
+     "end": 655.9666250000004
+    }
+   ]
+  },
+  {
+   "set": "next",
+   "chapter": "What happened next",
+   "start": 656.5166250000003,
+   "end": 678.692791666667,
+   "lines": [
+    {
+     "text": "The Germans held on in the hedgerows of Normandy through June and July. At the end of July, the Americans broke out. And in August, much of the German army in Normandy was trapped near Falaise.",
+     "start": 656.8166250000003,
+     "end": 669.261416666667
+    },
+    {
+     "text": "On the twenty-fifth of August, 1944, Paris was liberated. Less than a year after D-Day, Germany surrendered.",
+     "start": 669.981416666667,
+     "end": 678.142791666667
+    }
+   ]
+  },
+  {
+   "set": "takeaway",
+   "chapter": "The takeaway",
+   "start": 678.692791666667,
+   "end": 691.1928333333335,
+   "lines": [
+    {
+     "text": "D-Day worked because of years of planning, a brilliant lie, and a short gap in the weather. But in the end, it came down to the men on the beaches, who kept going when the plan fell apart.",
+     "start": 678.9927916666669,
+     "end": 690.6428333333336
+    }
+   ]
+  },
+  {
+   "set": null,
+   "chapter": null,
+   "start": 691.1928333333335,
+   "end": 697.1928333333335,
+   "lines": [
+    {
+     "text": "If you enjoyed this, subscribe for more.",
+     "start": 691.4928333333335,
+     "end": 694.4857916666668
+    }
+   ]
+  }
+ ],
+ "chunks": [
+  [
+   {
+    "t": "Just",
+    "s": 0.3,
+    "e": 0.591
+   },
+   {
+    "t": "before",
+    "s": 0.591,
+    "e": 0.988
+   },
+   {
+    "t": "dawn",
+    "s": 0.988,
+    "e": 1.279
+   },
+   {
+    "t": "on",
+    "s": 1.279,
+    "e": 1.464
+   },
+   {
+    "t": "the",
+    "s": 1.464,
+    "e": 1.702
+   }
+  ],
+  [
+   {
+    "t": "sixth",
+    "s": 1.702,
+    "e": 2.045
+   },
+   {
+    "t": "of",
+    "s": 2.045,
+    "e": 2.231
+   },
+   {
+    "t": "June,",
+    "s": 2.231,
+    "e": 2.68
+   }
+  ],
+  [
+   {
+    "t": "1944,",
+    "s": 2.68,
+    "e": 3.13
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 3.13,
+    "e": 3.368
+   },
+   {
+    "t": "Germans",
+    "s": 3.368,
+    "e": 3.817
+   },
+   {
+    "t": "watching",
+    "s": 3.817,
+    "e": 4.32
+   },
+   {
+    "t": "the",
+    "s": 4.32,
+    "e": 4.558
+   },
+   {
+    "t": "coast",
+    "s": 4.558,
+    "e": 4.902
+   }
+  ],
+  [
+   {
+    "t": "of",
+    "s": 4.902,
+    "e": 5.087
+   },
+   {
+    "t": "Normandy",
+    "s": 5.087,
+    "e": 5.589
+   },
+   {
+    "t": "saw",
+    "s": 5.589,
+    "e": 5.827
+   },
+   {
+    "t": "something",
+    "s": 5.827,
+    "e": 6.383
+   },
+   {
+    "t": "they",
+    "s": 6.383,
+    "e": 6.674
+   }
+  ],
+  [
+   {
+    "t": "could",
+    "s": 6.674,
+    "e": 7.017
+   },
+   {
+    "t": "hardly",
+    "s": 7.017,
+    "e": 7.414
+   },
+   {
+    "t": "believe.",
+    "s": 7.414,
+    "e": 8.128
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 8.128,
+    "e": 8.366
+   },
+   {
+    "t": "sea",
+    "s": 8.366,
+    "e": 8.604
+   },
+   {
+    "t": "was",
+    "s": 8.604,
+    "e": 8.842
+   },
+   {
+    "t": "full",
+    "s": 8.842,
+    "e": 9.133
+   },
+   {
+    "t": "of",
+    "s": 9.133,
+    "e": 9.318
+   }
+  ],
+  [
+   {
+    "t": "ships,",
+    "s": 9.318,
+    "e": 9.821
+   }
+  ],
+  [
+   {
+    "t": "from",
+    "s": 9.821,
+    "e": 10.112
+   },
+   {
+    "t": "one",
+    "s": 10.112,
+    "e": 10.35
+   },
+   {
+    "t": "end",
+    "s": 10.35,
+    "e": 10.588
+   },
+   {
+    "t": "of",
+    "s": 10.588,
+    "e": 10.773
+   },
+   {
+    "t": "the",
+    "s": 10.773,
+    "e": 11.011
+   }
+  ],
+  [
+   {
+    "t": "horizon",
+    "s": 11.011,
+    "e": 11.46
+   },
+   {
+    "t": "to",
+    "s": 11.46,
+    "e": 11.646
+   },
+   {
+    "t": "the",
+    "s": 11.646,
+    "e": 11.884
+   },
+   {
+    "t": "other.",
+    "s": 11.884,
+    "e": 12.492
+   }
+  ],
+  [
+   {
+    "t": "By",
+    "s": 13.212,
+    "e": 13.393
+   },
+   {
+    "t": "nightfall,",
+    "s": 13.393,
+    "e": 14.093
+   }
+  ],
+  [
+   {
+    "t": "more",
+    "s": 14.093,
+    "e": 14.378
+   },
+   {
+    "t": "than",
+    "s": 14.378,
+    "e": 14.663
+   },
+   {
+    "t": "a",
+    "s": 14.663,
+    "e": 14.793
+   },
+   {
+    "t": "hundred",
+    "s": 14.793,
+    "e": 15.234
+   },
+   {
+    "t": "and",
+    "s": 15.234,
+    "e": 15.467
+   }
+  ],
+  [
+   {
+    "t": "fifty",
+    "s": 15.467,
+    "e": 15.804
+   },
+   {
+    "t": "thousand",
+    "s": 15.804,
+    "e": 16.296
+   },
+   {
+    "t": "Allied",
+    "s": 16.296,
+    "e": 16.685
+   },
+   {
+    "t": "soldiers",
+    "s": 16.685,
+    "e": 17.177
+   }
+  ],
+  [
+   {
+    "t": "had",
+    "s": 17.177,
+    "e": 17.411
+   },
+   {
+    "t": "landed",
+    "s": 17.411,
+    "e": 17.8
+   },
+   {
+    "t": "in",
+    "s": 17.8,
+    "e": 17.981
+   },
+   {
+    "t": "France.",
+    "s": 17.981,
+    "e": 18.629
+   }
+  ],
+  [
+   {
+    "t": "It",
+    "s": 18.629,
+    "e": 18.81
+   },
+   {
+    "t": "was",
+    "s": 18.81,
+    "e": 19.044
+   },
+   {
+    "t": "the",
+    "s": 19.044,
+    "e": 19.277
+   },
+   {
+    "t": "biggest",
+    "s": 19.277,
+    "e": 19.718
+   },
+   {
+    "t": "seaborne",
+    "s": 19.718,
+    "e": 20.21
+   }
+  ],
+  [
+   {
+    "t": "invasion",
+    "s": 20.21,
+    "e": 20.702
+   },
+   {
+    "t": "in",
+    "s": 20.702,
+    "e": 20.884
+   },
+   {
+    "t": "history.",
+    "s": 20.884,
+    "e": 21.584
+   }
+  ],
+  [
+   {
+    "t": "This",
+    "s": 22.304,
+    "e": 22.61
+   },
+   {
+    "t": "is",
+    "s": 22.61,
+    "e": 22.805
+   },
+   {
+    "t": "how",
+    "s": 22.805,
+    "e": 23.056
+   },
+   {
+    "t": "D-Day",
+    "s": 23.056,
+    "e": 23.419
+   },
+   {
+    "t": "was",
+    "s": 23.419,
+    "e": 23.67
+   }
+  ],
+  [
+   {
+    "t": "planned,",
+    "s": 23.67,
+    "e": 24.311
+   }
+  ],
+  [
+   {
+    "t": "how",
+    "s": 24.311,
+    "e": 24.562
+   },
+   {
+    "t": "the",
+    "s": 24.562,
+    "e": 24.813
+   },
+   {
+    "t": "enemy",
+    "s": 24.813,
+    "e": 25.175
+   },
+   {
+    "t": "was",
+    "s": 25.175,
+    "e": 25.426
+   },
+   {
+    "t": "fooled,",
+    "s": 25.426,
+    "e": 26.011
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 26.011,
+    "e": 26.262
+   },
+   {
+    "t": "what",
+    "s": 26.262,
+    "e": 26.569
+   },
+   {
+    "t": "happened",
+    "s": 26.569,
+    "e": 27.098
+   },
+   {
+    "t": "on",
+    "s": 27.098,
+    "e": 27.294
+   },
+   {
+    "t": "each",
+    "s": 27.294,
+    "e": 27.6
+   }
+  ],
+  [
+   {
+    "t": "of",
+    "s": 27.6,
+    "e": 27.795
+   },
+   {
+    "t": "the",
+    "s": 27.795,
+    "e": 28.046
+   },
+   {
+    "t": "five",
+    "s": 28.046,
+    "e": 28.353
+   },
+   {
+    "t": "beaches.",
+    "s": 28.353,
+    "e": 29.106
+   }
+  ],
+  [
+   {
+    "t": "By",
+    "s": 29.956,
+    "e": 30.193
+   },
+   {
+    "t": "1944,",
+    "s": 30.193,
+    "e": 30.771
+   }
+  ],
+  [
+   {
+    "t": "Nazi",
+    "s": 30.771,
+    "e": 31.144
+   },
+   {
+    "t": "Germany",
+    "s": 31.144,
+    "e": 31.721
+   },
+   {
+    "t": "had",
+    "s": 31.721,
+    "e": 32.027
+   },
+   {
+    "t": "held",
+    "s": 32.027,
+    "e": 32.401
+   },
+   {
+    "t": "France",
+    "s": 32.401,
+    "e": 32.91
+   }
+  ],
+  [
+   {
+    "t": "for",
+    "s": 32.91,
+    "e": 33.216
+   },
+   {
+    "t": "four",
+    "s": 33.216,
+    "e": 33.589
+   },
+   {
+    "t": "years.",
+    "s": 33.589,
+    "e": 34.37
+   }
+  ],
+  [
+   {
+    "t": "Since",
+    "s": 34.37,
+    "e": 34.812
+   },
+   {
+    "t": "Germany",
+    "s": 34.812,
+    "e": 35.389
+   },
+   {
+    "t": "invaded",
+    "s": 35.389,
+    "e": 35.966
+   },
+   {
+    "t": "the",
+    "s": 35.966,
+    "e": 36.272
+   },
+   {
+    "t": "Soviet",
+    "s": 36.272,
+    "e": 36.781
+   }
+  ],
+  [
+   {
+    "t": "Union",
+    "s": 36.781,
+    "e": 37.223
+   },
+   {
+    "t": "in",
+    "s": 37.223,
+    "e": 37.46
+   },
+   {
+    "t": "1941,",
+    "s": 37.46,
+    "e": 38.038
+   }
+  ],
+  [
+   {
+    "t": "Stalin",
+    "s": 38.038,
+    "e": 38.547
+   },
+   {
+    "t": "had",
+    "s": 38.547,
+    "e": 38.853
+   },
+   {
+    "t": "been",
+    "s": 38.853,
+    "e": 39.226
+   },
+   {
+    "t": "pressing",
+    "s": 39.226,
+    "e": 39.871
+   },
+   {
+    "t": "Britain",
+    "s": 39.871,
+    "e": 40.449
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 40.449,
+    "e": 40.754
+   },
+   {
+    "t": "America",
+    "s": 40.754,
+    "e": 41.332
+   },
+   {
+    "t": "to",
+    "s": 41.332,
+    "e": 41.569
+   },
+   {
+    "t": "open",
+    "s": 41.569,
+    "e": 41.943
+   },
+   {
+    "t": "a",
+    "s": 41.943,
+    "e": 42.113
+   }
+  ],
+  [
+   {
+    "t": "second",
+    "s": 42.113,
+    "e": 42.622
+   },
+   {
+    "t": "front",
+    "s": 42.622,
+    "e": 43.064
+   },
+   {
+    "t": "in",
+    "s": 43.064,
+    "e": 43.301
+   },
+   {
+    "t": "the",
+    "s": 43.301,
+    "e": 43.607
+   },
+   {
+    "t": "west.",
+    "s": 43.607,
+    "e": 44.32
+   }
+  ],
+  [
+   {
+    "t": "Britain",
+    "s": 45.04,
+    "e": 45.508
+   },
+   {
+    "t": "and",
+    "s": 45.508,
+    "e": 45.755
+   },
+   {
+    "t": "America",
+    "s": 45.755,
+    "e": 46.223
+   },
+   {
+    "t": "agreed.",
+    "s": 46.223,
+    "e": 46.911
+   }
+  ],
+  [
+   {
+    "t": "They",
+    "s": 46.911,
+    "e": 47.213
+   },
+   {
+    "t": "would",
+    "s": 47.213,
+    "e": 47.571
+   },
+   {
+    "t": "cross",
+    "s": 47.571,
+    "e": 47.929
+   },
+   {
+    "t": "the",
+    "s": 47.929,
+    "e": 48.176
+   },
+   {
+    "t": "English",
+    "s": 48.176,
+    "e": 48.644
+   }
+  ],
+  [
+   {
+    "t": "Channel",
+    "s": 48.644,
+    "e": 49.112
+   },
+   {
+    "t": "and",
+    "s": 49.112,
+    "e": 49.359
+   },
+   {
+    "t": "land",
+    "s": 49.359,
+    "e": 49.662
+   },
+   {
+    "t": "an",
+    "s": 49.662,
+    "e": 49.854
+   },
+   {
+    "t": "army",
+    "s": 49.854,
+    "e": 50.157
+   }
+  ],
+  [
+   {
+    "t": "in",
+    "s": 50.157,
+    "e": 50.35
+   },
+   {
+    "t": "France.",
+    "s": 50.35,
+    "e": 51.037
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 51.037,
+    "e": 51.285
+   },
+   {
+    "t": "plan",
+    "s": 51.285,
+    "e": 51.588
+   },
+   {
+    "t": "was",
+    "s": 51.588,
+    "e": 51.835
+   },
+   {
+    "t": "called",
+    "s": 51.835,
+    "e": 52.248
+   },
+   {
+    "t": "Operation",
+    "s": 52.248,
+    "e": 52.826
+   }
+  ],
+  [
+   {
+    "t": "Overlord.",
+    "s": 52.826,
+    "e": 53.623
+   }
+  ],
+  [
+   {
+    "t": "But",
+    "s": 54.473,
+    "e": 54.707
+   },
+   {
+    "t": "Hitler",
+    "s": 54.707,
+    "e": 55.097
+   },
+   {
+    "t": "had",
+    "s": 55.097,
+    "e": 55.331
+   },
+   {
+    "t": "seen",
+    "s": 55.331,
+    "e": 55.617
+   },
+   {
+    "t": "it",
+    "s": 55.617,
+    "e": 55.798
+   }
+  ],
+  [
+   {
+    "t": "coming.",
+    "s": 55.798,
+    "e": 56.448
+   }
+  ],
+  [
+   {
+    "t": "Along",
+    "s": 56.448,
+    "e": 56.786
+   },
+   {
+    "t": "the",
+    "s": 56.786,
+    "e": 57.019
+   },
+   {
+    "t": "coast,",
+    "s": 57.019,
+    "e": 57.513
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 57.513,
+    "e": 57.747
+   },
+   {
+    "t": "Germans",
+    "s": 57.747,
+    "e": 58.189
+   },
+   {
+    "t": "built",
+    "s": 58.189,
+    "e": 58.526
+   },
+   {
+    "t": "the",
+    "s": 58.526,
+    "e": 58.76
+   },
+   {
+    "t": "Atlantic",
+    "s": 58.76,
+    "e": 59.254
+   }
+  ],
+  [
+   {
+    "t": "Wall.",
+    "s": 59.254,
+    "e": 59.799
+   }
+  ],
+  [
+   {
+    "t": "Concrete",
+    "s": 59.799,
+    "e": 60.293
+   },
+   {
+    "t": "bunkers,",
+    "s": 60.293,
+    "e": 60.89
+   }
+  ],
+  [
+   {
+    "t": "gun",
+    "s": 60.89,
+    "e": 61.124
+   },
+   {
+    "t": "batteries,",
+    "s": 61.124,
+    "e": 61.826
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 61.826,
+    "e": 62.06
+   },
+   {
+    "t": "millions",
+    "s": 62.06,
+    "e": 62.553
+   },
+   {
+    "t": "of",
+    "s": 62.553,
+    "e": 62.735
+   },
+   {
+    "t": "mines.",
+    "s": 62.735,
+    "e": 63.333
+   }
+  ],
+  [
+   {
+    "t": "Field",
+    "s": 64.053,
+    "e": 64.372
+   },
+   {
+    "t": "Marshal",
+    "s": 64.372,
+    "e": 64.789
+   },
+   {
+    "t": "Erwin",
+    "s": 64.789,
+    "e": 65.108
+   },
+   {
+    "t": "Rommel",
+    "s": 65.108,
+    "e": 65.476
+   },
+   {
+    "t": "was",
+    "s": 65.476,
+    "e": 65.697
+   }
+  ],
+  [
+   {
+    "t": "put",
+    "s": 65.697,
+    "e": 65.918
+   },
+   {
+    "t": "in",
+    "s": 65.918,
+    "e": 66.09
+   },
+   {
+    "t": "charge",
+    "s": 66.09,
+    "e": 66.458
+   },
+   {
+    "t": "of",
+    "s": 66.458,
+    "e": 66.63
+   },
+   {
+    "t": "much",
+    "s": 66.63,
+    "e": 66.9
+   }
+  ],
+  [
+   {
+    "t": "of",
+    "s": 66.9,
+    "e": 67.072
+   },
+   {
+    "t": "it.",
+    "s": 67.072,
+    "e": 67.489
+   }
+  ],
+  [
+   {
+    "t": "He",
+    "s": 67.489,
+    "e": 67.661
+   },
+   {
+    "t": "covered",
+    "s": 67.661,
+    "e": 68.078
+   },
+   {
+    "t": "the",
+    "s": 68.078,
+    "e": 68.299
+   },
+   {
+    "t": "beaches",
+    "s": 68.299,
+    "e": 68.716
+   },
+   {
+    "t": "with",
+    "s": 68.716,
+    "e": 68.986
+   }
+  ],
+  [
+   {
+    "t": "steel",
+    "s": 68.986,
+    "e": 69.305
+   },
+   {
+    "t": "obstacles,",
+    "s": 69.305,
+    "e": 69.968
+   }
+  ],
+  [
+   {
+    "t": "stakes",
+    "s": 69.968,
+    "e": 70.336
+   },
+   {
+    "t": "and",
+    "s": 70.336,
+    "e": 70.557
+   },
+   {
+    "t": "tripods",
+    "s": 70.557,
+    "e": 70.975
+   },
+   {
+    "t": "with",
+    "s": 70.975,
+    "e": 71.245
+   },
+   {
+    "t": "mines",
+    "s": 71.245,
+    "e": 71.564
+   }
+  ],
+  [
+   {
+    "t": "on",
+    "s": 71.564,
+    "e": 71.735
+   },
+   {
+    "t": "top,",
+    "s": 71.735,
+    "e": 72.104
+   }
+  ],
+  [
+   {
+    "t": "set",
+    "s": 72.104,
+    "e": 72.325
+   },
+   {
+    "t": "just",
+    "s": 72.325,
+    "e": 72.595
+   },
+   {
+    "t": "below",
+    "s": 72.595,
+    "e": 72.914
+   },
+   {
+    "t": "the",
+    "s": 72.914,
+    "e": 73.135
+   },
+   {
+    "t": "high",
+    "s": 73.135,
+    "e": 73.405
+   }
+  ],
+  [
+   {
+    "t": "tide",
+    "s": 73.405,
+    "e": 73.675
+   },
+   {
+    "t": "line",
+    "s": 73.675,
+    "e": 73.945
+   },
+   {
+    "t": "to",
+    "s": 73.945,
+    "e": 74.116
+   },
+   {
+    "t": "rip",
+    "s": 74.116,
+    "e": 74.337
+   },
+   {
+    "t": "the",
+    "s": 74.337,
+    "e": 74.558
+   }
+  ],
+  [
+   {
+    "t": "bottoms",
+    "s": 74.558,
+    "e": 74.975
+   },
+   {
+    "t": "out",
+    "s": 74.975,
+    "e": 75.196
+   },
+   {
+    "t": "of",
+    "s": 75.196,
+    "e": 75.368
+   },
+   {
+    "t": "landing",
+    "s": 75.368,
+    "e": 75.785
+   },
+   {
+    "t": "craft.",
+    "s": 75.785,
+    "e": 76.35
+   }
+  ],
+  [
+   {
+    "t": "Rommel",
+    "s": 77.07,
+    "e": 77.463
+   },
+   {
+    "t": "believed",
+    "s": 77.463,
+    "e": 77.961
+   },
+   {
+    "t": "the",
+    "s": 77.961,
+    "e": 78.197
+   },
+   {
+    "t": "invasion",
+    "s": 78.197,
+    "e": 78.694
+   },
+   {
+    "t": "had",
+    "s": 78.694,
+    "e": 78.93
+   }
+  ],
+  [
+   {
+    "t": "to",
+    "s": 78.93,
+    "e": 79.114
+   },
+   {
+    "t": "be",
+    "s": 79.114,
+    "e": 79.297
+   },
+   {
+    "t": "stopped",
+    "s": 79.297,
+    "e": 79.742
+   },
+   {
+    "t": "on",
+    "s": 79.742,
+    "e": 79.926
+   },
+   {
+    "t": "the",
+    "s": 79.926,
+    "e": 80.162
+   }
+  ],
+  [
+   {
+    "t": "beaches.",
+    "s": 80.162,
+    "e": 80.869
+   }
+  ],
+  [
+   {
+    "t": "He",
+    "s": 80.869,
+    "e": 81.052
+   },
+   {
+    "t": "told",
+    "s": 81.052,
+    "e": 81.341
+   },
+   {
+    "t": "his",
+    "s": 81.341,
+    "e": 81.576
+   },
+   {
+    "t": "aide",
+    "s": 81.576,
+    "e": 81.865
+   },
+   {
+    "t": "that",
+    "s": 81.865,
+    "e": 82.153
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 82.153,
+    "e": 82.389
+   },
+   {
+    "t": "first",
+    "s": 82.389,
+    "e": 82.729
+   },
+   {
+    "t": "twenty-four",
+    "s": 82.729,
+    "e": 83.384
+   },
+   {
+    "t": "hours",
+    "s": 83.384,
+    "e": 83.725
+   },
+   {
+    "t": "would",
+    "s": 83.725,
+    "e": 84.066
+   }
+  ],
+  [
+   {
+    "t": "decide",
+    "s": 84.066,
+    "e": 84.459
+   },
+   {
+    "t": "everything.",
+    "s": 84.459,
+    "e": 85.323
+   }
+  ],
+  [
+   {
+    "t": "It",
+    "s": 85.323,
+    "e": 85.507
+   },
+   {
+    "t": "would",
+    "s": 85.507,
+    "e": 85.847
+   },
+   {
+    "t": "be,",
+    "s": 85.847,
+    "e": 86.188
+   }
+  ],
+  [
+   {
+    "t": "he",
+    "s": 86.188,
+    "e": 86.371
+   },
+   {
+    "t": "said,",
+    "s": 86.371,
+    "e": 86.817
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 86.817,
+    "e": 87.052
+   },
+   {
+    "t": "longest",
+    "s": 87.052,
+    "e": 87.498
+   },
+   {
+    "t": "day.",
+    "s": 87.498,
+    "e": 87.996
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 88.846,
+    "e": 89.081
+   },
+   {
+    "t": "obvious",
+    "s": 89.081,
+    "e": 89.526
+   },
+   {
+    "t": "place",
+    "s": 89.526,
+    "e": 89.866
+   },
+   {
+    "t": "to",
+    "s": 89.866,
+    "e": 90.049
+   },
+   {
+    "t": "land",
+    "s": 90.049,
+    "e": 90.336
+   }
+  ],
+  [
+   {
+    "t": "was",
+    "s": 90.336,
+    "e": 90.572
+   },
+   {
+    "t": "the",
+    "s": 90.572,
+    "e": 90.807
+   },
+   {
+    "t": "Pas-de-Calais.",
+    "s": 90.807,
+    "e": 91.827
+   }
+  ],
+  [
+   {
+    "t": "It",
+    "s": 91.827,
+    "e": 92.01
+   },
+   {
+    "t": "was",
+    "s": 92.01,
+    "e": 92.246
+   },
+   {
+    "t": "the",
+    "s": 92.246,
+    "e": 92.481
+   },
+   {
+    "t": "closest",
+    "s": 92.481,
+    "e": 92.926
+   },
+   {
+    "t": "point",
+    "s": 92.926,
+    "e": 93.266
+   }
+  ],
+  [
+   {
+    "t": "to",
+    "s": 93.266,
+    "e": 93.449
+   },
+   {
+    "t": "Britain.",
+    "s": 93.449,
+    "e": 94.155
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 94.155,
+    "e": 94.39
+   },
+   {
+    "t": "Germans",
+    "s": 94.39,
+    "e": 94.835
+   },
+   {
+    "t": "thought",
+    "s": 94.835,
+    "e": 95.28
+   },
+   {
+    "t": "so",
+    "s": 95.28,
+    "e": 95.463
+   },
+   {
+    "t": "too,",
+    "s": 95.463,
+    "e": 95.855
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 95.855,
+    "e": 96.09
+   },
+   {
+    "t": "made",
+    "s": 96.09,
+    "e": 96.378
+   },
+   {
+    "t": "it",
+    "s": 96.378,
+    "e": 96.561
+   },
+   {
+    "t": "the",
+    "s": 96.561,
+    "e": 96.797
+   },
+   {
+    "t": "most",
+    "s": 96.797,
+    "e": 97.084
+   }
+  ],
+  [
+   {
+    "t": "heavily",
+    "s": 97.084,
+    "e": 97.529
+   },
+   {
+    "t": "fortified",
+    "s": 97.529,
+    "e": 98.078
+   },
+   {
+    "t": "part",
+    "s": 98.078,
+    "e": 98.366
+   },
+   {
+    "t": "of",
+    "s": 98.366,
+    "e": 98.549
+   },
+   {
+    "t": "the",
+    "s": 98.549,
+    "e": 98.784
+   }
+  ],
+  [
+   {
+    "t": "coast.",
+    "s": 98.784,
+    "e": 99.386
+   }
+  ],
+  [
+   {
+    "t": "So",
+    "s": 100.106,
+    "e": 100.289
+   },
+   {
+    "t": "the",
+    "s": 100.289,
+    "e": 100.525
+   },
+   {
+    "t": "planners",
+    "s": 100.525,
+    "e": 101.024
+   },
+   {
+    "t": "chose",
+    "s": 101.024,
+    "e": 101.365
+   },
+   {
+    "t": "Normandy.",
+    "s": 101.365,
+    "e": 102.125
+   }
+  ],
+  [
+   {
+    "t": "It",
+    "s": 102.125,
+    "e": 102.309
+   },
+   {
+    "t": "was",
+    "s": 102.309,
+    "e": 102.545
+   },
+   {
+    "t": "further",
+    "s": 102.545,
+    "e": 102.99
+   },
+   {
+    "t": "away,",
+    "s": 102.99,
+    "e": 103.436
+   }
+  ],
+  [
+   {
+    "t": "but",
+    "s": 103.436,
+    "e": 103.672
+   },
+   {
+    "t": "still",
+    "s": 103.672,
+    "e": 104.013
+   },
+   {
+    "t": "in",
+    "s": 104.013,
+    "e": 104.197
+   },
+   {
+    "t": "range",
+    "s": 104.197,
+    "e": 104.538
+   },
+   {
+    "t": "of",
+    "s": 104.538,
+    "e": 104.721
+   }
+  ],
+  [
+   {
+    "t": "fighter",
+    "s": 104.721,
+    "e": 105.167
+   },
+   {
+    "t": "planes",
+    "s": 105.167,
+    "e": 105.56
+   },
+   {
+    "t": "from",
+    "s": 105.56,
+    "e": 105.849
+   },
+   {
+    "t": "England,",
+    "s": 105.849,
+    "e": 106.452
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 106.452,
+    "e": 106.688
+   },
+   {
+    "t": "a",
+    "s": 106.688,
+    "e": 106.819
+   },
+   {
+    "t": "broad",
+    "s": 106.819,
+    "e": 107.16
+   },
+   {
+    "t": "landing",
+    "s": 107.16,
+    "e": 107.606
+   },
+   {
+    "t": "there",
+    "s": 107.606,
+    "e": 107.947
+   }
+  ],
+  [
+   {
+    "t": "could",
+    "s": 107.947,
+    "e": 108.287
+   },
+   {
+    "t": "threaten",
+    "s": 108.287,
+    "e": 108.786
+   },
+   {
+    "t": "the",
+    "s": 108.786,
+    "e": 109.022
+   },
+   {
+    "t": "port",
+    "s": 109.022,
+    "e": 109.31
+   },
+   {
+    "t": "of",
+    "s": 109.31,
+    "e": 109.494
+   }
+  ],
+  [
+   {
+    "t": "Cherbourg",
+    "s": 109.494,
+    "e": 110.044
+   },
+   {
+    "t": "and",
+    "s": 110.044,
+    "e": 110.28
+   },
+   {
+    "t": "open",
+    "s": 110.28,
+    "e": 110.569
+   },
+   {
+    "t": "the",
+    "s": 110.569,
+    "e": 110.805
+   },
+   {
+    "t": "road",
+    "s": 110.805,
+    "e": 111.093
+   }
+  ],
+  [
+   {
+    "t": "to",
+    "s": 111.093,
+    "e": 111.277
+   },
+   {
+    "t": "Paris.",
+    "s": 111.277,
+    "e": 111.88
+   }
+  ],
+  [
+   {
+    "t": "There",
+    "s": 112.6,
+    "e": 112.996
+   },
+   {
+    "t": "was",
+    "s": 112.996,
+    "e": 113.27
+   },
+   {
+    "t": "one",
+    "s": 113.27,
+    "e": 113.544
+   },
+   {
+    "t": "big",
+    "s": 113.544,
+    "e": 113.818
+   },
+   {
+    "t": "problem.",
+    "s": 113.818,
+    "e": 114.64
+   }
+  ],
+  [
+   {
+    "t": "An",
+    "s": 114.64,
+    "e": 114.853
+   },
+   {
+    "t": "army",
+    "s": 114.853,
+    "e": 115.188
+   },
+   {
+    "t": "needs",
+    "s": 115.188,
+    "e": 115.584
+   },
+   {
+    "t": "a",
+    "s": 115.584,
+    "e": 115.737
+   },
+   {
+    "t": "port.",
+    "s": 115.737,
+    "e": 116.376
+   }
+  ],
+  [
+   {
+    "t": "And",
+    "s": 116.376,
+    "e": 116.65
+   },
+   {
+    "t": "in",
+    "s": 116.65,
+    "e": 116.863
+   },
+   {
+    "t": "1942,",
+    "s": 116.863,
+    "e": 117.381
+   }
+  ],
+  [
+   {
+    "t": "a",
+    "s": 117.381,
+    "e": 117.533
+   },
+   {
+    "t": "raid",
+    "s": 117.533,
+    "e": 117.868
+   },
+   {
+    "t": "on",
+    "s": 117.868,
+    "e": 118.081
+   },
+   {
+    "t": "the",
+    "s": 118.081,
+    "e": 118.355
+   },
+   {
+    "t": "port",
+    "s": 118.355,
+    "e": 118.69
+   }
+  ],
+  [
+   {
+    "t": "of",
+    "s": 118.69,
+    "e": 118.903
+   },
+   {
+    "t": "Dieppe",
+    "s": 118.903,
+    "e": 119.36
+   },
+   {
+    "t": "had",
+    "s": 119.36,
+    "e": 119.634
+   },
+   {
+    "t": "shown",
+    "s": 119.634,
+    "e": 120.03
+   },
+   {
+    "t": "that",
+    "s": 120.03,
+    "e": 120.365
+   }
+  ],
+  [
+   {
+    "t": "attacking",
+    "s": 120.365,
+    "e": 121.005
+   },
+   {
+    "t": "a",
+    "s": 121.005,
+    "e": 121.157
+   },
+   {
+    "t": "defended",
+    "s": 121.157,
+    "e": 121.735
+   },
+   {
+    "t": "harbour",
+    "s": 121.735,
+    "e": 122.253
+   },
+   {
+    "t": "head-on",
+    "s": 122.253,
+    "e": 122.771
+   }
+  ],
+  [
+   {
+    "t": "was",
+    "s": 122.771,
+    "e": 123.045
+   },
+   {
+    "t": "a",
+    "s": 123.045,
+    "e": 123.197
+   },
+   {
+    "t": "disaster.",
+    "s": 123.197,
+    "e": 124.08
+   }
+  ],
+  [
+   {
+    "t": "So",
+    "s": 124.8,
+    "e": 124.965
+   },
+   {
+    "t": "the",
+    "s": 124.965,
+    "e": 125.177
+   },
+   {
+    "t": "Allies",
+    "s": 125.177,
+    "e": 125.53
+   },
+   {
+    "t": "decided",
+    "s": 125.53,
+    "e": 125.93
+   },
+   {
+    "t": "to",
+    "s": 125.93,
+    "e": 126.095
+   }
+  ],
+  [
+   {
+    "t": "bring",
+    "s": 126.095,
+    "e": 126.401
+   },
+   {
+    "t": "their",
+    "s": 126.401,
+    "e": 126.707
+   },
+   {
+    "t": "own",
+    "s": 126.707,
+    "e": 126.919
+   },
+   {
+    "t": "harbours",
+    "s": 126.919,
+    "e": 127.366
+   },
+   {
+    "t": "with",
+    "s": 127.366,
+    "e": 127.625
+   }
+  ],
+  [
+   {
+    "t": "them.",
+    "s": 127.625,
+    "e": 128.12
+   }
+  ],
+  [
+   {
+    "t": "More",
+    "s": 128.12,
+    "e": 128.379
+   },
+   {
+    "t": "on",
+    "s": 128.379,
+    "e": 128.544
+   },
+   {
+    "t": "that",
+    "s": 128.544,
+    "e": 128.803
+   },
+   {
+    "t": "later.",
+    "s": 128.803,
+    "e": 129.344
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 130.194,
+    "e": 130.463
+   },
+   {
+    "t": "plan",
+    "s": 130.463,
+    "e": 130.791
+   },
+   {
+    "t": "was",
+    "s": 130.791,
+    "e": 131.06
+   },
+   {
+    "t": "to",
+    "s": 131.06,
+    "e": 131.269
+   },
+   {
+    "t": "land",
+    "s": 131.269,
+    "e": 131.597
+   }
+  ],
+  [
+   {
+    "t": "on",
+    "s": 131.597,
+    "e": 131.806
+   },
+   {
+    "t": "fifty",
+    "s": 131.806,
+    "e": 132.194
+   },
+   {
+    "t": "miles",
+    "s": 132.194,
+    "e": 132.582
+   },
+   {
+    "t": "of",
+    "s": 132.582,
+    "e": 132.791
+   },
+   {
+    "t": "Normandy",
+    "s": 132.791,
+    "e": 133.358
+   }
+  ],
+  [
+   {
+    "t": "coast,",
+    "s": 133.358,
+    "e": 133.925
+   }
+  ],
+  [
+   {
+    "t": "on",
+    "s": 133.925,
+    "e": 134.134
+   },
+   {
+    "t": "five",
+    "s": 134.134,
+    "e": 134.463
+   },
+   {
+    "t": "beaches",
+    "s": 134.463,
+    "e": 134.97
+   },
+   {
+    "t": "with",
+    "s": 134.97,
+    "e": 135.298
+   },
+   {
+    "t": "code",
+    "s": 135.298,
+    "e": 135.627
+   }
+  ],
+  [
+   {
+    "t": "names.",
+    "s": 135.627,
+    "e": 136.313
+   }
+  ],
+  [
+   {
+    "t": "From",
+    "s": 136.313,
+    "e": 136.642
+   },
+   {
+    "t": "west",
+    "s": 136.642,
+    "e": 136.97
+   },
+   {
+    "t": "to",
+    "s": 136.97,
+    "e": 137.179
+   },
+   {
+    "t": "east,",
+    "s": 137.179,
+    "e": 137.686
+   }
+  ],
+  [
+   {
+    "t": "Utah,",
+    "s": 137.686,
+    "e": 138.194
+   }
+  ],
+  [
+   {
+    "t": "Omaha,",
+    "s": 138.194,
+    "e": 138.761
+   }
+  ],
+  [
+   {
+    "t": "Gold,",
+    "s": 138.761,
+    "e": 139.269
+   }
+  ],
+  [
+   {
+    "t": "Juno",
+    "s": 139.269,
+    "e": 139.597
+   },
+   {
+    "t": "and",
+    "s": 139.597,
+    "e": 139.866
+   },
+   {
+    "t": "Sword.",
+    "s": 139.866,
+    "e": 140.552
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 141.272,
+    "e": 141.534
+   },
+   {
+    "t": "Americans",
+    "s": 141.534,
+    "e": 142.145
+   },
+   {
+    "t": "would",
+    "s": 142.145,
+    "e": 142.523
+   },
+   {
+    "t": "take",
+    "s": 142.523,
+    "e": 142.843
+   },
+   {
+    "t": "Utah",
+    "s": 142.843,
+    "e": 143.163
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 143.163,
+    "e": 143.425
+   },
+   {
+    "t": "Omaha.",
+    "s": 143.425,
+    "e": 144.095
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 144.095,
+    "e": 144.356
+   },
+   {
+    "t": "British",
+    "s": 144.356,
+    "e": 144.851
+   },
+   {
+    "t": "would",
+    "s": 144.851,
+    "e": 145.229
+   },
+   {
+    "t": "take",
+    "s": 145.229,
+    "e": 145.549
+   },
+   {
+    "t": "Gold",
+    "s": 145.549,
+    "e": 145.869
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 145.869,
+    "e": 146.131
+   },
+   {
+    "t": "Sword,",
+    "s": 146.131,
+    "e": 146.684
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 146.684,
+    "e": 146.946
+   },
+   {
+    "t": "the",
+    "s": 146.946,
+    "e": 147.208
+   },
+   {
+    "t": "Canadians,",
+    "s": 147.208,
+    "e": 147.994
+   },
+   {
+    "t": "Juno.",
+    "s": 147.994,
+    "e": 148.605
+   }
+  ],
+  [
+   {
+    "t": "In",
+    "s": 149.325,
+    "e": 149.509
+   },
+   {
+    "t": "the",
+    "s": 149.509,
+    "e": 149.746
+   },
+   {
+    "t": "night",
+    "s": 149.746,
+    "e": 150.089
+   },
+   {
+    "t": "before,",
+    "s": 150.089,
+    "e": 150.643
+   }
+  ],
+  [
+   {
+    "t": "three",
+    "s": 150.643,
+    "e": 150.985
+   },
+   {
+    "t": "airborne",
+    "s": 150.985,
+    "e": 151.486
+   },
+   {
+    "t": "divisions",
+    "s": 151.486,
+    "e": 152.04
+   },
+   {
+    "t": "would",
+    "s": 152.04,
+    "e": 152.383
+   }
+  ],
+  [
+   {
+    "t": "drop",
+    "s": 152.383,
+    "e": 152.673
+   },
+   {
+    "t": "inland",
+    "s": 152.673,
+    "e": 153.068
+   },
+   {
+    "t": "to",
+    "s": 153.068,
+    "e": 153.253
+   },
+   {
+    "t": "guard",
+    "s": 153.253,
+    "e": 153.595
+   },
+   {
+    "t": "the",
+    "s": 153.595,
+    "e": 153.833
+   }
+  ],
+  [
+   {
+    "t": "two",
+    "s": 153.833,
+    "e": 154.07
+   },
+   {
+    "t": "ends",
+    "s": 154.07,
+    "e": 154.36
+   },
+   {
+    "t": "of",
+    "s": 154.36,
+    "e": 154.544
+   },
+   {
+    "t": "the",
+    "s": 154.544,
+    "e": 154.782
+   },
+   {
+    "t": "landing.",
+    "s": 154.782,
+    "e": 155.493
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 155.493,
+    "e": 155.731
+   },
+   {
+    "t": "Americans",
+    "s": 155.731,
+    "e": 156.284
+   },
+   {
+    "t": "in",
+    "s": 156.284,
+    "e": 156.469
+   },
+   {
+    "t": "the",
+    "s": 156.469,
+    "e": 156.706
+   },
+   {
+    "t": "west,",
+    "s": 156.706,
+    "e": 157.154
+   }
+  ],
+  [
+   {
+    "t": "behind",
+    "s": 157.154,
+    "e": 157.55
+   },
+   {
+    "t": "Utah,",
+    "s": 157.55,
+    "e": 157.998
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 157.998,
+    "e": 158.235
+   },
+   {
+    "t": "the",
+    "s": 158.235,
+    "e": 158.472
+   },
+   {
+    "t": "British",
+    "s": 158.472,
+    "e": 158.92
+   },
+   {
+    "t": "in",
+    "s": 158.92,
+    "e": 159.105
+   },
+   {
+    "t": "the",
+    "s": 159.105,
+    "e": 159.342
+   }
+  ],
+  [
+   {
+    "t": "east.",
+    "s": 159.342,
+    "e": 159.896
+   }
+  ],
+  [
+   {
+    "t": "To",
+    "s": 160.746,
+    "e": 160.922
+   },
+   {
+    "t": "make",
+    "s": 160.922,
+    "e": 161.199
+   },
+   {
+    "t": "it",
+    "s": 161.199,
+    "e": 161.375
+   },
+   {
+    "t": "work,",
+    "s": 161.375,
+    "e": 161.803
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 161.803,
+    "e": 162.03
+   },
+   {
+    "t": "Germans",
+    "s": 162.03,
+    "e": 162.458
+   },
+   {
+    "t": "had",
+    "s": 162.458,
+    "e": 162.684
+   },
+   {
+    "t": "to",
+    "s": 162.684,
+    "e": 162.861
+   },
+   {
+    "t": "be",
+    "s": 162.861,
+    "e": 163.037
+   }
+  ],
+  [
+   {
+    "t": "looking",
+    "s": 163.037,
+    "e": 163.465
+   },
+   {
+    "t": "the",
+    "s": 163.465,
+    "e": 163.691
+   },
+   {
+    "t": "wrong",
+    "s": 163.691,
+    "e": 164.019
+   },
+   {
+    "t": "way.",
+    "s": 164.019,
+    "e": 164.497
+   }
+  ],
+  [
+   {
+    "t": "So",
+    "s": 164.497,
+    "e": 164.673
+   },
+   {
+    "t": "the",
+    "s": 164.673,
+    "e": 164.9
+   },
+   {
+    "t": "Allies",
+    "s": 164.9,
+    "e": 165.277
+   },
+   {
+    "t": "invented",
+    "s": 165.277,
+    "e": 165.756
+   },
+   {
+    "t": "an",
+    "s": 165.756,
+    "e": 165.932
+   }
+  ],
+  [
+   {
+    "t": "army.",
+    "s": 165.932,
+    "e": 166.461
+   }
+  ],
+  [
+   {
+    "t": "It",
+    "s": 167.181,
+    "e": 167.394
+   },
+   {
+    "t": "was",
+    "s": 167.394,
+    "e": 167.668
+   },
+   {
+    "t": "called",
+    "s": 167.668,
+    "e": 168.124
+   },
+   {
+    "t": "the",
+    "s": 168.124,
+    "e": 168.398
+   },
+   {
+    "t": "First",
+    "s": 168.398,
+    "e": 168.794
+   }
+  ],
+  [
+   {
+    "t": "United",
+    "s": 168.794,
+    "e": 169.25
+   },
+   {
+    "t": "States",
+    "s": 169.25,
+    "e": 169.707
+   },
+   {
+    "t": "Army",
+    "s": 169.707,
+    "e": 170.042
+   },
+   {
+    "t": "Group,",
+    "s": 170.042,
+    "e": 170.62
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 170.62,
+    "e": 170.894
+   },
+   {
+    "t": "its",
+    "s": 170.894,
+    "e": 171.168
+   },
+   {
+    "t": "commander",
+    "s": 171.168,
+    "e": 171.807
+   },
+   {
+    "t": "was",
+    "s": 171.807,
+    "e": 172.081
+   },
+   {
+    "t": "General",
+    "s": 172.081,
+    "e": 172.598
+   }
+  ],
+  [
+   {
+    "t": "George",
+    "s": 172.598,
+    "e": 173.055
+   },
+   {
+    "t": "Patton,",
+    "s": 173.055,
+    "e": 173.694
+   }
+  ],
+  [
+   {
+    "t": "an",
+    "s": 173.694,
+    "e": 173.907
+   },
+   {
+    "t": "American",
+    "s": 173.907,
+    "e": 174.485
+   },
+   {
+    "t": "general",
+    "s": 174.485,
+    "e": 175.003
+   },
+   {
+    "t": "the",
+    "s": 175.003,
+    "e": 175.277
+   },
+   {
+    "t": "Germans",
+    "s": 175.277,
+    "e": 175.794
+   }
+  ],
+  [
+   {
+    "t": "rated",
+    "s": 175.794,
+    "e": 176.19
+   },
+   {
+    "t": "very",
+    "s": 176.19,
+    "e": 176.525
+   },
+   {
+    "t": "highly.",
+    "s": 176.525,
+    "e": 177.286
+   }
+  ],
+  [
+   {
+    "t": "It",
+    "s": 177.286,
+    "e": 177.499
+   },
+   {
+    "t": "was",
+    "s": 177.499,
+    "e": 177.773
+   },
+   {
+    "t": "based",
+    "s": 177.773,
+    "e": 178.168
+   },
+   {
+    "t": "in",
+    "s": 178.168,
+    "e": 178.381
+   },
+   {
+    "t": "south-east",
+    "s": 178.381,
+    "e": 179.081
+   }
+  ],
+  [
+   {
+    "t": "England,",
+    "s": 179.081,
+    "e": 179.781
+   }
+  ],
+  [
+   {
+    "t": "right",
+    "s": 179.781,
+    "e": 180.177
+   },
+   {
+    "t": "opposite",
+    "s": 180.177,
+    "e": 180.755
+   },
+   {
+    "t": "Calais.",
+    "s": 180.755,
+    "e": 181.516
+   }
+  ],
+  [
+   {
+    "t": "And",
+    "s": 181.516,
+    "e": 181.79
+   },
+   {
+    "t": "it",
+    "s": 181.79,
+    "e": 182.003
+   },
+   {
+    "t": "didn't",
+    "s": 182.003,
+    "e": 182.46
+   },
+   {
+    "t": "exist.",
+    "s": 182.46,
+    "e": 183.16
+   }
+  ],
+  [
+   {
+    "t": "Its",
+    "s": 183.88,
+    "e": 184.12
+   },
+   {
+    "t": "radio",
+    "s": 184.12,
+    "e": 184.466
+   },
+   {
+    "t": "traffic",
+    "s": 184.466,
+    "e": 184.919
+   },
+   {
+    "t": "was",
+    "s": 184.919,
+    "e": 185.159
+   },
+   {
+    "t": "fake.",
+    "s": 185.159,
+    "e": 185.719
+   }
+  ],
+  [
+   {
+    "t": "Dummy",
+    "s": 185.719,
+    "e": 186.065
+   },
+   {
+    "t": "landing",
+    "s": 186.065,
+    "e": 186.518
+   },
+   {
+    "t": "craft",
+    "s": 186.518,
+    "e": 186.864
+   },
+   {
+    "t": "made",
+    "s": 186.864,
+    "e": 187.158
+   },
+   {
+    "t": "of",
+    "s": 187.158,
+    "e": 187.344
+   }
+  ],
+  [
+   {
+    "t": "wood",
+    "s": 187.344,
+    "e": 187.637
+   },
+   {
+    "t": "and",
+    "s": 187.637,
+    "e": 187.877
+   },
+   {
+    "t": "canvas",
+    "s": 187.877,
+    "e": 188.277
+   },
+   {
+    "t": "were",
+    "s": 188.277,
+    "e": 188.57
+   },
+   {
+    "t": "moored",
+    "s": 188.57,
+    "e": 188.97
+   }
+  ],
+  [
+   {
+    "t": "in",
+    "s": 188.97,
+    "e": 189.156
+   },
+   {
+    "t": "the",
+    "s": 189.156,
+    "e": 189.396
+   },
+   {
+    "t": "harbours,",
+    "s": 189.396,
+    "e": 190.062
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 190.062,
+    "e": 190.302
+   },
+   {
+    "t": "Patton",
+    "s": 190.302,
+    "e": 190.702
+   },
+   {
+    "t": "visited",
+    "s": 190.702,
+    "e": 191.155
+   },
+   {
+    "t": "them",
+    "s": 191.155,
+    "e": 191.448
+   },
+   {
+    "t": "with",
+    "s": 191.448,
+    "e": 191.741
+   }
+  ],
+  [
+   {
+    "t": "a",
+    "s": 191.741,
+    "e": 191.874
+   },
+   {
+    "t": "photographer.",
+    "s": 191.874,
+    "e": 192.86
+   }
+  ],
+  [
+   {
+    "t": "And",
+    "s": 193.58,
+    "e": 193.834
+   },
+   {
+    "t": "the",
+    "s": 193.834,
+    "e": 194.088
+   },
+   {
+    "t": "German",
+    "s": 194.088,
+    "e": 194.511
+   },
+   {
+    "t": "spies",
+    "s": 194.511,
+    "e": 194.878
+   },
+   {
+    "t": "in",
+    "s": 194.878,
+    "e": 195.075
+   }
+  ],
+  [
+   {
+    "t": "Britain",
+    "s": 195.075,
+    "e": 195.555
+   },
+   {
+    "t": "backed",
+    "s": 195.555,
+    "e": 195.978
+   },
+   {
+    "t": "it",
+    "s": 195.978,
+    "e": 196.175
+   },
+   {
+    "t": "all",
+    "s": 196.175,
+    "e": 196.429
+   },
+   {
+    "t": "up.",
+    "s": 196.429,
+    "e": 196.908
+   }
+  ],
+  [
+   {
+    "t": "Many",
+    "s": 196.908,
+    "e": 197.218
+   },
+   {
+    "t": "of",
+    "s": 197.218,
+    "e": 197.416
+   },
+   {
+    "t": "them",
+    "s": 197.416,
+    "e": 197.726
+   },
+   {
+    "t": "had",
+    "s": 197.726,
+    "e": 197.98
+   },
+   {
+    "t": "been",
+    "s": 197.98,
+    "e": 198.29
+   }
+  ],
+  [
+   {
+    "t": "caught,",
+    "s": 198.29,
+    "e": 198.882
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 198.882,
+    "e": 199.136
+   },
+   {
+    "t": "turned",
+    "s": 199.136,
+    "e": 199.559
+   },
+   {
+    "t": "into",
+    "s": 199.559,
+    "e": 199.869
+   },
+   {
+    "t": "double",
+    "s": 199.869,
+    "e": 200.292
+   },
+   {
+    "t": "agents.",
+    "s": 200.292,
+    "e": 200.997
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 200.997,
+    "e": 201.251
+   },
+   {
+    "t": "best",
+    "s": 201.251,
+    "e": 201.561
+   },
+   {
+    "t": "of",
+    "s": 201.561,
+    "e": 201.759
+   },
+   {
+    "t": "them,",
+    "s": 201.759,
+    "e": 202.238
+   }
+  ],
+  [
+   {
+    "t": "a",
+    "s": 202.238,
+    "e": 202.379
+   },
+   {
+    "t": "Spaniard",
+    "s": 202.379,
+    "e": 202.915
+   },
+   {
+    "t": "called",
+    "s": 202.915,
+    "e": 203.338
+   },
+   {
+    "t": "Juan",
+    "s": 203.338,
+    "e": 203.648
+   },
+   {
+    "t": "Pujol,",
+    "s": 203.648,
+    "e": 204.184
+   }
+  ],
+  [
+   {
+    "t": "codenamed",
+    "s": 204.184,
+    "e": 204.776
+   },
+   {
+    "t": "Garbo,",
+    "s": 204.776,
+    "e": 205.312
+   }
+  ],
+  [
+   {
+    "t": "sent",
+    "s": 205.312,
+    "e": 205.622
+   },
+   {
+    "t": "the",
+    "s": 205.622,
+    "e": 205.876
+   },
+   {
+    "t": "Germans",
+    "s": 205.876,
+    "e": 206.355
+   },
+   {
+    "t": "more",
+    "s": 206.355,
+    "e": 206.666
+   },
+   {
+    "t": "than",
+    "s": 206.666,
+    "e": 206.976
+   }
+  ],
+  [
+   {
+    "t": "five",
+    "s": 206.976,
+    "e": 207.286
+   },
+   {
+    "t": "hundred",
+    "s": 207.286,
+    "e": 207.765
+   },
+   {
+    "t": "radio",
+    "s": 207.765,
+    "e": 208.132
+   },
+   {
+    "t": "messages,",
+    "s": 208.132,
+    "e": 208.837
+   }
+  ],
+  [
+   {
+    "t": "all",
+    "s": 208.837,
+    "e": 209.091
+   },
+   {
+    "t": "written",
+    "s": 209.091,
+    "e": 209.57
+   },
+   {
+    "t": "with",
+    "s": 209.57,
+    "e": 209.881
+   },
+   {
+    "t": "his",
+    "s": 209.881,
+    "e": 210.134
+   },
+   {
+    "t": "British",
+    "s": 210.134,
+    "e": 210.614
+   }
+  ],
+  [
+   {
+    "t": "handler.",
+    "s": 210.614,
+    "e": 211.375
+   }
+  ],
+  [
+   {
+    "t": "Meanwhile,",
+    "s": 212.225,
+    "e": 212.999
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 212.999,
+    "e": 213.257
+   },
+   {
+    "t": "real",
+    "s": 213.257,
+    "e": 213.572
+   },
+   {
+    "t": "army",
+    "s": 213.572,
+    "e": 213.887
+   },
+   {
+    "t": "gathered",
+    "s": 213.887,
+    "e": 214.432
+   },
+   {
+    "t": "in",
+    "s": 214.432,
+    "e": 214.633
+   }
+  ],
+  [
+   {
+    "t": "England.",
+    "s": 214.633,
+    "e": 215.406
+   }
+  ],
+  [
+   {
+    "t": "By",
+    "s": 215.406,
+    "e": 215.607
+   },
+   {
+    "t": "May",
+    "s": 215.607,
+    "e": 215.865
+   },
+   {
+    "t": "1944,",
+    "s": 215.865,
+    "e": 216.352
+   }
+  ],
+  [
+   {
+    "t": "a",
+    "s": 216.352,
+    "e": 216.496
+   },
+   {
+    "t": "million",
+    "s": 216.496,
+    "e": 216.983
+   },
+   {
+    "t": "and",
+    "s": 216.983,
+    "e": 217.241
+   },
+   {
+    "t": "a",
+    "s": 217.241,
+    "e": 217.384
+   },
+   {
+    "t": "half",
+    "s": 217.384,
+    "e": 217.699
+   }
+  ],
+  [
+   {
+    "t": "American",
+    "s": 217.699,
+    "e": 218.244
+   },
+   {
+    "t": "troops",
+    "s": 218.244,
+    "e": 218.674
+   },
+   {
+    "t": "alone",
+    "s": 218.674,
+    "e": 219.046
+   },
+   {
+    "t": "had",
+    "s": 219.046,
+    "e": 219.304
+   },
+   {
+    "t": "arrived",
+    "s": 219.304,
+    "e": 219.791
+   }
+  ],
+  [
+   {
+    "t": "in",
+    "s": 219.791,
+    "e": 219.992
+   },
+   {
+    "t": "Britain,",
+    "s": 219.992,
+    "e": 220.651
+   }
+  ],
+  [
+   {
+    "t": "most",
+    "s": 220.651,
+    "e": 220.966
+   },
+   {
+    "t": "of",
+    "s": 220.966,
+    "e": 221.167
+   },
+   {
+    "t": "them",
+    "s": 221.167,
+    "e": 221.482
+   },
+   {
+    "t": "living",
+    "s": 221.482,
+    "e": 221.912
+   },
+   {
+    "t": "in",
+    "s": 221.912,
+    "e": 222.113
+   }
+  ],
+  [
+   {
+    "t": "temporary",
+    "s": 222.113,
+    "e": 222.715
+   },
+   {
+    "t": "camps.",
+    "s": 222.715,
+    "e": 223.374
+   }
+  ],
+  [
+   {
+    "t": "At",
+    "s": 224.094,
+    "e": 224.273
+   },
+   {
+    "t": "the",
+    "s": 224.273,
+    "e": 224.504
+   },
+   {
+    "t": "end",
+    "s": 224.504,
+    "e": 224.735
+   },
+   {
+    "t": "of",
+    "s": 224.735,
+    "e": 224.915
+   },
+   {
+    "t": "May,",
+    "s": 224.915,
+    "e": 225.299
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 225.299,
+    "e": 225.53
+   },
+   {
+    "t": "troops",
+    "s": 225.53,
+    "e": 225.915
+   },
+   {
+    "t": "were",
+    "s": 225.915,
+    "e": 226.197
+   },
+   {
+    "t": "sealed",
+    "s": 226.197,
+    "e": 226.582
+   },
+   {
+    "t": "inside",
+    "s": 226.582,
+    "e": 226.966
+   }
+  ],
+  [
+   {
+    "t": "their",
+    "s": 226.966,
+    "e": 227.3
+   },
+   {
+    "t": "camps,",
+    "s": 227.3,
+    "e": 227.787
+   }
+  ],
+  [
+   {
+    "t": "with",
+    "s": 227.787,
+    "e": 228.069
+   },
+   {
+    "t": "no",
+    "s": 228.069,
+    "e": 228.249
+   },
+   {
+    "t": "contact",
+    "s": 228.249,
+    "e": 228.685
+   },
+   {
+    "t": "with",
+    "s": 228.685,
+    "e": 228.967
+   },
+   {
+    "t": "the",
+    "s": 228.967,
+    "e": 229.197
+   }
+  ],
+  [
+   {
+    "t": "outside",
+    "s": 229.197,
+    "e": 229.633
+   },
+   {
+    "t": "world.",
+    "s": 229.633,
+    "e": 230.223
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 231.073,
+    "e": 231.304
+   },
+   {
+    "t": "landing",
+    "s": 231.304,
+    "e": 231.74
+   },
+   {
+    "t": "needed",
+    "s": 231.74,
+    "e": 232.125
+   },
+   {
+    "t": "the",
+    "s": 232.125,
+    "e": 232.356
+   },
+   {
+    "t": "right",
+    "s": 232.356,
+    "e": 232.69
+   }
+  ],
+  [
+   {
+    "t": "moment.",
+    "s": 232.69,
+    "e": 233.331
+   }
+  ],
+  [
+   {
+    "t": "A",
+    "s": 233.331,
+    "e": 233.459
+   },
+   {
+    "t": "tide",
+    "s": 233.459,
+    "e": 233.741
+   },
+   {
+    "t": "coming",
+    "s": 233.741,
+    "e": 234.126
+   },
+   {
+    "t": "in",
+    "s": 234.126,
+    "e": 234.306
+   },
+   {
+    "t": "just",
+    "s": 234.306,
+    "e": 234.588
+   }
+  ],
+  [
+   {
+    "t": "after",
+    "s": 234.588,
+    "e": 234.922
+   },
+   {
+    "t": "dawn,",
+    "s": 234.922,
+    "e": 235.358
+   }
+  ],
+  [
+   {
+    "t": "low",
+    "s": 235.358,
+    "e": 235.589
+   },
+   {
+    "t": "enough",
+    "s": 235.589,
+    "e": 235.974
+   },
+   {
+    "t": "to",
+    "s": 235.974,
+    "e": 236.153
+   },
+   {
+    "t": "show",
+    "s": 236.153,
+    "e": 236.435
+   },
+   {
+    "t": "the",
+    "s": 236.435,
+    "e": 236.666
+   }
+  ],
+  [
+   {
+    "t": "beach",
+    "s": 236.666,
+    "e": 237.0
+   },
+   {
+    "t": "obstacles.",
+    "s": 237.0,
+    "e": 237.795
+   }
+  ],
+  [
+   {
+    "t": "And",
+    "s": 237.795,
+    "e": 238.026
+   },
+   {
+    "t": "a",
+    "s": 238.026,
+    "e": 238.154
+   },
+   {
+    "t": "bright",
+    "s": 238.154,
+    "e": 238.539
+   },
+   {
+    "t": "moon",
+    "s": 238.539,
+    "e": 238.821
+   },
+   {
+    "t": "in",
+    "s": 238.821,
+    "e": 239.001
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 239.001,
+    "e": 239.232
+   },
+   {
+    "t": "night,",
+    "s": 239.232,
+    "e": 239.719
+   }
+  ],
+  [
+   {
+    "t": "so",
+    "s": 239.719,
+    "e": 239.899
+   },
+   {
+    "t": "the",
+    "s": 239.899,
+    "e": 240.13
+   },
+   {
+    "t": "pilots",
+    "s": 240.13,
+    "e": 240.515
+   },
+   {
+    "t": "and",
+    "s": 240.515,
+    "e": 240.746
+   },
+   {
+    "t": "paratroopers",
+    "s": 240.746,
+    "e": 241.438
+   }
+  ],
+  [
+   {
+    "t": "could",
+    "s": 241.438,
+    "e": 241.772
+   },
+   {
+    "t": "see.",
+    "s": 241.772,
+    "e": 242.259
+   }
+  ],
+  [
+   {
+    "t": "That",
+    "s": 242.979,
+    "e": 243.286
+   },
+   {
+    "t": "only",
+    "s": 243.286,
+    "e": 243.593
+   },
+   {
+    "t": "happened",
+    "s": 243.593,
+    "e": 244.123
+   },
+   {
+    "t": "on",
+    "s": 244.123,
+    "e": 244.319
+   },
+   {
+    "t": "a",
+    "s": 244.319,
+    "e": 244.458
+   }
+  ],
+  [
+   {
+    "t": "few",
+    "s": 244.458,
+    "e": 244.709
+   },
+   {
+    "t": "days",
+    "s": 244.709,
+    "e": 245.016
+   },
+   {
+    "t": "each",
+    "s": 245.016,
+    "e": 245.323
+   },
+   {
+    "t": "month.",
+    "s": 245.323,
+    "e": 245.965
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 245.965,
+    "e": 246.216
+   },
+   {
+    "t": "first",
+    "s": 246.216,
+    "e": 246.579
+   },
+   {
+    "t": "chance",
+    "s": 246.579,
+    "e": 246.997
+   },
+   {
+    "t": "was",
+    "s": 246.997,
+    "e": 247.248
+   },
+   {
+    "t": "the",
+    "s": 247.248,
+    "e": 247.5
+   }
+  ],
+  [
+   {
+    "t": "fifth",
+    "s": 247.5,
+    "e": 247.862
+   },
+   {
+    "t": "of",
+    "s": 247.862,
+    "e": 248.058
+   },
+   {
+    "t": "June.",
+    "s": 248.058,
+    "e": 248.644
+   }
+  ],
+  [
+   {
+    "t": "But",
+    "s": 249.364,
+    "e": 249.622
+   },
+   {
+    "t": "the",
+    "s": 249.622,
+    "e": 249.88
+   },
+   {
+    "t": "chief",
+    "s": 249.88,
+    "e": 250.252
+   },
+   {
+    "t": "weather",
+    "s": 250.252,
+    "e": 250.74
+   },
+   {
+    "t": "forecaster,",
+    "s": 250.74,
+    "e": 251.571
+   }
+  ],
+  [
+   {
+    "t": "Group",
+    "s": 251.571,
+    "e": 251.944
+   },
+   {
+    "t": "Captain",
+    "s": 251.944,
+    "e": 252.432
+   },
+   {
+    "t": "James",
+    "s": 252.432,
+    "e": 252.804
+   },
+   {
+    "t": "Stagg,",
+    "s": 252.804,
+    "e": 253.349
+   }
+  ],
+  [
+   {
+    "t": "warned",
+    "s": 253.349,
+    "e": 253.779
+   },
+   {
+    "t": "that",
+    "s": 253.779,
+    "e": 254.095
+   },
+   {
+    "t": "the",
+    "s": 254.095,
+    "e": 254.353
+   },
+   {
+    "t": "fifth",
+    "s": 254.353,
+    "e": 254.725
+   },
+   {
+    "t": "would",
+    "s": 254.725,
+    "e": 255.098
+   }
+  ],
+  [
+   {
+    "t": "bring",
+    "s": 255.098,
+    "e": 255.471
+   },
+   {
+    "t": "a",
+    "s": 255.471,
+    "e": 255.614
+   },
+   {
+    "t": "storm.",
+    "s": 255.614,
+    "e": 256.274
+   }
+  ],
+  [
+   {
+    "t": "General",
+    "s": 256.274,
+    "e": 256.761
+   },
+   {
+    "t": "Dwight",
+    "s": 256.761,
+    "e": 257.191
+   },
+   {
+    "t": "Eisenhower,",
+    "s": 257.191,
+    "e": 258.023
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 258.023,
+    "e": 258.281
+   },
+   {
+    "t": "supreme",
+    "s": 258.281,
+    "e": 258.768
+   },
+   {
+    "t": "commander,",
+    "s": 258.768,
+    "e": 259.542
+   }
+  ],
+  [
+   {
+    "t": "put",
+    "s": 259.542,
+    "e": 259.8
+   },
+   {
+    "t": "the",
+    "s": 259.8,
+    "e": 260.058
+   },
+   {
+    "t": "invasion",
+    "s": 260.058,
+    "e": 260.603
+   },
+   {
+    "t": "off",
+    "s": 260.603,
+    "e": 260.861
+   },
+   {
+    "t": "by",
+    "s": 260.861,
+    "e": 261.062
+   }
+  ],
+  [
+   {
+    "t": "one",
+    "s": 261.062,
+    "e": 261.32
+   },
+   {
+    "t": "day.",
+    "s": 261.32,
+    "e": 261.865
+   }
+  ],
+  [
+   {
+    "t": "Some",
+    "s": 261.865,
+    "e": 262.18
+   },
+   {
+    "t": "ships",
+    "s": 262.18,
+    "e": 262.553
+   },
+   {
+    "t": "had",
+    "s": 262.553,
+    "e": 262.811
+   },
+   {
+    "t": "already",
+    "s": 262.811,
+    "e": 263.298
+   },
+   {
+    "t": "sailed",
+    "s": 263.298,
+    "e": 263.728
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 263.728,
+    "e": 263.987
+   },
+   {
+    "t": "had",
+    "s": 263.987,
+    "e": 264.245
+   },
+   {
+    "t": "to",
+    "s": 264.245,
+    "e": 264.445
+   },
+   {
+    "t": "turn",
+    "s": 264.445,
+    "e": 264.761
+   },
+   {
+    "t": "back.",
+    "s": 264.761,
+    "e": 265.363
+   }
+  ],
+  [
+   {
+    "t": "Then",
+    "s": 266.083,
+    "e": 266.38
+   },
+   {
+    "t": "Stagg",
+    "s": 266.38,
+    "e": 266.731
+   },
+   {
+    "t": "spotted",
+    "s": 266.731,
+    "e": 267.191
+   },
+   {
+    "t": "a",
+    "s": 267.191,
+    "e": 267.326
+   },
+   {
+    "t": "short",
+    "s": 267.326,
+    "e": 267.677
+   }
+  ],
+  [
+   {
+    "t": "gap",
+    "s": 267.677,
+    "e": 267.92
+   },
+   {
+    "t": "in",
+    "s": 267.92,
+    "e": 268.11
+   },
+   {
+    "t": "the",
+    "s": 268.11,
+    "e": 268.353
+   },
+   {
+    "t": "weather",
+    "s": 268.353,
+    "e": 268.812
+   },
+   {
+    "t": "for",
+    "s": 268.812,
+    "e": 269.055
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 269.055,
+    "e": 269.299
+   },
+   {
+    "t": "sixth.",
+    "s": 269.299,
+    "e": 269.92
+   }
+  ],
+  [
+   {
+    "t": "Eisenhower",
+    "s": 269.92,
+    "e": 270.542
+   },
+   {
+    "t": "decided",
+    "s": 270.542,
+    "e": 271.001
+   },
+   {
+    "t": "to",
+    "s": 271.001,
+    "e": 271.19
+   },
+   {
+    "t": "go.",
+    "s": 271.19,
+    "e": 271.65
+   }
+  ],
+  [
+   {
+    "t": "If",
+    "s": 271.65,
+    "e": 271.839
+   },
+   {
+    "t": "he",
+    "s": 271.839,
+    "e": 272.028
+   },
+   {
+    "t": "waited,",
+    "s": 272.028,
+    "e": 272.595
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 272.595,
+    "e": 272.839
+   },
+   {
+    "t": "next",
+    "s": 272.839,
+    "e": 273.136
+   },
+   {
+    "t": "chance",
+    "s": 273.136,
+    "e": 273.541
+   },
+   {
+    "t": "was",
+    "s": 273.541,
+    "e": 273.784
+   },
+   {
+    "t": "two",
+    "s": 273.784,
+    "e": 274.028
+   }
+  ],
+  [
+   {
+    "t": "weeks",
+    "s": 274.028,
+    "e": 274.379
+   },
+   {
+    "t": "away.",
+    "s": 274.379,
+    "e": 274.946
+   }
+  ],
+  [
+   {
+    "t": "That",
+    "s": 275.796,
+    "e": 276.127
+   },
+   {
+    "t": "day,",
+    "s": 276.127,
+    "e": 276.579
+   }
+  ],
+  [
+   {
+    "t": "Eisenhower",
+    "s": 276.579,
+    "e": 277.271
+   },
+   {
+    "t": "wrote",
+    "s": 277.271,
+    "e": 277.663
+   },
+   {
+    "t": "a",
+    "s": 277.663,
+    "e": 277.813
+   },
+   {
+    "t": "short",
+    "s": 277.813,
+    "e": 278.204
+   },
+   {
+    "t": "note,",
+    "s": 278.204,
+    "e": 278.716
+   }
+  ],
+  [
+   {
+    "t": "in",
+    "s": 278.716,
+    "e": 278.927
+   },
+   {
+    "t": "case",
+    "s": 278.927,
+    "e": 279.258
+   },
+   {
+    "t": "it",
+    "s": 279.258,
+    "e": 279.469
+   },
+   {
+    "t": "all",
+    "s": 279.469,
+    "e": 279.74
+   },
+   {
+    "t": "went",
+    "s": 279.74,
+    "e": 280.071
+   }
+  ],
+  [
+   {
+    "t": "wrong.",
+    "s": 280.071,
+    "e": 280.763
+   }
+  ],
+  [
+   {
+    "t": "Our",
+    "s": 280.763,
+    "e": 281.034
+   },
+   {
+    "t": "landings",
+    "s": 281.034,
+    "e": 281.606
+   },
+   {
+    "t": "in",
+    "s": 281.606,
+    "e": 281.817
+   },
+   {
+    "t": "the",
+    "s": 281.817,
+    "e": 282.087
+   },
+   {
+    "t": "Cherbourg-Havre",
+    "s": 282.087,
+    "e": 283.081
+   }
+  ],
+  [
+   {
+    "t": "area",
+    "s": 283.081,
+    "e": 283.412
+   },
+   {
+    "t": "have",
+    "s": 283.412,
+    "e": 283.743
+   },
+   {
+    "t": "failed",
+    "s": 283.743,
+    "e": 284.194
+   },
+   {
+    "t": "to",
+    "s": 284.194,
+    "e": 284.405
+   },
+   {
+    "t": "gain",
+    "s": 284.405,
+    "e": 284.736
+   }
+  ],
+  [
+   {
+    "t": "a",
+    "s": 284.736,
+    "e": 284.887
+   },
+   {
+    "t": "satisfactory",
+    "s": 284.887,
+    "e": 285.7
+   },
+   {
+    "t": "foothold,",
+    "s": 285.7,
+    "e": 286.452
+   }
+  ],
+  [
+   {
+    "t": "it",
+    "s": 286.452,
+    "e": 286.663
+   },
+   {
+    "t": "began.",
+    "s": 286.663,
+    "e": 287.355
+   }
+  ],
+  [
+   {
+    "t": "And",
+    "s": 287.355,
+    "e": 287.626
+   },
+   {
+    "t": "it",
+    "s": 287.626,
+    "e": 287.837
+   },
+   {
+    "t": "ended,",
+    "s": 287.837,
+    "e": 288.409
+   }
+  ],
+  [
+   {
+    "t": "if",
+    "s": 288.409,
+    "e": 288.619
+   },
+   {
+    "t": "any",
+    "s": 288.619,
+    "e": 288.89
+   },
+   {
+    "t": "blame",
+    "s": 288.89,
+    "e": 289.282
+   },
+   {
+    "t": "or",
+    "s": 289.282,
+    "e": 289.492
+   },
+   {
+    "t": "fault",
+    "s": 289.492,
+    "e": 289.884
+   }
+  ],
+  [
+   {
+    "t": "attaches",
+    "s": 289.884,
+    "e": 290.455
+   },
+   {
+    "t": "to",
+    "s": 290.455,
+    "e": 290.666
+   },
+   {
+    "t": "the",
+    "s": 290.666,
+    "e": 290.937
+   },
+   {
+    "t": "attempt,",
+    "s": 290.937,
+    "e": 291.629
+   }
+  ],
+  [
+   {
+    "t": "it",
+    "s": 291.629,
+    "e": 291.84
+   },
+   {
+    "t": "is",
+    "s": 291.84,
+    "e": 292.051
+   },
+   {
+    "t": "mine",
+    "s": 292.051,
+    "e": 292.382
+   },
+   {
+    "t": "alone.",
+    "s": 292.382,
+    "e": 293.074
+   }
+  ],
+  [
+   {
+    "t": "He",
+    "s": 293.794,
+    "e": 293.998
+   },
+   {
+    "t": "dated",
+    "s": 293.998,
+    "e": 294.377
+   },
+   {
+    "t": "it",
+    "s": 294.377,
+    "e": 294.581
+   },
+   {
+    "t": "July",
+    "s": 294.581,
+    "e": 294.901
+   },
+   {
+    "t": "the",
+    "s": 294.901,
+    "e": 295.163
+   }
+  ],
+  [
+   {
+    "t": "fifth",
+    "s": 295.163,
+    "e": 295.542
+   },
+   {
+    "t": "by",
+    "s": 295.542,
+    "e": 295.746
+   },
+   {
+    "t": "mistake.",
+    "s": 295.746,
+    "e": 296.533
+   }
+  ],
+  [
+   {
+    "t": "He",
+    "s": 296.533,
+    "e": 296.737
+   },
+   {
+    "t": "never",
+    "s": 296.737,
+    "e": 297.115
+   },
+   {
+    "t": "needed",
+    "s": 297.115,
+    "e": 297.552
+   },
+   {
+    "t": "it.",
+    "s": 297.552,
+    "e": 298.048
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 298.898,
+    "e": 299.126
+   },
+   {
+    "t": "first",
+    "s": 299.126,
+    "e": 299.455
+   },
+   {
+    "t": "troops",
+    "s": 299.455,
+    "e": 299.834
+   },
+   {
+    "t": "into",
+    "s": 299.834,
+    "e": 300.113
+   },
+   {
+    "t": "France",
+    "s": 300.113,
+    "e": 300.492
+   }
+  ],
+  [
+   {
+    "t": "came",
+    "s": 300.492,
+    "e": 300.771
+   },
+   {
+    "t": "by",
+    "s": 300.771,
+    "e": 300.948
+   },
+   {
+    "t": "glider,",
+    "s": 300.948,
+    "e": 301.48
+   }
+  ],
+  [
+   {
+    "t": "in",
+    "s": 301.48,
+    "e": 301.657
+   },
+   {
+    "t": "the",
+    "s": 301.657,
+    "e": 301.885
+   },
+   {
+    "t": "dark,",
+    "s": 301.885,
+    "e": 302.315
+   }
+  ],
+  [
+   {
+    "t": "without",
+    "s": 302.315,
+    "e": 302.745
+   },
+   {
+    "t": "engines.",
+    "s": 302.745,
+    "e": 303.429
+   }
+  ],
+  [
+   {
+    "t": "Six",
+    "s": 304.149,
+    "e": 304.42
+   },
+   {
+    "t": "wooden",
+    "s": 304.42,
+    "e": 304.874
+   },
+   {
+    "t": "gliders",
+    "s": 304.874,
+    "e": 305.387
+   },
+   {
+    "t": "carried",
+    "s": 305.387,
+    "e": 305.901
+   },
+   {
+    "t": "a",
+    "s": 305.901,
+    "e": 306.052
+   }
+  ],
+  [
+   {
+    "t": "hundred",
+    "s": 306.052,
+    "e": 306.565
+   },
+   {
+    "t": "and",
+    "s": 306.565,
+    "e": 306.837
+   },
+   {
+    "t": "eighty-one",
+    "s": 306.837,
+    "e": 307.532
+   },
+   {
+    "t": "men",
+    "s": 307.532,
+    "e": 307.804
+   },
+   {
+    "t": "under",
+    "s": 307.804,
+    "e": 308.197
+   }
+  ],
+  [
+   {
+    "t": "Major",
+    "s": 308.197,
+    "e": 308.59
+   },
+   {
+    "t": "John",
+    "s": 308.59,
+    "e": 308.922
+   },
+   {
+    "t": "Howard.",
+    "s": 308.922,
+    "e": 309.677
+   }
+  ],
+  [
+   {
+    "t": "Their",
+    "s": 309.677,
+    "e": 310.07
+   },
+   {
+    "t": "target",
+    "s": 310.07,
+    "e": 310.523
+   },
+   {
+    "t": "was",
+    "s": 310.523,
+    "e": 310.795
+   },
+   {
+    "t": "two",
+    "s": 310.795,
+    "e": 311.067
+   },
+   {
+    "t": "bridges,",
+    "s": 311.067,
+    "e": 311.762
+   }
+  ],
+  [
+   {
+    "t": "over",
+    "s": 311.762,
+    "e": 312.094
+   },
+   {
+    "t": "the",
+    "s": 312.094,
+    "e": 312.366
+   },
+   {
+    "t": "Caen",
+    "s": 312.366,
+    "e": 312.698
+   },
+   {
+    "t": "canal",
+    "s": 312.698,
+    "e": 313.091
+   },
+   {
+    "t": "and",
+    "s": 313.091,
+    "e": 313.363
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 313.363,
+    "e": 313.635
+   },
+   {
+    "t": "River",
+    "s": 313.635,
+    "e": 314.028
+   },
+   {
+    "t": "Orne.",
+    "s": 314.028,
+    "e": 314.662
+   }
+  ],
+  [
+   {
+    "t": "Hold",
+    "s": 314.662,
+    "e": 314.994
+   },
+   {
+    "t": "them,",
+    "s": 314.994,
+    "e": 315.508
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 315.508,
+    "e": 315.78
+   },
+   {
+    "t": "German",
+    "s": 315.78,
+    "e": 316.233
+   },
+   {
+    "t": "tanks",
+    "s": 316.233,
+    "e": 316.626
+   },
+   {
+    "t": "couldn't",
+    "s": 316.626,
+    "e": 317.2
+   },
+   {
+    "t": "cross",
+    "s": 317.2,
+    "e": 317.593
+   }
+  ],
+  [
+   {
+    "t": "to",
+    "s": 317.593,
+    "e": 317.804
+   },
+   {
+    "t": "attack",
+    "s": 317.804,
+    "e": 318.257
+   },
+   {
+    "t": "the",
+    "s": 318.257,
+    "e": 318.529
+   },
+   {
+    "t": "landings.",
+    "s": 318.529,
+    "e": 319.405
+   }
+  ],
+  [
+   {
+    "t": "At",
+    "s": 320.125,
+    "e": 320.319
+   },
+   {
+    "t": "sixteen",
+    "s": 320.319,
+    "e": 320.79
+   },
+   {
+    "t": "minutes",
+    "s": 320.79,
+    "e": 321.261
+   },
+   {
+    "t": "past",
+    "s": 321.261,
+    "e": 321.566
+   },
+   {
+    "t": "midnight,",
+    "s": 321.566,
+    "e": 322.258
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 322.258,
+    "e": 322.507
+   },
+   {
+    "t": "first",
+    "s": 322.507,
+    "e": 322.868
+   },
+   {
+    "t": "glider",
+    "s": 322.868,
+    "e": 323.283
+   },
+   {
+    "t": "crashed",
+    "s": 323.283,
+    "e": 323.754
+   },
+   {
+    "t": "into",
+    "s": 323.754,
+    "e": 324.059
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 324.059,
+    "e": 324.308
+   },
+   {
+    "t": "barbed",
+    "s": 324.308,
+    "e": 324.723
+   },
+   {
+    "t": "wire",
+    "s": 324.723,
+    "e": 325.028
+   },
+   {
+    "t": "around",
+    "s": 325.028,
+    "e": 325.444
+   },
+   {
+    "t": "the",
+    "s": 325.444,
+    "e": 325.693
+   }
+  ],
+  [
+   {
+    "t": "canal",
+    "s": 325.693,
+    "e": 326.053
+   },
+   {
+    "t": "bridge.",
+    "s": 326.053,
+    "e": 326.746
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 326.746,
+    "e": 326.995
+   },
+   {
+    "t": "Germans",
+    "s": 326.995,
+    "e": 327.466
+   },
+   {
+    "t": "guarding",
+    "s": 327.466,
+    "e": 327.992
+   },
+   {
+    "t": "it",
+    "s": 327.992,
+    "e": 328.186
+   },
+   {
+    "t": "were",
+    "s": 328.186,
+    "e": 328.491
+   }
+  ],
+  [
+   {
+    "t": "taken",
+    "s": 328.491,
+    "e": 328.851
+   },
+   {
+    "t": "completely",
+    "s": 328.851,
+    "e": 329.488
+   },
+   {
+    "t": "by",
+    "s": 329.488,
+    "e": 329.682
+   },
+   {
+    "t": "surprise.",
+    "s": 329.682,
+    "e": 330.485
+   }
+  ],
+  [
+   {
+    "t": "After",
+    "s": 331.205,
+    "e": 331.566
+   },
+   {
+    "t": "a",
+    "s": 331.566,
+    "e": 331.705
+   },
+   {
+    "t": "short,",
+    "s": 331.705,
+    "e": 332.234
+   }
+  ],
+  [
+   {
+    "t": "sharp",
+    "s": 332.234,
+    "e": 332.595
+   },
+   {
+    "t": "fight,",
+    "s": 332.595,
+    "e": 333.123
+   }
+  ],
+  [
+   {
+    "t": "both",
+    "s": 333.123,
+    "e": 333.429
+   },
+   {
+    "t": "bridges",
+    "s": 333.429,
+    "e": 333.901
+   },
+   {
+    "t": "were",
+    "s": 333.901,
+    "e": 334.207
+   },
+   {
+    "t": "captured.",
+    "s": 334.207,
+    "e": 335.013
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 335.013,
+    "e": 335.263
+   },
+   {
+    "t": "canal",
+    "s": 335.263,
+    "e": 335.625
+   },
+   {
+    "t": "bridge",
+    "s": 335.625,
+    "e": 336.042
+   },
+   {
+    "t": "is",
+    "s": 336.042,
+    "e": 336.236
+   },
+   {
+    "t": "still",
+    "s": 336.236,
+    "e": 336.598
+   }
+  ],
+  [
+   {
+    "t": "called",
+    "s": 336.598,
+    "e": 337.015
+   },
+   {
+    "t": "Pegasus",
+    "s": 337.015,
+    "e": 337.487
+   },
+   {
+    "t": "Bridge,",
+    "s": 337.487,
+    "e": 338.071
+   }
+  ],
+  [
+   {
+    "t": "after",
+    "s": 338.071,
+    "e": 338.432
+   },
+   {
+    "t": "the",
+    "s": 338.432,
+    "e": 338.682
+   },
+   {
+    "t": "badge",
+    "s": 338.682,
+    "e": 339.044
+   },
+   {
+    "t": "of",
+    "s": 339.044,
+    "e": 339.238
+   },
+   {
+    "t": "the",
+    "s": 339.238,
+    "e": 339.489
+   }
+  ],
+  [
+   {
+    "t": "British",
+    "s": 339.489,
+    "e": 339.961
+   },
+   {
+    "t": "airborne",
+    "s": 339.961,
+    "e": 340.489
+   },
+   {
+    "t": "troops.",
+    "s": 340.489,
+    "e": 341.184
+   }
+  ],
+  [
+   {
+    "t": "Behind",
+    "s": 342.034,
+    "e": 342.428
+   },
+   {
+    "t": "Utah",
+    "s": 342.428,
+    "e": 342.717
+   },
+   {
+    "t": "Beach,",
+    "s": 342.717,
+    "e": 343.216
+   }
+  ],
+  [
+   {
+    "t": "more",
+    "s": 343.216,
+    "e": 343.505
+   },
+   {
+    "t": "than",
+    "s": 343.505,
+    "e": 343.794
+   },
+   {
+    "t": "thirteen",
+    "s": 343.794,
+    "e": 344.293
+   },
+   {
+    "t": "thousand",
+    "s": 344.293,
+    "e": 344.792
+   },
+   {
+    "t": "American",
+    "s": 344.792,
+    "e": 345.291
+   }
+  ],
+  [
+   {
+    "t": "paratroopers",
+    "s": 345.291,
+    "e": 346.0
+   },
+   {
+    "t": "jumped",
+    "s": 346.0,
+    "e": 346.394
+   },
+   {
+    "t": "in",
+    "s": 346.394,
+    "e": 346.578
+   },
+   {
+    "t": "the",
+    "s": 346.578,
+    "e": 346.814
+   },
+   {
+    "t": "dark.",
+    "s": 346.814,
+    "e": 347.366
+   }
+  ],
+  [
+   {
+    "t": "Cloud",
+    "s": 347.366,
+    "e": 347.707
+   },
+   {
+    "t": "and",
+    "s": 347.707,
+    "e": 347.943
+   },
+   {
+    "t": "anti-aircraft",
+    "s": 347.943,
+    "e": 348.705
+   },
+   {
+    "t": "fire",
+    "s": 348.705,
+    "e": 348.994
+   },
+   {
+    "t": "broke",
+    "s": 348.994,
+    "e": 349.335
+   }
+  ],
+  [
+   {
+    "t": "up",
+    "s": 349.335,
+    "e": 349.519
+   },
+   {
+    "t": "the",
+    "s": 349.519,
+    "e": 349.756
+   },
+   {
+    "t": "formations,",
+    "s": 349.756,
+    "e": 350.517
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 350.517,
+    "e": 350.754
+   },
+   {
+    "t": "many",
+    "s": 350.754,
+    "e": 351.042
+   },
+   {
+    "t": "men",
+    "s": 351.042,
+    "e": 351.279
+   },
+   {
+    "t": "landed",
+    "s": 351.279,
+    "e": 351.673
+   },
+   {
+    "t": "miles",
+    "s": 351.673,
+    "e": 352.014
+   }
+  ],
+  [
+   {
+    "t": "from",
+    "s": 352.014,
+    "e": 352.303
+   },
+   {
+    "t": "where",
+    "s": 352.303,
+    "e": 352.645
+   },
+   {
+    "t": "they",
+    "s": 352.645,
+    "e": 352.933
+   },
+   {
+    "t": "should",
+    "s": 352.933,
+    "e": 353.327
+   },
+   {
+    "t": "have",
+    "s": 353.327,
+    "e": 353.616
+   }
+  ],
+  [
+   {
+    "t": "been.",
+    "s": 353.616,
+    "e": 354.168
+   }
+  ],
+  [
+   {
+    "t": "They",
+    "s": 354.888,
+    "e": 355.199
+   },
+   {
+    "t": "gathered",
+    "s": 355.199,
+    "e": 355.736
+   },
+   {
+    "t": "in",
+    "s": 355.736,
+    "e": 355.934
+   },
+   {
+    "t": "small",
+    "s": 355.934,
+    "e": 356.301
+   },
+   {
+    "t": "groups,",
+    "s": 356.301,
+    "e": 356.894
+   }
+  ],
+  [
+   {
+    "t": "cut",
+    "s": 356.894,
+    "e": 357.149
+   },
+   {
+    "t": "telephone",
+    "s": 357.149,
+    "e": 357.742
+   },
+   {
+    "t": "lines",
+    "s": 357.742,
+    "e": 358.11
+   },
+   {
+    "t": "and",
+    "s": 358.11,
+    "e": 358.364
+   },
+   {
+    "t": "fought",
+    "s": 358.364,
+    "e": 358.788
+   }
+  ],
+  [
+   {
+    "t": "whoever",
+    "s": 358.788,
+    "e": 359.268
+   },
+   {
+    "t": "they",
+    "s": 359.268,
+    "e": 359.579
+   },
+   {
+    "t": "found.",
+    "s": 359.579,
+    "e": 360.229
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 360.229,
+    "e": 360.484
+   },
+   {
+    "t": "confusion",
+    "s": 360.484,
+    "e": 361.077
+   },
+   {
+    "t": "spread",
+    "s": 361.077,
+    "e": 361.501
+   },
+   {
+    "t": "to",
+    "s": 361.501,
+    "e": 361.699
+   },
+   {
+    "t": "the",
+    "s": 361.699,
+    "e": 361.953
+   }
+  ],
+  [
+   {
+    "t": "Germans",
+    "s": 361.953,
+    "e": 362.434
+   },
+   {
+    "t": "too.",
+    "s": 362.434,
+    "e": 362.971
+   }
+  ],
+  [
+   {
+    "t": "Reports",
+    "s": 362.971,
+    "e": 363.451
+   },
+   {
+    "t": "came",
+    "s": 363.451,
+    "e": 363.762
+   },
+   {
+    "t": "in",
+    "s": 363.762,
+    "e": 363.96
+   },
+   {
+    "t": "of",
+    "s": 363.96,
+    "e": 364.158
+   },
+   {
+    "t": "paratroopers",
+    "s": 364.158,
+    "e": 364.921
+   }
+  ],
+  [
+   {
+    "t": "everywhere.",
+    "s": 364.921,
+    "e": 365.854
+   }
+  ],
+  [
+   {
+    "t": "By",
+    "s": 366.574,
+    "e": 366.78
+   },
+   {
+    "t": "early",
+    "s": 366.78,
+    "e": 367.164
+   },
+   {
+    "t": "morning,",
+    "s": 367.164,
+    "e": 367.843
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 367.843,
+    "e": 368.109
+   },
+   {
+    "t": "town",
+    "s": 368.109,
+    "e": 368.434
+   },
+   {
+    "t": "of",
+    "s": 368.434,
+    "e": 368.641
+   },
+   {
+    "t": "Sainte-M\u00e8re-\u00c9glise",
+    "s": 368.641,
+    "e": 369.792
+   }
+  ],
+  [
+   {
+    "t": "was",
+    "s": 369.792,
+    "e": 370.058
+   },
+   {
+    "t": "in",
+    "s": 370.058,
+    "e": 370.265
+   },
+   {
+    "t": "American",
+    "s": 370.265,
+    "e": 370.826
+   },
+   {
+    "t": "hands,",
+    "s": 370.826,
+    "e": 371.387
+   }
+  ],
+  [
+   {
+    "t": "one",
+    "s": 371.387,
+    "e": 371.652
+   },
+   {
+    "t": "of",
+    "s": 371.652,
+    "e": 371.859
+   },
+   {
+    "t": "the",
+    "s": 371.859,
+    "e": 372.125
+   },
+   {
+    "t": "first",
+    "s": 372.125,
+    "e": 372.509
+   },
+   {
+    "t": "towns",
+    "s": 372.509,
+    "e": 372.893
+   }
+  ],
+  [
+   {
+    "t": "in",
+    "s": 372.893,
+    "e": 373.099
+   },
+   {
+    "t": "France",
+    "s": 373.099,
+    "e": 373.542
+   },
+   {
+    "t": "to",
+    "s": 373.542,
+    "e": 373.749
+   },
+   {
+    "t": "be",
+    "s": 373.749,
+    "e": 373.956
+   },
+   {
+    "t": "liberated.",
+    "s": 373.956,
+    "e": 374.871
+   }
+  ],
+  [
+   {
+    "t": "At",
+    "s": 375.721,
+    "e": 375.919
+   },
+   {
+    "t": "sea,",
+    "s": 375.919,
+    "e": 376.343
+   }
+  ],
+  [
+   {
+    "t": "nearly",
+    "s": 376.343,
+    "e": 376.767
+   },
+   {
+    "t": "seven",
+    "s": 376.767,
+    "e": 377.134
+   },
+   {
+    "t": "thousand",
+    "s": 377.134,
+    "e": 377.671
+   },
+   {
+    "t": "vessels",
+    "s": 377.671,
+    "e": 378.152
+   }
+  ],
+  [
+   {
+    "t": "were",
+    "s": 378.152,
+    "e": 378.463
+   },
+   {
+    "t": "crossing",
+    "s": 378.463,
+    "e": 379.0
+   },
+   {
+    "t": "the",
+    "s": 379.0,
+    "e": 379.255
+   },
+   {
+    "t": "Channel.",
+    "s": 379.255,
+    "e": 380.018
+   }
+  ],
+  [
+   {
+    "t": "Battleships,",
+    "s": 380.018,
+    "e": 380.894
+   }
+  ],
+  [
+   {
+    "t": "cruisers",
+    "s": 380.894,
+    "e": 381.431
+   },
+   {
+    "t": "and",
+    "s": 381.431,
+    "e": 381.686
+   },
+   {
+    "t": "destroyers,",
+    "s": 381.686,
+    "e": 382.505
+   }
+  ],
+  [
+   {
+    "t": "minesweepers",
+    "s": 382.505,
+    "e": 383.269
+   },
+   {
+    "t": "to",
+    "s": 383.269,
+    "e": 383.467
+   },
+   {
+    "t": "clear",
+    "s": 383.467,
+    "e": 383.834
+   },
+   {
+    "t": "the",
+    "s": 383.834,
+    "e": 384.089
+   },
+   {
+    "t": "way,",
+    "s": 384.089,
+    "e": 384.513
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 384.513,
+    "e": 384.767
+   },
+   {
+    "t": "more",
+    "s": 384.767,
+    "e": 385.078
+   },
+   {
+    "t": "than",
+    "s": 385.078,
+    "e": 385.389
+   },
+   {
+    "t": "four",
+    "s": 385.389,
+    "e": 385.7
+   },
+   {
+    "t": "thousand",
+    "s": 385.7,
+    "e": 386.237
+   }
+  ],
+  [
+   {
+    "t": "landing",
+    "s": 386.237,
+    "e": 386.718
+   },
+   {
+    "t": "craft.",
+    "s": 386.718,
+    "e": 387.368
+   }
+  ],
+  [
+   {
+    "t": "In",
+    "s": 388.088,
+    "e": 388.282
+   },
+   {
+    "t": "the",
+    "s": 388.282,
+    "e": 388.533
+   },
+   {
+    "t": "dark,",
+    "s": 388.533,
+    "e": 389.005
+   }
+  ],
+  [
+   {
+    "t": "more",
+    "s": 389.005,
+    "e": 389.311
+   },
+   {
+    "t": "than",
+    "s": 389.311,
+    "e": 389.617
+   },
+   {
+    "t": "two",
+    "s": 389.617,
+    "e": 389.867
+   },
+   {
+    "t": "thousand",
+    "s": 389.867,
+    "e": 390.395
+   },
+   {
+    "t": "bombers",
+    "s": 390.395,
+    "e": 390.868
+   }
+  ],
+  [
+   {
+    "t": "had",
+    "s": 390.868,
+    "e": 391.118
+   },
+   {
+    "t": "already",
+    "s": 391.118,
+    "e": 391.59
+   },
+   {
+    "t": "struck",
+    "s": 391.59,
+    "e": 392.007
+   },
+   {
+    "t": "the",
+    "s": 392.007,
+    "e": 392.258
+   },
+   {
+    "t": "coast.",
+    "s": 392.258,
+    "e": 392.897
+   }
+  ],
+  [
+   {
+    "t": "At",
+    "s": 392.897,
+    "e": 393.091
+   },
+   {
+    "t": "first",
+    "s": 393.091,
+    "e": 393.453
+   },
+   {
+    "t": "light,",
+    "s": 393.453,
+    "e": 393.981
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 393.981,
+    "e": 394.231
+   },
+   {
+    "t": "warships",
+    "s": 394.231,
+    "e": 394.759
+   },
+   {
+    "t": "opened",
+    "s": 394.759,
+    "e": 395.176
+   },
+   {
+    "t": "fire.",
+    "s": 395.176,
+    "e": 395.76
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 396.61,
+    "e": 396.843
+   },
+   {
+    "t": "first",
+    "s": 396.843,
+    "e": 397.179
+   },
+   {
+    "t": "beaches",
+    "s": 397.179,
+    "e": 397.618
+   },
+   {
+    "t": "were",
+    "s": 397.618,
+    "e": 397.903
+   },
+   {
+    "t": "hit",
+    "s": 397.903,
+    "e": 398.135
+   }
+  ],
+  [
+   {
+    "t": "at",
+    "s": 398.135,
+    "e": 398.316
+   },
+   {
+    "t": "six",
+    "s": 398.316,
+    "e": 398.549
+   },
+   {
+    "t": "thirty.",
+    "s": 398.549,
+    "e": 399.195
+   }
+  ],
+  [
+   {
+    "t": "At",
+    "s": 399.195,
+    "e": 399.376
+   },
+   {
+    "t": "Utah,",
+    "s": 399.376,
+    "e": 399.815
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 399.815,
+    "e": 400.048
+   },
+   {
+    "t": "current",
+    "s": 400.048,
+    "e": 400.487
+   },
+   {
+    "t": "pushed",
+    "s": 400.487,
+    "e": 400.875
+   },
+   {
+    "t": "the",
+    "s": 400.875,
+    "e": 401.108
+   },
+   {
+    "t": "landing",
+    "s": 401.108,
+    "e": 401.547
+   }
+  ],
+  [
+   {
+    "t": "craft",
+    "s": 401.547,
+    "e": 401.883
+   },
+   {
+    "t": "more",
+    "s": 401.883,
+    "e": 402.168
+   },
+   {
+    "t": "than",
+    "s": 402.168,
+    "e": 402.452
+   },
+   {
+    "t": "a",
+    "s": 402.452,
+    "e": 402.581
+   },
+   {
+    "t": "mile",
+    "s": 402.581,
+    "e": 402.865
+   }
+  ],
+  [
+   {
+    "t": "south",
+    "s": 402.865,
+    "e": 403.201
+   },
+   {
+    "t": "of",
+    "s": 403.201,
+    "e": 403.382
+   },
+   {
+    "t": "their",
+    "s": 403.382,
+    "e": 403.718
+   },
+   {
+    "t": "target.",
+    "s": 403.718,
+    "e": 404.365
+   }
+  ],
+  [
+   {
+    "t": "It",
+    "s": 405.085,
+    "e": 405.273
+   },
+   {
+    "t": "was",
+    "s": 405.273,
+    "e": 405.515
+   },
+   {
+    "t": "a",
+    "s": 405.515,
+    "e": 405.649
+   },
+   {
+    "t": "lucky",
+    "s": 405.649,
+    "e": 405.998
+   },
+   {
+    "t": "mistake.",
+    "s": 405.998,
+    "e": 406.724
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 406.724,
+    "e": 406.965
+   },
+   {
+    "t": "defences",
+    "s": 406.965,
+    "e": 407.476
+   },
+   {
+    "t": "there",
+    "s": 407.476,
+    "e": 407.825
+   },
+   {
+    "t": "were",
+    "s": 407.825,
+    "e": 408.121
+   },
+   {
+    "t": "weaker.",
+    "s": 408.121,
+    "e": 408.792
+   }
+  ],
+  [
+   {
+    "t": "Brigadier",
+    "s": 408.792,
+    "e": 409.357
+   },
+   {
+    "t": "General",
+    "s": 409.357,
+    "e": 409.813
+   },
+   {
+    "t": "Theodore",
+    "s": 409.813,
+    "e": 410.324
+   },
+   {
+    "t": "Roosevelt",
+    "s": 410.324,
+    "e": 410.888
+   }
+  ],
+  [
+   {
+    "t": "Junior,",
+    "s": 410.888,
+    "e": 411.452
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 411.452,
+    "e": 411.694
+   },
+   {
+    "t": "son",
+    "s": 411.694,
+    "e": 411.936
+   },
+   {
+    "t": "of",
+    "s": 411.936,
+    "e": 412.124
+   },
+   {
+    "t": "a",
+    "s": 412.124,
+    "e": 412.258
+   },
+   {
+    "t": "former",
+    "s": 412.258,
+    "e": 412.661
+   }
+  ],
+  [
+   {
+    "t": "president,",
+    "s": 412.661,
+    "e": 413.387
+   }
+  ],
+  [
+   {
+    "t": "checked",
+    "s": 413.387,
+    "e": 413.843
+   },
+   {
+    "t": "the",
+    "s": 413.843,
+    "e": 414.085
+   },
+   {
+    "t": "ground,",
+    "s": 414.085,
+    "e": 414.649
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 414.649,
+    "e": 414.891
+   },
+   {
+    "t": "decided",
+    "s": 414.891,
+    "e": 415.348
+   },
+   {
+    "t": "to",
+    "s": 415.348,
+    "e": 415.536
+   },
+   {
+    "t": "start",
+    "s": 415.536,
+    "e": 415.885
+   },
+   {
+    "t": "the",
+    "s": 415.885,
+    "e": 416.127
+   }
+  ],
+  [
+   {
+    "t": "war",
+    "s": 416.127,
+    "e": 416.369
+   },
+   {
+    "t": "from",
+    "s": 416.369,
+    "e": 416.664
+   },
+   {
+    "t": "right",
+    "s": 416.664,
+    "e": 417.014
+   },
+   {
+    "t": "there.",
+    "s": 417.014,
+    "e": 417.632
+   }
+  ],
+  [
+   {
+    "t": "Utah",
+    "s": 418.352,
+    "e": 418.652
+   },
+   {
+    "t": "had",
+    "s": 418.652,
+    "e": 418.899
+   },
+   {
+    "t": "the",
+    "s": 418.899,
+    "e": 419.145
+   },
+   {
+    "t": "fewest",
+    "s": 419.145,
+    "e": 419.555
+   },
+   {
+    "t": "losses",
+    "s": 419.555,
+    "e": 419.965
+   }
+  ],
+  [
+   {
+    "t": "of",
+    "s": 419.965,
+    "e": 420.156
+   },
+   {
+    "t": "the",
+    "s": 420.156,
+    "e": 420.402
+   },
+   {
+    "t": "day,",
+    "s": 420.402,
+    "e": 420.812
+   }
+  ],
+  [
+   {
+    "t": "about",
+    "s": 420.812,
+    "e": 421.168
+   },
+   {
+    "t": "two",
+    "s": 421.168,
+    "e": 421.414
+   },
+   {
+    "t": "hundred",
+    "s": 421.414,
+    "e": 421.879
+   },
+   {
+    "t": "casualties",
+    "s": 421.879,
+    "e": 422.508
+   },
+   {
+    "t": "from",
+    "s": 422.508,
+    "e": 422.808
+   }
+  ],
+  [
+   {
+    "t": "twenty-one",
+    "s": 422.808,
+    "e": 423.437
+   },
+   {
+    "t": "thousand",
+    "s": 423.437,
+    "e": 423.957
+   },
+   {
+    "t": "men",
+    "s": 423.957,
+    "e": 424.203
+   },
+   {
+    "t": "landed.",
+    "s": 424.203,
+    "e": 424.887
+   }
+  ],
+  [
+   {
+    "t": "Omaha",
+    "s": 425.737,
+    "e": 426.075
+   },
+   {
+    "t": "was",
+    "s": 426.075,
+    "e": 426.31
+   },
+   {
+    "t": "different.",
+    "s": 426.31,
+    "e": 427.118
+   }
+  ],
+  [
+   {
+    "t": "It",
+    "s": 427.118,
+    "e": 427.301
+   },
+   {
+    "t": "was",
+    "s": 427.301,
+    "e": 427.536
+   },
+   {
+    "t": "a",
+    "s": 427.536,
+    "e": 427.666
+   },
+   {
+    "t": "curved",
+    "s": 427.666,
+    "e": 428.057
+   },
+   {
+    "t": "beach",
+    "s": 428.057,
+    "e": 428.396
+   }
+  ],
+  [
+   {
+    "t": "under",
+    "s": 428.396,
+    "e": 428.735
+   },
+   {
+    "t": "bluffs",
+    "s": 428.735,
+    "e": 429.126
+   },
+   {
+    "t": "over",
+    "s": 429.126,
+    "e": 429.413
+   },
+   {
+    "t": "a",
+    "s": 429.413,
+    "e": 429.543
+   },
+   {
+    "t": "hundred",
+    "s": 429.543,
+    "e": 429.987
+   }
+  ],
+  [
+   {
+    "t": "feet",
+    "s": 429.987,
+    "e": 430.273
+   },
+   {
+    "t": "high,",
+    "s": 430.273,
+    "e": 430.717
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 430.717,
+    "e": 430.951
+   },
+   {
+    "t": "the",
+    "s": 430.951,
+    "e": 431.186
+   },
+   {
+    "t": "defenders",
+    "s": 431.186,
+    "e": 431.734
+   },
+   {
+    "t": "looked",
+    "s": 431.734,
+    "e": 432.125
+   },
+   {
+    "t": "straight",
+    "s": 432.125,
+    "e": 432.62
+   }
+  ],
+  [
+   {
+    "t": "down",
+    "s": 432.62,
+    "e": 432.907
+   },
+   {
+    "t": "onto",
+    "s": 432.907,
+    "e": 433.194
+   },
+   {
+    "t": "it.",
+    "s": 433.194,
+    "e": 433.637
+   }
+  ],
+  [
+   {
+    "t": "Almost",
+    "s": 434.357,
+    "e": 434.784
+   },
+   {
+    "t": "everything",
+    "s": 434.784,
+    "e": 435.438
+   },
+   {
+    "t": "went",
+    "s": 435.438,
+    "e": 435.751
+   },
+   {
+    "t": "wrong.",
+    "s": 435.751,
+    "e": 436.405
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 436.405,
+    "e": 436.661
+   },
+   {
+    "t": "bombers,",
+    "s": 436.661,
+    "e": 437.316
+   }
+  ],
+  [
+   {
+    "t": "flying",
+    "s": 437.316,
+    "e": 437.742
+   },
+   {
+    "t": "above",
+    "s": 437.742,
+    "e": 438.112
+   },
+   {
+    "t": "cloud,",
+    "s": 438.112,
+    "e": 438.653
+   }
+  ],
+  [
+   {
+    "t": "dropped",
+    "s": 438.653,
+    "e": 439.136
+   },
+   {
+    "t": "their",
+    "s": 439.136,
+    "e": 439.506
+   },
+   {
+    "t": "bombs",
+    "s": 439.506,
+    "e": 439.876
+   },
+   {
+    "t": "too",
+    "s": 439.876,
+    "e": 440.132
+   },
+   {
+    "t": "far",
+    "s": 440.132,
+    "e": 440.388
+   }
+  ],
+  [
+   {
+    "t": "inland.",
+    "s": 440.388,
+    "e": 441.099
+   }
+  ],
+  [
+   {
+    "t": "Twenty-nine",
+    "s": 441.099,
+    "e": 441.811
+   },
+   {
+    "t": "swimming",
+    "s": 441.811,
+    "e": 442.351
+   },
+   {
+    "t": "tanks",
+    "s": 442.351,
+    "e": 442.721
+   },
+   {
+    "t": "were",
+    "s": 442.721,
+    "e": 443.034
+   }
+  ],
+  [
+   {
+    "t": "launched",
+    "s": 443.034,
+    "e": 443.574
+   },
+   {
+    "t": "far",
+    "s": 443.574,
+    "e": 443.83
+   },
+   {
+    "t": "out",
+    "s": 443.83,
+    "e": 444.086
+   },
+   {
+    "t": "at",
+    "s": 444.086,
+    "e": 444.286
+   },
+   {
+    "t": "sea,",
+    "s": 444.286,
+    "e": 444.712
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 444.712,
+    "e": 444.968
+   },
+   {
+    "t": "twenty-seven",
+    "s": 444.968,
+    "e": 445.736
+   },
+   {
+    "t": "of",
+    "s": 445.736,
+    "e": 445.936
+   },
+   {
+    "t": "them",
+    "s": 445.936,
+    "e": 446.249
+   },
+   {
+    "t": "sank",
+    "s": 446.249,
+    "e": 446.562
+   }
+  ],
+  [
+   {
+    "t": "in",
+    "s": 446.562,
+    "e": 446.761
+   },
+   {
+    "t": "the",
+    "s": 446.761,
+    "e": 447.017
+   },
+   {
+    "t": "waves.",
+    "s": 447.017,
+    "e": 447.671
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 448.391,
+    "e": 448.634
+   },
+   {
+    "t": "first",
+    "s": 448.634,
+    "e": 448.985
+   },
+   {
+    "t": "wave",
+    "s": 448.985,
+    "e": 449.282
+   },
+   {
+    "t": "came",
+    "s": 449.282,
+    "e": 449.579
+   },
+   {
+    "t": "ashore",
+    "s": 449.579,
+    "e": 449.984
+   }
+  ],
+  [
+   {
+    "t": "into",
+    "s": 449.984,
+    "e": 450.281
+   },
+   {
+    "t": "machine-gun",
+    "s": 450.281,
+    "e": 450.956
+   },
+   {
+    "t": "and",
+    "s": 450.956,
+    "e": 451.199
+   },
+   {
+    "t": "artillery",
+    "s": 451.199,
+    "e": 451.766
+   }
+  ],
+  [
+   {
+    "t": "fire,",
+    "s": 451.766,
+    "e": 452.225
+   }
+  ],
+  [
+   {
+    "t": "with",
+    "s": 452.225,
+    "e": 452.522
+   },
+   {
+    "t": "almost",
+    "s": 452.522,
+    "e": 452.927
+   },
+   {
+    "t": "no",
+    "s": 452.927,
+    "e": 453.116
+   },
+   {
+    "t": "cover.",
+    "s": 453.116,
+    "e": 453.737
+   }
+  ],
+  [
+   {
+    "t": "For",
+    "s": 453.737,
+    "e": 453.98
+   },
+   {
+    "t": "hours,",
+    "s": 453.98,
+    "e": 454.493
+   }
+  ],
+  [
+   {
+    "t": "men",
+    "s": 454.493,
+    "e": 454.736
+   },
+   {
+    "t": "sheltered",
+    "s": 454.736,
+    "e": 455.303
+   },
+   {
+    "t": "behind",
+    "s": 455.303,
+    "e": 455.708
+   },
+   {
+    "t": "the",
+    "s": 455.708,
+    "e": 455.951
+   },
+   {
+    "t": "obstacles",
+    "s": 455.951,
+    "e": 456.518
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 456.518,
+    "e": 456.761
+   },
+   {
+    "t": "a",
+    "s": 456.761,
+    "e": 456.896
+   },
+   {
+    "t": "low",
+    "s": 456.896,
+    "e": 457.139
+   },
+   {
+    "t": "sea",
+    "s": 457.139,
+    "e": 457.382
+   },
+   {
+    "t": "wall.",
+    "s": 457.382,
+    "e": 457.949
+   }
+  ],
+  [
+   {
+    "t": "Watching",
+    "s": 458.799,
+    "e": 459.295
+   },
+   {
+    "t": "from",
+    "s": 459.295,
+    "e": 459.583
+   },
+   {
+    "t": "a",
+    "s": 459.583,
+    "e": 459.713
+   },
+   {
+    "t": "cruiser",
+    "s": 459.713,
+    "e": 460.157
+   },
+   {
+    "t": "offshore,",
+    "s": 460.157,
+    "e": 460.811
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 460.811,
+    "e": 461.046
+   },
+   {
+    "t": "American",
+    "s": 461.046,
+    "e": 461.542
+   },
+   {
+    "t": "commander,",
+    "s": 461.542,
+    "e": 462.247
+   }
+  ],
+  [
+   {
+    "t": "General",
+    "s": 462.247,
+    "e": 462.692
+   },
+   {
+    "t": "Omar",
+    "s": 462.692,
+    "e": 462.979
+   },
+   {
+    "t": "Bradley,",
+    "s": 462.979,
+    "e": 463.58
+   }
+  ],
+  [
+   {
+    "t": "at",
+    "s": 463.58,
+    "e": 463.763
+   },
+   {
+    "t": "one",
+    "s": 463.763,
+    "e": 463.998
+   },
+   {
+    "t": "point",
+    "s": 463.998,
+    "e": 464.338
+   },
+   {
+    "t": "thought",
+    "s": 464.338,
+    "e": 464.782
+   },
+   {
+    "t": "about",
+    "s": 464.782,
+    "e": 465.121
+   }
+  ],
+  [
+   {
+    "t": "pulling",
+    "s": 465.121,
+    "e": 465.566
+   },
+   {
+    "t": "his",
+    "s": 465.566,
+    "e": 465.801
+   },
+   {
+    "t": "men",
+    "s": 465.801,
+    "e": 466.036
+   },
+   {
+    "t": "off",
+    "s": 466.036,
+    "e": 466.271
+   },
+   {
+    "t": "the",
+    "s": 466.271,
+    "e": 466.506
+   }
+  ],
+  [
+   {
+    "t": "beach.",
+    "s": 466.506,
+    "e": 467.107
+   }
+  ],
+  [
+   {
+    "t": "But",
+    "s": 467.827,
+    "e": 468.084
+   },
+   {
+    "t": "small",
+    "s": 468.084,
+    "e": 468.456
+   },
+   {
+    "t": "groups",
+    "s": 468.456,
+    "e": 468.885
+   },
+   {
+    "t": "of",
+    "s": 468.885,
+    "e": 469.086
+   },
+   {
+    "t": "men,",
+    "s": 469.086,
+    "e": 469.515
+   }
+  ],
+  [
+   {
+    "t": "led",
+    "s": 469.515,
+    "e": 469.772
+   },
+   {
+    "t": "by",
+    "s": 469.772,
+    "e": 469.972
+   },
+   {
+    "t": "whoever",
+    "s": 469.972,
+    "e": 470.459
+   },
+   {
+    "t": "was",
+    "s": 470.459,
+    "e": 470.716
+   },
+   {
+    "t": "nearby,",
+    "s": 470.716,
+    "e": 471.317
+   }
+  ],
+  [
+   {
+    "t": "started",
+    "s": 471.317,
+    "e": 471.803
+   },
+   {
+    "t": "climbing",
+    "s": 471.803,
+    "e": 472.347
+   },
+   {
+    "t": "the",
+    "s": 472.347,
+    "e": 472.604
+   },
+   {
+    "t": "bluffs",
+    "s": 472.604,
+    "e": 473.033
+   },
+   {
+    "t": "between",
+    "s": 473.033,
+    "e": 473.52
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 473.52,
+    "e": 473.777
+   },
+   {
+    "t": "German",
+    "s": 473.777,
+    "e": 474.206
+   },
+   {
+    "t": "positions.",
+    "s": 474.206,
+    "e": 475.093
+   }
+  ],
+  [
+   {
+    "t": "Destroyers",
+    "s": 475.093,
+    "e": 475.751
+   },
+   {
+    "t": "came",
+    "s": 475.751,
+    "e": 476.065
+   },
+   {
+    "t": "so",
+    "s": 476.065,
+    "e": 476.266
+   },
+   {
+    "t": "close",
+    "s": 476.266,
+    "e": 476.638
+   },
+   {
+    "t": "that",
+    "s": 476.638,
+    "e": 476.952
+   }
+  ],
+  [
+   {
+    "t": "they",
+    "s": 476.952,
+    "e": 477.267
+   },
+   {
+    "t": "scraped",
+    "s": 477.267,
+    "e": 477.753
+   },
+   {
+    "t": "the",
+    "s": 477.753,
+    "e": 478.011
+   },
+   {
+    "t": "bottom,",
+    "s": 478.011,
+    "e": 478.611
+   }
+  ],
+  [
+   {
+    "t": "to",
+    "s": 478.611,
+    "e": 478.812
+   },
+   {
+    "t": "fire",
+    "s": 478.812,
+    "e": 479.126
+   },
+   {
+    "t": "straight",
+    "s": 479.126,
+    "e": 479.67
+   },
+   {
+    "t": "at",
+    "s": 479.67,
+    "e": 479.87
+   },
+   {
+    "t": "the",
+    "s": 479.87,
+    "e": 480.127
+   }
+  ],
+  [
+   {
+    "t": "bunkers.",
+    "s": 480.127,
+    "e": 480.9
+   }
+  ],
+  [
+   {
+    "t": "By",
+    "s": 481.62,
+    "e": 481.827
+   },
+   {
+    "t": "nightfall,",
+    "s": 481.827,
+    "e": 482.627
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 482.627,
+    "e": 482.893
+   },
+   {
+    "t": "Americans",
+    "s": 482.893,
+    "e": 483.515
+   },
+   {
+    "t": "held",
+    "s": 483.515,
+    "e": 483.841
+   },
+   {
+    "t": "two",
+    "s": 483.841,
+    "e": 484.107
+   },
+   {
+    "t": "small",
+    "s": 484.107,
+    "e": 484.492
+   }
+  ],
+  [
+   {
+    "t": "footholds",
+    "s": 484.492,
+    "e": 485.114
+   },
+   {
+    "t": "on",
+    "s": 485.114,
+    "e": 485.321
+   },
+   {
+    "t": "Omaha.",
+    "s": 485.321,
+    "e": 486.003
+   }
+  ],
+  [
+   {
+    "t": "It",
+    "s": 486.003,
+    "e": 486.21
+   },
+   {
+    "t": "had",
+    "s": 486.21,
+    "e": 486.476
+   },
+   {
+    "t": "cost",
+    "s": 486.476,
+    "e": 486.802
+   },
+   {
+    "t": "about",
+    "s": 486.802,
+    "e": 487.187
+   },
+   {
+    "t": "two",
+    "s": 487.187,
+    "e": 487.454
+   }
+  ],
+  [
+   {
+    "t": "thousand",
+    "s": 487.454,
+    "e": 488.016
+   },
+   {
+    "t": "four",
+    "s": 488.016,
+    "e": 488.342
+   },
+   {
+    "t": "hundred",
+    "s": 488.342,
+    "e": 488.845
+   },
+   {
+    "t": "casualties.",
+    "s": 488.845,
+    "e": 489.823
+   }
+  ],
+  [
+   {
+    "t": "In",
+    "s": 490.673,
+    "e": 490.837
+   },
+   {
+    "t": "the",
+    "s": 490.837,
+    "e": 491.049
+   },
+   {
+    "t": "British",
+    "s": 491.049,
+    "e": 491.448
+   },
+   {
+    "t": "sector,",
+    "s": 491.448,
+    "e": 491.942
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 491.942,
+    "e": 492.154
+   },
+   {
+    "t": "landings",
+    "s": 492.154,
+    "e": 492.6
+   },
+   {
+    "t": "started",
+    "s": 492.6,
+    "e": 493.0
+   },
+   {
+    "t": "about",
+    "s": 493.0,
+    "e": 493.305
+   },
+   {
+    "t": "an",
+    "s": 493.305,
+    "e": 493.47
+   }
+  ],
+  [
+   {
+    "t": "hour",
+    "s": 493.47,
+    "e": 493.728
+   },
+   {
+    "t": "later,",
+    "s": 493.728,
+    "e": 494.175
+   }
+  ],
+  [
+   {
+    "t": "because",
+    "s": 494.175,
+    "e": 494.575
+   },
+   {
+    "t": "the",
+    "s": 494.575,
+    "e": 494.786
+   },
+   {
+    "t": "tide",
+    "s": 494.786,
+    "e": 495.045
+   },
+   {
+    "t": "came",
+    "s": 495.045,
+    "e": 495.303
+   },
+   {
+    "t": "in",
+    "s": 495.303,
+    "e": 495.468
+   }
+  ],
+  [
+   {
+    "t": "later",
+    "s": 495.468,
+    "e": 495.773
+   },
+   {
+    "t": "there.",
+    "s": 495.773,
+    "e": 496.314
+   }
+  ],
+  [
+   {
+    "t": "At",
+    "s": 497.034,
+    "e": 497.219
+   },
+   {
+    "t": "Gold,",
+    "s": 497.219,
+    "e": 497.668
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 497.668,
+    "e": 497.906
+   },
+   {
+    "t": "British",
+    "s": 497.906,
+    "e": 498.355
+   },
+   {
+    "t": "had",
+    "s": 498.355,
+    "e": 498.592
+   },
+   {
+    "t": "some",
+    "s": 498.592,
+    "e": 498.883
+   },
+   {
+    "t": "strange",
+    "s": 498.883,
+    "e": 499.332
+   }
+  ],
+  [
+   {
+    "t": "tanks.",
+    "s": 499.332,
+    "e": 499.939
+   }
+  ],
+  [
+   {
+    "t": "They",
+    "s": 499.939,
+    "e": 500.23
+   },
+   {
+    "t": "were",
+    "s": 500.23,
+    "e": 500.52
+   },
+   {
+    "t": "called",
+    "s": 500.52,
+    "e": 500.917
+   },
+   {
+    "t": "Hobart's",
+    "s": 500.917,
+    "e": 501.418
+   },
+   {
+    "t": "Funnies,",
+    "s": 501.418,
+    "e": 502.026
+   }
+  ],
+  [
+   {
+    "t": "after",
+    "s": 502.026,
+    "e": 502.369
+   },
+   {
+    "t": "the",
+    "s": 502.369,
+    "e": 502.607
+   },
+   {
+    "t": "general",
+    "s": 502.607,
+    "e": 503.056
+   },
+   {
+    "t": "whose",
+    "s": 503.056,
+    "e": 503.399
+   },
+   {
+    "t": "division",
+    "s": 503.399,
+    "e": 503.901
+   }
+  ],
+  [
+   {
+    "t": "developed",
+    "s": 503.901,
+    "e": 504.456
+   },
+   {
+    "t": "them.",
+    "s": 504.456,
+    "e": 505.011
+   }
+  ],
+  [
+   {
+    "t": "Tanks",
+    "s": 505.011,
+    "e": 505.354
+   },
+   {
+    "t": "that",
+    "s": 505.354,
+    "e": 505.645
+   },
+   {
+    "t": "beat",
+    "s": 505.645,
+    "e": 505.935
+   },
+   {
+    "t": "the",
+    "s": 505.935,
+    "e": 506.173
+   },
+   {
+    "t": "ground",
+    "s": 506.173,
+    "e": 506.569
+   }
+  ],
+  [
+   {
+    "t": "with",
+    "s": 506.569,
+    "e": 506.86
+   },
+   {
+    "t": "chains",
+    "s": 506.86,
+    "e": 507.256
+   },
+   {
+    "t": "to",
+    "s": 507.256,
+    "e": 507.441
+   },
+   {
+    "t": "set",
+    "s": 507.441,
+    "e": 507.678
+   },
+   {
+    "t": "off",
+    "s": 507.678,
+    "e": 507.916
+   }
+  ],
+  [
+   {
+    "t": "mines,",
+    "s": 507.916,
+    "e": 508.418
+   }
+  ],
+  [
+   {
+    "t": "tanks",
+    "s": 508.418,
+    "e": 508.761
+   },
+   {
+    "t": "that",
+    "s": 508.761,
+    "e": 509.052
+   },
+   {
+    "t": "laid",
+    "s": 509.052,
+    "e": 509.342
+   },
+   {
+    "t": "carpets",
+    "s": 509.342,
+    "e": 509.791
+   },
+   {
+    "t": "over",
+    "s": 509.791,
+    "e": 510.082
+   }
+  ],
+  [
+   {
+    "t": "soft",
+    "s": 510.082,
+    "e": 510.372
+   },
+   {
+    "t": "sand,",
+    "s": 510.372,
+    "e": 510.821
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 510.821,
+    "e": 511.059
+   },
+   {
+    "t": "tanks",
+    "s": 511.059,
+    "e": 511.403
+   },
+   {
+    "t": "that",
+    "s": 511.403,
+    "e": 511.693
+   },
+   {
+    "t": "carried",
+    "s": 511.693,
+    "e": 512.142
+   },
+   {
+    "t": "little",
+    "s": 512.142,
+    "e": 512.538
+   }
+  ],
+  [
+   {
+    "t": "bridges.",
+    "s": 512.538,
+    "e": 513.251
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 513.971,
+    "e": 514.217
+   },
+   {
+    "t": "old",
+    "s": 514.217,
+    "e": 514.463
+   },
+   {
+    "t": "town",
+    "s": 514.463,
+    "e": 514.764
+   },
+   {
+    "t": "of",
+    "s": 514.764,
+    "e": 514.955
+   },
+   {
+    "t": "Bayeux",
+    "s": 514.955,
+    "e": 515.364
+   }
+  ],
+  [
+   {
+    "t": "was",
+    "s": 515.364,
+    "e": 515.61
+   },
+   {
+    "t": "taken",
+    "s": 515.61,
+    "e": 515.965
+   },
+   {
+    "t": "the",
+    "s": 515.965,
+    "e": 516.211
+   },
+   {
+    "t": "next",
+    "s": 516.211,
+    "e": 516.511
+   },
+   {
+    "t": "day.",
+    "s": 516.511,
+    "e": 517.03
+   }
+  ],
+  [
+   {
+    "t": "At",
+    "s": 517.88,
+    "e": 518.079
+   },
+   {
+    "t": "Juno,",
+    "s": 518.079,
+    "e": 518.56
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 518.56,
+    "e": 518.815
+   },
+   {
+    "t": "Canadians",
+    "s": 518.815,
+    "e": 519.41
+   },
+   {
+    "t": "landed",
+    "s": 519.41,
+    "e": 519.835
+   },
+   {
+    "t": "late,",
+    "s": 519.835,
+    "e": 520.317
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 520.317,
+    "e": 520.572
+   },
+   {
+    "t": "the",
+    "s": 520.572,
+    "e": 520.827
+   },
+   {
+    "t": "rising",
+    "s": 520.827,
+    "e": 521.251
+   },
+   {
+    "t": "tide",
+    "s": 521.251,
+    "e": 521.563
+   },
+   {
+    "t": "was",
+    "s": 521.563,
+    "e": 521.818
+   }
+  ],
+  [
+   {
+    "t": "already",
+    "s": 521.818,
+    "e": 522.3
+   },
+   {
+    "t": "hiding",
+    "s": 522.3,
+    "e": 522.724
+   },
+   {
+    "t": "the",
+    "s": 522.724,
+    "e": 522.979
+   },
+   {
+    "t": "obstacles.",
+    "s": 522.979,
+    "e": 523.858
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 523.858,
+    "e": 524.113
+   },
+   {
+    "t": "first",
+    "s": 524.113,
+    "e": 524.481
+   },
+   {
+    "t": "waves",
+    "s": 524.481,
+    "e": 524.849
+   },
+   {
+    "t": "took",
+    "s": 524.849,
+    "e": 525.161
+   },
+   {
+    "t": "heavy",
+    "s": 525.161,
+    "e": 525.529
+   }
+  ],
+  [
+   {
+    "t": "losses.",
+    "s": 525.529,
+    "e": 526.237
+   }
+  ],
+  [
+   {
+    "t": "But",
+    "s": 526.957,
+    "e": 527.188
+   },
+   {
+    "t": "once",
+    "s": 527.188,
+    "e": 527.471
+   },
+   {
+    "t": "they",
+    "s": 527.471,
+    "e": 527.753
+   },
+   {
+    "t": "were",
+    "s": 527.753,
+    "e": 528.036
+   },
+   {
+    "t": "through,",
+    "s": 528.036,
+    "e": 528.627
+   }
+  ],
+  [
+   {
+    "t": "they",
+    "s": 528.627,
+    "e": 528.909
+   },
+   {
+    "t": "pushed",
+    "s": 528.909,
+    "e": 529.295
+   },
+   {
+    "t": "further",
+    "s": 529.295,
+    "e": 529.731
+   },
+   {
+    "t": "inland",
+    "s": 529.731,
+    "e": 530.117
+   },
+   {
+    "t": "than",
+    "s": 530.117,
+    "e": 530.399
+   }
+  ],
+  [
+   {
+    "t": "any",
+    "s": 530.399,
+    "e": 530.63
+   },
+   {
+    "t": "other",
+    "s": 530.63,
+    "e": 530.964
+   },
+   {
+    "t": "force",
+    "s": 530.964,
+    "e": 531.298
+   },
+   {
+    "t": "that",
+    "s": 531.298,
+    "e": 531.581
+   },
+   {
+    "t": "day.",
+    "s": 531.581,
+    "e": 532.069
+   }
+  ],
+  [
+   {
+    "t": "One",
+    "s": 532.069,
+    "e": 532.3
+   },
+   {
+    "t": "troop",
+    "s": 532.3,
+    "e": 532.634
+   },
+   {
+    "t": "of",
+    "s": 532.634,
+    "e": 532.814
+   },
+   {
+    "t": "Canadian",
+    "s": 532.814,
+    "e": 533.302
+   },
+   {
+    "t": "tanks",
+    "s": 533.302,
+    "e": 533.636
+   }
+  ],
+  [
+   {
+    "t": "crossed",
+    "s": 533.636,
+    "e": 534.072
+   },
+   {
+    "t": "the",
+    "s": 534.072,
+    "e": 534.303
+   },
+   {
+    "t": "Caen",
+    "s": 534.303,
+    "e": 534.586
+   },
+   {
+    "t": "to",
+    "s": 534.586,
+    "e": 534.766
+   },
+   {
+    "t": "Bayeux",
+    "s": 534.766,
+    "e": 535.151
+   }
+  ],
+  [
+   {
+    "t": "railway,",
+    "s": 535.151,
+    "e": 535.742
+   }
+  ],
+  [
+   {
+    "t": "its",
+    "s": 535.742,
+    "e": 535.973
+   },
+   {
+    "t": "final",
+    "s": 535.973,
+    "e": 536.307
+   },
+   {
+    "t": "objective.",
+    "s": 536.307,
+    "e": 537.103
+   }
+  ],
+  [
+   {
+    "t": "It",
+    "s": 537.103,
+    "e": 537.283
+   },
+   {
+    "t": "was",
+    "s": 537.283,
+    "e": 537.514
+   },
+   {
+    "t": "the",
+    "s": 537.514,
+    "e": 537.745
+   },
+   {
+    "t": "only",
+    "s": 537.745,
+    "e": 538.028
+   },
+   {
+    "t": "Allied",
+    "s": 538.028,
+    "e": 538.413
+   }
+  ],
+  [
+   {
+    "t": "unit",
+    "s": 538.413,
+    "e": 538.696
+   },
+   {
+    "t": "known",
+    "s": 538.696,
+    "e": 539.03
+   },
+   {
+    "t": "to",
+    "s": 539.03,
+    "e": 539.209
+   },
+   {
+    "t": "reach",
+    "s": 539.209,
+    "e": 539.543
+   },
+   {
+    "t": "one",
+    "s": 539.543,
+    "e": 539.774
+   }
+  ],
+  [
+   {
+    "t": "that",
+    "s": 539.774,
+    "e": 540.057
+   },
+   {
+    "t": "day.",
+    "s": 540.057,
+    "e": 540.545
+   }
+  ],
+  [
+   {
+    "t": "At",
+    "s": 541.395,
+    "e": 541.596
+   },
+   {
+    "t": "Sword,",
+    "s": 541.596,
+    "e": 542.14
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 542.14,
+    "e": 542.398
+   },
+   {
+    "t": "British",
+    "s": 542.398,
+    "e": 542.886
+   },
+   {
+    "t": "third",
+    "s": 542.886,
+    "e": 543.258
+   },
+   {
+    "t": "division",
+    "s": 543.258,
+    "e": 543.803
+   },
+   {
+    "t": "landed",
+    "s": 543.803,
+    "e": 544.233
+   }
+  ],
+  [
+   {
+    "t": "near",
+    "s": 544.233,
+    "e": 544.549
+   },
+   {
+    "t": "Ouistreham.",
+    "s": 544.549,
+    "e": 545.495
+   }
+  ],
+  [
+   {
+    "t": "With",
+    "s": 545.495,
+    "e": 545.81
+   },
+   {
+    "t": "them",
+    "s": 545.81,
+    "e": 546.125
+   },
+   {
+    "t": "came",
+    "s": 546.125,
+    "e": 546.441
+   },
+   {
+    "t": "commandos",
+    "s": 546.441,
+    "e": 547.043
+   },
+   {
+    "t": "led",
+    "s": 547.043,
+    "e": 547.301
+   }
+  ],
+  [
+   {
+    "t": "by",
+    "s": 547.301,
+    "e": 547.501
+   },
+   {
+    "t": "Lord",
+    "s": 547.501,
+    "e": 547.817
+   },
+   {
+    "t": "Lovat,",
+    "s": 547.817,
+    "e": 548.361
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 548.361,
+    "e": 548.619
+   },
+   {
+    "t": "his",
+    "s": 548.619,
+    "e": 548.877
+   },
+   {
+    "t": "personal",
+    "s": 548.877,
+    "e": 549.422
+   },
+   {
+    "t": "piper,",
+    "s": 549.422,
+    "e": 549.967
+   }
+  ],
+  [
+   {
+    "t": "Bill",
+    "s": 549.967,
+    "e": 550.282
+   },
+   {
+    "t": "Millin,",
+    "s": 550.282,
+    "e": 550.884
+   }
+  ],
+  [
+   {
+    "t": "who",
+    "s": 550.884,
+    "e": 551.142
+   },
+   {
+    "t": "played",
+    "s": 551.142,
+    "e": 551.572
+   },
+   {
+    "t": "the",
+    "s": 551.572,
+    "e": 551.83
+   },
+   {
+    "t": "bagpipes",
+    "s": 551.83,
+    "e": 552.375
+   },
+   {
+    "t": "as",
+    "s": 552.375,
+    "e": 552.576
+   }
+  ],
+  [
+   {
+    "t": "they",
+    "s": 552.576,
+    "e": 552.891
+   },
+   {
+    "t": "came",
+    "s": 552.891,
+    "e": 553.206
+   },
+   {
+    "t": "ashore.",
+    "s": 553.206,
+    "e": 553.923
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 554.643,
+    "e": 554.873
+   },
+   {
+    "t": "commandos",
+    "s": 554.873,
+    "e": 555.411
+   },
+   {
+    "t": "marched",
+    "s": 555.411,
+    "e": 555.846
+   },
+   {
+    "t": "inland",
+    "s": 555.846,
+    "e": 556.23
+   },
+   {
+    "t": "and",
+    "s": 556.23,
+    "e": 556.461
+   }
+  ],
+  [
+   {
+    "t": "reached",
+    "s": 556.461,
+    "e": 556.896
+   },
+   {
+    "t": "the",
+    "s": 556.896,
+    "e": 557.127
+   },
+   {
+    "t": "airborne",
+    "s": 557.127,
+    "e": 557.613
+   },
+   {
+    "t": "troops",
+    "s": 557.613,
+    "e": 557.997
+   },
+   {
+    "t": "at",
+    "s": 557.997,
+    "e": 558.176
+   }
+  ],
+  [
+   {
+    "t": "Pegasus",
+    "s": 558.176,
+    "e": 558.612
+   },
+   {
+    "t": "Bridge",
+    "s": 558.612,
+    "e": 558.996
+   },
+   {
+    "t": "in",
+    "s": 558.996,
+    "e": 559.175
+   },
+   {
+    "t": "the",
+    "s": 559.175,
+    "e": 559.406
+   },
+   {
+    "t": "early",
+    "s": 559.406,
+    "e": 559.738
+   }
+  ],
+  [
+   {
+    "t": "afternoon.",
+    "s": 559.738,
+    "e": 560.532
+   }
+  ],
+  [
+   {
+    "t": "On",
+    "s": 561.382,
+    "e": 561.563
+   },
+   {
+    "t": "the",
+    "s": 561.563,
+    "e": 561.795
+   },
+   {
+    "t": "German",
+    "s": 561.795,
+    "e": 562.181
+   },
+   {
+    "t": "side,",
+    "s": 562.181,
+    "e": 562.62
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 562.62,
+    "e": 562.852
+   },
+   {
+    "t": "bad",
+    "s": 562.852,
+    "e": 563.084
+   },
+   {
+    "t": "weather",
+    "s": 563.084,
+    "e": 563.522
+   },
+   {
+    "t": "had",
+    "s": 563.522,
+    "e": 563.754
+   },
+   {
+    "t": "made",
+    "s": 563.754,
+    "e": 564.038
+   }
+  ],
+  [
+   {
+    "t": "everyone",
+    "s": 564.038,
+    "e": 564.528
+   },
+   {
+    "t": "relax.",
+    "s": 564.528,
+    "e": 565.121
+   }
+  ],
+  [
+   {
+    "t": "Rommel",
+    "s": 565.121,
+    "e": 565.507
+   },
+   {
+    "t": "had",
+    "s": 565.507,
+    "e": 565.739
+   },
+   {
+    "t": "gone",
+    "s": 565.739,
+    "e": 566.023
+   },
+   {
+    "t": "home",
+    "s": 566.023,
+    "e": 566.307
+   },
+   {
+    "t": "to",
+    "s": 566.307,
+    "e": 566.487
+   }
+  ],
+  [
+   {
+    "t": "Germany",
+    "s": 566.487,
+    "e": 566.925
+   },
+   {
+    "t": "for",
+    "s": 566.925,
+    "e": 567.157
+   },
+   {
+    "t": "his",
+    "s": 567.157,
+    "e": 567.389
+   },
+   {
+    "t": "wife's",
+    "s": 567.389,
+    "e": 567.776
+   },
+   {
+    "t": "birthday,",
+    "s": 567.776,
+    "e": 568.421
+   }
+  ],
+  [
+   {
+    "t": "which",
+    "s": 568.421,
+    "e": 568.756
+   },
+   {
+    "t": "was",
+    "s": 568.756,
+    "e": 568.988
+   },
+   {
+    "t": "on",
+    "s": 568.988,
+    "e": 569.168
+   },
+   {
+    "t": "the",
+    "s": 569.168,
+    "e": 569.4
+   },
+   {
+    "t": "sixth",
+    "s": 569.4,
+    "e": 569.736
+   }
+  ],
+  [
+   {
+    "t": "of",
+    "s": 569.736,
+    "e": 569.916
+   },
+   {
+    "t": "June.",
+    "s": 569.916,
+    "e": 570.458
+   }
+  ],
+  [
+   {
+    "t": "And",
+    "s": 571.178,
+    "e": 571.413
+   },
+   {
+    "t": "the",
+    "s": 571.413,
+    "e": 571.649
+   },
+   {
+    "t": "reserve",
+    "s": 571.649,
+    "e": 572.094
+   },
+   {
+    "t": "tank",
+    "s": 572.094,
+    "e": 572.382
+   },
+   {
+    "t": "divisions",
+    "s": 572.382,
+    "e": 572.931
+   }
+  ],
+  [
+   {
+    "t": "could",
+    "s": 572.931,
+    "e": 573.272
+   },
+   {
+    "t": "only",
+    "s": 573.272,
+    "e": 573.56
+   },
+   {
+    "t": "move",
+    "s": 573.56,
+    "e": 573.848
+   },
+   {
+    "t": "on",
+    "s": 573.848,
+    "e": 574.031
+   },
+   {
+    "t": "Hitler's",
+    "s": 574.031,
+    "e": 574.528
+   }
+  ],
+  [
+   {
+    "t": "direct",
+    "s": 574.528,
+    "e": 574.921
+   },
+   {
+    "t": "orders.",
+    "s": 574.921,
+    "e": 575.575
+   }
+  ],
+  [
+   {
+    "t": "Hitler",
+    "s": 575.575,
+    "e": 575.968
+   },
+   {
+    "t": "was",
+    "s": 575.968,
+    "e": 576.204
+   },
+   {
+    "t": "asleep,",
+    "s": 576.204,
+    "e": 576.753
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 576.753,
+    "e": 576.989
+   },
+   {
+    "t": "his",
+    "s": 576.989,
+    "e": 577.224
+   },
+   {
+    "t": "staff",
+    "s": 577.224,
+    "e": 577.565
+   },
+   {
+    "t": "wouldn't",
+    "s": 577.565,
+    "e": 578.062
+   },
+   {
+    "t": "wake",
+    "s": 578.062,
+    "e": 578.35
+   }
+  ],
+  [
+   {
+    "t": "him.",
+    "s": 578.35,
+    "e": 578.847
+   }
+  ],
+  [
+   {
+    "t": "That",
+    "s": 579.567,
+    "e": 579.852
+   },
+   {
+    "t": "evening,",
+    "s": 579.852,
+    "e": 580.446
+   }
+  ],
+  [
+   {
+    "t": "part",
+    "s": 580.446,
+    "e": 580.731
+   },
+   {
+    "t": "of",
+    "s": 580.731,
+    "e": 580.912
+   },
+   {
+    "t": "a",
+    "s": 580.912,
+    "e": 581.041
+   },
+   {
+    "t": "German",
+    "s": 581.041,
+    "e": 581.429
+   },
+   {
+    "t": "tank",
+    "s": 581.429,
+    "e": 581.713
+   }
+  ],
+  [
+   {
+    "t": "division",
+    "s": 581.713,
+    "e": 582.204
+   },
+   {
+    "t": "drove",
+    "s": 582.204,
+    "e": 582.54
+   },
+   {
+    "t": "through",
+    "s": 582.54,
+    "e": 582.979
+   },
+   {
+    "t": "the",
+    "s": 582.979,
+    "e": 583.212
+   },
+   {
+    "t": "gap",
+    "s": 583.212,
+    "e": 583.445
+   }
+  ],
+  [
+   {
+    "t": "between",
+    "s": 583.445,
+    "e": 583.884
+   },
+   {
+    "t": "Juno",
+    "s": 583.884,
+    "e": 584.168
+   },
+   {
+    "t": "and",
+    "s": 584.168,
+    "e": 584.401
+   },
+   {
+    "t": "Sword,",
+    "s": 584.401,
+    "e": 584.892
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 584.892,
+    "e": 585.125
+   },
+   {
+    "t": "reached",
+    "s": 585.125,
+    "e": 585.564
+   },
+   {
+    "t": "the",
+    "s": 585.564,
+    "e": 585.797
+   },
+   {
+    "t": "coast.",
+    "s": 585.797,
+    "e": 586.392
+   }
+  ],
+  [
+   {
+    "t": "But",
+    "s": 586.392,
+    "e": 586.624
+   },
+   {
+    "t": "it",
+    "s": 586.624,
+    "e": 586.805
+   },
+   {
+    "t": "pulled",
+    "s": 586.805,
+    "e": 587.193
+   },
+   {
+    "t": "back,",
+    "s": 587.193,
+    "e": 587.632
+   }
+  ],
+  [
+   {
+    "t": "as",
+    "s": 587.632,
+    "e": 587.813
+   },
+   {
+    "t": "more",
+    "s": 587.813,
+    "e": 588.098
+   },
+   {
+    "t": "than",
+    "s": 588.098,
+    "e": 588.382
+   },
+   {
+    "t": "two",
+    "s": 588.382,
+    "e": 588.615
+   },
+   {
+    "t": "hundred",
+    "s": 588.615,
+    "e": 589.054
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 589.054,
+    "e": 589.287
+   },
+   {
+    "t": "fifty",
+    "s": 589.287,
+    "e": 589.623
+   },
+   {
+    "t": "gliders",
+    "s": 589.623,
+    "e": 590.062
+   },
+   {
+    "t": "flew",
+    "s": 590.062,
+    "e": 590.346
+   },
+   {
+    "t": "in",
+    "s": 590.346,
+    "e": 590.527
+   }
+  ],
+  [
+   {
+    "t": "over",
+    "s": 590.527,
+    "e": 590.812
+   },
+   {
+    "t": "its",
+    "s": 590.812,
+    "e": 591.044
+   },
+   {
+    "t": "head.",
+    "s": 591.044,
+    "e": 591.587
+   }
+  ],
+  [
+   {
+    "t": "By",
+    "s": 592.437,
+    "e": 592.627
+   },
+   {
+    "t": "midnight,",
+    "s": 592.627,
+    "e": 593.304
+   }
+  ],
+  [
+   {
+    "t": "nearly",
+    "s": 593.304,
+    "e": 593.71
+   },
+   {
+    "t": "a",
+    "s": 593.71,
+    "e": 593.846
+   },
+   {
+    "t": "hundred",
+    "s": 593.846,
+    "e": 594.306
+   },
+   {
+    "t": "and",
+    "s": 594.306,
+    "e": 594.55
+   },
+   {
+    "t": "sixty",
+    "s": 594.55,
+    "e": 594.902
+   }
+  ],
+  [
+   {
+    "t": "thousand",
+    "s": 594.902,
+    "e": 595.417
+   },
+   {
+    "t": "Allied",
+    "s": 595.417,
+    "e": 595.823
+   },
+   {
+    "t": "soldiers",
+    "s": 595.823,
+    "e": 596.338
+   },
+   {
+    "t": "had",
+    "s": 596.338,
+    "e": 596.582
+   },
+   {
+    "t": "crossed",
+    "s": 596.582,
+    "e": 597.042
+   }
+  ],
+  [
+   {
+    "t": "to",
+    "s": 597.042,
+    "e": 597.232
+   },
+   {
+    "t": "France.",
+    "s": 597.232,
+    "e": 597.909
+   }
+  ],
+  [
+   {
+    "t": "None",
+    "s": 597.909,
+    "e": 598.207
+   },
+   {
+    "t": "of",
+    "s": 598.207,
+    "e": 598.397
+   },
+   {
+    "t": "the",
+    "s": 598.397,
+    "e": 598.64
+   },
+   {
+    "t": "beaches",
+    "s": 598.64,
+    "e": 599.101
+   },
+   {
+    "t": "had",
+    "s": 599.101,
+    "e": 599.345
+   }
+  ],
+  [
+   {
+    "t": "reached",
+    "s": 599.345,
+    "e": 599.805
+   },
+   {
+    "t": "all",
+    "s": 599.805,
+    "e": 600.049
+   },
+   {
+    "t": "their",
+    "s": 600.049,
+    "e": 600.401
+   },
+   {
+    "t": "targets.",
+    "s": 600.401,
+    "e": 601.132
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 601.132,
+    "e": 601.376
+   },
+   {
+    "t": "city",
+    "s": 601.376,
+    "e": 601.674
+   },
+   {
+    "t": "of",
+    "s": 601.674,
+    "e": 601.864
+   },
+   {
+    "t": "Caen,",
+    "s": 601.864,
+    "e": 602.324
+   }
+  ],
+  [
+   {
+    "t": "meant",
+    "s": 602.324,
+    "e": 602.676
+   },
+   {
+    "t": "to",
+    "s": 602.676,
+    "e": 602.866
+   },
+   {
+    "t": "fall",
+    "s": 602.866,
+    "e": 603.164
+   },
+   {
+    "t": "on",
+    "s": 603.164,
+    "e": 603.354
+   },
+   {
+    "t": "the",
+    "s": 603.354,
+    "e": 603.597
+   }
+  ],
+  [
+   {
+    "t": "first",
+    "s": 603.597,
+    "e": 603.95
+   },
+   {
+    "t": "day,",
+    "s": 603.95,
+    "e": 604.356
+   }
+  ],
+  [
+   {
+    "t": "would",
+    "s": 604.356,
+    "e": 604.708
+   },
+   {
+    "t": "hold",
+    "s": 604.708,
+    "e": 605.006
+   },
+   {
+    "t": "out",
+    "s": 605.006,
+    "e": 605.25
+   },
+   {
+    "t": "for",
+    "s": 605.25,
+    "e": 605.494
+   },
+   {
+    "t": "over",
+    "s": 605.494,
+    "e": 605.792
+   }
+  ],
+  [
+   {
+    "t": "a",
+    "s": 605.792,
+    "e": 605.927
+   },
+   {
+    "t": "month.",
+    "s": 605.927,
+    "e": 606.55
+   }
+  ],
+  [
+   {
+    "t": "At",
+    "s": 607.27,
+    "e": 607.486
+   },
+   {
+    "t": "least",
+    "s": 607.486,
+    "e": 607.888
+   },
+   {
+    "t": "ten",
+    "s": 607.888,
+    "e": 608.166
+   },
+   {
+    "t": "thousand",
+    "s": 608.166,
+    "e": 608.753
+   },
+   {
+    "t": "Allied",
+    "s": 608.753,
+    "e": 609.216
+   }
+  ],
+  [
+   {
+    "t": "soldiers",
+    "s": 609.216,
+    "e": 609.803
+   },
+   {
+    "t": "were",
+    "s": 609.803,
+    "e": 610.143
+   },
+   {
+    "t": "killed,",
+    "s": 610.143,
+    "e": 610.791
+   }
+  ],
+  [
+   {
+    "t": "wounded",
+    "s": 610.791,
+    "e": 611.316
+   },
+   {
+    "t": "or",
+    "s": 611.316,
+    "e": 611.532
+   },
+   {
+    "t": "missing",
+    "s": 611.532,
+    "e": 612.057
+   },
+   {
+    "t": "on",
+    "s": 612.057,
+    "e": 612.274
+   },
+   {
+    "t": "D-Day.",
+    "s": 612.274,
+    "e": 612.984
+   }
+  ],
+  [
+   {
+    "t": "More",
+    "s": 612.984,
+    "e": 613.324
+   },
+   {
+    "t": "than",
+    "s": 613.324,
+    "e": 613.664
+   },
+   {
+    "t": "four",
+    "s": 613.664,
+    "e": 614.003
+   },
+   {
+    "t": "thousand",
+    "s": 614.003,
+    "e": 614.59
+   },
+   {
+    "t": "of",
+    "s": 614.59,
+    "e": 614.806
+   }
+  ],
+  [
+   {
+    "t": "them",
+    "s": 614.806,
+    "e": 615.146
+   },
+   {
+    "t": "were",
+    "s": 615.146,
+    "e": 615.486
+   },
+   {
+    "t": "dead.",
+    "s": 615.486,
+    "e": 616.134
+   }
+  ],
+  [
+   {
+    "t": "German",
+    "s": 616.134,
+    "e": 616.598
+   },
+   {
+    "t": "losses",
+    "s": 616.598,
+    "e": 617.061
+   },
+   {
+    "t": "are",
+    "s": 617.061,
+    "e": 617.339
+   },
+   {
+    "t": "estimated",
+    "s": 617.339,
+    "e": 617.988
+   },
+   {
+    "t": "at",
+    "s": 617.988,
+    "e": 618.204
+   }
+  ],
+  [
+   {
+    "t": "between",
+    "s": 618.204,
+    "e": 618.729
+   },
+   {
+    "t": "four",
+    "s": 618.729,
+    "e": 619.069
+   },
+   {
+    "t": "and",
+    "s": 619.069,
+    "e": 619.347
+   },
+   {
+    "t": "nine",
+    "s": 619.347,
+    "e": 619.686
+   },
+   {
+    "t": "thousand.",
+    "s": 619.686,
+    "e": 620.582
+   }
+  ],
+  [
+   {
+    "t": "And",
+    "s": 621.432,
+    "e": 621.687
+   },
+   {
+    "t": "now,",
+    "s": 621.687,
+    "e": 622.112
+   }
+  ],
+  [
+   {
+    "t": "those",
+    "s": 622.112,
+    "e": 622.48
+   },
+   {
+    "t": "harbours.",
+    "s": 622.48,
+    "e": 623.302
+   }
+  ],
+  [
+   {
+    "t": "Within",
+    "s": 623.302,
+    "e": 623.727
+   },
+   {
+    "t": "days,",
+    "s": 623.727,
+    "e": 624.208
+   }
+  ],
+  [
+   {
+    "t": "huge",
+    "s": 624.208,
+    "e": 624.52
+   },
+   {
+    "t": "concrete",
+    "s": 624.52,
+    "e": 625.058
+   },
+   {
+    "t": "blocks,",
+    "s": 625.058,
+    "e": 625.653
+   }
+  ],
+  [
+   {
+    "t": "each",
+    "s": 625.653,
+    "e": 625.965
+   },
+   {
+    "t": "the",
+    "s": 625.965,
+    "e": 626.22
+   },
+   {
+    "t": "size",
+    "s": 626.22,
+    "e": 626.531
+   },
+   {
+    "t": "of",
+    "s": 626.531,
+    "e": 626.73
+   },
+   {
+    "t": "a",
+    "s": 626.73,
+    "e": 626.871
+   }
+  ],
+  [
+   {
+    "t": "building,",
+    "s": 626.871,
+    "e": 627.58
+   }
+  ],
+  [
+   {
+    "t": "were",
+    "s": 627.58,
+    "e": 627.891
+   },
+   {
+    "t": "towed",
+    "s": 627.891,
+    "e": 628.259
+   },
+   {
+    "t": "across",
+    "s": 628.259,
+    "e": 628.684
+   },
+   {
+    "t": "the",
+    "s": 628.684,
+    "e": 628.939
+   },
+   {
+    "t": "Channel",
+    "s": 628.939,
+    "e": 629.421
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 629.421,
+    "e": 629.676
+   },
+   {
+    "t": "sunk",
+    "s": 629.676,
+    "e": 629.987
+   },
+   {
+    "t": "in",
+    "s": 629.987,
+    "e": 630.186
+   },
+   {
+    "t": "a",
+    "s": 630.186,
+    "e": 630.327
+   },
+   {
+    "t": "line",
+    "s": 630.327,
+    "e": 630.639
+   }
+  ],
+  [
+   {
+    "t": "off",
+    "s": 630.639,
+    "e": 630.894
+   },
+   {
+    "t": "the",
+    "s": 630.894,
+    "e": 631.149
+   },
+   {
+    "t": "beaches.",
+    "s": 631.149,
+    "e": 631.914
+   }
+  ],
+  [
+   {
+    "t": "Old",
+    "s": 631.914,
+    "e": 632.169
+   },
+   {
+    "t": "ships",
+    "s": 632.169,
+    "e": 632.537
+   },
+   {
+    "t": "were",
+    "s": 632.537,
+    "e": 632.849
+   },
+   {
+    "t": "scuttled",
+    "s": 632.849,
+    "e": 633.387
+   },
+   {
+    "t": "to",
+    "s": 633.387,
+    "e": 633.585
+   }
+  ],
+  [
+   {
+    "t": "make",
+    "s": 633.585,
+    "e": 633.897
+   },
+   {
+    "t": "breakwaters.",
+    "s": 633.897,
+    "e": 634.888
+   }
+  ],
+  [
+   {
+    "t": "Inside,",
+    "s": 635.608,
+    "e": 636.258
+   }
+  ],
+  [
+   {
+    "t": "floating",
+    "s": 636.258,
+    "e": 636.845
+   },
+   {
+    "t": "piers",
+    "s": 636.845,
+    "e": 637.247
+   },
+   {
+    "t": "and",
+    "s": 637.247,
+    "e": 637.525
+   },
+   {
+    "t": "steel",
+    "s": 637.525,
+    "e": 637.927
+   },
+   {
+    "t": "roadways",
+    "s": 637.927,
+    "e": 638.515
+   }
+  ],
+  [
+   {
+    "t": "rose",
+    "s": 638.515,
+    "e": 638.855
+   },
+   {
+    "t": "and",
+    "s": 638.855,
+    "e": 639.133
+   },
+   {
+    "t": "fell",
+    "s": 639.133,
+    "e": 639.473
+   },
+   {
+    "t": "with",
+    "s": 639.473,
+    "e": 639.814
+   },
+   {
+    "t": "the",
+    "s": 639.814,
+    "e": 640.092
+   }
+  ],
+  [
+   {
+    "t": "tide,",
+    "s": 640.092,
+    "e": 640.617
+   }
+  ],
+  [
+   {
+    "t": "so",
+    "s": 640.617,
+    "e": 640.834
+   },
+   {
+    "t": "ships",
+    "s": 640.834,
+    "e": 641.236
+   },
+   {
+    "t": "could",
+    "s": 641.236,
+    "e": 641.638
+   },
+   {
+    "t": "unload",
+    "s": 641.638,
+    "e": 642.102
+   },
+   {
+    "t": "at",
+    "s": 642.102,
+    "e": 642.318
+   }
+  ],
+  [
+   {
+    "t": "any",
+    "s": 642.318,
+    "e": 642.596
+   },
+   {
+    "t": "time.",
+    "s": 642.596,
+    "e": 643.246
+   }
+  ],
+  [
+   {
+    "t": "There",
+    "s": 643.966,
+    "e": 644.32
+   },
+   {
+    "t": "were",
+    "s": 644.32,
+    "e": 644.62
+   },
+   {
+    "t": "two.",
+    "s": 644.62,
+    "e": 645.138
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 645.138,
+    "e": 645.384
+   },
+   {
+    "t": "American",
+    "s": 645.384,
+    "e": 645.902
+   },
+   {
+    "t": "one,",
+    "s": 645.902,
+    "e": 646.311
+   }
+  ],
+  [
+   {
+    "t": "at",
+    "s": 646.311,
+    "e": 646.502
+   },
+   {
+    "t": "Omaha,",
+    "s": 646.502,
+    "e": 647.02
+   }
+  ],
+  [
+   {
+    "t": "was",
+    "s": 647.02,
+    "e": 647.266
+   },
+   {
+    "t": "wrecked",
+    "s": 647.266,
+    "e": 647.73
+   },
+   {
+    "t": "by",
+    "s": 647.73,
+    "e": 647.921
+   },
+   {
+    "t": "a",
+    "s": 647.921,
+    "e": 648.057
+   },
+   {
+    "t": "storm",
+    "s": 648.057,
+    "e": 648.411
+   }
+  ],
+  [
+   {
+    "t": "two",
+    "s": 648.411,
+    "e": 648.657
+   },
+   {
+    "t": "weeks",
+    "s": 648.657,
+    "e": 649.012
+   },
+   {
+    "t": "later.",
+    "s": 649.012,
+    "e": 649.639
+   }
+  ],
+  [
+   {
+    "t": "But",
+    "s": 649.639,
+    "e": 649.884
+   },
+   {
+    "t": "the",
+    "s": 649.884,
+    "e": 650.13
+   },
+   {
+    "t": "British",
+    "s": 650.13,
+    "e": 650.593
+   },
+   {
+    "t": "one,",
+    "s": 650.593,
+    "e": 651.003
+   }
+  ],
+  [
+   {
+    "t": "at",
+    "s": 651.003,
+    "e": 651.194
+   },
+   {
+    "t": "Arromanches,",
+    "s": 651.194,
+    "e": 652.039
+   }
+  ],
+  [
+   {
+    "t": "kept",
+    "s": 652.039,
+    "e": 652.339
+   },
+   {
+    "t": "working",
+    "s": 652.339,
+    "e": 652.803
+   },
+   {
+    "t": "for",
+    "s": 652.803,
+    "e": 653.048
+   },
+   {
+    "t": "months.",
+    "s": 653.048,
+    "e": 653.73
+   }
+  ],
+  [
+   {
+    "t": "Its",
+    "s": 653.73,
+    "e": 653.976
+   },
+   {
+    "t": "blocks",
+    "s": 653.976,
+    "e": 654.385
+   },
+   {
+    "t": "are",
+    "s": 654.385,
+    "e": 654.63
+   },
+   {
+    "t": "still",
+    "s": 654.63,
+    "e": 654.985
+   },
+   {
+    "t": "there",
+    "s": 654.985,
+    "e": 655.339
+   }
+  ],
+  [
+   {
+    "t": "today.",
+    "s": 655.339,
+    "e": 655.967
+   }
+  ],
+  [
+   {
+    "t": "The",
+    "s": 656.817,
+    "e": 657.062
+   },
+   {
+    "t": "Germans",
+    "s": 657.062,
+    "e": 657.526
+   },
+   {
+    "t": "held",
+    "s": 657.526,
+    "e": 657.826
+   },
+   {
+    "t": "on",
+    "s": 657.826,
+    "e": 658.017
+   },
+   {
+    "t": "in",
+    "s": 658.017,
+    "e": 658.208
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 658.208,
+    "e": 658.454
+   },
+   {
+    "t": "hedgerows",
+    "s": 658.454,
+    "e": 659.027
+   },
+   {
+    "t": "of",
+    "s": 659.027,
+    "e": 659.218
+   },
+   {
+    "t": "Normandy",
+    "s": 659.218,
+    "e": 659.737
+   },
+   {
+    "t": "through",
+    "s": 659.737,
+    "e": 660.201
+   }
+  ],
+  [
+   {
+    "t": "June",
+    "s": 660.201,
+    "e": 660.501
+   },
+   {
+    "t": "and",
+    "s": 660.501,
+    "e": 660.747
+   },
+   {
+    "t": "July.",
+    "s": 660.747,
+    "e": 661.32
+   }
+  ],
+  [
+   {
+    "t": "At",
+    "s": 661.32,
+    "e": 661.511
+   },
+   {
+    "t": "the",
+    "s": 661.511,
+    "e": 661.756
+   },
+   {
+    "t": "end",
+    "s": 661.756,
+    "e": 662.002
+   },
+   {
+    "t": "of",
+    "s": 662.002,
+    "e": 662.193
+   },
+   {
+    "t": "July,",
+    "s": 662.193,
+    "e": 662.657
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 662.657,
+    "e": 662.903
+   },
+   {
+    "t": "Americans",
+    "s": 662.903,
+    "e": 663.476
+   },
+   {
+    "t": "broke",
+    "s": 663.476,
+    "e": 663.83
+   },
+   {
+    "t": "out.",
+    "s": 663.83,
+    "e": 664.349
+   }
+  ],
+  [
+   {
+    "t": "And",
+    "s": 664.349,
+    "e": 664.595
+   },
+   {
+    "t": "in",
+    "s": 664.595,
+    "e": 664.786
+   },
+   {
+    "t": "August,",
+    "s": 664.786,
+    "e": 665.359
+   }
+  ],
+  [
+   {
+    "t": "much",
+    "s": 665.359,
+    "e": 665.659
+   },
+   {
+    "t": "of",
+    "s": 665.659,
+    "e": 665.85
+   },
+   {
+    "t": "the",
+    "s": 665.85,
+    "e": 666.096
+   },
+   {
+    "t": "German",
+    "s": 666.096,
+    "e": 666.505
+   },
+   {
+    "t": "army",
+    "s": 666.505,
+    "e": 666.805
+   }
+  ],
+  [
+   {
+    "t": "in",
+    "s": 666.805,
+    "e": 666.996
+   },
+   {
+    "t": "Normandy",
+    "s": 666.996,
+    "e": 667.515
+   },
+   {
+    "t": "was",
+    "s": 667.515,
+    "e": 667.76
+   },
+   {
+    "t": "trapped",
+    "s": 667.76,
+    "e": 668.224
+   },
+   {
+    "t": "near",
+    "s": 668.224,
+    "e": 668.525
+   }
+  ],
+  [
+   {
+    "t": "Falaise.",
+    "s": 668.525,
+    "e": 669.261
+   }
+  ],
+  [
+   {
+    "t": "On",
+    "s": 669.981,
+    "e": 670.199
+   },
+   {
+    "t": "the",
+    "s": 670.199,
+    "e": 670.478
+   },
+   {
+    "t": "twenty-fifth",
+    "s": 670.478,
+    "e": 671.316
+   },
+   {
+    "t": "of",
+    "s": 671.316,
+    "e": 671.533
+   },
+   {
+    "t": "August,",
+    "s": 671.533,
+    "e": 672.185
+   }
+  ],
+  [
+   {
+    "t": "1944,",
+    "s": 672.185,
+    "e": 672.712
+   }
+  ],
+  [
+   {
+    "t": "Paris",
+    "s": 672.712,
+    "e": 673.116
+   },
+   {
+    "t": "was",
+    "s": 673.116,
+    "e": 673.395
+   },
+   {
+    "t": "liberated.",
+    "s": 673.395,
+    "e": 674.357
+   }
+  ],
+  [
+   {
+    "t": "Less",
+    "s": 674.357,
+    "e": 674.698
+   },
+   {
+    "t": "than",
+    "s": 674.698,
+    "e": 675.04
+   },
+   {
+    "t": "a",
+    "s": 675.04,
+    "e": 675.195
+   },
+   {
+    "t": "year",
+    "s": 675.195,
+    "e": 675.536
+   },
+   {
+    "t": "after",
+    "s": 675.536,
+    "e": 675.94
+   }
+  ],
+  [
+   {
+    "t": "D-Day,",
+    "s": 675.94,
+    "e": 676.529
+   }
+  ],
+  [
+   {
+    "t": "Germany",
+    "s": 676.529,
+    "e": 677.057
+   },
+   {
+    "t": "surrendered.",
+    "s": 677.057,
+    "e": 678.143
+   }
+  ],
+  [
+   {
+    "t": "D-Day",
+    "s": 678.993,
+    "e": 679.331
+   },
+   {
+    "t": "worked",
+    "s": 679.331,
+    "e": 679.721
+   },
+   {
+    "t": "because",
+    "s": 679.721,
+    "e": 680.163
+   },
+   {
+    "t": "of",
+    "s": 680.163,
+    "e": 680.345
+   },
+   {
+    "t": "years",
+    "s": 680.345,
+    "e": 680.683
+   }
+  ],
+  [
+   {
+    "t": "of",
+    "s": 680.683,
+    "e": 680.865
+   },
+   {
+    "t": "planning,",
+    "s": 680.865,
+    "e": 681.515
+   }
+  ],
+  [
+   {
+    "t": "a",
+    "s": 681.515,
+    "e": 681.645
+   },
+   {
+    "t": "brilliant",
+    "s": 681.645,
+    "e": 682.191
+   },
+   {
+    "t": "lie,",
+    "s": 682.191,
+    "e": 682.581
+   }
+  ],
+  [
+   {
+    "t": "and",
+    "s": 682.581,
+    "e": 682.815
+   },
+   {
+    "t": "a",
+    "s": 682.815,
+    "e": 682.945
+   },
+   {
+    "t": "short",
+    "s": 682.945,
+    "e": 683.284
+   },
+   {
+    "t": "gap",
+    "s": 683.284,
+    "e": 683.518
+   },
+   {
+    "t": "in",
+    "s": 683.518,
+    "e": 683.7
+   }
+  ],
+  [
+   {
+    "t": "the",
+    "s": 683.7,
+    "e": 683.934
+   },
+   {
+    "t": "weather.",
+    "s": 683.934,
+    "e": 684.636
+   }
+  ],
+  [
+   {
+    "t": "But",
+    "s": 684.636,
+    "e": 684.87
+   },
+   {
+    "t": "in",
+    "s": 684.87,
+    "e": 685.052
+   },
+   {
+    "t": "the",
+    "s": 685.052,
+    "e": 685.286
+   },
+   {
+    "t": "end,",
+    "s": 685.286,
+    "e": 685.676
+   }
+  ],
+  [
+   {
+    "t": "it",
+    "s": 685.676,
+    "e": 685.858
+   },
+   {
+    "t": "came",
+    "s": 685.858,
+    "e": 686.144
+   },
+   {
+    "t": "down",
+    "s": 686.144,
+    "e": 686.43
+   },
+   {
+    "t": "to",
+    "s": 686.43,
+    "e": 686.612
+   },
+   {
+    "t": "the",
+    "s": 686.612,
+    "e": 686.846
+   }
+  ],
+  [
+   {
+    "t": "men",
+    "s": 686.846,
+    "e": 687.08
+   },
+   {
+    "t": "on",
+    "s": 687.08,
+    "e": 687.262
+   },
+   {
+    "t": "the",
+    "s": 687.262,
+    "e": 687.496
+   },
+   {
+    "t": "beaches,",
+    "s": 687.496,
+    "e": 688.094
+   }
+  ],
+  [
+   {
+    "t": "who",
+    "s": 688.094,
+    "e": 688.328
+   },
+   {
+    "t": "kept",
+    "s": 688.328,
+    "e": 688.614
+   },
+   {
+    "t": "going",
+    "s": 688.614,
+    "e": 688.953
+   },
+   {
+    "t": "when",
+    "s": 688.953,
+    "e": 689.239
+   },
+   {
+    "t": "the",
+    "s": 689.239,
+    "e": 689.473
+   }
+  ],
+  [
+   {
+    "t": "plan",
+    "s": 689.473,
+    "e": 689.759
+   },
+   {
+    "t": "fell",
+    "s": 689.759,
+    "e": 690.045
+   },
+   {
+    "t": "apart.",
+    "s": 690.045,
+    "e": 690.643
+   }
+  ],
+  [
+   {
+    "t": "If",
+    "s": 691.493,
+    "e": 691.7
+   },
+   {
+    "t": "you",
+    "s": 691.7,
+    "e": 691.967
+   },
+   {
+    "t": "enjoyed",
+    "s": 691.967,
+    "e": 692.471
+   },
+   {
+    "t": "this,",
+    "s": 692.471,
+    "e": 692.974
+   }
+  ],
+  [
+   {
+    "t": "subscribe",
+    "s": 692.974,
+    "e": 693.597
+   },
+   {
+    "t": "for",
+    "s": 693.597,
+    "e": 693.863
+   },
+   {
+    "t": "more.",
+    "s": 693.863,
+    "e": 694.486
+   }
+  ]
+ ]
+}

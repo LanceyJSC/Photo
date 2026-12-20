@@ -1,0 +1,113 @@
+title: Pompeii's Last Day
+youtube_title: Pompeii's Last Day, Hour by Hour
+slug: pompeii
+look: art          # hand-built animated pixel-art sets
+art: pompeii_px    # the sets live in explainer/art/pompeii_px.py (hand-made pixel look)
+description: >-
+  In AD 79, Mount Vesuvius erupted and buried the Roman town of Pompeii in a single day and night. Here is
+  how it happened, hour by hour: the column of ash seen from across the bay, the rain of stones, the rescue
+  that went wrong, the deadly surges at dawn, and how a lost town was found again, frozen in time.
+tags: [pompeii, vesuvius, mount vesuvius, ad 79, pompeii eruption, herculaneum, pliny the younger,
+       pliny the elder, ancient rome, roman history, volcano, history, archaeology, pixel art]
+thumbnail:
+  text: [GONE IN, ONE DAY]
+sources:
+  - "Pliny the Younger, Letters 6.16 and 6.20, to Tacitus (eyewitness account of the eruption)"
+  - "Sigurdsson, Carey, Cornell and Pescatore, 'The eruption of Vesuvius in A.D. 79', National Geographic Research, 1985"
+  - "Eruption of Mount Vesuvius in 79 AD; Pompeii (Wikipedia, with its cited sources)"
+  - "Archaeological Park of Pompeii: Regio V charcoal inscription (2018) and thermopolium (2019-2020) announcements"
+  - "British Museum, Life and death in Pompeii and Herculaneum (2013 exhibition and catalogue)"
+  - "Mastrolorenzo et al., 'Lethal thermal impact at periphery of pyroclastic surges', PLOS ONE, 2010"
+
+soundtrack: {mood: pompeii}   # chiptune score and effects, made in code (explainer/sound.py)
+
+scenes:
+
+  - chapter: Intro
+    set: intro
+    sfx: ["rumble@L1+4:d=5,gain=0.5"]
+    heading: false
+    short: true
+    thumbnail: true
+    say:
+      - Nearly two thousand years ago, a busy Roman town woke up to an ordinary day. By the next morning, it had vanished under the ground.
+      - It stayed hidden for more than sixteen hundred years. This is the story of Pompeii's last day.
+
+  - chapter: The town
+    set: town
+    sfx: ["crowd@L1:d=6,gain=0.45"]
+    say:
+      - Pompeii sat near the Bay of Naples, a busy town of around eleven thousand people, with shops, bars, bakeries and bath houses.
+      - Behind it rose Mount Vesuvius, green with vineyards. Nobody living there knew it was a volcano. It had been quiet for centuries.
+      - Seventeen years earlier, a big earthquake had shaken the town, and builders were still repairing the damage when the mountain woke up.
+
+  - chapter: The eruption
+    set: eruption
+    sfx: ["boom@L1+1", "rumble@L1+1.5:d=7", "wind@L3:d=5"]
+    short: true
+    say:
+      - Around one in the afternoon, Vesuvius blew open. A column of ash and rock shot more than thirty kilometres into the sky.
+      - Across the bay, a seventeen year old called Pliny watched it. He wrote that the cloud looked like a pine tree, a tall trunk spreading out at the top.
+      - And the wind was blowing it straight towards Pompeii.
+
+  - chapter: Raining stones
+    set: pumice
+    sfx: ["pebbles@L1:d=9", "pebbles@L3:d=7"]
+    say:
+      - Soon, it began to rain stones. Light, frothy pumice fell like hail, and the sky went so dark it was like night in the middle of the afternoon.
+      - Many people grabbed what they could carry and ran. Others sheltered indoors and waited for it to stop.
+      - But it did not stop. The stones piled up more than two metres deep, and roofs began to cave in under the weight.
+
+  - chapter: The rescue
+    set: rescue
+    sfx: ["water@L1:d=7"]
+    say:
+      - Pliny's uncle, Pliny the Elder, was the admiral of the Roman fleet. He sent warships across the bay to rescue people trapped on the coast.
+      - The ships could not get close enough to land, and he went ashore further down the coast at Stabiae. He died there on the beach and never made it home.
+
+  - chapter: The surge
+    set: surge
+    sfx: ["rumble@L1:d=7", "hiss@L1+3:d=6"]
+    say:
+      - In the dark, early hours, the giant column began to collapse. Avalanches of scorching gas and ash, called pyroclastic surges, raced down the mountain faster than anyone could run.
+      - The seaside town of Herculaneum was hit first. Early the next morning, the surges reached Pompeii.
+      - They were hundreds of degrees hot, and anyone still in the town died within minutes.
+
+  - chapter: Lost
+    set: lost
+    music: calm
+    sfx: ["wind@L1:d=7,gain=0.7"]
+    say:
+      - When it was over, Pompeii lay under four to six metres of ash and stone. Only the tops of a few walls poked out.
+      - Over the centuries, people forgot exactly where it had been. Farmers planted vineyards right on top of it.
+
+  - chapter: Found again
+    set: found
+    music: calm
+    sfx: ["clink@L1:d=2.5,every=0.6"]
+    say:
+      - In 1748, diggers struck buried walls, and an inscription later proved this really was Pompeii.
+      - In 1863, an archaeologist named Giuseppe Fiorelli found hollow spaces in the hardened ash. He filled them with plaster, and the casts showed the shapes of people in their final moments.
+
+  - chapter: Frozen in time
+    set: frozen
+    say:
+      - Because it was buried so fast, Pompeii is a snapshot of everyday Roman life. Loaves of bread were found still in a baker's oven.
+      - There are painted walls, election slogans, and graffiti. One snack bar even has a counter painted with ducks and a rooster, the food it once sold.
+
+  - chapter: Which day?
+    set: date
+    say:
+      - For centuries, the eruption was said to have happened on the twenty fourth of August.
+      - But in 2018, archaeologists found a note scribbled in charcoal on a wall, dated the seventeenth of October. So Pompeii may really have died in the autumn.
+
+  - chapter: The takeaway
+    set: takeaway
+    sfx: ["rumble@L2:d=5,gain=0.4"]
+    say:
+      - Today, about two thirds of Pompeii has been uncovered, and millions of people walk its streets every year.
+      - And Vesuvius is still an active volcano, with hundreds of thousands of people living in its shadow.
+
+  - end: true
+    say:
+      - If you enjoyed this, subscribe for more.

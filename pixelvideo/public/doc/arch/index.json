@@ -1,0 +1,86 @@
+{
+ "dearboss1": {
+  "src": "doc/arch/dearboss1.jpg",
+  "w": 689,
+  "h": 945,
+  "credit": "Public domain \u00b7 Wikimedia Commons"
+ },
+ "dearboss2": {
+  "src": "doc/arch/dearboss2.jpg",
+  "w": 708,
+  "h": 978,
+  "credit": "Public domain \u00b7 Wikimedia Commons"
+ },
+ "dearbossenv": {
+  "src": "doc/arch/dearbossenv.jpg",
+  "w": 186,
+  "h": 145,
+  "credit": "Public domain \u00b7 Wikimedia Commons"
+ },
+ "saucy1": {
+  "src": "doc/arch/saucy1.jpg",
+  "w": 873,
+  "h": 529,
+  "credit": "Public domain \u00b7 Wikimedia Commons"
+ },
+ "saucy2": {
+  "src": "doc/arch/saucy2.jpg",
+  "w": 496,
+  "h": 686,
+  "credit": "Public domain \u00b7 Wikimedia Commons"
+ },
+ "fromhell": {
+  "src": "doc/arch/fromhell.jpg",
+  "w": 678,
+  "h": 972,
+  "credit": "Public domain \u00b7 Wikimedia Commons"
+ },
+ "abberline": {
+  "src": "doc/arch/abberline.jpg",
+  "w": 500,
+  "h": 724,
+  "credit": "Public domain \u00b7 Wikimedia Commons"
+ },
+ "macnaghten_memo": {
+  "src": "doc/arch/macnaghten_memo.jpg",
+  "w": 330,
+  "h": 622,
+  "credit": "Public domain \u00b7 Wikimedia Commons"
+ },
+ "lusk": {
+  "src": "doc/arch/lusk.jpg",
+  "w": 330,
+  "h": 443,
+  "credit": "Public domain \u00b7 Wikimedia Commons"
+ },
+ "dorset1902": {
+  "src": "doc/arch/dorset1902.jpg",
+  "w": 1276,
+  "h": 879,
+  "credit": "Public domain \u00b7 Wikimedia Commons"
+ },
+ "hanbury29": {
+  "src": "doc/arch/hanbury29.jpg",
+  "w": 447,
+  "h": 680,
+  "credit": "Public domain \u00b7 Wikimedia Commons"
+ },
+ "lawende": {
+  "src": "doc/arch/lawende.jpg",
+  "w": 257,
+  "h": 290,
+  "credit": "Public domain \u00b7 Wikimedia Commons"
+ },
+ "bucksrow": {
+  "src": "doc/arch/bucksrow.jpg",
+  "w": 358,
+  "h": 539,
+  "credit": "Public domain \u00b7 Wikimedia Commons"
+ },
+ "tumblety": {
+  "src": "doc/arch/tumblety.jpg",
+  "w": 399,
+  "h": 587,
+  "credit": "Public domain \u00b7 Wikimedia Commons"
+ }
+}

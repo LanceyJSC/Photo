@@ -1,0 +1,107 @@
+title: How a Jet Engine Works
+youtube_title: How the Engine on Your Flight Actually Works
+slug: jet-engine
+look: art          # hand-built animated pixel-art sets
+art: jet_px        # the sets live in explainer/art/jet_px.py (hand-made pixel look)
+description: >-
+  The engines on a short-haul airliner are turbofans: a giant fan at the front, and a small, very hot core
+  that keeps it spinning. Here is what happens inside one, from suck, squeeze, bang, blow to turbine
+  blades that run hotter than their own melting point, and why most of the air never goes through the
+  middle at all.
+tags: [jet engine, how jet engines work, turbofan, airplane engine, airliner, a320, boeing 737, cfm leap,
+       aviation, engineering, how it works, turboprop, pixel art]
+thumbnail:
+  text: [HOTTER THAN, ITS OWN METAL]
+sources:
+  - "Safran, LEAP-1A engine for single-aisle commercial jets (safran-group.com)"
+  - "CFM International LEAP; CFM56 (Wikipedia, with its cited sources)"
+  - "MTU Aero Engines, LEAP-1A/-1B data (bypass ratio 11:1, overall pressure ratio 40:1)"
+  - "Rolls-Royce, The Jet Engine (5th edition)"
+  - "NASA Glenn Research Center, Beginner's Guide to Propulsion"
+  - "Turbine blade (Wikipedia): cooling, thermal barrier coatings, single-crystal blades"
+
+soundtrack: {mood: jet}   # chiptune score and effects, made in code (explainer/sound.py)
+
+scenes:
+
+  - chapter: Intro
+    set: intro
+    sfx: ["engine@L1:d=6,gain=0.7"]
+    heading: false
+    short: true
+    thumbnail: true
+    say:
+      - On a short flight, the plane you are sitting in is pushed through the sky by two engines, each one wider than a person is tall.
+      - Inside each one, air is squeezed, set on fire and blasted out of the back, and the whole thing spins the entire flight. Here is how it works.
+
+  - chapter: The fan
+    set: fan
+    sfx: ["engine@L2:d=5,gain=0.6"]
+    say:
+      - The big thing you see at the front is the fan. On many new Airbus A320s it is about two metres across, with blades made of woven carbon fibre.
+      - At take off it spins almost four thousand times a minute, so fast that the tips of the blades move faster than the speed of sound.
+      - But only a small part of the air it pulls in goes into the engine itself.
+
+  - chapter: Suck, squeeze, bang, blow
+    set: core
+    sfx: ["whoosh@L2:gain=1.5", "hiss@L3+2:d=4", "whoosh@L4:gain=1.5"]
+    short: true
+    say:
+      - Engineers sum up the inside in four words. Suck, squeeze, bang, blow.
+      - Suck, the fan pulls air in. Squeeze, rows of small spinning blades called the compressor crush that air to about forty times the pressure outside.
+      - Bang, fuel is sprayed into the hot squeezed air and burns. It is not really a bang. The flame burns steadily, like a blowtorch, for the whole flight.
+      - And blow, the hot gas rushes out of the back.
+
+  - chapter: The turbine
+    set: turbine
+    say:
+      - On its way out, the hot gas spins a turbine, a set of blades like a windmill.
+      - The turbine is joined by a shaft to the compressor and the fan, so the engine's own exhaust keeps the whole thing turning.
+      - There are actually two shafts, one inside the other. The inner one turns the big fan, and the outer one spins the compressor much faster, well over ten thousand times a minute.
+
+  - chapter: Hotter than metal
+    set: heat
+    sfx: ["hiss@L1:d=3,gain=0.6"]
+    say:
+      - The gas hitting the first turbine blades is hotter than the melting point of the metal they are made of.
+      - They survive because each blade is grown as a single crystal of metal, coated in ceramic, and full of tiny holes that breathe out cooler air, wrapping the blade in a thin protective layer.
+
+  - chapter: The secret
+    set: bypass
+    sfx: ["whoosh@L2:gain=1.5"]
+    say:
+      - Now the surprise. Most of the air never goes through the hot core at all. In the newest engines, for every kilo of air that goes through the middle, about eleven go around it.
+      - That bypass air is pushed back by the fan, and it makes most of the engine's thrust. The core is mostly there to turn the fan.
+      - Pushing a lot of air gently is more efficient, and quieter, than pushing a little air very fast. That is why airliner engines have grown so wide.
+
+  - chapter: Push
+    set: thrust
+    sfx: ["engine@L2:d=5", "whoosh@L3+2:gain=1.5"]
+    say:
+      - It all comes down to Newton. Throw air backwards, and the engine is pushed forwards.
+      - At full power, one engine on a Boeing 737 pushes with a force equal to the weight of about twelve tonnes.
+      - And after landing, doors in the engine swing out and send the bypass air forwards, to help slow the plane down.
+
+  - chapter: Starting up
+    set: start
+    sfx: ["engine@L2:d=6"]
+    say:
+      - To start an engine, you have to get it spinning first. Air from a small extra engine in the tail is blown into a starter that turns the core.
+      - Once it is spinning fast enough, fuel is sprayed in and lit, and the engine keeps itself going.
+
+  - chapter: Propellers
+    set: props
+    say:
+      - On the shortest routes, you might fly on a plane with propellers instead. Inside, it is the same kind of engine, but the turbine turns a propeller through a gearbox.
+      - At lower speeds and heights, that uses less fuel, which is why turboprops still fly so many short hops.
+
+  - chapter: The takeaway
+    set: takeaway
+    sfx: ["engine@L1:d=5,gain=0.5"]
+    say:
+      - So next time you fly, look out at the engine. Air goes in, gets squeezed, burned and blown out, and most of it slips around the outside.
+      - The giant fan at the front is doing most of the work.
+
+  - end: true
+    say:
+      - If you enjoyed this, subscribe for more.

@@ -1,0 +1,170 @@
+title: Why Microwaves Don't Cook From the Inside Out
+youtube_title: Why Microwaves Don't Cook From the Inside Out
+slug: microwave
+description: >-
+  It's one of the most repeated kitchen myths. Here is what a microwave oven really does to your
+  food, why leftovers end up scalding at the edges and frozen in the middle, and the accident
+  that started it all.
+tags: [microwave, how microwaves work, microwave oven, magnetron, kitchen science, physics,
+       how it works, everyday engineering, explained, science, Percy Spencer]
+thumbnail:
+  text: [IT'S NOT, INSIDE OUT]
+sources:
+  - "Encyclopaedia Britannica: microwave oven (magnetron, 2.45 GHz, dielectric heating)"
+  - "US FDA: Microwave Oven Radiation (door screen, uneven heating, standing time)"
+  - "Wikipedia: Microwave oven, history section (Percy Spencer, Raytheon Radarange, 1947)"
+
+scenes:
+  # ---------------------------------------------------------------- 1. Hook
+  - chapter: The myth
+    heading: false
+    short: true
+    say:
+      - There's a popular myth that microwaves cook food from the inside out.
+      - They don't.
+      - And the real reason explains why your leftovers can be scalding at the edges, and still frozen in the middle.
+    shapes:
+      - {kind: text, text: MYTH, x: 800, y: 80, size: 60, weight: black, color: red}
+      - {kind: text, text: microwaves cook from the inside out, x: 800, y: 150, size: 44}
+      - {kind: line, points: [[400, 152], [1200, 152]], color: red, width: 8, at: 1}
+      - {kind: circle, x: 800, y: 480, r: 250, color: dim, fill: 0.15, at: 2}
+      - {kind: ring, x: 800, y: 480, r: 205, width: 50, accent: true, at: 2.2}
+      - {kind: circle, x: 800, y: 480, r: 110, color: cyan, fill: 0.35, at: 2.6}
+      - {kind: label, text: scalding, x: 1260, y: 330, to: [960, 390], accent: true, at: 2.3}
+      - {kind: label, text: still frozen, x: 1260, y: 600, to: [880, 530], color: cyan, at: 2.7}
+
+  # ---------------------------------------------------------------- 2. Parts
+  - chapter: Inside the box
+    say:
+      - Every microwave oven has a part called a magnetron.
+      - It turns electricity into radio waves, each about twelve centimetres long.
+      - A metal box keeps them inside, bouncing from wall to wall.
+      - Even the door is part of that box. The holes in its metal mesh are far smaller than the waves, so the waves can't get out.
+      - But light can, which is why you can still watch your food.
+    shapes:
+      - {kind: rect, x: 1190, y: 190, w: 210, h: 160, accent: true, label: magnetron, size: 30}
+      - {kind: rect, x: 1090, y: 245, w: 100, h: 56, color: dim, fill: 0.2, at: 0.5}
+      - {kind: wave, x1: 1090, y1: 275, x2: 520, y2: 640, amp: 18, length: 70, accent: true, at: 1}
+      - {kind: text, text: each wave about 12 cm, x: 650, y: 100, size: 34, accent: true, at: 1.3}
+      - {kind: rect, x: 200, y: 150, w: 900, h: 520, r: 6, width: 9, fill: 0.05, at: 2}
+      - {kind: wave, x1: 520, y1: 640, x2: 230, y2: 330, amp: 18, length: 70, accent: true, at: 2.3}
+      - {kind: wave, x1: 230, y1: 330, x2: 700, y2: 180, amp: 18, length: 70, accent: true, at: 2.6}
+      - {kind: wave, x1: 700, y1: 180, x2: 1070, y2: 560, amp: 18, length: 70, accent: true, at: 2.9}
+      - {kind: text, text: metal box, x: 650, y: 720, size: 32, color: dim, at: 2}
+      - {kind: rect, x: 1180, y: 430, w: 360, h: 280, r: 14, solid: true, at: 3}
+      - {kind: circle, x: 1222, y: 470, r: 9, fill: 0.0, width: 3, at: 3.2, repeat: {n: 8, dx: 39, n2: 6, dy2: 40, stagger: 0.01}}
+      - {kind: text, text: door mesh, x: 1360, y: 400, size: 32, at: 3}
+      - {kind: text, text: holes much smaller than a wave, x: 1360, y: 750, size: 28, color: dim, at: 3.4}
+      - {kind: arrow, points: [[1360, 560], [1600, 560]], color: green, width: 5, at: 4}
+
+  # ---------------------------------------------------------------- 3. How it heats
+  - chapter: How it heats
+    say:
+      - The waves don't heat the air. They heat water.
+      - A water molecule is slightly negative at one end, and slightly positive at the other.
+      - The microwaves' electric field flips direction about two and a half billion times every second.
+      - Each time it flips, the water molecules twist around to line up with it.
+      - All that twisting and jostling turns into heat.
+    shapes:
+      # molecule, first orientation (hydrogens down, field down)
+      - {kind: line, points: [[800, 400], [715, 510]], width: 10, at: 0.5, until: 3}
+      - {kind: line, points: [[800, 400], [885, 510]], width: 10, at: 0.5, until: 3}
+      - {kind: circle, x: 800, y: 400, r: 95, color: cyan, fill: 0.35, label: O, size: 60, at: 0.5, until: 3}
+      - {kind: circle, x: 715, y: 510, r: 55, fill: 0.2, label: H, size: 44, at: 0.6, until: 3}
+      - {kind: circle, x: 885, y: 510, r: 55, fill: 0.2, label: H, size: 44, at: 0.7, until: 3}
+      - {kind: text, text: "−", x: 800, y: 260, size: 90, weight: black, color: cyan, at: 1, until: 3}
+      - {kind: text, text: "+", x: 800, y: 640, size: 90, weight: black, accent: true, at: 1.4, until: 3}
+      - {kind: arrow, points: [[300, 180], [300, 640]], accent: true, width: 9, at: 2, until: 3}
+      # flipped (hydrogens up, field up)
+      - {kind: line, points: [[800, 480], [715, 370]], width: 10, at: 3}
+      - {kind: line, points: [[800, 480], [885, 370]], width: 10, at: 3}
+      - {kind: circle, x: 800, y: 480, r: 95, color: cyan, fill: 0.35, label: O, size: 60, at: 3}
+      - {kind: circle, x: 715, y: 370, r: 55, fill: 0.2, label: H, size: 44, at: 3}
+      - {kind: circle, x: 885, y: 370, r: 55, fill: 0.2, label: H, size: 44, at: 3}
+      - {kind: text, text: "+", x: 800, y: 240, size: 90, weight: black, accent: true, at: 3}
+      - {kind: text, text: "−", x: 800, y: 620, size: 90, weight: black, color: cyan, at: 3}
+      - {kind: arrow, points: [[300, 640], [300, 180]], accent: true, width: 9, at: 3}
+      - {kind: text, text: electric field, x: 300, y: 710, size: 32, color: dim, at: 2}
+      - {kind: text, text: 2.45 billion, x: 1260, y: 330, size: 76, weight: black, accent: true, at: 2.3}
+      - {kind: text, text: flips per second, x: 1260, y: 410, size: 36, at: 2.3}
+      - {kind: wave, x1: 1180, y1: 640, x2: 1180, y2: 530, amp: 10, length: 40, color: red, width: 6, at: 4}
+      - {kind: wave, x1: 1260, y1: 660, x2: 1260, y2: 520, amp: 10, length: 40, color: red, width: 6, at: 4.15}
+      - {kind: wave, x1: 1340, y1: 640, x2: 1340, y2: 530, amp: 10, length: 40, color: red, width: 6, at: 4.3}
+      - {kind: text, text: heat, x: 1260, y: 710, size: 40, color: red, at: 4.3}
+
+  # ---------------------------------------------------------------- 4. The clever bit
+  - chapter: Outside in
+    short: true
+    thumbnail: true
+    say:
+      - But here's the catch.
+      - In most foods, the waves only reach a few centimetres below the surface.
+      - So only that outer layer is heated directly.
+      - The middle warms up the slow way, as heat creeps inward from the outside.
+      - That's why the instructions tell you to stir, or to let your food stand for a minute. You're giving that heat time to spread.
+    shapes:
+      - {kind: circle, x: 800, y: 420, r: 300, color: dim, fill: 0.15}
+      - {kind: wave, x1: 140, y1: 420, x2: 490, y2: 420, amp: 18, length: 70, accent: true, arrow: true, at: 0.5}
+      - {kind: wave, x1: 1460, y1: 420, x2: 1110, y2: 420, amp: 18, length: 70, accent: true, arrow: true, at: 0.5}
+      - {kind: ring, x: 800, y: 420, r: 268, width: 64, accent: true, at: 1.5}
+      - {kind: label, text: a few cm heated directly, x: 1270, y: 120, to: [1000, 215], accent: true, at: 2}
+      - {kind: arrow, points: [[800, 190], [800, 300]], color: red, width: 7, at: 3}
+      - {kind: arrow, points: [[800, 650], [800, 540]], color: red, width: 7, at: 3.1}
+      - {kind: arrow, points: [[570, 420], [680, 420]], color: red, width: 7, at: 3.2}
+      - {kind: arrow, points: [[1030, 420], [920, 420]], color: red, width: 7, at: 3.3}
+      - {kind: text, text: slow, x: 800, y: 420, size: 40, color: red, at: 3.4}
+      - {kind: text, text: "stir  ·  let it stand", x: 800, y: 775, size: 40, accent: true, at: 4}
+
+  # ---------------------------------------------------------------- 5. Ice and hot spots
+  - chapter: Ice and hot spots
+    say:
+      - Frozen food is even trickier.
+      - Water locked in ice can't twist freely, so ice barely heats at all, while any patch that has already melted heats fast.
+      - That's why defrost mode runs at low power, pausing and restarting, so heat can spread into the frozen parts.
+      - The waves also bounce into a fixed pattern of hot and cold spots.
+      - The turntable carries your food through them, so no part sits in a cold spot for long.
+    shapes:
+      - {kind: rect, x: 120, y: 180, w: 420, h: 300, r: 18, color: cyan, fill: 0.25, at: 0.3}
+      - {kind: text, text: ice, x: 330, y: 140, size: 38, color: cyan, at: 0.3}
+      - {kind: circle, x: 440, y: 290, r: 52, accent: true, fill: 0.6, at: 1.4}
+      - {kind: label, text: melted patch heats fast, x: 330, y: 560, to: [440, 340], accent: true, at: 1.5}
+      - {kind: rect, x: 140, y: 650, w: 50, h: 44, r: 6, accent: true, fill: 0.7, at: 2, repeat: {n: 5, dx: 84, stagger: 0.1}}
+      - {kind: text, text: "on, off, on, off", x: 330, y: 740, size: 30, color: dim, at: 2.2}
+      - {kind: circle, x: 920, y: 210, r: 34, color: red, fill: 0.6, at: 3, repeat: {n: 4, dx: 150, n2: 3, dy2: 150, stagger: 0.03}}
+      - {kind: circle, x: 995, y: 285, r: 34, color: cyan, fill: 0.4, at: 3.3, repeat: {n: 4, dx: 150, n2: 2, dy2: 150, stagger: 0.03}}
+      - {kind: arc, x: 1145, y: 360, r: 330, start: 25, end: 155, accent: true, width: 7, arrow: true, at: 4}
+      - {kind: text, text: turntable, x: 1145, y: 750, size: 34, accent: true, at: 4.2}
+
+  # ---------------------------------------------------------------- 6. History
+  - chapter: An accident
+    say:
+      - The microwave oven started with an accident.
+      - In 1945, an engineer named Percy Spencer was working on radar equipment that used magnetrons, and, as the story goes, a candy bar in his pocket melted.
+      - Two years later, the first microwave oven went on sale. It stood almost six feet tall.
+    shapes:
+      - {kind: line, points: [[160, 420], [960, 420]], color: dim, width: 4}
+      - {kind: circle, x: 300, y: 420, r: 22, accent: true, fill: 1, at: 1}
+      - {kind: text, text: "1945", x: 300, y: 320, size: 84, weight: black, accent: true, at: 1}
+      - {kind: text, text: "a melted\ncandy bar", x: 300, y: 540, size: 36, at: 1.2}
+      - {kind: circle, x: 780, y: 420, r: 22, accent: true, fill: 1, at: 2}
+      - {kind: text, text: "1947", x: 780, y: 320, size: 84, weight: black, accent: true, at: 2}
+      - {kind: text, text: "first oven\non sale", x: 780, y: 540, size: 36, at: 2}
+      - {kind: rect, x: 1150, y: 90, w: 230, h: 640, r: 12, fill: 0.1, at: 2.3}
+      - {kind: rect, x: 1180, y: 160, w: 170, h: 200, r: 8, color: dim, fill: 0.15, at: 2.4}
+      - {kind: line, points: [[1460, 90], [1460, 730]], accent: true, width: 5, arrow: true, arrow_start: true, at: 2.5}
+      - {kind: text, text: "almost\n6 feet", x: 1470, y: 410, size: 34, accent: true, anchor: lm, at: 2.6}
+
+  # ---------------------------------------------------------------- 7. Payoff
+  - chapter: The takeaway
+    say:
+      - So microwaves don't cook from the inside out.
+      - They cook from the outside in, just much faster, and mostly wherever there's water.
+      - Stir, wait a minute, and enjoy.
+    big:
+      - {text: Outside in., at: 1, accent: true}
+      - {text: Stir. Wait. Enjoy., at: 2}
+
+  # ---------------------------------------------------------------- 8. End card
+  - end: {next: How a Key Opens a Lock}
+    say:
+      - Next, the hidden code cut into your house key. Subscribe so you catch it.
