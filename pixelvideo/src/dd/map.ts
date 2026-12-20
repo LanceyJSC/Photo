@@ -43,7 +43,9 @@ function fill(mask: Uint8Array, rs: WRing[], cam: GeoCam, v: number) {
   }
 }
 
-export type MapOpts = { occ?: number; grid?: boolean; dim?: number };
+// wall: the fortified coast drawn in red, revealed from south to north as it goes 0..1; wallBox limits it to
+// [latMin, latMax, lonMin, lonMax] (the Pas-de-Calais), and wallK thickens it (1 or 2 art pixels inland)
+export type MapOpts = { occ?: number; grid?: boolean; dim?: number; wall?: number; wallBox?: [number, number, number, number]; wallK?: number };
 const SEA: Col[] = ['ms0', 'ms1', 'ms2', 'ms3'];
 // The level of detail is picked from how much the camera shows, so a push from Europe to a beach stays sharp.
 export function drawMap(f: Frame, cam: GeoCam, o: MapOpts = {}) {
@@ -70,7 +72,7 @@ export function drawMap(f: Frame, cam: GeoCam, o: MapOpts = {}) {
     dist[i] = d;
   }
   let occ: Uint8Array | null = null;
-  if (o.occ && o.occ > 0) {
+  if ((o.occ && o.occ > 0) || (o.wall && o.wall > 0)) {
     occ = new Uint8Array(W * H);
     fill(occ, R.occ, cam, 1);
   }
@@ -91,17 +93,29 @@ export function drawMap(f: Frame, cam: GeoCam, o: MapOpts = {}) {
     }
   }
   const ou = o.occ ?? 0;
+  const toLonX = (x: number) => ((vx0 + (x + 0.5) * s) / (2 ** 18 * 256)) * 360 - 180;
+  const toLatY = (y: number) => (Math.atan(Math.sinh(Math.PI * (1 - (2 * (vy0 + (y + 0.5) * s)) / (2 ** 18 * 256)))) * 180) / Math.PI;
+  const wu = o.wall ?? 0, wk = o.wallK ?? 1;
+  // the Atlantic and Channel coast of occupied Europe: west of Jutland's east coast, or Norway (north of Skagen);
+  // the Baltic and the Mediterranean are left out
+  const onWall = (x: number, y: number) => {
+    const lon = toLonX(x), lat = toLatY(y);
+    if (o.wallBox) { const [a, b, c, d] = o.wallBox; if (lat < a || lat > b || lon < c || lon > d) return false; }
+    if (!(lon < 8.7 || lat > 57.6) || (lat < 44.6 && lon > 5)) return false;
+    return lat < 43 + wu * 21;
+  };
   for (let y = 0; y < H; y++)
     for (let x = 0; x < W; x++) {
       const i = y * W + x, d = dist[i];
       const grid = (gridX[x] && y % 2 === 0) || (gridY[y] && x % 2 === 0);
       let k: Col;
       if (land[i]) {
-        if (d === 1) k = 'mc0';
+        if (d === 1) k = wu > 0 && occ && occ[i] && onWall(x, y) ? 'mw0' : 'mc0';
+        else if (d === 2 && wk > 1 && wu > 0 && occ && occ[i] && onWall(x, y)) k = 'mw1';
         else {
           k = d === 2 ? 'ml3' : 'ml2';
           if (grid) k = 'mg1';
-          if (occ && occ[i]) {
+          if (ou > 0 && occ && occ[i]) {
             // the hatch arrives as a diagonal sweep from the east
             const reach = ou * (W + H) - ((W - x) + y * 0.4);
             if (reach > 0) k = (x + y) % 6 < 2 ? 'mo0' : d === 2 ? 'mo2' : 'mo1';

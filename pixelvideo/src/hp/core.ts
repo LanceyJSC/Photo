@@ -72,7 +72,7 @@ export const PAL = {
   // D-Day: the campaign map (sea, land, coast ink, grid, occupied hatch, beach sand)
   ms0: '#1c3047', ms1: '#233b56', ms2: '#2c4866', ms3: '#3a5b7a', ms4: '#4d7090', mg0: '#30506e',
   ml0: '#8f8462', ml1: '#a99c75', ml2: '#c2b48a', ml3: '#d6c9a0', mc0: '#2a2419', mg1: '#b0a27a',
-  mo0: '#8c3a2b', mo1: '#b4886a', mo2: '#c6a07d',
+  mo0: '#8c3a2b', mo1: '#b4886a', mo2: '#c6a07d', mw0: '#e0402c', mw1: '#7a1e14',
   // D-Day: Channel sea and foam, ship grey, olive drab, British khaki, German field grey, concrete, overcast sky
   cs0: '#18252b', cs1: '#223239', cs2: '#2e4148', cs3: '#425a5e', cs4: '#62797a', fm0: '#8d9d9a', fm1: '#cdd6d1',
   sg0: '#15191d', sg1: '#232a30', sg2: '#343c43', sg3: '#4c555c', sg4: '#6d767b',

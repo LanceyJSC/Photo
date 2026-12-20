@@ -1,6 +1,7 @@
 import React from 'react';
 import { DDayOpen, OPEN_END as OPEN_END_DD } from './DDayOpen';
 import { DDayBombard, BOMB_T0, BOMB_T1 } from './DDayBombard';
+import { DDaySec1, S1_T0, S1_T1 } from './DDaySec1';
 import { Composition } from 'remotion';
 import { RipperMix, DURATION_M } from './RipperMix';
 import { RipperOpen, OPEN_END } from './RipperOpen';
@@ -58,6 +59,7 @@ export const Root: React.FC = () => (
     <Composition id="RipperLongSheet" component={RipperLongSheet} durationInFrames={planL.shots.length} fps={30} width={3840} height={2160} />
     <Composition id="RipperLongShort" component={RipperLongShort} durationInFrames={Math.ceil(SHORT_DURATION_L * 30)} fps={30} width={2160} height={3840} />
     <Composition id="ThumbLong" component={ThumbLong} durationInFrames={1} fps={30} width={3840} height={2160} />
+    <Composition id="DDaySec1" component={DDaySec1} durationInFrames={Math.round((S1_T1 - S1_T0) * 30)} fps={30} width={3840} height={2160} />
     <Composition id="DDayBombard" component={DDayBombard} durationInFrames={Math.round((BOMB_T1 - BOMB_T0) * 30)} fps={30} width={3840} height={2160} />
       <Composition id="DDayOpen" component={DDayOpen} durationInFrames={Math.ceil(OPEN_END_DD * 30)} fps={30} width={3840} height={2160} />
     <Composition id="HPTest" component={HPTest} durationInFrames={390} fps={30} width={3840} height={2160} />
