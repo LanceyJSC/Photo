@@ -11,7 +11,7 @@ struct Puffy{FVector p,v;float age,life,s0,s1;int kind;};
 struct St:IFLStage{Grid g;std::vector<Puffy>P;std::string log;float now=0;int shot=0;void say(const char*n){char b[80];snprintf(b,80,"%.2f:%s ",now,n);log+=b;}
  float Ground(double X,double Y)const override{return g.at(X,Y);}void Sound(const FString&n,float,float)override{std::string s(n.s.begin(),n.s.end());say(s.c_str());}void Engine(const FString&n,float)override{std::string s(n.s.begin(),n.s.end());say(("engine["+s+"]").c_str());}
  void Muzzle(const FVector&p,const FVector&d,float s)override{for(int i=0;i<4;i++)P.push_back({p+d*(12+i*13)*s,d*190*s,0,.17f,30*s,46*s,0});for(int i=0;i<6;i++)P.push_back({p+d*(i*9)*s,d*(40+30*i)*s,0,1.4f,18*s,74*s,1});}
- void Explosion(const FVector&p,float s)override{for(int i=0;i<9;i++){FVector v(std::cos(i*2.4),std::sin(i*2.4),.3+.1*i);P.push_back({p+v*9*s,v*90*s,0,.55f,40*s,84*s,0});P.push_back({p+v*12*s,v*70*s,0,2.2f,36*s,150*s,2});}}
+ void Explosion(const FVector&p,float s)override{const FVector o[3]={{0,0,26},{16,-10,44},{-20,14,20}};const float L[3]={2.3f,2.7f,2.1f},Z[3]={200,165,135};for(int i=0;i<3;i++)P.push_back({p+o[i]*s,FVector(0,0,34)*s,-.06f*i,L[i],Z[i]*.72f*s,Z[i]*1.25f*s,5});for(int i=0;i<5;i++){FVector v(std::cos(i*2.4),std::sin(i*2.4),.3+.1*i);P.push_back({p+v*12*s,v*70*s,0,2.2f,36*s,150*s,2});}}
  void Spark(const FVector&p,float s)override{P.push_back({p,{},0,.1f,22*s,40*s,0});P.push_back({p,FVector(0,0,40),0,.7f,10*s,44*s,1});}
  void Tracer(const FVector&a,const FVector&b,float t,float s)override{P.push_back({a,(b-a)*(1/t),0,t,9*s,9*s,3});}
  void Trail(const FVector&p,float s)override{P.push_back({p,{},0,1.1f,9*s,40*s,4});}void Dust(const FVector&p,const FVector&v,float s)override{P.push_back({p,v,0,1.3f,16*s,78*s,1});}
@@ -34,6 +34,6 @@ int main(int c,char**a){ // name attacker|fighter defender left stopped ret quic
    for(int i=0;i<n;i++){R[i].Pose(F.PoseOf(i));if(R[i].Hidden)continue;for(auto*p:R[i].Parts){auto*m=dynamic_cast<UInstancedStaticMeshComponent*>(p);std::vector<FTransform>I;if(m)I=m->I.v;else I.push_back(FTransform());std::string n(p->M->Name.begin(),p->M->Name.end());n=n.substr(n.rfind('.')+1);
      for(auto&x:I){printf("%s[\"%s\",%f",g?"":",",n.c_str(),F.PoseOf(i).Char);g=false;FVector Z=p->World(x.TransformPosition({}));printf(",%f,%f,%f",Z.X,Z.Y,Z.Z);for(FVector e:{FVector(1,0,0),FVector(0,1,0),FVector(0,0,1)}){FVector q=p->World(x.TransformPosition(e))-Z;printf(",%f,%f,%f",q.X,q.Y,q.Z);}printf("]");}}}
    for(auto&r:F.Rounds){FQuat q=FRotationMatrix::MakeFromXZ(r.Dir,FVector(0,.1,1)).ToQuat();printf("%s[\"%s\",0,%f,%f,%f",g?"":",",r.bBomb?"SM_Bomb":"SM_Missile",r.Pos.X,r.Pos.Y,r.Pos.Z);g=false;for(FVector e:{FVector(1,0,0),FVector(0,1,0),FVector(0,0,1)}){FVector v=q*e*(r.bBomb?.28:r.Scale);printf(",%f,%f,%f",v.X,v.Y,v.Z);}printf("]");}
-   printf("],\"puffs\":[");g=true;for(auto&q:st.P){float k=q.age/q.life;printf("%s[%d,%f,%f,%f,%f,%f]",g?"":",",q.kind,q.p.X,q.p.Y,q.p.Z,q.s0+(q.s1-q.s0)*std::sqrt(k),k);g=false;}printf("]}");}
+   printf("],\"puffs\":[");g=true;for(auto&q:st.P){float k=q.age/q.life;if(k<0)continue;printf("%s[%d,%f,%f,%f,%f,%f]",g?"":",",q.kind,q.p.X,q.p.Y,q.p.Z,q.s0+(q.s1-q.s0)*std::sqrt(k),k);g=false;}printf("]}");}
   if(done)break;}
  printf("]\n");fprintf(stderr,"%s vs %s: %.2f s%s\n",A.c_str(),B.c_str(),t,st.log.c_str());}

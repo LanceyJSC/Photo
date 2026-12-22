@@ -68,6 +68,7 @@ void SFLHud::Construct(const FArguments& Args)
 				[
 					SNew(SHorizontalBox)
 					+ SHorizontalBox::Slot().AutoWidth().Padding(6)[ Button(Text([](const AFLTable& A) { return FString::Printf(TEXT("GRAPHICS: %s"), A.Quality == 1 ? TEXT("LOW") : A.Quality == 2 ? TEXT("MEDIUM") : TEXT("HIGH")); }), 18, FSlateColor(Steel), [T]() { if (T.IsValid()) T->CycleQuality(); }) ]
+					+ SHorizontalBox::Slot().AutoWidth().Padding(6)[ Button(Text([](const AFLTable& A) { return FString(A.bMusic ? TEXT("MUSIC: ON") : TEXT("MUSIC: OFF")); }), 18, FSlateColor(Steel), [T]() { if (T.IsValid()) T->ToggleMusic(); }) ]
 					+ SHorizontalBox::Slot().AutoWidth().Padding(6)[ Button(Text([](const AFLTable& A) { return FString::Printf(TEXT("FIGHT SCENES: %s"), A.FightStyle == 0 ? TEXT("FULL") : A.FightStyle == 1 ? TEXT("SHORT") : TEXT("OFF")); }), 18, FSlateColor(Steel), [T]() { if (T.IsValid()) T->CycleFights(); }) ]
 					+ SHorizontalBox::Slot().AutoWidth().Padding(6)[ Button(FText::FromString(TEXT("QUIT")), 18, FSlateColor(Steel), []() { FPlatformMisc::RequestExit(false); }) ]
 				]

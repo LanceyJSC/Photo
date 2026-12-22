@@ -22,6 +22,8 @@ for f in tex:
     if not t: continue
     if n.endswith('_N'): t.set_editor_property('srgb', False); t.set_editor_property('compression_settings', u.TextureCompressionSettings.TC_NORMALMAP)
     elif n.endswith('_M'): t.set_editor_property('srgb', False); t.set_editor_property('compression_settings', u.TextureCompressionSettings.TC_MASKS)
+    elif n.endswith('_Tint'): t.set_editor_property('srgb', False)
+    if n == 'T_Blast': t.set_editor_property('mip_gen_settings', u.TextureMipGenSettings.TMGS_NO_MIPMAPS)
     if f.endswith('.png'): t.set_editor_property('address_x', u.TextureAddress.TA_CLAMP); t.set_editor_property('address_y', u.TextureAddress.TA_CLAMP)
 def fbx(t):
     o = u.FbxImportUI(); o.set_editor_property('import_mesh', True); o.set_editor_property('import_as_skeletal', False); o.set_editor_property('import_materials', False); o.set_editor_property('import_textures', False); o.set_editor_property('automated_import_should_detect_type', False); o.set_editor_property('mesh_type_to_import', u.FBXImportType.FBXIT_STATIC_MESH)
@@ -33,6 +35,10 @@ if ax:
     b = ax.get_bounding_box(); got = [round(v) for p in (b.min, b.max) for v in (p.x, p.y, p.z)]
     if any(abs(a - c) > 2 for a, c in zip(got, [0, -200, 0, 100, 0, 300])): fails.append(f'model axes or scale are wrong: got {got}, expected [0, -200, 0, 100, 0, 300]')
 wavs = sorted(glob.glob(SND + '/*.wav')); run(wavs, G + 'Sounds'); note(f'{len(wavs)} sounds')
+songs = sorted(glob.glob(SND + '/../music/*.ogg')); run(songs, G + 'Sounds'); note(f'{len(songs)} music tracks')
+for f in songs:
+    s = EA.load_asset(G + 'Sounds/' + stem(f))
+    if s: s.set_editor_property('looping', True); s.set_editor_property('virtualization_mode', u.VirtualizationMode.PLAY_WHEN_SILENT)   # keeps its place while turned off
 
 def material(name, blend=None, unlit=False, two=False):
     p = G + 'Materials/' + name
@@ -69,17 +75,50 @@ add = node(m, u.MaterialExpressionAdd, -900, 0); ME.connect_material_expressions
 ME.connect_material_property(c, '', P.MP_BASE_COLOR); ME.connect_material_property(mul(m, c, '', scalar(m, 'Lift', .45, 500), '', -300, 300), '', P.MP_EMISSIVE_COLOR); ME.connect_material_property(t, 'A', P.MP_OPACITY_MASK); done(m)
 m = material('M_Sprite', u.BlendMode.BLEND_TRANSLUCENT, True, True); t = texp(m, 'Sprite', 'T_Glow', 0); c = colour(m, 'Color', (1, 1, 1, 1), 300); ME.connect_material_property(mul(m, t, 'RGB', c, '', -350, 0), '', P.MP_EMISSIVE_COLOR); fade = node(m, u.MaterialExpressionDepthFade, -350, 500, fade_distance_default=18.); ME.connect_material_property(mul(m, mul(m, t, 'A', c, 'A', -350, 300), '', fade, '', -150, 300), '', P.MP_OPACITY); done(m)
 m = material('M_Flat', u.BlendMode.BLEND_TRANSLUCENT, True, True); c = colour(m, 'Color', (1, 1, 1, .5), 0); ME.connect_material_property(c, '', P.MP_EMISSIVE_COLOR); ME.connect_material_property(c, 'A', P.MP_OPACITY); done(m)
-for f in fb:
-    n = stem(f)[3:]; mesh = EA.load_asset(G + 'Meshes/SM_' + n)
-    if not mesh or not EA.does_asset_exist(G + f'Textures/T_{n}_BC'): continue   # moving parts such as Tank_Turret are painted below
-    has_n = EA.does_asset_exist(G + f'Textures/T_{n}_N'); parent = flat if not has_n else thin if n.startswith('HQ_') else solid; p = G + 'Materials/MI_' + n
+def lerp(m, a, ao, b, bo, f, fo, x, y): e = node(m, u.MaterialExpressionLinearInterpolate, x, y); ME.connect_material_expressions(a, ao, e, 'A'); ME.connect_material_expressions(b, bo, e, 'B'); ME.connect_material_expressions(f, fo, e, 'Alpha'); return e
+def fixed(m, cls, a, ao, v, x, y): e = node(m, cls, x, y, const_b=v); ME.connect_material_expressions(a, ao, e, 'A'); return e   # a, with a plain number as the other side
+def ground():
+    """Three scanned surfaces tiled over the ground. The mask says where turf (R), puddles (G) and stones (B) go, and the surfaces' own light and dark decide the exact edge."""
+    m = material('M_Ground'); mask = texp(m, 'Mask', 'T_GroundNear_M', -1400, ST.SAMPLERTYPE_MASKS); tint = texp(m, 'Tint', 'T_GroundNear_Tint', -1150, ST.SAMPLERTYPE_LINEAR_COLOR); tile = colour(m, 'Tiles', (24, 15, 0, 0), -1650)
+    rg = node(m, u.MaterialExpressionComponentMask, -1150, -1500, r=True, g=True, b=False, a=False); ME.connect_material_expressions(tile, '', rg, ''); uv = mul(m, node(m, u.MaterialExpressionTextureCoordinate, -1150, -1650), '', rg, '', -950, -1600); T = {}
+    for i, n in enumerate(('Soil', 'Turf', 'Stones')):
+        for j, (s, k) in enumerate((('BC', None), ('N', ST.SAMPLERTYPE_NORMAL), ('M', ST.SAMPLERTYPE_MASKS))): T[n, s] = e = texp(m, f'{n} {s}', f'T_{n}_{s}', -800 + i * 750 + j * 250, k); e.set_editor_property('sampler_source', u.SamplerSourceMode.SSM_WRAP_WORLD_GROUP_SETTINGS); ME.connect_material_expressions(uv, '', e, 'UVs')
+    ADD, SUB, MUL = u.MaterialExpressionAdd, u.MaterialExpressionSubtract, u.MaterialExpressionMultiply
+    def edge(channel, a, ab, b, bb, k, y):   # clamp(mask * a - b + surface * k)
+        e = node(m, ADD, -150, y); ME.connect_material_expressions(fixed(m, SUB, fixed(m, MUL, mask, channel, ab, -450, y), '', bb, -300, y), '', e, 'A'); ME.connect_material_expressions(fixed(m, MUL, a, b, k, -300, y + 120), '', e, 'B'); s = node(m, u.MaterialExpressionSaturate, 0, y); ME.connect_material_expressions(e, '', s, ''); return s
+    diff = node(m, SUB, -450, -1000); ME.connect_material_expressions(T['Turf', 'BC'], 'G', diff, 'A'); ME.connect_material_expressions(fixed(m, MUL, T['Soil', 'BC'], 'G', 2., -600, -1000), '', diff, 'B')
+    g, r = edge('R', diff, 2.4, '', .75, 2.5, -1200), edge('B', T['Stones', 'BC'], 2.2, 'G', .96, 3., -900)
+    def three(s, y, out='RGB'): return lerp(m, lerp(m, T['Soil', s], out, T['Turf', s], out, g, '', 200, y), '', T['Stones', s], out, r, '', 380, y)
+    col = mul(m, three('BC', -600), '', fixed(m, MUL, tint, 'RGB', 2., 200, -1150), '', 560, -600); wet = colour(m, 'Wet', (.38, .36, .34, 1), 1700)
+    ME.connect_material_property(lerp(m, col, '', mul(m, col, '', wet, '', 700, -400), '', mask, 'G', 880, -600), '', P.MP_BASE_COLOR); ME.connect_material_property(lerp(m, three('M', 200, 'G'), '', scalar(m, 'WetRough', .07, 1900), '', mask, 'G', 880, 200), '', P.MP_ROUGHNESS)
+    flat_n = node(m, u.MaterialExpressionConstant3Vector, 560, 900, constant=u.LinearColor(0, 0, 1, 0)); ME.connect_material_property(lerp(m, three('N', 700), '', flat_n, '', mask, 'G', 880, 700), '', P.MP_NORMAL); return done(m)
+gm = ground()
+def blast():
+    """The filmed explosion: 64 frames in a square sheet. Cells holds the corners of two frames and Mix blends them."""
+    m = material('M_Blast', u.BlendMode.BLEND_TRANSLUCENT, True, True); uv = node(m, u.MaterialExpressionTextureCoordinate, -1300, 0, u_tiling=.125, v_tiling=.125); c = colour(m, 'Cells', (0, 0, .125, 0), 700); t = []
+    for i, chan in enumerate((('R', 'G'), ('B', 'A'))):
+        ap = node(m, u.MaterialExpressionAppendVector, -1100, 200 + i * 300); ME.connect_material_expressions(c, chan[0], ap, 'A'); ME.connect_material_expressions(c, chan[1], ap, 'B'); ad = node(m, u.MaterialExpressionAdd, -950, i * 300); ME.connect_material_expressions(uv, '', ad, 'A'); ME.connect_material_expressions(ap, '', ad, 'B'); s = texp(m, f'Film{i}', 'T_Blast', i * 300); ME.connect_material_expressions(ad, '', s, 'UVs'); t.append(s)
+    mix = scalar(m, 'Mix', 0., 900); col = lerp(m, t[0], 'RGB', t[1], 'RGB', mix, '', -400, 0); al = lerp(m, t[0], 'A', t[1], 'A', mix, '', -400, 300); pw = node(m, u.MaterialExpressionPower, -250, 0, const_exponent=1.6); ME.connect_material_expressions(col, '', pw, 'Base')
+    ME.connect_material_property(mul(m, pw, '', colour(m, 'Heat', (6., 4.8, 3.5, 0), 1050), '', -100, 0), '', P.MP_EMISSIVE_COLOR); fade = node(m, u.MaterialExpressionDepthFade, -250, 500, fade_distance_default=24.); ME.connect_material_property(mul(m, mul(m, al, '', scalar(m, 'Fade', 1., 1200), '', -250, 300), '', fade, '', -100, 300), '', P.MP_OPACITY); return done(m)
+blast()
+TILES = {'GroundNear': (24.286, 15.), 'GroundFar': (100., 79.286), 'GroundEdge': (100., 79.286)}   # repeats of the 2.8 m surfaces across each ground model
+for n, (a, b) in TILES.items():
+    own = 'GroundFar' if n == 'GroundEdge' else n
+    p = G + 'Materials/MI_' + n
+    if EA.does_asset_exist(p): EA.delete_asset(p)
+    i = TOOLS.create_asset('MI_' + n, G + 'Materials', u.MaterialInstanceConstant, u.MaterialInstanceConstantFactoryNew()); ME.set_material_instance_parent(i, gm); ME.set_material_instance_texture_parameter_value(i, 'Mask', EA.load_asset(G + f'Textures/T_{own}_M')); ME.set_material_instance_texture_parameter_value(i, 'Tint', EA.load_asset(G + f'Textures/T_{own}_Tint')); ME.set_material_instance_vector_parameter_value(i, 'Tiles', u.LinearColor(a, b, 0, 0)); ME.update_material_instance(i); EA.load_asset(G + 'Meshes/SM_' + n).set_material(0, i)
+painted = [stem(f)[3:] for f in fb]; painted += [q for q in (stem(f)[2:-3] for f in tex if f.endswith('_BC.jpg')) if q not in painted and q not in ('Soil', 'Turf', 'Stones')]   # some textures are shared by several models, such as Stone by Stone_0 to Stone_9
+for n in painted:
+    mesh = EA.load_asset(G + 'Meshes/SM_' + n) if EA.does_asset_exist(G + 'Meshes/SM_' + n) else None
+    if n in TILES or not EA.does_asset_exist(G + f'Textures/T_{n}_BC'): continue   # moving parts such as Tank_Turret are painted below
+    has_n = EA.does_asset_exist(G + f'Textures/T_{n}_N'); parent = flat if not has_n else thin if n.startswith(('HQ_', 'Tuft', 'Crate')) else solid; p = G + 'Materials/MI_' + n
     if EA.does_asset_exist(p): EA.delete_asset(p)
     i = TOOLS.create_asset('MI_' + n, G + 'Materials', u.MaterialInstanceConstant, u.MaterialInstanceConstantFactoryNew()); ME.set_material_instance_parent(i, parent)
     for par, suf in (('BC', 'BC'), ('Masks', 'M')) + ((('Normal', 'N'),) if has_n else ()): ME.set_material_instance_texture_parameter_value(i, par, EA.load_asset(G + f'Textures/T_{n}_{suf}'))
-    ME.update_material_instance(i); mesh.set_material(0, i)
+    ME.update_material_instance(i); mesh and mesh.set_material(0, i)
 for f in fb:   # turrets, guns, wheels and track links use the paint of the vehicle they belong to
     n = stem(f)[3:]; own = n.rsplit('_', 1)[0]
-    if '_' in n and not EA.does_asset_exist(G + 'Materials/MI_' + n):
+    if '_' in n and not EA.does_asset_exist(G + f'Textures/T_{n}_BC'):
         if EA.does_asset_exist(G + 'Materials/MI_' + own): EA.load_asset(G + 'Meshes/SM_' + n).set_material(0, EA.load_asset(G + 'Materials/MI_' + own))
         else: fails.append(f'no paint for {n}')
 EA.save_directory(G, only_if_is_dirty=False, recursive=True)

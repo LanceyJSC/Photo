@@ -45,7 +45,7 @@ class FFLFight : public FFLFilm
 {
 public:
 	struct FSide { FFLFighter K; bool bHQ = false, bDies = false; int32 Damage = 0; FString Model; };   // Damage is what this side takes
-	enum class EShot : uint8 { Dive, Advance, Fire, Impact, Home, Launch };
+	enum class EShot : uint8 { Dive, Advance, Fire, Impact, Home, Launch, Wide };   // Wide: both sides seen across the field
 
 	/** Side 0 attacks. bLeft: the attacker belongs to the player and stands on the left.
 	 *  bAirDefence: a missile battery fires at the attacker first; bStopped: the attacker never gets its shot off. bPins: the shells only keep the defender's head down. */
