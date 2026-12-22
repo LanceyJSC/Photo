@@ -7,8 +7,13 @@ A modern-day military card game, being rebuilt as a downloadable game in C++ and
 | `Unreal/Source/FrontlineCommand/Rules` | The full game rules and computer opponent in plain C++ | Done, tested |
 | `Tests` | Replays 400 games to check the C++ rules against the original version. Run `Tests/run.sh` | Done |
 | `Blender` | Scripts that build the table, battlefield, HQs, cards and unit plates | In progress |
-| `Art` | Card photos, flags, font, and credits for photos and models | In progress |
+| `Art` | Card photos, flags, font, and photo credits | In progress |
 | Unreal project | Board, camera, input, effects, menus, packaging | Not started |
 
-`Blender/assets.py` downloads the third-party vehicle models listed in `Art/model_credits.json`; they are not stored here.
-`Blender/vehicles.py` holds the earlier hand-built vehicles.
+## Design rules
+
+- It is a card game first. Units on the board are their photo cards; 3D vehicles appear only while units fight.
+- Card photos are real photographs, credited in `Art/photos/credits.json`.
+- All 3D models are built for this game in Blender, from reference photos.
+- Sounds are real recordings matched to the unit: a tank gun for a tank, rotor and cannon for an attack helicopter, and so on. The game has its own music.
+- New cards and factions are added as data, not code.

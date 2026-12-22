@@ -34,7 +34,7 @@ def _mix(nt, f, a, b, mode='MIX'):
         else: s.default_value = v if not isinstance(v, tuple) else (*v[:3], 1)
     return m.outputs[2]
 
-def paint(name, base, camo=None, scale=1.1, rough=.62, metal=0., wear=1., dust=(.27, .21, .14), dust_h=.45):
+def paint(name, base, camo=None, scale=1.1, rough=.62, metal=0., wear=1., dust=(.27, .21, .14), dust_h=.45, streaks=0., chip=(.34, .33, .30)):
     """Painted metal: camo patches, edge chips from bevel curvature, grime in crevices, dust low down."""
     m, nt, b, N = _nodes(name)
     if not nt: return m
@@ -51,6 +51,10 @@ def paint(name, base, camo=None, scale=1.1, rough=.62, metal=0., wear=1., dust=(
     grime = _ramp(nt, ao.outputs['AO'], [(.35, (.30, .26, .22)), (.85, (1, 1, 1))])
     col = _mix(nt, .85, col, grime, 'MULTIPLY')
     sx = N('ShaderNodeSeparateXYZ'); L(P, sx.inputs[0])
+    if streaks:   # rain and dirt runs down the sides
+        sm = N('ShaderNodeMapping'); sm.inputs[3].default_value = (2.4, 2.4, .30); L(P, sm.inputs[0]); sn = N('ShaderNodeTexNoise', i_Scale=2.2, i_Detail=6., i_Roughness=.7); L(sm.outputs[0], sn.inputs['Vector'])
+        col = _mix(nt, streaks, col, _ramp(nt, sn.outputs[0], [(.34, (.52, .45, .37)), (.60, (1, 1, 1))]), 'MULTIPLY')
+        bn = N('ShaderNodeTexNoise', i_Scale=.75, i_Detail=8., i_Roughness=.6); L(P, bn.inputs['Vector']); col = _mix(nt, streaks, col, _ramp(nt, bn.outputs[0], [(.34, (.66, .61, .54)), (.52, (1, 1, 1)), (.70, (1.14, 1.11, 1.05))]), 'MULTIPLY')
     if dust_h > 0:
         dn = N('ShaderNodeTexNoise', i_Scale=4., i_Detail=7.); L(P, dn.inputs['Vector'])
         a = N('ShaderNodeMath', operation='MULTIPLY_ADD', i_1=.7, i_2=-.35); L(dn.outputs[0], a.inputs[0])
@@ -62,7 +66,7 @@ def paint(name, base, camo=None, scale=1.1, rough=.62, metal=0., wear=1., dust=(
     e = N('ShaderNodeMath', operation='SUBTRACT', i_0=1.); L(dt.outputs['Value'], e.inputs[1])
     e2 = N('ShaderNodeMath', operation='MULTIPLY'); L(e.outputs[0], e2.inputs[0]); L(wn.outputs[0], e2.inputs[1])
     wear_f = _ramp(nt, e2.outputs[0], [(.045, (0, 0, 0)), (.10, (wear * .75,) * 3)])
-    col = _mix(nt, wear_f, col, (.34, .33, .30)); L(col, b.inputs['Base Color'])
+    col = _mix(nt, wear_f, col, chip); L(col, b.inputs['Base Color'])
     rr = _ramp(nt, var.outputs[0], [(.3, (rough - .12,) * 3), (.7, (rough + .14,) * 3)]); L(rr, b.inputs['Roughness'])
     if metal: b.inputs['Metallic'].default_value = metal
     else: L(wear_f, b.inputs['Metallic'])
