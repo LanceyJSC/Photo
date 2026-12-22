@@ -143,7 +143,7 @@ void FFLFight::Strike(int32 I, int32 N, int32 Total)
 {
 	FState& X = S[I]; const FState& A = S[1 - I]; const FVector P = Aim(I) + FVector(Rnd.FRandRange(-20, 20), Rnd.FRandRange(0, 26), Rnd.FRandRange(-12, 14)); const bool bLast = N == Total - 1;
 	if (A.K.Round == EFLRound::Bullet) { Stage->Spark(P, A.K.Move == EFLMove::Foot ? .7f : 1.1f); if (N % 2 == 0) X.HitAge = .06f; if (N == 0) Stage->Sound(TEXT("explosion_grenade"), .5f, 1.2f); if (bLast) { Stage->Explosion(P, .6f); Stage->Sound(TEXT("explosion"), .7f, 1.1f); } }
-	else { Stage->Explosion(P, A.K.Round == EFLRound::Shell ? 1.05f : 1.25f); X.HitAge = 0; Stage->Sound(TEXT("explosion"), 1.f, 1.f); }
+	else { Stage->Explosion(P, (A.K.Round == EFLRound::Shell ? 1.05f : 1.25f) * (X.K.Move == EFLMove::Foot && !X.bHQ ? .7f : 1.f)); X.HitAge = 0; Stage->Sound(TEXT("explosion"), 1.f, 1.f); }
 	X.Hits = N + 1;
 }
 
@@ -165,10 +165,10 @@ void FFLFight::Film(float Dt)
 	case EShot::Fire:
 	{
 		const float Punch = X.FireAge < 2 ? 5 * X.K.Flash * FMath::Exp(-7 * X.FireAge) : 0; const FVector To = Aim(1 - I);
-		if (M == EFLMove::Ground) { if (View == 0) { Cam = From(P.Pos, D, (-215 + 26 * U) * Z, 78 * Z, 104 * Z); Look = FMath::Lerp(From(P.Pos, D, 90, 0, 60), To, .45); Fov = 44; } else { Cam = From(P.Pos, D, (250 - 14 * U) * Z, 118 * Z, 30 * Z); Look = From(P.Pos, D, 34, 0, X.K.Round == EFLRound::Missile ? 74 : 48); Fov = 50; } }
-		else if (M == EFLMove::Foot) { if (View == 0) { Cam = From(P.Pos, D, -66 + 6 * U, 24, 42); Look = From(P.Pos, D, 300, -6, 24); Fov = 54; } else { Cam = From(P.Pos, D, 84, 46, 27); Look = From(P.Pos, D, 6, 0, 17); Fov = 48; } }
-		else if (M == EFLMove::Hover) { if (View == 0) { Cam = From(P.Pos, D, -420 + 24 * U, 150, 80); Look = FMath::Lerp(P.Pos, To, .30); Fov = 48; } else { Cam = From(P.Pos, D, 235, 150, -46); Look = From(P.Pos, D, 10, 0, 2); Fov = 50; } }
-		else { if (View == 0) { Cam = From(P.Pos, D, -250 * Z + 40 * U, 95 * Z, 48 * Z); Look = From(P.Pos, D, 330, 0, X.K.Round == EFLRound::Bomb ? -130 : -40); } else { Cam = From(P.Pos, D, 190 * Z, 145 * Z, -34 * Z); Look = From(P.Pos, D, 0, 0, -12); } Fov = 54; }
+		if (M == EFLMove::Ground) { if (View == 0) { Cam = From(P.Pos, D, (-215 + 26 * U) * Z, 78 * Z, 104 * Z); Look = FMath::Lerp(From(P.Pos, D, 90, 0, 60), To, Flies(S[1 - I].K.Move) && !S[1 - I].bHQ ? .20 : .45); Fov = 44; } else { Cam = From(P.Pos, D, (250 - 14 * U) * Z, 118 * Z, 30 * Z); Look = From(P.Pos, D, 34, 0, X.K.Round == EFLRound::Missile ? 74 : 48); Fov = 50; } }
+		else if (M == EFLMove::Foot) { if (View == 0) { Cam = From(P.Pos, D, -100 + 8 * U, 27, 42); Look = From(P.Pos, D, 300, -6, 6); Fov = 52; } else { Cam = From(P.Pos, D, 84, 46, 27); Look = From(P.Pos, D, 6, 0, 17); Fov = 48; } }
+		else if (M == EFLMove::Hover) { if (View == 0) { Cam = From(P.Pos, D, -420 + 24 * U, 150, 80); Look = FMath::Lerp(P.Pos, To, .30); Fov = 48; } else { Cam = From(P.Pos, D, 275, 175, -40); Look = From(P.Pos, D, 4, 0, 16); Fov = 54; } }
+		else { Cam = From(P.Pos, D, 190 * Z, 145 * Z, -34 * Z); Look = From(P.Pos, D, 0, 0, -12); Fov = 54; }   // from below: a view from above would show the edge of the ground
 		Fov += Punch; break;
 	}
 	case EShot::Impact:
@@ -206,7 +206,7 @@ bool FFLFight::Step(float Dt)
 	}
 	if (Sh.Kind == EShot::Impact && W.bDies && W.Hits >= Air.Num() && Air.Num())   // the killing blow: a beat later it goes up
 	{
-		if (!W.bDead && W.HitAge > .22f) { W.bDead = true; W.DeadAge = 0; Stage->Explosion(Aim(Sh.Who), W.K.Move == EFLMove::Foot && !W.bHQ ? 1.1f : 1.9f); Stage->Sound(TEXT("explosion"), 1.f, .8f); }
+		if (!W.bDead && W.HitAge > .22f) { W.bDead = true; W.DeadAge = 0; Stage->Explosion(Aim(Sh.Who), W.K.Move == EFLMove::Foot && !W.bHQ ? .75f : 1.9f); Stage->Sound(TEXT("explosion"), 1.f, .8f); }
 		if (W.bHQ && W.bDead) { const int32 N = FMath::Min(4, (int32)(W.DeadAge / .42f)); if (N > W.Fired) { W.Fired = N; Stage->Explosion(Aim(Sh.Who) + FVector(Rnd.FRandRange(-75, 75), Rnd.FRandRange(-20, 50), Rnd.FRandRange(-40, 40)), 1.7f); Stage->Sound(TEXT("explosion"), 1.f, .75f); } }
 	}
 	Slow = Sh.Kind == EShot::Impact && W.bDead && W.DeadAge < .42f ? .38f : 1.f;   // a moment of slow motion as it blows

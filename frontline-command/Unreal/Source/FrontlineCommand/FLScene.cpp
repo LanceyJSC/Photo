@@ -19,7 +19,7 @@ AFLScene::AFLScene()
 	SetFightLight(false); Sun->SetIntensity(9.f); Sun->SetLightColor(FLinearColor(1.f, .80f, .58f)); Sun->SetAtmosphereSunLight(true); Sun->LightSourceAngle = 1.2f;
 	Sun->DynamicShadowDistanceMovableLight = 6000.f; Sun->DynamicShadowCascades = 4; Sun->ContactShadowLength = .02f;
 	USkyAtmosphereComponent* Sky = CreateDefaultSubobject<USkyAtmosphereComponent>(TEXT("Sky")); Sky->SetupAttachment(Root);
-	USkyLightComponent* Fill = CreateDefaultSubobject<USkyLightComponent>(TEXT("SkyLight")); Fill->SetupAttachment(Root); Fill->SetMobility(EComponentMobility::Movable); Fill->bRealTimeCapture = true; Fill->SetIntensity(1.6f);
+	USkyLightComponent* Fill = CreateDefaultSubobject<USkyLightComponent>(TEXT("SkyLight")); Fill->SetupAttachment(Root); Fill->SetMobility(EComponentMobility::Movable); Fill->bRealTimeCapture = true; Fill->SetIntensity(1.6f); Fill->LowerHemisphereColor = FLinearColor(.34f, .28f, .19f);   // light off the ground, or aircraft are black from below
 	UExponentialHeightFogComponent* Fog = CreateDefaultSubobject<UExponentialHeightFogComponent>(TEXT("Fog")); Fog->SetupAttachment(Root);
 	Fog->SetFogDensity(.16f); Fog->SetFogHeightFalloff(.12f); Fog->SetStartDistance(1500.f); Fog->SetFogMaxOpacity(.86f); Fog->SetFogInscatteringColor(FLinearColor(.40f, .31f, .24f));
 	UPostProcessComponent* Post = CreateDefaultSubobject<UPostProcessComponent>(TEXT("Post")); Post->SetupAttachment(Root); Post->bUnbound = true;

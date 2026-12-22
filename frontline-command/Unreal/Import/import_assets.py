@@ -56,7 +56,7 @@ def done(m, inst=False):
     ME.recompile_material(m); EA.save_loaded_asset(m); return m
 def baked(name, two):
     m = material(name, two=two); bc = texp(m, 'BC', 'T_Plate_BC', -400); mk = texp(m, 'Masks', 'T_Plate_M', 0, ST.SAMPLERTYPE_MASKS); n = texp(m, 'Normal', 'T_Plate_N', 400, ST.SAMPLERTYPE_NORMAL)
-    soot = node(m, u.MaterialExpressionLinearInterpolate, -350, -400); ME.connect_material_expressions(bc, 'RGB', soot, 'A'); ME.connect_material_expressions(mul(m, bc, 'RGB', scalar(m, 'Soot', .055, 950), '', -500, -600), '', soot, 'B'); ME.connect_material_expressions(scalar(m, 'Char', 0., 1100), '', soot, 'Alpha')   # Char 1 = burnt out
+    soot = node(m, u.MaterialExpressionLinearInterpolate, -350, -400); ME.connect_material_expressions(bc, 'RGB', soot, 'A'); ME.connect_material_expressions(mul(m, bc, 'RGB', scalar(m, 'Soot', .15, 950), '', -500, -600), '', soot, 'B'); ME.connect_material_expressions(scalar(m, 'Char', 0., 1100), '', soot, 'Alpha')   # Char 1 = burnt out
     ME.connect_material_property(soot, '', P.MP_BASE_COLOR); ME.connect_material_property(mk, 'G', P.MP_ROUGHNESS); ME.connect_material_property(mk, 'B', P.MP_METALLIC); ME.connect_material_property(n, 'RGB', P.MP_NORMAL)
     ME.connect_material_property(mul(m, mul(m, bc, 'RGB', mk, 'R', -350, -200), '', scalar(m, 'Glow', 12., 700), '', -150, -200), '', P.MP_EMISSIVE_COLOR); return done(m, True)
 def baked_flat(name):   # no normal map, for grass and wire

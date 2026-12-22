@@ -8,7 +8,8 @@ A modern-day military card game, being rebuilt as a downloadable game in C++ and
 | `Tests` | `run.sh` replays 400 games to check the C++ rules against the original version; `fights/run.sh` checks the fight scenes | Done |
 | `Blender` | Scripts that build the battlefield, HQs, vehicles, cards and unit plates | In progress |
 | `Art` | Card photos, flags, font, and photo credits | In progress |
-| `Unreal` | The game: battlefield, cards, camera, fights, effects, sound and menus | Runs on a Mac in Unreal 5.8; the new fight scenes have not been built there yet |
+| `Unreal` | The game: battlefield, cards, camera, fights, effects, sound and menus | Runs on a Mac in Unreal 5.8, fight scenes included |
+| `Progress` | Pictures taken from the running game | Up to date |
 
 ## Design rules
 
@@ -29,7 +30,7 @@ cd frontline-command/Unreal
 ./build_mac.command package  # make a stand-alone app in Unreal/Packaged
 ```
 
-- `code`, `assets` and `demo` run those steps one at a time. The demo pictures go to `Unreal/Saved/Demo`.
+- `code`, `assets` and `demo` run those steps one at a time. The demo pictures go to `Unreal/Saved/Demo`, with `speed.txt` saying how smoothly each kind of shot ran. `demo -FLShow` films twelve staged fights covering every kind of vehicle; adding `-FLNoShots` saves no pictures, which gives a fairer speed reading.
 - `Import/import_assets.py` runs inside Unreal and makes everything under `Content/FL`, which is not stored in git. It checks the scale and direction of the models and ends with `FLIMPORT DONE` when all is well.
 - The game starts in Unreal's empty map; the code builds the battlefield. `FLScene` is the landscape and light, `FLTable` runs the match, camera and fights, `FLCard` is a card, `FLFx` the smoke and explosions, `FLHud` the menus, and `Rules/` the rules.
 - `FLUnits.h` says which model and sounds each unit uses in a fight.

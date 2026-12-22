@@ -71,7 +71,7 @@ void AFLTable::BeginPlay()
 	SAssignNew(Hud, SFLHud).Table(this);
 	if (GEngine && GEngine->GameViewport) GEngine->GameViewport->AddViewportWidgetContent(Hud.ToSharedRef(), 10);
 	Quality = 0; CycleQuality(); LoadGround();
-	bDemo = FParse::Param(FCommandLine::Get(), TEXT("FLDemo")); FParse::Value(FCommandLine::Get(), TEXT("FLMine="), Mine); FParse::Value(FCommandLine::Get(), TEXT("FLTheirs="), Theirs); Mine = FMath::Clamp(Mine, 0, 3); Theirs = FMath::Clamp(Theirs, 0, 3); if (bDemo) StartMatch();
+	bDemo = FParse::Param(FCommandLine::Get(), TEXT("FLDemo")); bShow = bDemo && FParse::Param(FCommandLine::Get(), TEXT("FLShow")); bNoShots = FParse::Param(FCommandLine::Get(), TEXT("FLNoShots")); FParse::Value(FCommandLine::Get(), TEXT("FLMine="), Mine); FParse::Value(FCommandLine::Get(), TEXT("FLTheirs="), Theirs); Mine = FMath::Clamp(Mine, 0, 3); Theirs = FMath::Clamp(Theirs, 0, 3); if (bDemo) StartMatch();
 }
 void AFLTable::EndPlay(const EEndPlayReason::Type Reason)
 {
@@ -236,10 +236,10 @@ void AFLTable::QueueFight(int32 From, int32 To, int32 ToDamage, int32 FromDamage
 		APlayerCameraManager* M = UGameplayStatics::GetPlayerCameraManager(this, 0); if (M) M->SetManualCameraFade(Fight->Fade, FLinearColor::Black, false);
 		CamPos = CamPosGoal = Fight->Cam; CamLook = CamLookGoal = Fight->Look; UCameraComponent* Lens = Camera->GetCameraComponent(); Lens->SetFieldOfView(Fight->Fov);
 		const bool bBlur = Quality > 1 && !Fight->bTable; Lens->PostProcessSettings.bOverride_DepthOfFieldFocalDistance = bBlur; Lens->PostProcessSettings.DepthOfFieldFocalDistance = FVector::Dist(Fight->Cam, Fight->Look); Lens->PostProcessSettings.bOverride_DepthOfFieldFstop = bBlur; Lens->PostProcessSettings.DepthOfFieldFstop = 2.2f;
-		if (bDemo && DemoFights <= 12)   // one picture near the middle of every camera shot
+		if (bDemo && !bNoShots && DemoFights <= 14)   // one picture near the middle of every camera shot, and one of the wreck
 		{
-			const int32 Id = (int32)Fight->Now() * 2 + Fight->Who(); const float At = Fight->Now() == FFLFight::EShot::Fire ? 1.02f : .62f;
-			if (Id != DemoShot && Fight->Time() > At) { DemoShot = Id; static const TCHAR* Names[] = {TEXT("1dive"), TEXT("2advance"), TEXT("3fire"), TEXT("4impact"), TEXT("5home")}; FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("Demo/fight%02d_%s_%s%d.png"), DemoFights, Sides0.K.Model, Names[(int32)Fight->Now()], Fight->Who()), true, false); }
+			const bool bLate = Fight->Now() == FFLFight::EShot::Impact && Fight->Time() > 1.6f; const int32 Id = ((int32)Fight->Now() * 2 + Fight->Who()) * 2 + bLate; const float At = Fight->Now() == FFLFight::EShot::Fire ? FMath::Min(1.02f, Fight->Length() - .22f) : .62f;
+			if (Id != DemoShot && Fight->Time() > At) { DemoShot = Id; static const TCHAR* Names[] = {TEXT("1dive"), TEXT("2advance"), TEXT("3fire"), TEXT("4impact"), TEXT("5home")}; FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("Demo/fight%02d_%s_%s%d%s.png"), DemoFights, Sides0.K.Model, Names[(int32)Fight->Now()], Fight->Who(), bLate ? TEXT("_late") : TEXT("")), true, false); }
 		}
 		if (!bDone) return false;
 		for (AFLRig* R : Rigs) if (R) R->Destroy();
@@ -435,11 +435,37 @@ void AFLTable::MoveCamera(float Dt)
 void AFLTable::Demo(float Dt)
 {
 	// -FLDemo: the computer plays both sides and saves pictures, plus one of each model as it first fires, to check a build without anyone at the mouse.
+	// -FLShow stages a set list of fights instead, and -FLNoShots saves no pictures, for an honest speed.txt.
 	// -FLMine=0 to 3 and -FLTheirs=0 to 3 choose the forces: us, uk, ru, cn
 	DemoTime += Dt; if (Screen == EFLScreen::Mulligan && DemoTime > 2) ConfirmMulligan();
 	static const float At[] = {1.5f, 6, 14, 22, 30, 38, 46, 54, 62, 70};
-	if (DemoShots < UE_ARRAY_COUNT(At) && DemoTime > At[DemoShots]) { DemoShots++; FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("Demo/shot_%02d.png"), DemoShots), true, false); }
-	if (DemoTime > 110) FPlatformMisc::RequestExit(false);
+	if (!bNoShots && DemoShots < UE_ARRAY_COUNT(At) && DemoTime > At[DemoShots]) { DemoShots++; FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("Demo/shot_%02d.png"), DemoShots), true, false); }
+	if (bShow && Screen == EFLScreen::Play && DemoTime > 5 && Steps.IsEmpty() && !Fight)
+	{
+		// staged fights that between them show every model attacking, being hit and being destroyed
+		struct FStaged { const char* A; const char* B; int32 To, Back; bool bStopped; };
+		static const FStaged Bill[] = {{"us8", "ru7", 9, 2}, {"ru9", "us10", 9, 0}, {"us10", "ru7", 1, 1}, {"us13", "ru6", 9, 0}, {"ru7", "us13", 9, 1}, {"us14", "ru9", 9, 0}, {"us15", "", 9, 0}, {"ru11", "us12", 9, 0}, {"us7", "ru1", 1, 9}, {"us1", "cn14", 9, 1}, {"cn15", "us8", 1, 0, true}, {"cn15", "us8", 9, 0}};
+		if (DemoNext >= (int32)UE_ARRAY_COUNT(Bill)) DemoTime = 1001;
+		else
+		{
+			const FStaged& X = Bill[DemoNext++]; auto Find = [](const char* Id) { const auto& All = FL::Cards(); for (int32 I = 0; I < (int32)All.size(); I++) if (std::string(All[I].Id) == Id) return I; return 0; };
+			FL::FState B = Real; int32 Uids[2] = {90001, 90002}; const char* Ids[2] = {X.A, X.B}; const int32 Owner = X.A[0] == 'u' ? 0 : 1;
+			for (int32 I = 0; I < 2; I++) { const int32 O = I ? 1 - Owner : Owner; if (!*Ids[I]) { for (const FL::FUnit& U : B.Players[O].Support) if (U.bHQ) Uids[I] = U.Uid; continue; } FL::FUnit U; U.Uid = Uids[I]; U.Card = Find(Ids[I]); U.Owner = O; U.Defense = 5; B.Players[O].Support.push_back(U); }
+			QueueFight(Uids[0], Uids[1], X.To, X.Back, X.bStopped, B);
+		}
+	}
+	// how smoothly each kind of shot ran, in real time, written beside the pictures as speed.txt
+	if (Screen == EFLScreen::Play && DemoTime > 5) DemoFrames.FindOrAdd(Fight ? (int32)Fight->Now() : -1).Add((float)FApp::GetDeltaTime() * 1000);
+	if (DemoTime > (bShow ? 1000 : 110))
+	{
+		FString Out; static const TCHAR* Names[] = {TEXT("board"), TEXT("dive"), TEXT("advance"), TEXT("fire"), TEXT("impact"), TEXT("home")};
+		for (TPair<int32, TArray<float>>& P : DemoFrames)
+		{
+			TArray<float>& F = P.Value; F.Sort(); float Sum = 0; int32 Slow = 0; for (float V : F) { Sum += V; Slow += V > 34; }
+			Out += FString::Printf(TEXT("%-8s %5d frames, average %.0f a second, slowest 1%% %.0f ms, worst %.0f ms, %d slower than 30 a second\n"), Names[P.Key + 1], F.Num(), 1000 * F.Num() / FMath::Max(1.f, Sum), F[(F.Num() * 99) / 100], F.Last(), Slow);
+		}
+		FFileHelper::SaveStringToFile(Out, *(FPaths::ProjectSavedDir() / TEXT("Demo/speed.txt"))); FPlatformMisc::RequestExit(false);
+	}
 }
 void AFLTable::Tick(float Dt)
 {
@@ -450,6 +476,6 @@ void AFLTable::Tick(float Dt)
 		const TSharedPtr<FStep> Now = Steps[0]; const bool bDone = Now->Run(StepTime, Dt); StepTime += Dt;
 		if (Steps.Num() && Steps[0] == Now && bDone) { Steps.RemoveAt(0); StepTime = 0; }
 	}
-	else if (Screen == EFLScreen::Play && Real.Phase == FL::EPhase::Play && (Real.Active == 1 || bDemo)) { Think -= Dt; if (Think <= 0) { Think = .55f; Do(FL::PickAction(Real, Real.Active, (uint32)FMath::Rand())); } }
+	else if (Screen == EFLScreen::Play && Real.Phase == FL::EPhase::Play && (Real.Active == 1 || bDemo) && !bShow) { Think -= Dt; if (Think <= 0) { Think = .55f; Do(FL::PickAction(Real, Real.Active, (uint32)FMath::Rand())); } }
 	MoveCamera(Dt);
 }

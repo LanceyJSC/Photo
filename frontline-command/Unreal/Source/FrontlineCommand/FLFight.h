@@ -39,6 +39,7 @@ public:
 	EShot Now() const { return Shots[Index].Kind; }
 	int32 Who() const { return Shots[Index].Who; }
 	float Time() const { return T; }
+	float Length() const { return Shots[Index].Len; }
 private:
 	struct FShot { EShot Kind; int32 Who; float Len; };
 	struct FState { FFLFighter K; FFLRigData Rig; bool bHQ = false, bDies = false, bDead = false, bCrashed = false, bLit = false; int32 Damage = 0, Fired = 0, Hits = 0; float FireAge = 99, HitAge = 99, DeadAge = 0, Swing = 24, Travel = 0; FVector Base = FVector::ZeroVector, Dir = FVector::ForwardVector, Fall = FVector::ZeroVector; };
