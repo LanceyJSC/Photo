@@ -1,5 +1,5 @@
 """Imports the exported models, textures and sounds and builds the materials. Runs inside Unreal:
-UnrealEditor-Cmd FrontlineCommand.uproject -run=pythonscript -script=Import/import_assets.py"""
+UnrealEditor-Cmd FrontlineCommand.uproject -ExecutePythonScript=Import/import_assets.py -nullrhi"""
 import glob, os, sys
 import unreal as u
 SRC = os.path.join(u.Paths.convert_relative_path_to_full(u.Paths.project_dir()), 'Import'); SND = os.path.join(SRC, '..', '..', 'Art', 'sounds'); G = '/Game/FL/'
@@ -61,7 +61,8 @@ def baked(name, two):
 def baked_flat(name):   # no normal map, for grass and wire
     m = material(name, two=True); bc = texp(m, 'BC', 'T_Plate_BC', -400); mk = texp(m, 'Masks', 'T_Plate_M', 0, ST.SAMPLERTYPE_MASKS); ME.connect_material_property(bc, 'RGB', P.MP_BASE_COLOR); ME.connect_material_property(mk, 'G', P.MP_ROUGHNESS); ME.connect_material_property(mk, 'B', P.MP_METALLIC); return done(m, True)
 solid, thin, flat = baked('M_Baked', False), baked('M_BakedTwoSided', True), baked_flat('M_BakedFlat')
-m = material('M_Face'); t = texp(m, 'Face', 'T_CardBack', -200); d = colour(m, 'Tint', (1, 1, 1, 1), 200); b = mul(m, t, 'RGB', d, '', -350, 0); ME.connect_material_property(b, '', P.MP_BASE_COLOR); ME.connect_material_property(mul(m, b, '', scalar(m, 'Lift', .16, 500), '', -150, 200), '', P.MP_EMISSIVE_COLOR); ME.connect_material_property(scalar(m, 'Rough', .6, 650), '', P.MP_ROUGHNESS); done(m)
+m = material('M_Face'); t = texp(m, 'Face', 'T_CardBack', -200); d = colour(m, 'Tint', (1, 1, 1, 1), 200); b = mul(m, t, 'RGB', d, '', -350, 0); ME.connect_material_property(b, '', P.MP_BASE_COLOR); ME.connect_material_property(mul(m, b, '', scalar(m, 'Lift', .16, 500), '', -150, 200), '', P.MP_EMISSIVE_COLOR); ME.connect_material_property(scalar(m, 'Rough', .9, 650), '', P.MP_ROUGHNESS); ME.connect_material_property(scalar(m, 'Shine', 0., 800), '', P.MP_SPECULAR); done(m)   # no shine, or the low sun washes the photos out
+m = material('M_Horizon'); ME.connect_material_property(colour(m, 'Color', (.075, .068, .030, 1), 0), '', P.MP_BASE_COLOR); ME.connect_material_property(scalar(m, 'Rough', 1., 300), '', P.MP_ROUGHNESS); ME.connect_material_property(scalar(m, 'Shine', 0., 450), '', P.MP_SPECULAR); done(m)
 m = material('M_Number', u.BlendMode.BLEND_MASKED); uv = node(m, u.MaterialExpressionTextureCoordinate, -1200, 0, u_tiling=.125, v_tiling=.25); off = node(m, u.MaterialExpressionVectorParameter, -1200, 200, parameter_name='UVOff', default_value=u.LinearColor(0, 0, 0, 0)); mask = node(m, u.MaterialExpressionComponentMask, -1050, 200, r=True, g=True, b=False, a=False); ME.connect_material_expressions(off, '', mask, '')
 add = node(m, u.MaterialExpressionAdd, -900, 0); ME.connect_material_expressions(uv, '', add, 'A'); ME.connect_material_expressions(mask, '', add, 'B'); t = texp(m, 'Numbers', 'T_Numbers', 0); ME.connect_material_expressions(add, '', t, 'UVs'); c = colour(m, 'Color', (.88, .80, .62, 1), 300)
 ME.connect_material_property(c, '', P.MP_BASE_COLOR); ME.connect_material_property(mul(m, c, '', scalar(m, 'Lift', .45, 500), '', -300, 300), '', P.MP_EMISSIVE_COLOR); ME.connect_material_property(t, 'A', P.MP_OPACITY_MASK); done(m)

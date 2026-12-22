@@ -8,7 +8,7 @@ A modern-day military card game, being rebuilt as a downloadable game in C++ and
 | `Tests` | Replays 400 games to check the C++ rules against the original version. Run `Tests/run.sh` | Done |
 | `Blender` | Scripts that build the battlefield, HQs, vehicles, cards and unit plates | In progress |
 | `Art` | Card photos, flags, font, and photo credits | In progress |
-| `Unreal` | The game: battlefield, cards, camera, fights, effects, sound and menus | Written, not yet built or run in Unreal |
+| `Unreal` | The game: battlefield, cards, camera, fights, effects, sound and menus | Built and run on a Mac in Unreal 5.8; demo pictures checked |
 
 ## Design rules
 

@@ -8,7 +8,8 @@ if [ -z "$UE" ]; then for d in "/Users/Shared/Epic Games"/UE_5.8* "/Users/Shared
 echo "Using $UE"; ED="$UE/Engine/Binaries/Mac/UnrealEditor.app/Contents/MacOS/UnrealEditor"; CMD="$UE/Engine/Binaries/Mac/UnrealEditor-Cmd"; [ -x "$CMD" ] || CMD="$ED"; mkdir -p Saved
 code() { "$UE/Engine/Build/BatchFiles/Mac/Build.sh" FrontlineCommandEditor Mac Development -Project="$PROJ" -WaitMutex; }
 assets() {
-  "$CMD" "$PROJ" -run=pythonscript -script="$HERE/Import/import_assets.py" -unattended -nosplash -stdout 2>&1 | tee Saved/import.log | grep --line-buffered FLIMPORT || true
+  # The full editor (without a picture), not -run=pythonscript: the FBX importer opens a message window for warnings, which crashes a commandlet
+  "$CMD" "$PROJ" "-ExecutePythonScript=$HERE/Import/import_assets.py" -unattended -nullrhi -nosound -nosplash -stdout -FullStdOutLogOutput 2>&1 | tee Saved/import.log | grep --line-buffered FLIMPORT || true
   grep -q "FLIMPORT DONE" Saved/import.log || { echo "The asset import had problems. See $HERE/Saved/import.log"; exit 1; }
 }
 demo() { rm -rf Saved/Demo; "$ED" "$PROJ" -game -windowed -ResX=1440 -ResY=900 -FLDemo -log; ls Saved/Demo; }

@@ -49,7 +49,7 @@ void AFLFx::Tracer(const FVector& From, const FVector& To, float Time, float S) 
 void AFLFx::Trail(const FVector& Pos, float S) { FFLPuff& P = Add(TEXT("Puff1"), Pos, Rnd.VRand() * 8, 1.1f, 9 * S, 40 * S, FLinearColor(.55f, .52f, .48f, .5f)); P.Drag = 1; }
 void AFLFx::Number(const FVector& Pos, int32 Value, const FLinearColor& C)
 {
-	FFLPuff& P = Numbers[NextNumber]; NextNumber = (NextNumber + 1) % Numbers.Num(); SetNumber(P.Mat, Value); P.Mat->SetVectorParameterValue(TEXT("Color"), C); P.Mat->SetScalarParameterValue(TEXT("Lift"), 2.2f);
+	FFLPuff& P = Numbers[NextNumber]; NextNumber = (NextNumber + 1) % Numbers.Num(); SetNumber(P.Mat, Value); P.Mat->SetVectorParameterValue(TEXT("Color"), C); P.Mat->SetScalarParameterValue(TEXT("Lift"), .9f);
 	P.Pos = Pos; P.Vel = FVector(0, 0, 62); P.Drag = 1.5f; P.Life = 1.25f; P.Age = 0; P.Size0 = 125; P.Size1 = 82; P.Angle = 0; P.Spin = 0; P.Gravity = 0; P.Comp->SetVisibility(true);
 }
 

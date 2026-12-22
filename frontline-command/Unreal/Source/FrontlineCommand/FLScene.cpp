@@ -35,7 +35,7 @@ void AFLScene::BeginPlay()
 	Super::BeginPlay();
 	for (const TCHAR* N : {TEXT("GroundNear"), TEXT("GroundFar"), TEXT("Ruins"), TEXT("Wire")}) Part(this, GetRootComponent(), Mesh(N));
 	// plain ground out to the horizon, hidden by the fog
-	UStaticMeshComponent* Far = Part(this, GetRootComponent(), Mesh(TEXT("Quad")), Mat(TEXT("MI_GroundFar")), false); Far->SetRelativeLocation(FVector(0, -2000, -45)); Far->SetRelativeScale3D(FVector(1200, 1200, 1));
+	UStaticMeshComponent* Far = Part(this, GetRootComponent(), Mesh(TEXT("Quad")), Mat(TEXT("M_Horizon")), false); Far->SetRelativeLocation(FVector(0, -2000, -45)); Far->SetRelativeScale3D(FVector(1200, 1200, 1));
 	Scatter();
 }
 

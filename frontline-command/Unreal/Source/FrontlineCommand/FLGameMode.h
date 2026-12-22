@@ -11,4 +11,6 @@ class AFLGameMode : public AGameModeBase
 public:
 	AFLGameMode();
 	virtual void BeginPlay() override;
+private:
+	UPROPERTY() TArray<TObjectPtr<UObject>> Loaded;   // keeps the art in memory, so cards and models never appear blank or late
 };

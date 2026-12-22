@@ -43,7 +43,7 @@ void AFLTable::BeginPlay()
 	SAssignNew(Hud, SFLHud).Table(this);
 	if (GEngine && GEngine->GameViewport) GEngine->GameViewport->AddViewportWidgetContent(Hud.ToSharedRef(), 10);
 	Quality = 0; CycleQuality();
-	bDemo = FParse::Param(FCommandLine::Get(), TEXT("FLDemo")); if (bDemo) StartMatch();
+	bDemo = FParse::Param(FCommandLine::Get(), TEXT("FLDemo")); FParse::Value(FCommandLine::Get(), TEXT("FLMine="), Mine); FParse::Value(FCommandLine::Get(), TEXT("FLTheirs="), Theirs); Mine = FMath::Clamp(Mine, 0, 3); Theirs = FMath::Clamp(Theirs, 0, 3); if (bDemo) StartMatch();
 }
 void AFLTable::EndPlay(const EEndPlayReason::Type Reason)
 {
@@ -185,8 +185,8 @@ void AFLTable::QueueFight(int32 From, int32 To, int32 ToDamage, int32 FromDamage
 		Pose(F->MA.Get(), F->RotorA.Get(), F->A, F->PA, F->Dir, Fire + FMath::Max(0, F->Fired - 1) * F->A.Gap, true); Pose(F->MD.Get(), F->RotorD.Get(), F->D, F->PB, -F->Dir, F->FiredBack ? Back + (F->FiredBack - 1) * F->D.Gap : 99, false);
 		auto Shoot = [&](AActor* M, const FFLFighter& K, int32 N, const FVector& P, const FVector& Target, const FVector& D)
 		{
-			FVector Tip = M ? M->GetActorTransform().TransformPosition(K.Muzzle) : P + D * 60 + K.Muzzle; if (K.Move == EFLMove::Foot) Tip += FVector(FMath::FRandRange(-34, 34), FMath::FRandRange(-34, 34), 0);
-			const FVector Aim = Target + FVector(FMath::FRandRange(-35, 35), FMath::FRandRange(-35, 35), 26); Fx->Muzzle(Tip, (Aim - Tip).GetSafeNormal(), K.Flash); Fx->Tracer(Tip, Aim, .18f, K.Flash);
+			FVector Tip = M ? M->GetActorTransform().TransformPosition(K.Muzzle) : P + D * 60 + K.Muzzle; if (K.Move == EFLMove::Foot) Tip += FVector(FMath::FRandRange(-34.f, 34.f), FMath::FRandRange(-34.f, 34.f), 0);
+			const FVector Aim = Target + FVector(FMath::FRandRange(-35.f, 35.f), FMath::FRandRange(-35.f, 35.f), 26); Fx->Muzzle(Tip, (Aim - Tip).GetSafeNormal(), K.Flash); Fx->Tracer(Tip, Aim, .18f, K.Flash);
 			if (N == 0 || K.Gap > .15f) Play(K.Fire, K.Move == EFLMove::Foot ? .75f : 1.f);   // machine gun recordings already hold the whole burst
 		};
 		auto Land = [&](int32 Uid, const FVector& P, int32 Damage, float Size)
@@ -194,6 +194,7 @@ void AFLTable::QueueFight(int32 From, int32 To, int32 ToDamage, int32 FromDamage
 			Fx->Explosion(P + FVector(0, 0, 12), Size); Play(TEXT("explosion"), .9f); Fx->Number(P + FVector(0, 0, 120), Damage, FLinearColor(1, .14f, .05f));
 			if (TObjectPtr<AFLCard>* C = Units.Find(Uid)) { (*C)->SetNumbers((*C)->Attack, FMath::Max(0, (*C)->Defense - Damage), true, false); (*C)->Kick(FVector(0, 0, 22)); }
 		};
+		if (bDemo && F->bModelA && !F->bStopped && T >= Fire + .12f && !DemoModels.Contains(F->A.Model)) { DemoModels.Add(F->A.Model); FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("Demo/fight_%s.png"), F->A.Model), true, false); }
 		if (F->bStopped)   // shot down before it could fire
 		{
 			if (T > Fire - .25f && !F->bHitDone) { F->bHitDone = true; Land(F->From, F->MA.IsValid() ? F->MA->GetActorLocation() - FVector(0, 0, 12) : F->PA, F->DamageFrom, 1.1f); if (F->MA.IsValid()) { F->MA->Destroy(); F->MA = nullptr; } }
@@ -275,12 +276,12 @@ void AFLTable::Layout()
 	{
 		const TObjectPtr<AFLCard>* C = Hand.Find(H[I].Uid); if (!C || !*C) continue;
 		const double A = I - (N - 1) / 2.0;
-		if (bPick) (*C)->Goal = HandSpot(A * Step, Swap.Contains(H[I].Uid) ? -28 : 6, 560, .84, 0);
+		if (bPick) (*C)->Goal = HandSpot(A * Step, Swap.Contains(H[I].Uid) ? -28 : 6, N > 4 ? 680 : 560, .84, 0);
 		else if (H[I].Uid == DragHand) (*C)->Goal = FTransform(HandSpot(0, 0, 1, 1, 0).GetRotation(), RayFrom + RayDir * 470, FVector(.52));
 		else if (H[I].Uid == HoverHand) (*C)->Goal = HandSpot(A * Step, -78, 500, .98, 0);
 		else (*C)->Goal = HandSpot(A * Step, -196 - 3.2 * A * A, 560 - I * 2.5, .86, A * 3.4);
 	}
-	for (int32 I = 0; I < Backs.Num(); I++) if (Backs[I]) { const double A = I - (Backs.Num() - 1) / 2.0; Backs[I]->Goal = HandSpot(A * 44, 238 + 1.3 * A * A, 620 - I * 2, .42, -A * 3); }
+	for (int32 I = 0; I < Backs.Num(); I++) if (Backs[I]) { const double A = I - (Backs.Num() - 1) / 2.0; Backs[I]->Goal = HandSpot(A * 44, (Screen == EFLScreen::Mulligan ? 300 : 212) + 1.3 * A * A, 620 - I * 2, .42, -A * 3); }
 }
 
 void AFLTable::Glows()
@@ -399,7 +400,8 @@ void AFLTable::MoveCamera(float Dt)
 }
 void AFLTable::Demo(float Dt)
 {
-	// -FLDemo: the computer plays both sides and saves pictures, to check a build without anyone at the mouse
+	// -FLDemo: the computer plays both sides and saves pictures, plus one of each model as it first fires, to check a build without anyone at the mouse.
+	// -FLMine=0 to 3 and -FLTheirs=0 to 3 choose the forces: us, uk, ru, cn
 	DemoTime += Dt; if (Screen == EFLScreen::Mulligan && DemoTime > 2) ConfirmMulligan();
 	static const float At[] = {1.5f, 6, 14, 22, 30, 38, 46, 54, 62, 70};
 	if (DemoShots < UE_ARRAY_COUNT(At) && DemoTime > At[DemoShots]) { DemoShots++; FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("Demo/shot_%02d.png"), DemoShots), true, false); }

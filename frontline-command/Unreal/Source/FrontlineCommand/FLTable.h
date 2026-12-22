@@ -80,5 +80,5 @@ private:
 	FL::FAction Pending; bool bPending = false;   // a unit has been placed and now needs a target for its effect
 	FVector RayFrom = FVector::ZeroVector, RayDir = FVector::ForwardVector;
 	FVector CamPos, CamLook, CamPosGoal, CamLookGoal; float CamSpeed = 4.f;
-	float Think = 0, DemoTime = 0; bool bDemo = false; int32 DemoShots = 0;
+	float Think = 0, DemoTime = 0; bool bDemo = false; int32 DemoShots = 0; TSet<FString> DemoModels;
 };

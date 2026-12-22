@@ -16,9 +16,9 @@ namespace
 const FLinearColor Ivory(.86f, .78f, .60f), Dull(.45f, .41f, .33f), Orange(.62f, .14f, .02f), Steel(.05f, .055f, .05f), Brass(.42f, .27f, .10f);
 FSlateFontInfo Type(int32 Size, bool bHeavy = true) { return FSlateFontInfo(FPaths::ConvertRelativePathToFull(FPaths::ProjectContentDir() / TEXT("Fonts") / (bHeavy ? TEXT("SairaCondensed-ExtraBold.ttf") : TEXT("SairaCondensed-SemiBold.ttf"))), Size); }
 const FSlateBrush* White() { return FCoreStyle::Get().GetBrush("WhiteBrush"); }
-TSharedRef<STextBlock> Words(TAttribute<FText> Text, int32 Size, TAttribute<FSlateColor> Color = FSlateColor(Ivory), bool bHeavy = true)
+TSharedRef<STextBlock> Words(TAttribute<FText> Text, int32 Size, TAttribute<FSlateColor> Color = FSlateColor(Ivory), bool bHeavy = true, TAttribute<FLinearColor> Shadow = FLinearColor(0, 0, 0, .8f))
 {
-	return SNew(STextBlock).Text(Text).Font(Type(Size, bHeavy)).ColorAndOpacity(Color).ShadowOffset(FVector2D(2, 2)).ShadowColorAndOpacity(FLinearColor(0, 0, 0, .8f)).Justification(ETextJustify::Center);
+	return SNew(STextBlock).Text(Text).Font(Type(Size, bHeavy)).ColorAndOpacity(Color).ShadowOffset(FVector2D(2, 2)).ShadowColorAndOpacity(Shadow).Justification(ETextJustify::Center);
 }
 TSharedRef<SWidget> Button(TAttribute<FText> Text, int32 Size, TAttribute<FSlateColor> Fill, TFunction<void()> Click, TAttribute<bool> Enabled = true)
 {
@@ -106,9 +106,9 @@ void SFLHud::Construct(const FArguments& Args)
 		]
 		// big messages and small hints
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center).Padding(0, 0, 0, 160)
-		[ SNew(SBox).Visibility(EVisibility::HitTestInvisible)[ Words(Text([](const AFLTable& A) { return A.Banner; }), 60, TAttribute<FSlateColor>::CreateLambda([T]() { return FSlateColor(Ivory.CopyWithNewOpacity(T.IsValid() ? FMath::Min(1.f, T->BannerTime * 2.5f) : 0)); })) ] ]
+		[ SNew(SBox).Visibility(EVisibility::HitTestInvisible)[ Words(Text([](const AFLTable& A) { return A.Banner; }), 60, TAttribute<FSlateColor>::CreateLambda([T]() { return FSlateColor(Ivory.CopyWithNewOpacity(T.IsValid() ? FMath::Min(1.f, T->BannerTime * 2.5f) : 0)); }), true, TAttribute<FLinearColor>::CreateLambda([T]() { return FLinearColor(0, 0, 0, T.IsValid() ? FMath::Min(.8f, T->BannerTime * 2) : 0); })) ] ]
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center).Padding(0, 150, 0, 0)
-		[ SNew(SBox).Visibility(EVisibility::HitTestInvisible)[ Words(Text([](const AFLTable& A) { return A.Hint; }), 26, TAttribute<FSlateColor>::CreateLambda([T]() { return FSlateColor(FLinearColor(1.f, .62f, .25f, T.IsValid() ? FMath::Min(1.f, T->HintTime * 2) : 0)); }), false) ] ]
+		[ SNew(SBox).Visibility(EVisibility::HitTestInvisible)[ Words(Text([](const AFLTable& A) { return A.Hint; }), 26, TAttribute<FSlateColor>::CreateLambda([T]() { return FSlateColor(FLinearColor(1.f, .62f, .25f, T.IsValid() ? FMath::Min(1.f, T->HintTime * 2) : 0)); }), false, TAttribute<FLinearColor>::CreateLambda([T]() { return FLinearColor(0, 0, 0, T.IsValid() ? FMath::Min(.8f, T->HintTime * 1.6f) : 0); })) ] ]
 		// result
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
 		[
