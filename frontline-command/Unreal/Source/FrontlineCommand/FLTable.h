@@ -1,0 +1,84 @@
+#pragma once
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "Rules/FLRules.h"
+#include "FLTable.generated.h"
+
+class ACameraActor;
+class AFLCard;
+class AFLFx;
+class UAudioComponent;
+class UStaticMeshComponent;
+class UMaterialInstanceDynamic;
+class SFLHud;
+
+enum class EFLScreen : uint8 { Menu, Mulligan, Play, Over };
+
+/** Runs a match: input, the computer opponent, card layout, camera and fight scenes. The rules live in Rules/FLRules. */
+UCLASS()
+class AFLTable : public AActor
+{
+	GENERATED_BODY()
+public:
+	AFLTable();
+	virtual void BeginPlay() override;
+	virtual void Tick(float Dt) override;
+	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
+
+	// used by the on-screen controls
+	void StartMatch();
+	void ConfirmMulligan();
+	void EndTurn();
+	void ToMenu();
+	void CycleQuality();
+	bool CanEndTurn() const;
+	EFLScreen Screen = EFLScreen::Menu;
+	int32 Mine = 0, Theirs = 2, Quality = 1;
+	FL::FState Shown;                    // what is on the table right now; the real state may be a fight ahead
+	FString Banner, Hint; float BannerTime = 0, HintTime = 0;
+
+private:
+	struct FStep { TFunction<bool(float T, float Dt)> Run; };
+	struct FFight;
+	void Say(const FString& Text, float Time = 1.6f) { Banner = Text; BannerTime = Time; }
+	void Tip(const FString& Text) { Hint = Text; HintTime = 2.6f; }
+	void Play(const FString& Sound, float Volume = 1.f, float Pitch = 1.f);
+	void Queue(TFunction<bool(float, float)> F) { Steps.Add(MakeShared<FStep>(FStep{MoveTemp(F)})); }
+	void Do(const FL::FAction& A);
+	void QueueEvents(const std::vector<FL::FEvent>& Ev, const FL::FState& After);
+	void QueueFight(int32 From, int32 To, int32 ToDamage, int32 FromDamage, bool bIntercepted, const FL::FState& Before);
+	void Sync(const FL::FState& S, bool bKeepDead);
+	void Layout();
+	void Glows();
+	void Input(float Dt);
+	void Release();
+	void MoveCamera(float Dt);
+	void Demo(float Dt);
+	void ClearTable();
+	void ShowArrow(const FVector* From, const FVector& To);
+	FTransform HandSpot(double X, double Up, double Depth, double Scale, double Roll) const;
+	FVector OnBoard(double Z = 16) const;
+	FVector UnitPos(int32 Uid) const;
+	AFLCard* UnitAt() const;
+	bool Busy() const { return Steps.Num() > 0; }
+
+	FL::FState Real;
+	std::vector<FL::FAction> Options;    // everything the player may do now
+	TArray<TSharedPtr<FStep>> Steps; float StepTime = 0;
+	UPROPERTY() TMap<int32, TObjectPtr<AFLCard>> Units;
+	UPROPERTY() TMap<int32, TObjectPtr<AFLCard>> Hand;
+	UPROPERTY() TArray<TObjectPtr<AFLCard>> Backs;
+	UPROPERTY() TObjectPtr<AFLCard> Preview;
+	UPROPERTY() TObjectPtr<AFLCard> BigCard;
+	UPROPERTY() TObjectPtr<ACameraActor> Camera;
+	UPROPERTY() TObjectPtr<AFLFx> Fx;
+	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Dots;
+	UPROPERTY() TArray<TObjectPtr<AActor>> Models;
+	TSharedPtr<SFLHud> Hud;
+	TSet<int32> Swap;                    // cards marked for replacement
+	int32 HoverHand = 0, DragHand = 0, DragUnit = 0, Gap = -1, PreviewCard = -1; bool bWasDown = false, bGapFront = false;
+	FL::FAction Pending; bool bPending = false;   // a unit has been placed and now needs a target for its effect
+	FVector RayFrom = FVector::ZeroVector, RayDir = FVector::ForwardVector;
+	FVector CamPos, CamLook, CamPosGoal, CamLookGoal; float CamSpeed = 4.f;
+	float Think = 0, DemoTime = 0; bool bDemo = false; int32 DemoShots = 0;
+};

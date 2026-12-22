@@ -1,0 +1,8 @@
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+Content/FL/
+Packaged/
+*.xcworkspace
+*.xcodeproj

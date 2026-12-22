@@ -6,9 +6,9 @@ A modern-day military card game, being rebuilt as a downloadable game in C++ and
 | --- | --- | --- |
 | `Unreal/Source/FrontlineCommand/Rules` | The full game rules and computer opponent in plain C++ | Done, tested |
 | `Tests` | Replays 400 games to check the C++ rules against the original version. Run `Tests/run.sh` | Done |
-| `Blender` | Scripts that build the table, battlefield, HQs, cards and unit plates | In progress |
+| `Blender` | Scripts that build the battlefield, HQs, vehicles, cards and unit plates | In progress |
 | `Art` | Card photos, flags, font, and photo credits | In progress |
-| Unreal project | Board, camera, input, effects, menus, packaging | Not started |
+| `Unreal` | The game: battlefield, cards, camera, fights, effects, sound and menus | Written, not yet built or run in Unreal |
 
 ## Design rules
 
@@ -17,6 +17,27 @@ A modern-day military card game, being rebuilt as a downloadable game in C++ and
 - All 3D models are built for this game in Blender, from reference photos.
 - Sounds are real recordings matched to the unit: a tank gun for a tank, rotor and cannon for an attack helicopter, and so on. The game has its own music.
 - New cards and factions are added as data, not code.
+
+## Unreal project
+
+`Unreal/FrontlineCommand.uproject` targets Unreal Engine 5.8. On a Mac with Unreal and Xcode installed:
+
+```
+cd frontline-command/Unreal
+./build_mac.command          # compile, import the assets, then let the computer play itself and save pictures
+./build_mac.command play     # play it
+./build_mac.command package  # make a stand-alone app in Unreal/Packaged
+```
+
+- `code`, `assets` and `demo` run those steps one at a time. The demo pictures go to `Unreal/Saved/Demo`.
+- `Import/import_assets.py` runs inside Unreal and makes everything under `Content/FL`, which is not stored in git. It checks the scale and direction of the models and ends with `FLIMPORT DONE` when all is well.
+- The game starts in Unreal's empty map; the code builds the battlefield. `FLScene` is the landscape and light, `FLTable` runs the match, camera and fights, `FLCard` is a card, `FLFx` the smoke and explosions, `FLHud` the menus, and `Rules/` the rules.
+- `FLUnits.h` says which model and sounds each unit uses in a fight.
+
+### Rebuilding the game files
+
+- `Blender/export.py <name ...>` makes the models and textures in `Unreal/Import` and the grass, rock and tree positions in `Unreal/Content/Data`. `Blender/check_export.py` renders them back as a check.
+- `Tools/build_cards.py` paints the card faces from the card table and `Art/photos`.
 
 ## Sounds
 
