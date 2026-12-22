@@ -10,24 +10,31 @@ bool Flies(EFLMove M) { return M == EFLMove::Hover || M == EFLMove::Pass; }
 FQuat Turn(double X, double Y, double Z, float Degrees) { return FQuat(FVector(X, Y, Z), FMath::DegreesToRadians(Degrees)); }
 }
 
+void FLStand(const IFLStage& Stage, const FVector& At, const FVector& D, double R, double Q, double Lift, FVector& Pos, float& Slope, float& Lean)
+{
+	const double F = Stage.Ground(At.X + D.X * R, At.Y), B = Stage.Ground(At.X - D.X * R, At.Y), L = Stage.Ground(At.X, At.Y - Q), O = Stage.Ground(At.X, At.Y + Q);
+	Pos = FVector(At.X, At.Y, FMath::Max((F + B) * .5, (L + O) * .5) + Lift); Slope = FMath::RadiansToDegrees(FMath::Atan2(B - F, 2 * R)); Lean = FMath::RadiansToDegrees(FMath::Atan2((O - L) * D.X, 2 * Q));
+}
+
 float FFLFight::Pre(int32 I) const { const float Wait = S[I].K.Move == EFLMove::Foot ? .40f : S[I].K.Move == EFLMove::Ground ? .75f : .55f; return I == 0 ? Wait : Wait * .7f; }
 float FFLFight::FlightTime(EFLRound R) const { return R == EFLRound::Missile ? .42f : R == EFLRound::Bomb ? .60f : .14f; }
 
-void FFLFight::Begin(IFLStage* InStage, const FSide& A, const FSide& B, bool bLeft, bool bStopped, bool bReturn, bool bQuick, const FVector& CardA, const FVector& CardB, const FVector& Home, const FVector& HomeAt, float InHomeFov, int32 Seed)
+void FFLFight::Begin(IFLStage* InStage, const FSide& A, const FSide& B, bool bLeft, bool bAirDefence, bool bStopped, bool bReturn, bool bPins, bool bQuick, const FVector& CardA, const FVector& CardB, const FVector& Home, const FVector& HomeAt, float InHomeFov, int32 Seed)
 {
-	*this = FFLFight(); Stage = InStage; Rnd = FRandomStream(Seed); CardPos[0] = CardA; CardPos[1] = CardB; HomePos = Home; HomeLook = HomeAt; HomeFov = InHomeFov; View = Rnd.RandRange(0, 1);
+	*this = FFLFight(); Stage = InStage; Rnd = FRandomStream(Seed); CardPos[0] = CardA; CardPos[1] = CardB; HomePos = Home; HomeLook = HomeAt; HomeFov = InHomeFov; View = Rnd.RandRange(0, 1); bPin = bPins;
+	Battery = {TEXT("Launcher"), TEXT("rpg_fire"), TEXT(""), EFLMove::Ground, 1, 0.f, FVector(100, 0, 330), 1.f, EFLRound::Missile, 1.15f};
 	const FSide* In[2] = {&A, &B};
 	for (int32 I = 0; I < 2; I++)
 	{
-		FState& X = S[I]; X.K = In[I]->K; X.bHQ = In[I]->bHQ; X.bDies = In[I]->bDies; X.Damage = In[I]->Damage; if (!X.bHQ) X.Rig = FFLRigData::For(X.K.Model);
+		Models.Add(In[I]->Model); FState& X = S[I]; X.K = In[I]->K; X.bHQ = In[I]->bHQ; X.bDies = In[I]->bDies; X.Damage = In[I]->Damage; if (!X.bHQ) X.Rig = FFLRigData::For(X.K.Model);
 		const bool bOnLeft = (I == 0) == bLeft; X.Dir = FVector(bOnLeft ? 1 : -1, 0, 0); X.Base = Middle - X.Dir * Half; X.Swing = Rnd.RandRange(0, 1) ? 34.f : -26.f;
 	}
 	auto FireTime = [this](int32 I) { return Pre(I) + (S[I].K.Shots - 1) * S[I].K.Gap + .38f; };
-	auto HitTime = [this](int32 Victim) { const FState& V = S[Victim]; return FlightTime(S[1 - Victim].K.Round) + .1f + (S[1 - Victim].K.Shots - 1) * S[1 - Victim].K.Gap * .8f + (V.bHQ && V.bDies ? 3.2f : V.bDies ? (V.K.Move == EFLMove::Pass || V.K.Move == EFLMove::Hover ? 2.5f : 2.0f) : 1.05f); };
+	auto HitTime = [this](int32 Victim, bool bBattery = false, bool bFinal = true) { const FState& V = S[Victim]; const FFLFighter& G = bBattery ? Battery : S[1 - Victim].K; if (bPin && !bBattery) return 2.5f; return FlightTime(G.Round) + .1f + (G.Shots - 1) * G.Gap * .8f + (!bFinal ? .95f : V.bHQ && V.bDies ? 3.2f : V.bDies ? (V.K.Move == EFLMove::Pass || V.K.Move == EFLMove::Hover ? 2.5f : 2.0f) : 1.05f); };
 	Shots.Add({EShot::Dive, 0, bQuick ? .35f : .50f});
 	if (!bQuick) Shots.Add({EShot::Advance, 0, S[0].K.Move == EFLMove::Foot ? 1.1f : S[0].K.Move == EFLMove::Pass ? 1.4f : 1.75f});
-	if (bStopped) Shots.Add({EShot::Impact, 0, HitTime(0)});
-	else
+	if (bAirDefence) { Models.Add(Battery.Model); Shots.Add({EShot::Launch, 0, bQuick ? 1.0f : 1.35f}); Shots.Add({EShot::Impact, 0, HitTime(0, true, bStopped || !bReturn), true, bStopped || !bReturn}); }
+	if (!bAirDefence || !bStopped)
 	{
 		// a defender that is about to be destroyed gets its shot off first
 		const bool bTrade = bReturn && S[1].bDies; Shots.Add({EShot::Fire, 0, FireTime(0)}); if (!bTrade) Shots.Add({EShot::Impact, 1, HitTime(1)});
@@ -43,11 +50,14 @@ void FFLFight::Enter()
 	const FShot& Sh = Shots[Index]; FState& W = S[Sh.Who]; T = 0; Puff = 0; Rounds.Empty(); Air.Empty(); bTable = Sh.Kind == EShot::Dive || Sh.Kind == EShot::Home;
 	if (Sh.Kind == EShot::Advance || (Sh.Kind == EShot::Fire && Sh.Who == 0 && Index == 1)) Stage->Engine(W.K.Engine, Flies(W.K.Move) ? .8f : .6f);
 	if (Sh.Kind == EShot::Fire) W.Fired = 0;
+	Still = Sh.Kind == EShot::Fire ? Pre(Sh.Who) + .08f : Sh.Kind == EShot::Launch ? .8f : .62f;
+	Gun = Sh.bBattery || Sh.Kind == EShot::Launch ? Battery : Sh.Kind == EShot::Impact ? S[1 - Sh.Who].K : W.K;   // whose rounds are in the air
+	if (Sh.Kind == EShot::Launch) S[1].Fired = 0;
 	if (Sh.Kind == EShot::Home) { Stage->Engine(FString(), 0); if (!bResults) { bResults = true; Stage->Results(); } }
 	if (Sh.Kind == EShot::Impact)   // everything the shooter just fired arrives here
 	{
-		const FState& A = S[1 - Sh.Who]; const int32 N = A.K.Shots; const float Fly = FlightTime(A.K.Round);
-		for (int32 I = 0; I < N; I++) Air.Add({FVector::ZeroVector, FVector::ZeroVector, -.1f - I * A.K.Gap * .8f, Fly, A.K.Round == EFLRound::Bomb, false, Sh.Who});
+		const bool bAround = bPin && !Sh.bBattery; const int32 N = bAround ? 5 : Gun.Shots; const float Fly = FlightTime(Gun.Round), Every = bAround ? .27f : Gun.Gap * .8f; W.Hits = 0;
+		for (int32 I = 0; I < N; I++) Air.Add({FVector::ZeroVector, FVector::ZeroVector, -.1f - I * Every, Fly, Gun.Round == EFLRound::Bomb, false, Sh.Who});
 	}
 }
 
@@ -80,9 +90,7 @@ void FFLFight::Move(float Dt)
 		if (X.K.Move == EFLMove::Ground || X.K.Move == EFLMove::Foot)
 		{
 			const bool bFoot = X.K.Move == EFLMove::Foot; const FVector At = X.Base - D * (bFoot ? 0 : Back); const double R = bFoot ? 26 : 70, Q = bFoot ? 26 : 36;
-			const double F = Stage->Ground(At.X + D.X * R, At.Y), B = Stage->Ground(At.X - D.X * R, At.Y), L = Stage->Ground(At.X, At.Y - Q), O = Stage->Ground(At.X, At.Y + Q);
-			P.Pos = At + FVector(0, 0, FMath::Max((F + B) * .5, (L + O) * .5) + (bFoot ? -1.0 : 1.2));
-			const float Slope = FMath::RadiansToDegrees(FMath::Atan2(B - F, 2 * R)), Lean = FMath::RadiansToDegrees(FMath::Atan2((O - L) * D.X, 2 * Q));
+			float Slope, Lean; FLStand(*Stage, At, D, R, Q, bFoot ? -1.0 : 1.2, P.Pos, Slope, Lean);
 			const float Shiver = bFoot ? 0 : (Speed > 1 ? .5f : .05f) * FMath::Sin(Clock * 31) * (Dead > 0 ? 0 : 1);
 			const float Rock = bFoot ? 0 : Dip * 2.6f - 3.6f * Jolt * FMath::Exp(-4.2f * Age) * FMath::Sin(11 * Age) + 3.2f * FMath::Exp(-4.f * Hit) * FMath::Sin(13 * Hit);
 			P.Rot = Face * Turn(0, 1, 0, Slope + Rock + Shiver) * Turn(1, 0, 0, -Lean + 2.f * FMath::Exp(-4.f * Hit) * FMath::Sin(15 * Hit));
@@ -124,6 +132,17 @@ void FFLFight::Move(float Dt)
 		if (P.bShow && X.bDead && Puff > .05f && !X.bCrashed) Stage->Burn(P.Pos + FVector(0, 0, Flies(X.K.Move) ? 0 : X.K.Move == EFLMove::Foot ? 8 : 34), X.K.Move == EFLMove::Foot ? .45f : 1.f);
 		else if (P.bShow && X.bCrashed && X.K.Move == EFLMove::Hover && Puff > .05f) Stage->Burn(P.Pos, 1.f);
 	}
+	if (Sh.Kind == EShot::Launch)   // the battery stands well behind the defender
+	{
+		FFLPose& P = Pose[2]; const FVector D = S[1].Dir; float Slope, Lean; FLStand(*Stage, S[1].Base - D * 60, D, 70, 36, 1.2, P.Pos, Slope, Lean); P.Scale = Battery.Scale; const float Age = S[1].Fired ? T - .45f : 9.f;
+		P.Rot = FRotationMatrix::MakeFromXZ(D, FVector::UpVector).ToQuat() * Turn(0, 1, 0, Slope - 1.8f * FMath::Exp(-4.f * Age) * FMath::Sin(11 * Age)) * Turn(1, 0, 0, -Lean); P.bShow = true; Pose[0].bShow = Pose[1].bShow = false;
+		if (!S[1].Fired && T >= .45f)
+		{
+			S[1].Fired = 1; const FVector M = FTransform(P.Rot, P.Pos, FVector(P.Scale)).TransformPosition(Battery.Muzzle), Up = (D * .85 + FVector(0, 0, .53)).GetSafeNormal();
+			Stage->Muzzle(M, Up, 1.1f); Stage->Sound(Battery.Fire, 1.f, .85f); Air.Add({M, M + Up * 1500, 0.f, .85f, false, true, 0}); for (int32 A = 0; A < 10; A++) { const double R = A * PI / 5; Stage->Dust(P.Pos - D * 60 + FVector(0, 0, 8), FVector(FMath::Cos(R), FMath::Sin(R), .2) * 120, 1.4f); }
+		}
+	}
+	else Pose[2].bShow = false;
 	for (int32 I = 0; I < 2; I++) if (S[I].bHQ && S[I].bDead && !bTable && Puff > .05f) Stage->Burn(Pose[I].Pos + FVector(Rnd.FRandRange(-60, 60), Rnd.FRandRange(-30, 30), 80), 1.4f);
 }
 
@@ -141,9 +160,15 @@ void FFLFight::Shoot(int32 I, int32 N)
 }
 void FFLFight::Strike(int32 I, int32 N, int32 Total)
 {
-	FState& X = S[I]; const FState& A = S[1 - I]; const FVector P = Aim(I) + FVector(Rnd.FRandRange(-20, 20), Rnd.FRandRange(0, 26), Rnd.FRandRange(-12, 14)); const bool bLast = N == Total - 1;
-	if (A.K.Round == EFLRound::Bullet) { Stage->Spark(P, A.K.Move == EFLMove::Foot ? .7f : 1.1f); if (N % 2 == 0) X.HitAge = .06f; if (N == 0) Stage->Sound(TEXT("explosion_grenade"), .5f, 1.2f); if (bLast) { Stage->Explosion(P, .6f); Stage->Sound(TEXT("explosion"), .7f, 1.1f); } }
-	else { Stage->Explosion(P, A.K.Round == EFLRound::Shell ? 1.05f : 1.25f); X.HitAge = 0; Stage->Sound(TEXT("explosion"), 1.f, 1.f); }
+	FState& X = S[I]; const FFLFighter& A = Gun; const bool bLast = N == Total - 1; FVector P = Aim(I) + FVector(Rnd.FRandRange(-20, 20), Rnd.FRandRange(0, 26), Rnd.FRandRange(-12, 14));
+	if (bPin && !Shots[Index].bBattery)   // shells falling all round: loud and close, but nothing is hit
+	{
+		const double Q = N * 2.4 + 1.1; P = S[I].Base + FVector(FMath::Cos(Q) * 150, FMath::Sin(Q) * 105, 0); P.Z = Stage->Ground(P.X, P.Y) + 14; Stage->Explosion(P, .95f); Stage->Sound(TEXT("explosion"), .85f, 1.05f); X.HitAge = .10f; X.Hits = N + 1;
+		for (int32 E = 0; E < 8; E++) { const double R = E * PI / 4; Stage->Dust(P, FVector(FMath::Cos(R), FMath::Sin(R), .5) * 95, 1.3f); }
+		return;
+	}
+	if (A.Round == EFLRound::Bullet) { Stage->Spark(P, A.Move == EFLMove::Foot ? .7f : 1.1f); if (N % 2 == 0) X.HitAge = .06f; if (N == 0) Stage->Sound(TEXT("explosion_grenade"), .5f, 1.2f); if (bLast) { Stage->Explosion(P, .6f); Stage->Sound(TEXT("explosion"), .7f, 1.1f); } }
+	else { Stage->Explosion(P, A.Round == EFLRound::Shell ? 1.05f : 1.25f); X.HitAge = 0; Stage->Sound(TEXT("explosion"), 1.f, 1.f); }
 	X.Hits = N + 1;
 }
 
@@ -171,6 +196,10 @@ void FFLFight::Film(float Dt)
 		else { if (View == 0) { Cam = From(P.Pos, D, -250 * Z + 40 * U, 95 * Z, 48 * Z); Look = From(P.Pos, D, 330, 0, X.K.Round == EFLRound::Bomb ? -130 : -40); } else { Cam = From(P.Pos, D, 190 * Z, 145 * Z, -34 * Z); Look = From(P.Pos, D, 0, 0, -12); } Fov = 54; }
 		Fov += Punch; break;
 	}
+	case EShot::Launch:
+	{
+		const FVector G = S[1].Dir; Cam = From(FVector(Pose[2].Pos), G, 285, 185, 34 + 10 * U); const FVector Tube = From(FVector(Pose[2].Pos), G, 8, 0, 66); Look = Rounds.Num() ? FMath::Lerp(Tube, Rounds[0].Pos, FMath::Min(.8f, (T - .45f) * 1.5f)) : Tube; Fov = 54; break;
+	}
 	case EShot::Impact:
 		if (X.bHQ) { Cam = From(Ground, D, 215 + 16 * U, 330, 82 + 14 * U); Look = From(Ground, D, 0, 0, 70); Fov = 48; }
 		else if (M == EFLMove::Ground) { if (View == 0) { Cam = From(Ground, D, 165 * Z, (195 - 16 * U) * Z, 46 + 8 * U); Look = From(P.Pos, D, 6, 0, 38 + 10 * U); Fov = 48; } else { Cam = From(Ground, D, (-205 + 14 * U) * Z, 128 * Z, 96 * Z); Look = From(P.Pos, D, 70, 0, 34); Fov = 50; } }
@@ -188,6 +217,7 @@ bool FFLFight::Step(float Dt)
 {
 	T += Dt; Clock += Dt; Puff += Dt;
 	if (T >= Shots[Index].Len) { if (Index + 1 >= Shots.Num()) { Slow = 1; Fade = 0; Bars = 0; return true; } Index++; Enter(); }
+	Shot = Index;
 	Move(Dt); const FShot Sh = Shots[Index]; FState& W = S[Sh.Who];
 	if (Sh.Kind == EShot::Fire) while (W.Fired < W.K.Shots && T >= Pre(Sh.Who) + W.Fired * W.K.Gap) { Shoot(Sh.Who, W.Fired); W.Fired++; }
 	Rounds.Empty();
@@ -196,15 +226,15 @@ bool FFLFight::Step(float Dt)
 		F.Age += Dt; if (F.Age < 0 || F.Age > F.Time + .05f) continue;
 		if (Sh.Kind == EShot::Impact && !F.bHit)   // incoming rounds follow their target, which may be moving
 		{
-			const FState& A = S[1 - F.Victim]; const FVector D = S[F.Victim].Dir; F.To = Aim(F.Victim); const bool bLob = A.K.Move == EFLMove::Pass || FCString::Strcmp(A.K.Model, TEXT("Howitzer")) == 0 || FCString::Strcmp(A.K.Model, TEXT("Launcher")) == 0;
-			F.From = F.To + (F.bBomb ? D * 190 + FVector(0, 0, 640) : D * 900 + FVector(0, 0, A.K.Round == EFLRound::Missile ? (bLob ? 520 : 60) : bLob ? 620 : 24));
-			if (A.K.Round == EFLRound::Shell || A.K.Round == EFLRound::Bullet) { if (F.Age - Dt < 0) Stage->Tracer(F.From, F.To, F.Time, A.K.Flash); }
+			const FFLFighter& A = Gun; const FVector D = S[F.Victim].Dir; F.To = Aim(F.Victim); const bool bLob = A.Move == EFLMove::Pass || FCString::Strcmp(A.Model, TEXT("Howitzer")) == 0 || FCString::Strcmp(A.Model, TEXT("Launcher")) == 0;
+			F.From = F.To + (Sh.bBattery ? D * 520 - FVector(0, 0, 430) : F.bBomb ? D * 190 + FVector(0, 0, 640) : D * 900 + FVector(0, 0, A.Round == EFLRound::Missile ? (bLob ? 520 : 60) : bLob ? 620 : 24));
+			if (A.Round == EFLRound::Shell || A.Round == EFLRound::Bullet) { if (F.Age - Dt < 0) Stage->Tracer(F.From, F.To, F.Time, A.Flash); }
 		}
-		const bool bSolid = S[Sh.Kind == EShot::Impact ? 1 - F.Victim : Sh.Who].K.Round == EFLRound::Missile || F.bBomb; const float A = FMath::Min(1.f, F.Age / F.Time);
+		const bool bSolid = Gun.Round == EFLRound::Missile || F.bBomb; const float A = FMath::Min(1.f, F.Age / F.Time);
 		if (bSolid && A < 1) { FRound R; const float E = F.bBomb || Sh.Kind == EShot::Impact ? A : A * A * .8f + A * .2f; R.Pos = FMath::Lerp(F.From, F.To, E); if (F.bBomb) R.Pos.Z = FMath::Lerp(F.From.Z, F.To.Z, A * A); R.Dir = (F.To - F.From + (F.bBomb ? FVector(0, 0, 330 * (1 - A)) : FVector::ZeroVector)).GetSafeNormal(); R.bBomb = F.bBomb; Rounds.Add(R); if (!F.bBomb) { Stage->Trail(R.Pos - R.Dir * 40, 1.f); Stage->Trail(R.Pos - R.Dir * 75, 1.f); } }
 		if (Sh.Kind == EShot::Impact && !F.bHit && A >= 1) { F.bHit = true; int32 N = W.Hits; Strike(F.Victim, N, Air.Num()); }
 	}
-	if (Sh.Kind == EShot::Impact && W.bDies && W.Hits >= Air.Num() && Air.Num())   // the killing blow: a beat later it goes up
+	if (Sh.Kind == EShot::Impact && W.bDies && Sh.bFinal && W.Hits >= Air.Num() && Air.Num())   // the killing blow: a beat later it goes up
 	{
 		if (!W.bDead && W.HitAge > .22f) { W.bDead = true; W.DeadAge = 0; Stage->Explosion(Aim(Sh.Who), W.K.Move == EFLMove::Foot && !W.bHQ ? 1.1f : 1.9f); Stage->Sound(TEXT("explosion"), 1.f, .8f); }
 		if (W.bHQ && W.bDead) { const int32 N = FMath::Min(4, (int32)(W.DeadAge / .42f)); if (N > W.Fired) { W.Fired = N; Stage->Explosion(Aim(Sh.Who) + FVector(Rnd.FRandRange(-75, 75), Rnd.FRandRange(-20, 50), Rnd.FRandRange(-40, 40)), 1.7f); Stage->Sound(TEXT("explosion"), 1.f, .75f); } }

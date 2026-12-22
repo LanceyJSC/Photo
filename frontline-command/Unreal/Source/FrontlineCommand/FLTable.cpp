@@ -2,6 +2,7 @@
 #include "FLAssets.h"
 #include "FLCard.h"
 #include "FLFight.h"
+#include "FLOrder.h"
 #include "FLFx.h"
 #include "FLHud.h"
 #include "FLRig.h"
@@ -99,7 +100,7 @@ void AFLTable::ClearTable()
 	for (AFLRig* R : Rigs) if (R) R->Destroy();
 	for (AFLRig* R : Missiles) if (R) R->Destroy();
 	for (AFLRig* R : Bombs) if (R) R->Destroy();
-	Rigs.Empty(); Missiles.Empty(); Bombs.Empty(); Fight.Reset(); Bars = 0; if (Field && bFilming) Field->SetFightLight(false);
+	Rigs.Empty(); Missiles.Empty(); Bombs.Empty(); Film.Reset(); Bars = 0; if (Field && bFilming) Field->SetFightLight(false);
 	bFilming = false; UGameplayStatics::SetGlobalTimeDilation(this, 1.f);
 	if (APlayerCameraManager* M = UGameplayStatics::GetPlayerCameraManager(this, 0)) M->StopCameraFade();
 	if (Camera) Camera->GetCameraComponent()->SetFieldOfView(Fov);
@@ -130,33 +131,60 @@ void AFLTable::Do(const FL::FAction& A)
 	Options.clear(); QueueEvents(Ev, Real);
 }
 
+void AFLTable::Show(const FL::FEvent& E)
+{
+	TObjectPtr<AFLCard>* C = Units.Find(E.Unit); if (!C || !*C) return;
+	const FVector P = UnitPos(E.Unit); const bool bHQ = (*C)->Look == EFLLook::HQ;
+	if (E.Type == FL::EEvent::Damage) { Fx->Explosion(P, .75f); Fx->Number(P + FVector(0, 0, 70), E.Value, FLinearColor(1, .14f, .05f)); Play(TEXT("explosion"), .8f); (*C)->Kick(FVector(0, 0, 26)); if (!bHQ || E.Value) (*C)->SetNumbers((*C)->Attack, FMath::Max(0, (*C)->Defense - E.Value), true, false); }
+	else { Fx->Number(P + FVector(0, 0, 60), E.Value, FLinearColor(.15f, 1.f, .25f)); (*C)->SetNumbers((*C)->Attack + (E.Type == FL::EEvent::Buff ? E.Value : 0), (*C)->Defense + E.Value, false, true); }
+}
 void AFLTable::QueueEvents(const std::vector<FL::FEvent>& Ev, const FL::FState& After)
 {
-	using FL::EEvent; const FL::FState S = After, Before = Shown;
+	using FL::EEvent; using FL::EEffect; const FL::FState S = After, Before = Shown;
 	auto Name = [S, Before](int32 Uid) { const FL::FUnit* U = FL::FindUnit(S, Uid); if (!U) U = FL::FindUnit(Before, Uid); return U && U->Card >= 0 ? FString(UTF8_TO_TCHAR(Def(U->Card).Name)) : FString(TEXT("HQ")); };
+	auto Known = [&](int32 Uid) { return FL::FindUnit(Before, Uid) || FL::FindUnit(S, Uid); };
 	for (size_t I = 0; I < Ev.size(); I++)
 	{
 		const FL::FEvent E = Ev[I];
+		// films what a card's effect does; the events it covers are then shown as the film returns to the table
+		auto Effect = [&](int32 Card, int32 Player, int32 Unit)
+		{
+			const EEffect X = Def(Card).Effect; std::vector<FL::FEvent> Out; std::vector<int32> Cast; size_t J = I + 1;
+			if (X == EEffect::None || X == EEffect::CmAir || X == EEffect::CmMine) return;
+			for (; J < Ev.size() && (Ev[J].Type == EEvent::Damage || Ev[J].Type == EEvent::Heal || Ev[J].Type == EEvent::Buff); J++) { Out.push_back(Ev[J]); Cast.push_back(Ev[J].Unit); }
+			if (Unit && X == EEffect::Pin) { if (J < Ev.size() && Ev[J].Type == EEvent::Pin && Known(Unit)) { FClash C; C.From = Unit; C.To = Ev[J].Unit; C.bPins = true; QueueFight(C, Before, S); } return; }
+			if (Unit && (X == EEffect::DmgTank || X == EEffect::DmgUnit || X == EEffect::DmgAny))
+			{
+				if (Out.empty() || !Known(Unit)) return;
+				FClash C; C.From = Unit; C.To = Cast[0]; C.ToDamage = Out[0].Value; QueueFight(C, Before, S); I = J - 1; return;
+			}
+			if (X == EEffect::Buff) { if (Cast.empty() || (Unit && !Known(Unit))) return; if (Unit) Cast.insert(Cast.begin(), Unit); }
+			if (X == EEffect::HQ) Cast.assign(1, FL::HQId(Player));
+			if ((X == EEffect::DmgTank || X == EEffect::DmgUnit || X == EEffect::DmgAny) && Cast.empty()) return;
+			QueueScene(Card, Player, Cast, Out, Before, S); I = J - 1;
+		};
 		switch (E.Type)
 		{
-		case EEvent::Deploy: Queue([this, S](float T, float) { if (T == 0) { Sync(S, true); Play(TEXT("mortar_impact"), .30f, 1.3f); } return T > .45f; }); break;
+		case EEvent::Deploy: Queue([this, S](float T, float) { if (T == 0) { Sync(S, true); Play(TEXT("mortar_impact"), .30f, 1.3f); } return T > .45f; }); if (E.Card >= 0) Effect(E.Card, E.Player, E.Unit); break;
 		case EEvent::Move: Queue([this, S](float T, float) { if (T == 0) { Sync(S, true); Play(TEXT("engine_leopard2"), .30f); } return T > .55f; }); break;
 		case EEvent::Attack:
 		{
-			int32 ToDamage = 0, FromDamage = 0; bool bStopped = false; size_t J = I + 1;
+			FClash C; C.From = E.Unit; C.To = E.Target; size_t J = I + 1;
 			for (; J < Ev.size() && (Ev[J].Type == EEvent::Damage || Ev[J].Type == EEvent::Counter); J++)
 			{
-				if (Ev[J].Type == EEvent::Counter) { const FString N = Str(Def(Ev[J].Card).Name); Queue([this, N](float T, float) { if (T == 0) Say(TEXT("COUNTERMEASURE: ") + N.ToUpper(), 1.8f); return T > .5f; }); bStopped = true; }
-				else if (Ev[J].Unit == E.Target) { ToDamage += Ev[J].Value; bStopped = false; }
-				else FromDamage += Ev[J].Value;
+				if (Ev[J].Type == EEvent::Counter) { const FString N = Str(Def(Ev[J].Card).Name); Queue([this, N](float T, float) { if (T == 0) Say(TEXT("COUNTERMEASURE: ") + N.ToUpper(), 1.8f); return T > .5f; }); C.bAirDefence = C.bStopped = true; }
+				else if (Ev[J].Unit == E.Target) { C.ToDamage += Ev[J].Value; C.bStopped = false; }
+				else { C.FromDamage += Ev[J].Value; if (C.bStopped) C.DefenceDamage += Ev[J].Value; }
 			}
-			QueueFight(E.Unit, E.Target, ToDamage, FromDamage, bStopped, Before); I = J - 1; break;
+			QueueFight(C, Before, S); I = J - 1; break;
 		}
-		case EEvent::Counter: { const FString N = Str(Def(E.Card).Name); Queue([this, N](float T, float) { if (T == 0) Say(TEXT("COUNTERMEASURE: ") + N.ToUpper(), 1.8f); return T > .7f; }); break; }
-		case EEvent::Damage:
-			Queue([this, E](float T, float) { if (T == 0) { const FVector P = UnitPos(E.Unit); Fx->Explosion(P, .75f); Fx->Number(P + FVector(0, 0, 70), E.Value, FLinearColor(1, .14f, .05f)); Play(TEXT("explosion"), .8f); if (TObjectPtr<AFLCard>* C = Units.Find(E.Unit)) { (*C)->Kick(FVector(0, 0, 26)); if ((*C)->Look != EFLLook::HQ || E.Value) (*C)->SetNumbers((*C)->Attack, FMath::Max(0, (*C)->Defense - E.Value), true, false); } } return T > .5f; }); break;
-		case EEvent::Heal: case EEvent::Buff:
-			Queue([this, E](float T, float) { if (T == 0) { Fx->Number(UnitPos(E.Unit) + FVector(0, 0, 60), E.Value, FLinearColor(.15f, 1.f, .25f)); if (TObjectPtr<AFLCard>* C = Units.Find(E.Unit)) (*C)->SetNumbers((*C)->Attack + (E.Type == FL::EEvent::Buff ? E.Value : 0), (*C)->Defense + E.Value, false, true); } return T > .5f; }); break;
+		case EEvent::Counter:
+		{
+			const FString N = Str(Def(E.Card).Name); Queue([this, N](float T, float) { if (T == 0) Say(TEXT("COUNTERMEASURE: ") + N.ToUpper(), 1.8f); return T > .7f; });
+			if (Def(E.Card).Effect == EEffect::CmMine && Known(E.Unit) && I + 1 < Ev.size() && Ev[I + 1].Type == EEvent::Damage && Ev[I + 1].Unit == E.Unit) { QueueScene(E.Card, E.Player, {E.Unit}, {Ev[I + 1]}, Before, S); I++; }
+			break;
+		}
+		case EEvent::Damage: case EEvent::Heal: case EEvent::Buff: Queue([this, E](float T, float) { if (T == 0) Show(E); return T > .5f; }); break;
 		case EEvent::Pin: { const FString N = Name(E.Unit); Queue([this, N](float T, float) { if (T == 0) Say(N.ToUpper() + TEXT(" IS PINNED"), 1.4f); return T > .5f; }); break; }
 		case EEvent::Die:
 			Queue([this, E](float T, float) { if (T == 0) { if (TObjectPtr<AFLCard>* C = Units.Find(E.Unit)) { const FVector P = (*C)->GetActorLocation(); Fx->Explosion(P, 1.15f); Play(TEXT("explosion"), 1.f, .85f); (*C)->bDying = true; (*C)->Speed = 5; (*C)->Goal.SetLocation(P - FVector(0, 0, 60)); (*C)->Goal.SetScale3D(FVector(.05)); } } return T > .55f; }); break;
@@ -165,9 +193,9 @@ void AFLTable::QueueEvents(const std::vector<FL::FEvent>& Ev, const FL::FState& 
 			Queue([this, E, S](float T, float)
 			{
 				if (T == 0) { Sync(S, true); BigCard = GetWorld()->SpawnActor<AFLCard>(); BigCard->Setup(EFLLook::Hand, E.Card); BigCard->Goal = HandSpot(0, 20, 480, .95, 0); BigCard->SetActorTransform(HandSpot(0, E.Player ? 260 : -260, 480, .5, 0)); Play(TEXT("rifle_m16"), .35f); }
-				if (T > 1.35f) { if (BigCard) BigCard->Destroy(); BigCard = nullptr; if (Def(E.Card).Effect == FL::EEffect::DmgAny || Def(E.Card).Effect == FL::EEffect::AoeFront) Play(TEXT("rpg_fire"), .8f); return true; }
+				if (T > 1.35f) { if (BigCard) BigCard->Destroy(); BigCard = nullptr; return true; }
 				return false;
-			}); break;
+			}); Effect(E.Card, E.Player, 0); break;
 		case EEvent::Turn: Queue([this, E, S](float T, float) { if (T == 0) { Sync(S, false); Say(E.Player ? TEXT("ENEMY TURN") : TEXT("YOUR TURN"), 1.3f); Think = .6f; } return T > .7f; }); break;
 		}
 	}
@@ -197,53 +225,65 @@ void AFLTable::HideCards(bool bHide)
 	for (AFLCard* C : Backs) if (C) C->SetActorHiddenInGame(bHide);
 	if (Preview) Preview->SetActorHiddenInGame(bHide);
 }
-void AFLTable::QueueFight(int32 From, int32 To, int32 ToDamage, int32 FromDamage, bool bIntercepted, const FL::FState& Before)
+namespace
 {
-	const FL::FUnit* A = FL::FindUnit(Before, From); const FL::FUnit* B = FL::FindUnit(Before, To); if (!A || !B) return;
-	FFLFight::FSide Sides[2]; const FL::FUnit* U[2] = {A, B}; const int32 Taken[2] = {FromDamage, ToDamage};
-	for (int32 I = 0; I < 2; I++)
+/** Who a unit is in a film: its model, and whether this much damage destroys it. */
+FFLFight::FSide SideFor(int32 Uid, int32 Damage, const FL::FState& Before, const FL::FState& After)
+{
+	FFLFight::FSide S; const FL::FState* In = &Before; const FL::FUnit* U = FL::FindUnit(Before, Uid); if (!U) { U = FL::FindUnit(After, Uid); In = &After; } if (!U) return S;
+	S.bHQ = U->bHQ; S.Damage = Damage; const int32 Left = S.bHQ ? In->Players[U->Owner].HQ : U->Defense; S.bDies = Damage > 0 && In == &Before && Damage >= Left;
+	if (S.bHQ) { S.K = {TEXT(""), TEXT("mg_50cal"), TEXT(""), EFLMove::Foot, 1, 0.f, FVector(0, 0, 60), .3f}; S.Model = FString(TEXT("HQ_")) + Code(In->Players[U->Owner].Nation); } else { S.K = FighterFor(Def(U->Card)); S.Model = S.K.Model; }
+	return S;
+}
+}
+void AFLTable::QueueFight(const FClash& C, const FL::FState& Before, const FL::FState& After)
+{
+	const FL::FUnit* A = FL::FindUnit(Before, C.From); if (!A) A = FL::FindUnit(After, C.From); if (!A || !FL::FindUnit(Before, C.To)) return;
+	const FFLFight::FSide Attacker = SideFor(C.From, C.FromDamage, Before, After), Defender = SideFor(C.To, C.ToDamage, Before, After); const bool bLeft = A->Owner == 0, bReturn = C.FromDamage > C.DefenceDamage && !C.bStopped;
+	QueueFilm(Attacker.Model, [this, C, Attacker, Defender, bLeft, bReturn]() -> TSharedPtr<FFLFilm>
 	{
-		FFLFight::FSide& S = Sides[I]; S.bHQ = U[I]->bHQ; S.Damage = Taken[I]; const int32 Left = S.bHQ ? Before.Players[U[I]->Owner].HQ : U[I]->Defense; S.bDies = Taken[I] > 0 && Taken[I] >= Left;
-		if (S.bHQ) S.K = {TEXT(""), TEXT("mg_50cal"), TEXT(""), EFLMove::Foot, 1, 0.f, FVector(0, 0, 60), .3f}; else S.K = FighterFor(Def(U[I]->Card));
-	}
-	const FString Base = B->bHQ ? FString(TEXT("HQ_")) + Code(Before.Players[B->Owner].Nation) : FString(Sides[1].K.Model); const bool bLeft = A->Owner == 0, bReturn = FromDamage > 0 && !bIntercepted;
-	Queue([this, Sides0 = Sides[0], Sides1 = Sides[1], Base, bLeft, bReturn, bIntercepted, From, To, ToDamage, FromDamage](float T0, float Dt) -> bool
+		TSharedPtr<FFLFight> F = MakeShared<FFLFight>(); F->Begin(Stage.Get(), Attacker, Defender, bLeft, C.bAirDefence, C.bStopped, bReturn, C.bPins, FightStyle == 1, UnitPos(C.From), UnitPos(C.To), HomePos, HomeLook, Fov, FMath::Rand()); return F;
+	}, [this, C]() { for (const int32 Side : {0, 1}) { FL::FEvent E; E.Type = FL::EEvent::Damage; E.Unit = Side ? C.From : C.To; E.Value = Side ? C.FromDamage : C.ToDamage; if (E.Value > 0) Show(E); } });
+}
+void AFLTable::QueueScene(int32 Card, int32 Player, const std::vector<int32>& Cast, const std::vector<FL::FEvent>& Outcome, const FL::FState& Before, const FL::FState& After)
+{
+	const EFLScene Kind = SceneFor(Def(Card)); TArray<FFLFight::FSide> Sides;
+	for (int32 Uid : Cast) { int32 Damage = 0; for (const FL::FEvent& E : Outcome) if (E.Type == FL::EEvent::Damage && E.Unit == Uid) Damage += E.Value; Sides.Add(SideFor(Uid, Damage, Before, After)); if (Sides.Last().Model.IsEmpty()) return; }
+	const int32 Marker = Cast.empty() ? FL::HQId(Player) : Cast.back();
+	QueueFilm(Str(Def(Card).Art), [this, Kind, Sides, Player, Marker]() -> TSharedPtr<FFLFilm>
 	{
-		auto Mark = [this](int32 Uid, int32 Damage)
-		{
-			if (Damage <= 0) return;
-			const FVector P = UnitPos(Uid); Fx->Number(P + FVector(0, 0, 60), Damage, FLinearColor(1, .14f, .05f)); if (TObjectPtr<AFLCard>* C = Units.Find(Uid)) { (*C)->SetNumbers((*C)->Attack, FMath::Max(0, (*C)->Defense - Damage), true, false); (*C)->Kick(FVector(0, 0, 24)); }
-		};
-		auto Results = [=]() { Mark(To, ToDamage); Mark(From, FromDamage); };
-		if (FightStyle == 2) { if (T0 == 0) { const FVector P = UnitPos(bIntercepted ? From : To); Fx->Explosion(P, .8f); Play(TEXT("explosion"), .8f); Results(); } return T0 > .7f; }
+		TSharedPtr<FFLOrder> F = MakeShared<FFLOrder>(); F->Begin(Stage.Get(), Kind, Sides, Player == 0, FightStyle == 1, UnitPos(Marker), HomePos, HomeLook, Fov, FMath::Rand()); return F;
+	}, [this, Outcome]() { for (const FL::FEvent& E : Outcome) Show(E); });
+}
+void AFLTable::QueueFilm(const FString& Label, TFunction<TSharedPtr<FFLFilm>()> Start, TFunction<void()> Results)
+{
+	Queue([this, Label, Start, Results](float T0, float Dt) -> bool
+	{
+		if (FightStyle == 2) { if (T0 == 0) Results(); return T0 > .7f; }
 		if (T0 == 0)
 		{
 			if (!Stage) Stage = MakeShared<FFLStage>(*this);
-			Stage->OnResults = Results; Fight = MakeShared<FFLFight>(); Fight->Begin(Stage.Get(), Sides0, Sides1, bLeft, bIntercepted, bReturn, FightStyle == 1, UnitPos(From), UnitPos(To), HomePos, HomeLook, Fov, FMath::Rand());
-			for (const FString& N : {FString(Sides0.K.Model), Base}) { AFLRig* R = GetWorld()->SpawnActor<AFLRig>(); R->Setup(N); R->SetActorHiddenInGame(true); Rigs.Add(R); }
+			Stage->OnResults = Results; Film = Start();
+			for (const FString& N : Film->Models) { AFLRig* R = GetWorld()->SpawnActor<AFLRig>(); R->Setup(N); R->SetActorHiddenInGame(true); Rigs.Add(R); }
 			DemoShot = -1; DemoFights++;
 		}
-		const APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0); if (!bDemo && T0 > .25f && PC && (PC->WasInputKeyJustPressed(EKeys::LeftMouseButton) || PC->WasInputKeyJustPressed(EKeys::SpaceBar))) Fight->Skip();
-		const bool bDone = Fight->Step(FMath::Min(Dt, .05f));
-		for (int32 I = 0; I < 2; I++) if (Rigs.IsValidIndex(I) && Rigs[I]) Rigs[I]->Pose(Fight->Pose[I]);
+		const APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0); if (!bDemo && T0 > .25f && PC && (PC->WasInputKeyJustPressed(EKeys::LeftMouseButton) || PC->WasInputKeyJustPressed(EKeys::SpaceBar))) Film->Skip();
+		const bool bDone = Film->Step(FMath::Min(Dt, .05f));
+		for (int32 I = 0; I < Rigs.Num(); I++) if (Rigs[I]) Rigs[I]->Pose(Film->PoseOf(I));
 		int32 Used[2] = {0, 0};   // missiles and bombs in the air
-		for (const FFLFight::FRound& R : Fight->Rounds) { TArray<TObjectPtr<AFLRig>>& Pool = R.bBomb ? Bombs : Missiles; int32& N = Used[R.bBomb ? 1 : 0]; if (N == Pool.Num()) { AFLRig* M = GetWorld()->SpawnActor<AFLRig>(); M->Setup(R.bBomb ? TEXT("Bomb") : TEXT("Missile")); Pool.Add(M); } FFLPose P; P.bShow = true; P.Pos = R.Pos; P.Rot = FRotationMatrix::MakeFromXZ(R.Dir, FVector(0, .1, 1)).ToQuat(); P.Scale = R.bBomb ? .28f : .24f; Pool[N++]->Pose(P); }
+		for (const FFLFilm::FRound& R : Film->Rounds) { TArray<TObjectPtr<AFLRig>>& Pool = R.bBomb ? Bombs : Missiles; int32& N = Used[R.bBomb ? 1 : 0]; if (N == Pool.Num()) { AFLRig* M = GetWorld()->SpawnActor<AFLRig>(); M->Setup(R.bBomb ? TEXT("Bomb") : TEXT("Missile")); Pool.Add(M); } FFLPose P; P.bShow = true; P.Pos = R.Pos; P.Rot = FRotationMatrix::MakeFromXZ(R.Dir, FVector(0, .1, 1)).ToQuat(); P.Scale = R.bBomb ? .28f : R.Scale; Pool[N++]->Pose(P); }
 		for (int32 I = Used[0]; I < Missiles.Num(); I++) Missiles[I]->SetActorHiddenInGame(true);
 		for (int32 I = Used[1]; I < Bombs.Num(); I++) Bombs[I]->SetActorHiddenInGame(true);
 		if (!Field) for (TActorIterator<AFLScene> It(GetWorld()); It; ++It) Field = *It;
-		if (Field && bFilming == Fight->bTable) { bFilming = !Fight->bTable; Field->SetFightLight(bFilming); }
-		HideCards(!Fight->bTable); Bars = Fight->Bars; UGameplayStatics::SetGlobalTimeDilation(this, Fight->Slow);
-		APlayerCameraManager* M = UGameplayStatics::GetPlayerCameraManager(this, 0); if (M) M->SetManualCameraFade(Fight->Fade, FLinearColor::Black, false);
-		CamPos = CamPosGoal = Fight->Cam; CamLook = CamLookGoal = Fight->Look; UCameraComponent* Lens = Camera->GetCameraComponent(); Lens->SetFieldOfView(Fight->Fov);
-		const bool bBlur = Quality > 1 && !Fight->bTable; Lens->PostProcessSettings.bOverride_DepthOfFieldFocalDistance = bBlur; Lens->PostProcessSettings.DepthOfFieldFocalDistance = FVector::Dist(Fight->Cam, Fight->Look); Lens->PostProcessSettings.bOverride_DepthOfFieldFstop = bBlur; Lens->PostProcessSettings.DepthOfFieldFstop = 2.2f;
-		if (bDemo && DemoFights <= 12)   // one picture near the middle of every camera shot
-		{
-			const int32 Id = (int32)Fight->Now() * 2 + Fight->Who(); const float At = Fight->Now() == FFLFight::EShot::Fire ? 1.02f : .62f;
-			if (Id != DemoShot && Fight->Time() > At) { DemoShot = Id; static const TCHAR* Names[] = {TEXT("1dive"), TEXT("2advance"), TEXT("3fire"), TEXT("4impact"), TEXT("5home")}; FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("Demo/fight%02d_%s_%s%d.png"), DemoFights, Sides0.K.Model, Names[(int32)Fight->Now()], Fight->Who()), true, false); }
-		}
+		if (Field && bFilming == Film->bTable) { bFilming = !Film->bTable; Field->SetFightLight(bFilming); }
+		HideCards(!Film->bTable); Bars = Film->Bars; UGameplayStatics::SetGlobalTimeDilation(this, Film->Slow);
+		APlayerCameraManager* M = UGameplayStatics::GetPlayerCameraManager(this, 0); if (M) M->SetManualCameraFade(Film->Fade, FLinearColor::Black, false);
+		CamPos = CamPosGoal = Film->Cam; CamLook = CamLookGoal = Film->Look; UCameraComponent* Lens = Camera->GetCameraComponent(); Lens->SetFieldOfView(Film->Fov);
+		const bool bBlur = Quality > 1 && !Film->bTable; Lens->PostProcessSettings.bOverride_DepthOfFieldFocalDistance = bBlur; Lens->PostProcessSettings.DepthOfFieldFocalDistance = FVector::Dist(Film->Cam, Film->Look); Lens->PostProcessSettings.bOverride_DepthOfFieldFstop = bBlur; Lens->PostProcessSettings.DepthOfFieldFstop = 2.2f;
+		if (bDemo && DemoFights <= 20 && Film->Shot != DemoShot && Film->T > Film->Still) { DemoShot = Film->Shot; FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("Demo/scene%02d_%s_%d.png"), DemoFights, *Label, DemoShot), true, false); }   // one picture of every camera shot
 		if (!bDone) return false;
 		for (AFLRig* R : Rigs) if (R) R->Destroy();
-		Rigs.Empty(); Fight.Reset(); Bars = 0; CamPosGoal = HomePos; CamLookGoal = HomeLook; CamSpeed = 3.4f; Lens->SetFieldOfView(Fov); if (M) M->StopCameraFade();
+		Rigs.Empty(); Film.Reset(); Bars = 0; CamPosGoal = HomePos; CamLookGoal = HomeLook; CamSpeed = 3.4f; Lens->SetFieldOfView(Fov); if (M) M->StopCameraFade();
 		return true;
 	});
 }
@@ -426,7 +466,7 @@ void AFLTable::MoveCamera(float Dt)
 	const float K = 1 - FMath::Exp(-CamSpeed * Dt); CamPos = FMath::Lerp(CamPos, CamPosGoal, K); CamLook = FMath::Lerp(CamLook, CamLookGoal, K); const float T = GetWorld()->GetTimeSeconds();
 	const FVector Jolt = FVector(FMath::PerlinNoise1D(T * 23), FMath::PerlinNoise1D(T * 27 + 9), FMath::PerlinNoise1D(T * 25 + 5)) * (Fx ? Fx->Shake : 0); Camera->SetActorLocationAndRotation(CamPos + Jolt, (CamLook - CamPos).Rotation());
 	// the hand would hang in the air during a fight, so hide it while the camera is away
-	if (Fight && !Fight->bTable) return;
+	if (Film && !Film->bTable) return;
 	const bool bAway = FVector::Dist(CamPos, HomePos) > 320 && Screen == EFLScreen::Play;
 	for (TPair<int32, TObjectPtr<AFLCard>>& P : Hand) if (P.Value) P.Value->SetActorHiddenInGame(bAway);
 	for (AFLCard* C : Backs) if (C) C->SetActorHiddenInGame(bAway);

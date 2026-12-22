@@ -33,7 +33,7 @@ cd frontline-command/Unreal
 - `Import/import_assets.py` runs inside Unreal and makes everything under `Content/FL`, which is not stored in git. It checks the scale and direction of the models and ends with `FLIMPORT DONE` when all is well.
 - The game starts in Unreal's empty map; the code builds the battlefield. `FLScene` is the landscape and light, `FLTable` runs the match, camera and fights, `FLCard` is a card, `FLFx` the smoke and explosions, `FLHud` the menus, and `Rules/` the rules.
 - `FLUnits.h` says which model and sounds each unit uses in a fight.
-- `FLFight` directs each fight: the camera shots, driving, aiming, firing and wrecks. `FLRig` moves a vehicle's turret, gun, wheels and tracks, using the `rig_*.txt` files that `Blender/export.py` writes.
+- `FLFight` directs each fight: the camera shots, driving, aiming, firing and wrecks. `FLOrder` films cards that are not fights: supplies, fortifying, missile strikes, barrages, mines. `FLRig` moves a vehicle's turret, gun, wheels and tracks, using the `rig_*.txt` files that `Blender/export.py` writes.
 - `Tests/fights/run.sh` plays hundreds of match-ups without Unreal. `Blender/film_fight.py` renders moments from one.
 
 ### Rebuilding the game files

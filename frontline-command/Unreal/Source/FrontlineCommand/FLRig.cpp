@@ -17,6 +17,7 @@ const FFLRigData& FFLRigData::For(const FString& Model)
 		if (W[0] == TEXT("turret")) D.Pivot = FVector(N(1), N(2), N(3));
 		else if (W[0] == TEXT("gun")) D.Gun = FVector(N(1), 0, N(2));
 		else if (W[0] == TEXT("muzzle")) D.Muzzle = FVector(N(1), N(2), N(3));
+		else if (W[0] == TEXT("part")) (W[1] == TEXT("gun") ? D.bGun : D.bTurret) = true;   // which of the two were saved apart from the body
 		else if (W[0] == TEXT("wheel")) D.Wheels.Add({(int32)N(1), FVector(N(2), N(3), N(4)), FMath::Max(1.f, N(5)), N(6) < 0});
 		else if (W[0] == TEXT("track"))
 		{
@@ -38,11 +39,8 @@ void AFLRig::Setup(const FString& Model)
 	if (Model == TEXT("Helicopter")) { Rotor = Paint(Part(this, R, Mesh(TEXT("Rotor")))); Rotor->SetRelativeLocation(FVector(0, 0, 362)); }
 	if (!Data->bRigged) return;
 	Ring = NewObject<USceneComponent>(this); Ring->SetMobility(EComponentMobility::Movable); Ring->SetupAttachment(R); Ring->RegisterComponent(); Ring->SetRelativeLocation(Data->Pivot);
-	if (Model != TEXT("Launcher"))
-	{
-		if (Model != TEXT("Nest")) Paint(Part(this, Ring, Mesh(Model + TEXT("_Turret"))));
-		Gun = Paint(Part(this, Ring, Mesh(Model + TEXT("_Gun"))));
-	}
+	if (Data->bTurret) Paint(Part(this, Ring, Mesh(Model + TEXT("_Turret"))));
+	if (Data->bGun) Gun = Paint(Part(this, Ring, Mesh(Model + TEXT("_Gun"))));
 	auto Many = [&](const FString& N, int32 Count) { UInstancedStaticMeshComponent* C = NewObject<UInstancedStaticMeshComponent>(this); C->SetMobility(EComponentMobility::Movable); C->SetStaticMesh(Mesh(N)); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetupAttachment(R); C->RegisterComponent(); TArray<FTransform> T; T.SetNum(Count); C->AddInstances(T, false, false); Paint(C); return C; };
 	int32 Kinds = 0; for (const FFLRigData::FWheel& W : Data->Wheels) Kinds = FMath::Max(Kinds, W.Kind + 1);
 	for (int32 K = 0; K < Kinds; K++) { int32 N = 0; for (const FFLRigData::FWheel& W : Data->Wheels) N += W.Kind == K; Wheels.Add(Many(FString::Printf(TEXT("%s_Wheel%d"), *Model, K), N)); }

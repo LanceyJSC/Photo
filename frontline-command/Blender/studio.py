@@ -1,7 +1,7 @@
 """Look-dev render of one model: python studio.py tank out.png [olive|sand|grey] [samples]"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import kit; from kit import *; import vehicles as V; from abrams import abrams, TAN; V.ALL['abrams'] = abrams; V.TAN = TAN
-n, out = sys.argv[1:3]; pal = {'olive': V.OLIVE, 'sand': V.SAND, 'grey': V.GREY, 'tan': V.TAN}[sys.argv[3] if len(sys.argv) > 3 else 'olive']
+import kit; from kit import *; import vehicles as V; from abrams import abrams, TAN; from t90 import t90, GREEN; V.ALL.update(abrams=abrams, t90=t90); V.TAN, V.GREEN = TAN, GREEN
+n, out = sys.argv[1:3]; pal = {'olive': V.OLIVE, 'sand': V.SAND, 'grey': V.GREY, 'tan': V.TAN, 'green': V.GREEN}[sys.argv[3] if len(sys.argv) > 3 else 'olive']
 kit.reset(); o = V.ALL[n](pal); sc = bpy.context.scene; print(n, len(o.data.polygons), 'faces')
 air = n in ('jet', 'helicopter', 'drone', 'bomber'); ex = max(o.dimensions)
 f = Kit('floor'); f.box((200, 200, .1), (0, 0, -.05 - (2.5 if air and n != 'helicopter' else 0)), simple('Floor', (.10, .09, .075), .8, noise=.35, nscale=1.2, bump=.5), bevel=0)
