@@ -278,7 +278,7 @@ void AFLTable::Layout()
 		const double A = I - (N - 1) / 2.0;
 		if (bPick) (*C)->Goal = HandSpot(A * Step, Swap.Contains(H[I].Uid) ? -28 : 6, N > 4 ? 680 : 560, .84, 0);
 		else if (H[I].Uid == DragHand) (*C)->Goal = FTransform(HandSpot(0, 0, 1, 1, 0).GetRotation(), RayFrom + RayDir * 470, FVector(.52));
-		else if (H[I].Uid == HoverHand) (*C)->Goal = HandSpot(A * Step, -78, 500, .98, 0);
+		else if (H[I].Uid == HoverHand) (*C)->Goal = HandSpot(A * Step, -56, 500, .98, 0);
 		else (*C)->Goal = HandSpot(A * Step, -196 - 3.2 * A * A, 560 - I * 2.5, .86, A * 3.4);
 	}
 	for (int32 I = 0; I < Backs.Num(); I++) if (Backs[I]) { const double A = I - (Backs.Num() - 1) / 2.0; Backs[I]->Goal = HandSpot(A * 44, (Screen == EFLScreen::Mulligan ? 300 : 212) + 1.3 * A * A, 620 - I * 2, .42, -A * 3); }
@@ -319,7 +319,8 @@ void AFLTable::Input(float Dt)
 	APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0); if (!PC) return;
 	if (PC->GetViewTarget() != Camera) { PC->SetViewTarget(Camera); PC->bShowMouseCursor = true; FInputModeGameAndUI M; M.SetHideCursorDuringCapture(false); M.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock); PC->SetInputMode(M); }
 	FVector O, D; if (PC->DeprojectMousePositionToWorld(O, D)) { RayFrom = O; RayDir = D; }
-	const bool bDown = PC->IsInputKeyDown(EKeys::LeftMouseButton), bPress = bDown && !bWasDown, bRelease = !bDown && bWasDown; bWasDown = bDown;
+	const bool bPress = PC->WasInputKeyJustPressed(EKeys::LeftMouseButton), bRelease = PC->WasInputKeyJustReleased(EKeys::LeftMouseButton);   // also sees a tap shorter than one frame
+	bWasDown = PC->IsInputKeyDown(EKeys::LeftMouseButton);
 	if (Screen == EFLScreen::Menu || Screen == EFLScreen::Over || bDemo) return;
 	AFLCard* OverHand = nullptr; double Near = 1e9, Dist = 0;
 	if (!DragHand && !DragUnit && !bPending) for (const TPair<int32, TObjectPtr<AFLCard>>& P : Hand) if (P.Value && P.Value->Hit(RayFrom, RayDir, Dist) && Dist < Near) { Near = Dist; OverHand = P.Value; }
@@ -364,7 +365,7 @@ void AFLTable::Input(float Dt)
 	const FVector From = DragUnit ? UnitPos(DragUnit) : bPending ? FVector(0, Lane, 20) : FVector::ZeroVector; ShowArrow(DragUnit || bPending ? &From : nullptr, Over && Over->Uid != DragUnit ? Over->Goal.GetLocation() : OnBoard());
 	// hold the mouse over a unit to read its full card
 	const int32 Want = Over && !DragUnit && !DragHand && Over->Card >= 0 ? Over->Card : -1;
-	if (Want != PreviewCard) { if (Preview) Preview->Destroy(); Preview = nullptr; PreviewCard = Want; if (Want >= 0) { Preview = GetWorld()->SpawnActor<AFLCard>(); Preview->Setup(EFLLook::Hand, Want); Preview->Goal = HandSpot(Over->Goal.GetLocation().X < 0 ? 225 : -225, 20, 500, .95, 0); Preview->SetActorTransform(HandSpot(Over->Goal.GetLocation().X < 0 ? 330 : -330, 20, 500, .8, 0)); } }
+	if (Want != PreviewCard) { if (Preview) Preview->Destroy(); Preview = nullptr; PreviewCard = Want; if (Want >= 0) { Preview = GetWorld()->SpawnActor<AFLCard>(); Preview->Setup(EFLLook::Hand, Want); Preview->Goal = HandSpot(Over->Goal.GetLocation().X < 0 ? 182 : -182, 20, 500, .95, 0); Preview->SetActorTransform(HandSpot(Over->Goal.GetLocation().X < 0 ? 330 : -330, 20, 500, .8, 0)); } }
 }
 void AFLTable::Release()
 {
