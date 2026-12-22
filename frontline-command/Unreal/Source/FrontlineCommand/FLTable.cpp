@@ -481,10 +481,22 @@ void AFLTable::Demo(float Dt)
 	if (DemoShots < UE_ARRAY_COUNT(At) && DemoTime > At[DemoShots]) { DemoShots++; FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("Demo/shot_%02d.png"), DemoShots), true, false); }
 	if (DemoTime > 110) FPlatformMisc::RequestExit(false);
 }
+/** One track for the menus and a random one of two for each battle, turned down while a fight is on screen. */
+void AFLTable::Music()
+{
+	const bool bBattle = Screen == EFLScreen::Mulligan || Screen == EFLScreen::Play, bOn = ScoreName.StartsWith(bBattle ? TEXT("music_battle") : TEXT("music_menu"));
+	if (!bOn)
+	{
+		if (Score) Score->FadeOut(1.5f, 0);
+		ScoreName = bBattle ? FString::Printf(TEXT("music_battle_%d"), FMath::RandRange(1, 2)) : FString(TEXT("music_menu")); ScoreLevel = -1; USoundBase* B = Snd(ScoreName); Score = B ? UGameplayStatics::SpawnSound2D(this, B, 1.f, 1.f, 0.f, nullptr, true) : nullptr;
+	}
+	const float Level = !bMusic ? 0.f : Film && !Film->bTable ? .16f : bBattle ? .34f : .50f; if (!Score || Level == ScoreLevel) return;
+	Score->AdjustVolume(ScoreLevel < 0 ? 0.f : .6f, Level); ScoreLevel = Level;
+}
 void AFLTable::Tick(float Dt)
 {
 	Super::Tick(Dt); BannerTime = FMath::Max(0.f, BannerTime - Dt); HintTime = FMath::Max(0.f, HintTime - Dt);
-	Input(Dt); if (bDemo) Demo(Dt);
+	Music(); Input(Dt); if (bDemo) Demo(Dt);
 	if (Steps.Num())
 	{
 		const TSharedPtr<FStep> Now = Steps[0]; const bool bDone = Now->Run(StepTime, Dt); StepTime += Dt;

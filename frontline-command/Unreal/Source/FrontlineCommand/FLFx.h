@@ -16,7 +16,7 @@ struct FFLPuff
 	FVector Pos = FVector::ZeroVector, Vel = FVector::ZeroVector;
 	FLinearColor Color = FLinearColor::White;
 	float Age = 0, Life = 0, Size0 = 1, Size1 = 1, Spin = 0, Angle = 0, Gravity = 0, Drag = 0, FadeIn = .1f;
-	bool bNumber = false;
+	bool bNumber = false, bBlast = false;
 };
 USTRUCT()
 struct FFLLamp
@@ -24,6 +24,16 @@ struct FFLLamp
 	GENERATED_BODY()
 	UPROPERTY() TObjectPtr<UPointLightComponent> Light;
 	float Age = 0, Life = 0, Power = 0;
+};
+
+/** A clod of earth or lump of rubble thrown up by an explosion. */
+USTRUCT()
+struct FFLChunk
+{
+	GENERATED_BODY()
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> Comp;
+	FVector Pos = FVector::ZeroVector, Vel = FVector::ZeroVector, Axis = FVector::UpVector;
+	float Age = 0, Life = 0, Size = 1, Spin = 0;
 };
 
 /** Smoke, fire, muzzle flashes, tracers, explosions and floating damage numbers. */
@@ -47,9 +57,13 @@ public:
 private:
 	FFLPuff& Add(const TCHAR* Sprite, const FVector& Pos, const FVector& Vel, float Life, float S0, float S1, const FLinearColor& C);
 	void Lamp(const FVector& Pos, float Power, float Life);
+	void Blast(const FVector& Pos, const FVector& Vel, float Delay, float Life, float Size);   // plays the filmed explosion
+	void Throw(const FVector& Pos, float Size, int32 Count);
 	UPROPERTY() TArray<FFLPuff> Puffs;
 	UPROPERTY() TArray<FFLPuff> Numbers;
+	UPROPERTY() TArray<FFLPuff> Blasts;
+	UPROPERTY() TArray<FFLChunk> Chunks;
 	UPROPERTY() TArray<FFLLamp> Lamps;
 	UPROPERTY() TArray<TObjectPtr<UPointLightComponent>> Fires;
-	int32 Next = 0, NextNumber = 0, NextLamp = 0; float Clock = 0, Emit = 0; FRandomStream Rnd{7};
+	int32 Next = 0, NextNumber = 0, NextLamp = 0, NextBlast = 0, NextChunk = 0; float Clock = 0, Emit = 0; FRandomStream Rnd{7};
 };

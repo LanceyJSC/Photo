@@ -35,10 +35,12 @@ public:
 	void EndTurn();
 	void ToMenu();
 	void CycleQuality();
+	void ToggleMusic() { bMusic = !bMusic; }
 	void CycleFights() { FightStyle = (FightStyle + 1) % 3; }
 	bool CanEndTurn() const;
 	EFLScreen Screen = EFLScreen::Menu;
 	int32 Mine = 0, Theirs = 2, Quality = 1;
+	bool bMusic = true;
 	int32 FightStyle = 0;                // 0 full scenes, 1 short, 2 none
 	float Bars = 0;                      // film bars at the top and bottom of a fight
 	FL::FState Shown;                    // what is on the table right now; the real state may be a fight ahead
@@ -67,6 +69,7 @@ private:
 	void Input(float Dt);
 	void Release();
 	void MoveCamera(float Dt);
+	void Music();
 	void Demo(float Dt);
 	void ClearTable();
 	void ShowArrow(const FVector* From, const FVector& To);
@@ -91,6 +94,8 @@ private:
 	UPROPERTY() TArray<TObjectPtr<AFLRig>> Missiles;
 	UPROPERTY() TArray<TObjectPtr<AFLRig>> Bombs;
 	UPROPERTY() TObjectPtr<UAudioComponent> EngineLoop;
+	UPROPERTY() TObjectPtr<UAudioComponent> Score;
+	FString ScoreName; float ScoreLevel = -1;
 	UPROPERTY() TObjectPtr<AFLScene> Field;
 	bool bFilming = false;
 	TSharedPtr<FFLFilm> Film; TSharedPtr<FFLStage> Stage;

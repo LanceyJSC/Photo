@@ -16,6 +16,8 @@ void AFLFx::BeginPlay()
 	auto Make = [this](FFLPuff& P, const TCHAR* M) { P.Comp = Part(this, GetRootComponent(), Mesh(TEXT("Quad")), Mat(M), false); P.Mat = P.Comp->CreateDynamicMaterialInstance(0); P.Comp->SetVisibility(false); };
 	Puffs.SetNum(460); for (FFLPuff& P : Puffs) Make(P, TEXT("M_Sprite"));
 	Numbers.SetNum(12); for (FFLPuff& P : Numbers) { Make(P, TEXT("M_Number")); P.bNumber = true; }
+	Blasts.SetNum(18); for (FFLPuff& P : Blasts) { Make(P, TEXT("M_Blast")); P.bBlast = true; }
+	Chunks.SetNum(48); for (int32 I = 0; I < Chunks.Num(); I++) { Chunks[I].Comp = Part(this, GetRootComponent(), Mesh(FString::Printf(TEXT("Stone_%d"), 7 + I % 3)), nullptr, false); Chunks[I].Comp->SetVisibility(false); }
 	auto MakeLight = [this](const FLinearColor& C, float Radius) { UPointLightComponent* L = NewObject<UPointLightComponent>(this); L->SetMobility(EComponentMobility::Movable); L->SetupAttachment(GetRootComponent()); L->RegisterComponent(); L->SetIntensityUnits(ELightUnits::Candelas); L->SetLightColor(C); L->SetAttenuationRadius(Radius); L->SetIntensity(0); L->SetCastShadows(false); return L; };
 	Lamps.SetNum(5); for (FFLLamp& L : Lamps) L.Light = MakeLight(FLinearColor(1.f, .52f, .18f), 900);
 	for (const FVector& F : FireAt) { UPointLightComponent* L = MakeLight(FLinearColor(1.f, .40f, .10f), 520); L->SetRelativeLocation(F + FVector(0, 0, 55)); Fires.Add(L); }
@@ -29,6 +31,19 @@ FFLPuff& AFLFx::Add(const TCHAR* Sprite, const FVector& Pos, const FVector& Vel,
 }
 void AFLFx::Lamp(const FVector& Pos, float Power, float Life) { FFLLamp& L = Lamps[NextLamp]; NextLamp = (NextLamp + 1) % Lamps.Num(); L.Light->SetWorldLocation(Pos); L.Age = 0; L.Life = Life; L.Power = Power; }
 
+void AFLFx::Blast(const FVector& Pos, const FVector& Vel, float Delay, float Life, float Size)
+{
+	FFLPuff& P = Blasts[NextBlast]; NextBlast = (NextBlast + 1) % Blasts.Num();
+	P.Pos = Pos; P.Vel = Vel; P.Drag = 1.2f; P.Gravity = 0; P.Age = -Delay; P.Life = Life; P.Size0 = Size * .72f; P.Size1 = Size * 1.25f; P.Angle = Rnd.FRandRange(0, 360); P.Spin = Rnd.FRandRange(-9, 9); P.Color = FLinearColor(1, 1, 1, 1); P.Comp->SetVisibility(false);
+}
+void AFLFx::Throw(const FVector& Pos, float S, int32 Count)
+{
+	for (int32 I = 0; I < Count; I++)
+	{
+		FFLChunk& C = Chunks[NextChunk]; NextChunk = (NextChunk + 1) % Chunks.Num(); FVector V = Rnd.VRand(); V.Z = FMath::Abs(V.Z) + .55;
+		C.Pos = Pos; C.Vel = V * Rnd.FRandRange(110, 330) * S; C.Axis = Rnd.VRand(); C.Spin = Rnd.FRandRange(200, 700); C.Size = Rnd.FRandRange(.012f, .045f) * S; C.Age = 0; C.Life = Rnd.FRandRange(1.1f, 1.8f); C.Comp->SetVisibility(true);
+	}
+}
 void AFLFx::Muzzle(const FVector& Pos, const FVector& Dir, float S)
 {
 	Add(TEXT("Flash"), Pos + Dir * 12 * S, Dir * 60, .11f, 60 * S, 105 * S, FLinearColor(14, 9, 5, 1)); Add(TEXT("Glow"), Pos + Dir * 10 * S, FVector::ZeroVector, .16f, 130 * S, 170 * S, FLinearColor(5, 2.4f, .8f, .7f));
@@ -39,8 +54,9 @@ void AFLFx::Muzzle(const FVector& Pos, const FVector& Dir, float S)
 void AFLFx::Explosion(const FVector& Pos, float S)
 {
 	Add(TEXT("Flash"), Pos + FVector(0, 0, 14 * S), FVector::ZeroVector, .13f, 90 * S, 170 * S, FLinearColor(16, 10, 5, 1)); Add(TEXT("Glow"), Pos + FVector(0, 0, 20 * S), FVector::ZeroVector, .4f, 240 * S, 300 * S, FLinearColor(4, 1.7f, .5f, .7f));
-	for (int32 I = 0; I < 11; I++) { FVector V = Rnd.VRand(); V.Z = FMath::Abs(V.Z) + .25; FFLPuff& P = Add(TEXT("Fire"), Pos + V * 9 * S, V * Rnd.FRandRange(50, 150) * S, Rnd.FRandRange(.3f, .62f), 34 * S, 84 * S, FLinearColor(6.5f, 4.2f, 2.8f, .95f)); P.Drag = 3; }
-	for (int32 I = 0; I < 13; I++) { FVector V = Rnd.VRand(); V.Z = FMath::Abs(V.Z) * .8 + .35; FFLPuff& P = Add(I % 3 ? TEXT("Puff2") : TEXT("Puff0"), Pos + V * 12 * S, V * Rnd.FRandRange(40, 130) * S, Rnd.FRandRange(1.4f, 2.8f), 36 * S, 150 * S, FLinearColor(.075f, .066f, .058f, .72f)); P.Drag = 1.8f; P.FadeIn = .16f; }
+	Blast(Pos + FVector(0, 0, 26 * S), FVector(0, 0, 34) * S, 0, 2.3f, 200 * S); Blast(Pos + Rnd.VRand() * 24 * S + FVector(0, 0, 44 * S), FVector(8, 4, 52) * S, .07f, 2.7f, 165 * S); Blast(Pos + Rnd.VRand() * 30 * S + FVector(0, 0, 20 * S), FVector(-10, 6, 26) * S, .13f, 2.1f, 135 * S); Throw(Pos, S, 9);
+	for (int32 I = 0; I < 4; I++) { FVector V = Rnd.VRand(); V.Z = FMath::Abs(V.Z) + .25; FFLPuff& P = Add(TEXT("Fire"), Pos + V * 9 * S, V * Rnd.FRandRange(50, 150) * S, Rnd.FRandRange(.3f, .62f), 34 * S, 84 * S, FLinearColor(6.5f, 4.2f, 2.8f, .95f)); P.Drag = 3; }
+	for (int32 I = 0; I < 6; I++) { FVector V = Rnd.VRand(); V.Z = FMath::Abs(V.Z) * .8 + .35; FFLPuff& P = Add(I % 3 ? TEXT("Puff2") : TEXT("Puff0"), Pos + V * 12 * S, V * Rnd.FRandRange(40, 130) * S, Rnd.FRandRange(1.4f, 2.8f), 36 * S, 150 * S, FLinearColor(.075f, .066f, .058f, .72f)); P.Drag = 1.8f; P.FadeIn = .16f; }
 	for (int32 I = 0; I < 16; I++) { FVector V = Rnd.VRand(); V.Z = FMath::Abs(V.Z) + .5; FFLPuff& P = Add(TEXT("Glow"), Pos, V * Rnd.FRandRange(150, 420) * S, Rnd.FRandRange(.4f, 1.f), 7 * S, 2 * S, FLinearColor(16, 7, 2, 1)); P.Gravity = 520; }
 	FFLPuff& G = Add(TEXT("Scorch"), Pos, FVector::ZeroVector, 5.f, 110 * S, 118 * S, FLinearColor(1, 1, 1, .8f)); G.Drag = -1;   // lies flat on the ground
 	Lamp(Pos + FVector(0, 0, 45 * S), 420 * S, .45f); Shake = FMath::Max(Shake, 11.f * S);
@@ -79,17 +95,30 @@ void AFLFx::Tick(float Dt)
 	auto Step = [&](FFLPuff& P)
 	{
 		if (P.Life <= 0) return;
-		P.Age += Dt; if (P.Age >= P.Life) { P.Life = 0; P.Comp->SetVisibility(false); return; }
+		P.Age += Dt; if (P.Age < 0) return;
+		if (P.bBlast) P.Comp->SetVisibility(true);
+		if (P.Age >= P.Life) { P.Life = 0; P.Comp->SetVisibility(false); return; }
 		const float T = P.Age / P.Life; const bool bGround = P.Drag < 0;
 		if (!bGround) { P.Vel.Z -= P.Gravity * Dt; P.Vel *= FMath::Exp(-P.Drag * Dt); P.Pos += P.Vel * Dt; } P.Angle += P.Spin * Dt;
 		const float S = FMath::Lerp(P.Size0, P.Size1, P.bNumber ? FMath::Min(1.f, T * 5) : FMath::Sqrt(T)) / 100.f;
 		const FVector N = bGround ? FVector::UpVector : (Eye - P.Pos).GetSafeNormal(), A = bGround ? FVector::RightVector : Up;   // the quad faces +Z with the top of its picture at -Y
 		const FQuat Q = FQuat(N, FMath::DegreesToRadians(P.Angle)) * FRotationMatrix::MakeFromZY(N, -A).ToQuat();
 		P.Comp->SetWorldTransform(FTransform(Q, P.Pos, FVector(S, S, 1)));
-		if (!P.bNumber) { FLinearColor C = P.Color; C.A *= FMath::Clamp(P.FadeIn > 0 ? P.Age / P.FadeIn : 1.f, 0.f, 1.f) * FMath::Pow(1 - T, bGround ? .5f : 1.1f); P.Mat->SetVectorParameterValue(TEXT("Color"), C); }
+		if (P.bBlast)   // two neighbouring frames of the film, blended
+		{
+			const float F = FMath::Pow(T, .85f) * 53.f; const int32 A0 = (int32)F, A1 = A0 + 1; P.Mat->SetVectorParameterValue(TEXT("Cells"), FLinearColor((A0 % 8) / 8.f, (A0 / 8) / 8.f, (A1 % 8) / 8.f, (A1 / 8) / 8.f)); P.Mat->SetScalarParameterValue(TEXT("Mix"), F - A0); P.Mat->SetScalarParameterValue(TEXT("Fade"), FMath::Min(1.f, (1 - T) * 3));
+		}
+		else if (!P.bNumber) { FLinearColor C = P.Color; C.A *= FMath::Clamp(P.FadeIn > 0 ? P.Age / P.FadeIn : 1.f, 0.f, 1.f) * FMath::Pow(1 - T, bGround ? .5f : 1.1f); P.Mat->SetVectorParameterValue(TEXT("Color"), C); }
 	};
 	for (FFLPuff& P : Puffs) Step(P);
 	for (FFLPuff& P : Numbers) Step(P);
+	for (FFLPuff& P : Blasts) Step(P);
+	for (FFLChunk& C : Chunks)
+	{
+		if (C.Life <= 0) continue;
+		C.Age += Dt; if (C.Age >= C.Life) { C.Life = 0; C.Comp->SetVisibility(false); continue; }
+		C.Vel.Z -= 560 * Dt; C.Pos += C.Vel * Dt; C.Comp->SetWorldTransform(FTransform(FQuat(C.Axis, FMath::DegreesToRadians(C.Spin * C.Age)), C.Pos, FVector(C.Size)));
+	}
 	for (FFLLamp& L : Lamps) { L.Age += Dt; L.Light->SetIntensity(L.Age < L.Life ? L.Power * FMath::Square(1 - L.Age / L.Life) : 0); }
 	for (int32 I = 0; I < Fires.Num(); I++) Fires[I]->SetIntensity(16.f * (1 + .30f * FMath::PerlinNoise1D(Clock * 5 + I * 9.7f) + .18f * FMath::PerlinNoise1D(Clock * 13 + I * 3.1f)));
 }

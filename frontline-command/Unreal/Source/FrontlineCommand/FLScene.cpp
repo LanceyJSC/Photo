@@ -35,7 +35,7 @@ void AFLScene::SetFightLight(bool bFight) { if (Sun) Sun->SetRelativeRotation((b
 void AFLScene::BeginPlay()
 {
 	Super::BeginPlay();
-	for (const TCHAR* N : {TEXT("GroundNear"), TEXT("GroundFar"), TEXT("Ruins"), TEXT("Wire")}) Part(this, GetRootComponent(), Mesh(N));
+	for (const TCHAR* N : {TEXT("GroundNear"), TEXT("GroundFar"), TEXT("RuinBrick"), TEXT("RuinPlaster"), TEXT("RuinTimber"), TEXT("Wire")}) Part(this, GetRootComponent(), Mesh(N));
 	// plain ground out to the horizon, hidden by the fog
 	UStaticMeshComponent* Far = Part(this, GetRootComponent(), Mesh(TEXT("Quad")), Mat(TEXT("M_Horizon")), false); Far->SetRelativeLocation(FVector(0, -2000, -45)); Far->SetRelativeScale3D(FVector(1200, 1200, 1));
 	Scatter();
@@ -51,17 +51,17 @@ void AFLScene::Scatter()
 	for (int32 G = 0; G < Groups && bOk; G++)
 	{
 		ANSICHAR Name[17] = {}; int32 Count = 0; Read(Name, 16); Read(&Count, 4);
-		const FString N(ANSI_TO_TCHAR(Name)); const bool bGrass = N.StartsWith(TEXT("Grass"));
+		const FString N(ANSI_TO_TCHAR(Name)); const bool bBlade = N.StartsWith(TEXT("Grass")), bGrass = bBlade || N.StartsWith(TEXT("Tuft")), bPebble = N == TEXT("Stone_7") || N == TEXT("Stone_8") || N == TEXT("Stone_9");
 		TArray<FTransform> Places; Places.Reserve(Count);
 		for (int32 I = 0; I < Count && bOk; I++)
 		{
 			float F[8] = {}; Read(F, sizeof(F)); if (!bOk) break;
 			// the strip where fights are filmed: short trampled grass, nothing to drive into
-			const bool bLane = FMath::Abs(F[0]) < 1250 && FMath::Abs(F[1] - 262) < (bGrass ? 170 : 85); if (bLane && !bGrass) continue;
-			Places.Add(FTransform(FQuat(F[3], F[4], F[5], F[6]).GetNormalized(), FVector(F[0], F[1], F[2]), FVector(F[7], F[7], F[7] * (bLane ? .32 : 1.0))));
+			const bool bLane = FMath::Abs(F[0]) < 1250 && FMath::Abs(F[1] - 262) < (bGrass ? 170 : 85); if (bLane && !bGrass && !bPebble) continue;
+			Places.Add(FTransform(FQuat(F[3], F[4], F[5], F[6]).GetNormalized(), FVector(F[0], F[1], F[2]), FVector(F[7], F[7], F[7] * (bLane && bBlade ? .32 : 1.0))));
 		}
 		UHierarchicalInstancedStaticMeshComponent* C = NewObject<UHierarchicalInstancedStaticMeshComponent>(this);
-		C->SetMobility(EComponentMobility::Movable); C->SetStaticMesh(Mesh(N)); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetCastShadow(!bGrass); C->SetupAttachment(GetRootComponent()); C->RegisterComponent();
+		C->SetMobility(EComponentMobility::Movable); C->SetStaticMesh(Mesh(N)); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetCastShadow(!bGrass && !bPebble); if (bGrass) C->SetCullDistances(2400, 3200); C->SetupAttachment(GetRootComponent()); C->RegisterComponent();
 		C->AddInstances(Places, false, false);
 	}
 	if (!bOk) UE_LOG(LogTemp, Error, TEXT("Frontline Command: scatter.bin is damaged"));

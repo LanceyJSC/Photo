@@ -1,13 +1,36 @@
 """Renders moments of a fight from the output of Tests/fights, to judge the camera work without Unreal.
 python film_fight.py fight.json out_name"""
 import sys, json, struct, os, math; H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
-import kit; from kit import *
+import kit; from kit import *; import battlefield as T
 from mathutils import Quaternion
 R0=H+'/../Unreal/'; I=R0+'Import'; data=json.load(open(sys.argv[1])); out=sys.argv[2]; kit.reset(); sc=bpy.context.scene; C=sc.collection
 def tex(nt,p,col): t=nt.nodes.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(p,check_existing=True); t.image.colorspace_settings.name='sRGB' if col else 'Non-Color'; return t
+def ground(n):
+    """The same layers as M_Ground in Unreal/Import/import_assets.py."""
+    m=bpy.data.materials.new(n+'_0'); m.use_nodes=True; nt=m.node_tree; b=next(q for q in nt.nodes if q.type=='BSDF_PRINCIPLED'); L=nt.links.new; X=nt.nodes.new
+    tiles={'GroundNear':(17/.7,10.5/.7),'GroundFar':((T.X1-T.X0+2)/.7,(T.Y1-T.Y0+2.5)/.7)}[n]; uv=X('ShaderNodeTexCoord'); mp=X('ShaderNodeMapping'); mp.inputs[3].default_value=(*tiles,1); L(uv.outputs['UV'],mp.inputs[0])
+    def px(name,col,tiled=True):
+        t=tex(nt,f'{I}/Textures/T_{name}.jpg',col)
+        if tiled: L(mp.outputs[0],t.inputs[0])
+        return t.outputs[0]
+    def ma(op,*a):
+        q=X('ShaderNodeMath'); q.operation=op
+        for i,v in enumerate(a): L(v,q.inputs[i]) if hasattr(v,'is_linked') else setattr(q.inputs[i],'default_value',v)
+        return q.outputs[0]
+    def mix(f,p,q,mode='MIX'):
+        e=X('ShaderNodeMixRGB'); e.blend_type=mode
+        for i,v in enumerate((f,p,q)): L(v,e.inputs[i]) if hasattr(v,'is_linked') else setattr(e.inputs[i],'default_value',v)
+        return e.outputs[0]
+    def sep(v): q=X('ShaderNodeSeparateColor'); L(v,q.inputs[0]); return q.outputs
+    k=sep(px(n+'_M',0,False)); soil,turf,stone=px('Soil_BC',1),px('Turf_BC',1),px('Stones_BC',1); sg,tg,rg=sep(soil)[1],sep(turf)[1],sep(stone)[1]
+    clamp=lambda v: ma('MINIMUM',ma('MAXIMUM',v,0.),1.); g=clamp(ma('ADD',ma('MULTIPLY_ADD',k[0],2.4,-.75),ma('MULTIPLY',ma('SUBTRACT',tg,ma('MULTIPLY',sg,2.)),2.5))); r=clamp(ma('ADD',ma('MULTIPLY_ADD',k[2],2.2,-.6),ma('MULTIPLY',ma('SUBTRACT',rg,.12),3.)))
+    c=mix(r,mix(g,soil,turf),stone); c=mix(1.,c,mix(1.,px(n+'_Tint',0,False),(2,2,2,1),'MULTIPLY'),'MULTIPLY'); L(mix(1.,c,mix(k[1],(1,1,1,1),(.38,.36,.34,1)),'MULTIPLY'),b.inputs['Base Color'])
+    ro=mix(r,mix(g,sep(px('Soil_M',0))[1],sep(px('Turf_M',0))[1]),sep(px('Stones_M',0))[1]); L(mix(k[1],ro,(.07,.07,.07,1)),b.inputs['Roughness'])
+    nn=mix(k[1],mix(r,mix(g,px('Soil_N',0),px('Turf_N',0)),px('Stones_N',0)),(.5,.5,1,1)); s3=sep(nn); j=X('ShaderNodeCombineColor'); L(s3[0],j.inputs[0]); L(ma('SUBTRACT',1.,s3[1]),j.inputs[1]); L(s3[2],j.inputs[2]); nm=X('ShaderNodeNormalMap'); L(j.outputs[0],nm.inputs[1]); L(nm.outputs[0],b.inputs['Normal']); return m
 def mat(n,char=0):
     k=f'{n}_{round(char,1)}'
     if k in bpy.data.materials: return bpy.data.materials[k]
+    if n.startswith('Ground'): return ground(n)
     m=bpy.data.materials.new(k); m.use_nodes=True; nt=m.node_tree; b=next(q for q in nt.nodes if q.type=='BSDF_PRINCIPLED'); T=f'{I}/Textures/T_{n}_'
     if not os.path.exists(T+'BC.jpg'): return m
     mx=nt.nodes.new('ShaderNodeMixRGB'); mx.blend_type='MULTIPLY'; mx.inputs[0].default_value=char; mx.inputs[2].default_value=(.055,.055,.055,1); nt.links.new(tex(nt,T+'BC.jpg',1).outputs[0],mx.inputs[1]); nt.links.new(mx.outputs[0],b.inputs['Base Color']); s=nt.nodes.new('ShaderNodeSeparateColor'); nt.links.new(tex(nt,T+'M.jpg',0).outputs[0],s.inputs[0]); nt.links.new(s.outputs[1],b.inputs['Roughness']); nt.links.new(s.outputs[2],b.inputs['Metallic'])
@@ -19,16 +42,16 @@ def mesh(n):   # n without SM_
     if n in M: return M[n]
     old=set(bpy.data.objects); bpy.ops.import_scene.fbx(filepath=f'{I}/Meshes/SM_{n}.fbx'); o=(set(bpy.data.objects)-old).pop(); bpy.context.view_layer.update(); me=o.data; me.transform(o.matrix_world); bpy.data.objects.remove(o); own=n if os.path.exists(f'{I}/Textures/T_{n}_BC.jpg') else n.rsplit('_',1)[0]; me.materials.clear(); me.materials.append(mat(own)); M[n]=(me,own); return M[n]
 def put(n,m=None): o=bpy.data.objects.new(n,mesh(n)[0]); C.objects.link(o); o.matrix_world=m or Matrix(); return o
-for n in ('GroundNear','GroundFar','Ruins','Wire'): put(n)
+for n in ('GroundNear','GroundFar','RuinBrick','RuinPlaster','RuinTimber','Wire'): put(n)
 f=open(R0+'Content/Data/scatter.bin','rb'); G,=struct.unpack('<i',f.read(4))
 for g in range(G):
     nm,cnt=struct.unpack('<16si',f.read(20)); nm=nm.split(b'\0')[0].decode()
     for i in range(cnt):
         x,y,z,a,b,c,w,s=struct.unpack('<8f',f.read(32))
-        if nm.startswith('Grass') and not(abs(x)<1200 and -200<y<560): continue
-        lane=abs(x)<1250 and abs(y-262)<(170 if nm.startswith('Grass') else 85)
-        if lane and not nm.startswith('Grass'): continue
-        put(nm,Matrix.Translation((x/100,-y/100,z/100))@Quaternion((w,-a,b,-c)).to_matrix().to_4x4()@Matrix.Diagonal((s,s,s*(.32 if lane else 1),1)))
+        if nm.startswith(('Grass','Tuft')) and not(abs(x)<1200 and -200<y<560): continue
+        lane=abs(x)<1250 and abs(y-262)<(170 if nm.startswith(('Grass','Tuft')) else 85)
+        if lane and not nm.startswith(('Grass','Tuft')): continue
+        put(nm,Matrix.Translation((x/100,-y/100,z/100))@Quaternion((w,-a,b,-c)).to_matrix().to_4x4()@Matrix.Diagonal((s,s,s*(.32 if lane and nm.startswith('Grass') else 1),1)))
 w=bpy.data.worlds.new('w'); sc.world=w; nt=w.node_tree; bg=nt.nodes['Background']; tc=nt.nodes.new('ShaderNodeTexCoord'); sp=nt.nodes.new('ShaderNodeSeparateXYZ'); cr=nt.nodes.new('ShaderNodeValToRGB'); nt.links.new(tc.outputs['Generated'],sp.inputs[0]); nt.links.new(sp.outputs[2],cr.inputs[0]); nt.links.new(cr.outputs[0],bg.inputs[0]); cr.color_ramp.elements[0].color=(.50,.40,.31,1); cr.color_ramp.elements[1].color=(.16,.22,.32,1); cr.color_ramp.elements[1].position=.6; bg.inputs[1].default_value=.8
 l=bpy.data.lights.new('s','SUN'); l.energy=4.2; l.angle=.02; l.color=(1,.80,.58); s=bpy.data.objects.new('s',l); C.objects.link(s); s.rotation_euler=Vector((8,4.2,-5.6)).to_track_quat('-Z','Y').to_euler()
 cd=bpy.data.cameras.new('c'); cam=bpy.data.objects.new('c',cd); C.objects.link(cam); sc.camera=cam
