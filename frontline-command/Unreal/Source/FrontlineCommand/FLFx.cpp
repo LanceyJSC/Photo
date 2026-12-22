@@ -32,10 +32,10 @@ FFLPuff& AFLFx::Add(const TCHAR* Sprite, const FVector& Pos, const FVector& Vel,
 }
 void AFLFx::Lamp(const FVector& Pos, float Power, float Life) { FFLLamp& L = Lamps[NextLamp]; NextLamp = (NextLamp + 1) % Lamps.Num(); L.Light->SetWorldLocation(Pos); L.Age = 0; L.Life = Life; L.Power = Power; }
 
-void AFLFx::Blast(const FVector& Pos, const FVector& Vel, float Delay, float Life, float Size)
+void AFLFx::Blast(const FVector& Base, const FVector& Along, float Delay, float Life, float Size)
 {
 	FFLPuff& P = Blasts[NextBlast]; NextBlast = (NextBlast + 1) % Blasts.Num();
-	P.Pos = Pos; P.Vel = Vel; P.Drag = 1.2f; P.Gravity = 0; P.Age = -Delay; P.Life = Life; P.Size0 = Size * .72f; P.Size1 = Size * 1.25f; P.Angle = Rnd.FRandRange(0, 360); P.Spin = Rnd.FRandRange(-9, 9); P.Color = FLinearColor(1, 1, 1, 1); P.Comp->SetVisibility(false);
+	P.Pos = Base; P.Along = Along; P.Vel = FVector::ZeroVector; P.Drag = 0; P.Gravity = 0; P.Age = -Delay; P.Life = Life; P.Size0 = P.Size1 = Size; P.Angle = Rnd.FRandRange(-6, 6); P.Spin = 0; P.bFlip = Rnd.FRand() < .5f; P.Color = FLinearColor(1, 1, 1, 1); P.Comp->SetVisibility(false);
 }
 void AFLFx::Throw(TArray<FFLChunk>& From, int32& Turn, const FVector& Pos, float S, int32 Count, float Big)
 {
@@ -62,20 +62,21 @@ void AFLFx::Wreck(const FVector& Pos, float S)
 }
 void AFLFx::Far(const FVector& Pos, float S)
 {
-	Blast(Pos + FVector(0, 0, 24 * S), FVector(0, 0, 26) * S, 0, 1.9f, 120 * S);
+	Blast(Pos - FVector(0, 0, 4 * S), FVector::UpVector, 0, 2.6f, 150 * S);
 	for (int32 I = 0; I < 5; I++) { FVector V = Rnd.VRand(); V.Z = FMath::Abs(V.Z) * 1.6 + .7; FFLPuff& P = Add(I % 2 ? TEXT("Puff2") : TEXT("Puff0"), Pos, V * Rnd.FRandRange(50, 110) * S, Rnd.FRandRange(2.6f, 4.4f), 34 * S, 150 * S, I % 2 ? FLinearColor(.07f, .062f, .054f, .6f) : FLinearColor(.16f, .128f, .092f, .6f)); P.Drag = 1.5f; P.FadeIn = .1f; }   // earth thrown up, then a hanging cloud
 }
 void AFLFx::Muzzle(const FVector& Pos, const FVector& Dir, float S)
 {
 	Add(TEXT("Flash"), Pos + Dir * 12 * S, Dir * 60, .11f, 60 * S, 105 * S, FLinearColor(5, 3.1f, 1.5f, 1)); Add(TEXT("Glow"), Pos + Dir * 10 * S, FVector::ZeroVector, .12f, 95 * S, 120 * S, FLinearColor(1.7f, .75f, .24f, .55f));
-	for (int32 I = 0; I < 3; I++) Add(TEXT("Fire"), Pos + Dir * (12 + I * 13) * S, Dir * 190 * S, .15f + I * .03f, 26 * S, 40 * S, FLinearColor(3.6f, 2.2f, 1.2f, .9f));
+	if (S >= .6f) Blast(Pos - Dir * 3 * S, Dir, 0, .95f, 112 * S);   // a cannon: a real burst of burning gas along the barrel; rocket launches stay below this size
+	else Add(TEXT("Fire"), Pos + Dir * 12 * S, Dir * 190 * S, .08f, 26 * S, 40 * S, FLinearColor(3.6f, 2.2f, 1.2f, .9f));
 	for (int32 I = 0; I < 7; I++) { FFLPuff& P = Add(I % 2 ? TEXT("Puff1") : TEXT("Puff0"), Pos + Dir * I * 7 * S, Dir * Rnd.FRandRange(40, 210) * S + Rnd.VRand() * 26 * S, Rnd.FRandRange(.9f, 1.8f), 18 * S, 74 * S, FLinearColor(.36f, .32f, .27f, .42f)); P.Drag = 3; }
 	Lamp(Pos + Dir * 34 * S + FVector(0, 0, 14), 34 * S, .16f); Shake = FMath::Max(Shake, 5.f * S);
 }
-void AFLFx::Explosion(const FVector& Pos, float S)
+void AFLFx::Explosion(const FVector& Pos, float S, float Drop)
 {
 	Add(TEXT("Flash"), Pos + FVector(0, 0, 14 * S), FVector::ZeroVector, .07f, 80 * S, 130 * S, FLinearColor(5, 3.f, 1.4f, 1)); Add(TEXT("Glow"), Pos + FVector(0, 0, 20 * S), FVector::ZeroVector, .22f, 170 * S, 210 * S, FLinearColor(1.2f, .5f, .15f, .5f));
-	Blast(Pos + FVector(0, 0, 26 * S), FVector(0, 0, 34) * S, 0, 2.3f, 190 * S); Blast(Pos + Rnd.VRand() * 24 * S + FVector(0, 0, 44 * S), FVector(8, 4, 52) * S, .10f, 2.7f, 150 * S); Throw(Chunks, NextChunk, Pos, S, 12, .035f * S);
+	const double Aside = Rnd.FRandRange(0, 2 * PI); const float Low = Drop > 0 ? Drop + 3 : 12 * S; Blast(Pos - FVector(0, 0, Low), FVector::UpVector, 0, 2.9f, 225 * S); Blast(Pos + FVector(FMath::Cos(Aside) * 34 * S, FMath::Sin(Aside) * 34 * S, -Low), FVector(FMath::Cos(Aside) * .4, FMath::Sin(Aside) * .4, 1).GetSafeNormal(), .09f, 2.5f, 150 * S); Throw(Chunks, NextChunk, Pos, S, 12, .035f * S);
 	for (int32 I = 0; I < 3; I++) { FVector V = Rnd.VRand(); V.Z = FMath::Abs(V.Z) + .25; FFLPuff& P = Add(TEXT("Fire"), Pos + V * 9 * S, V * Rnd.FRandRange(50, 150) * S, Rnd.FRandRange(.25f, .5f), 30 * S, 72 * S, FLinearColor(2.6f, 1.5f, .8f, .9f)); P.Drag = 3; }
 	for (int32 I = 0; I < 7; I++) { const double A = I * .9 + Rnd.FRandRange(0, .5f); const FVector V(FMath::Cos(A) * .34, FMath::Sin(A) * .34, 1.15); FFLPuff& P = Add(TEXT("Puff0"), Pos, V * Rnd.FRandRange(190, 330) * S, Rnd.FRandRange(1.1f, 1.9f), 16 * S, 74 * S, FLinearColor(.085f, .066f, .046f, .85f)); P.Gravity = 260; P.Drag = .9f; P.FadeIn = .03f; }   // fountains of earth
 	for (int32 I = 0; I < 9; I++) { FVector V = Rnd.VRand(); V.Z = FMath::Abs(V.Z) * .8 + .35; FFLPuff& P = Add(I % 3 ? TEXT("Puff2") : TEXT("Puff0"), Pos + V * 12 * S, V * Rnd.FRandRange(40, 130) * S, Rnd.FRandRange(2.f, 4.2f), 40 * S, 165 * S, FLinearColor(.062f, .055f, .048f, .62f)); P.Drag = 1.8f; P.FadeIn = .14f; }
@@ -125,8 +126,9 @@ void AFLFx::Tick(float Dt)
 		if (!bGround) { P.Vel.Z -= P.Gravity * Dt; P.Vel *= FMath::Exp(-P.Drag * Dt); P.Pos += P.Vel * Dt; } P.Angle += P.Spin * Dt;
 		const float S = FMath::Lerp(P.Size0, P.Size1, P.bNumber ? FMath::Min(1.f, T * 5) : FMath::Sqrt(T)) / 100.f;
 		const FVector N = bGround ? FVector::UpVector : (Eye - P.Pos).GetSafeNormal(), A = bGround ? FVector::RightVector : Up;   // the quad faces +Z with the top of its picture at -Y
-		const FQuat Q = FQuat(N, FMath::DegreesToRadians(P.Angle)) * FRotationMatrix::MakeFromZY(N, -A).ToQuat();
-		P.Comp->SetWorldTransform(FTransform(Q, P.Pos, FVector(S, S, 1)));
+		const FVector Along = P.bBlast ? (P.Along - N * (P.Along | N)).GetSafeNormal() : A, Top = Along.IsNearlyZero() ? A : Along;
+		const FQuat Q = FQuat(N, FMath::DegreesToRadians(P.Angle)) * FRotationMatrix::MakeFromZY(N, -Top).ToQuat();
+		P.Comp->SetWorldTransform(FTransform(Q, P.bBlast ? P.Pos + Top * 42.9 * S : P.Pos, FVector(P.bBlast && P.bFlip ? -S : S, S, 1)));   // the film's ground line is 7% above the bottom of its picture
 		if (P.bBlast)   // two neighbouring frames of the film, blended
 		{
 			const float F = FMath::Pow(T, .85f) * 53.f; const int32 A0 = (int32)F, A1 = A0 + 1; P.Mat->SetVectorParameterValue(TEXT("Cells"), FLinearColor((A0 % 8) / 8.f, (A0 / 8) / 8.f, (A1 % 8) / 8.f, (A1 / 8) / 8.f)); P.Mat->SetScalarParameterValue(TEXT("Mix"), F - A0); P.Mat->SetScalarParameterValue(TEXT("Fade"), FMath::Min(1.f, (1 - T) * 3));

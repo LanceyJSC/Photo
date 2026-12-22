@@ -51,7 +51,7 @@ struct FFLStage : IFLStage
 		if (USoundBase* B = Snd(N)) T.EngineLoop = UGameplayStatics::SpawnSound2D(&T, B, V);
 	}
 	virtual void Muzzle(const FVector& P, const FVector& D, float S) override { T.Fx->Muzzle(P, D, S); }
-	virtual void Explosion(const FVector& P, float S) override { T.Fx->Explosion(P, S); }
+	virtual void Explosion(const FVector& P, float S) override { const float H = P.Z - Ground(P.X, P.Y); T.Fx->Explosion(P, S, H < 95 ? FMath::Max(H, 0.f) : 0); }
 	virtual void Spark(const FVector& P, float S) override { T.Fx->Spark(P, S); }
 	virtual void Tracer(const FVector& A, const FVector& B, float L, float S) override { T.Fx->Tracer(A, B, L, S); }
 	virtual void Trail(const FVector& P, float S) override { T.Fx->Trail(P, S); }
@@ -101,9 +101,8 @@ void AFLTable::ClearTable()
 	for (AFLCard* C : Backs) if (C) C->Destroy();
 	if (Stage) Stage->Engine(FString(), 0);
 	for (AFLRig* R : Rigs) if (R) R->Destroy();
-	for (AFLRig* R : Missiles) if (R) R->Destroy();
-	for (AFLRig* R : Bombs) if (R) R->Destroy();
-	Rigs.Empty(); Missiles.Empty(); Bombs.Empty(); Film.Reset(); Bars = 0; if (Field && bFilming) Field->SetFightLight(false);
+	for (FFLFlying& F : Flying) if (F.Rig) F.Rig->Destroy();
+	Rigs.Empty(); Flying.Empty(); Film.Reset(); Bars = 0; if (Field && bFilming) Field->SetFightLight(false);
 	bFilming = false; UGameplayStatics::SetGlobalTimeDilation(this, 1.f);
 	if (APlayerCameraManager* M = UGameplayStatics::GetPlayerCameraManager(this, 0)) M->StopCameraFade();
 	if (Camera) Camera->GetCameraComponent()->SetFieldOfView(Fov);
@@ -115,6 +114,9 @@ void AFLTable::ClearTable()
 void AFLTable::ToMenu() { ClearTable(); Shown = Real = FL::FState(); Screen = EFLScreen::Menu; CamPosGoal = HomePos + FVector(0, 260, 120); }
 void AFLTable::StartMatch()
 {
+	Kept.Empty(); ToLoad.Empty(); auto Want = [&](const FString& N) { if (!N.IsEmpty() && !ToLoad.Contains(N)) ToLoad.Add(N); };
+	for (const FL::FCard& C : FL::Cards()) if ((int32)C.Nation == Mine || (int32)C.Nation == Theirs) { const FFLFighter K = FighterFor(C); Want(K.Model); Want(K.Weapon); }
+	static const TCHAR* Light[] = {TEXT("Bradley"), TEXT("Warrior"), TEXT("BMP3"), TEXT("ZBD04")}; Want(Light[Mine]); Want(Light[Theirs]);
 	ClearTable(); Real = FL::NewGame((FL::ENation)Mine, (FL::ENation)Theirs, FMath::RandRange(0, 1), FMath::Rand());
 	std::vector<FL::FEvent> Ev; FL::FAction A; A.Type = FL::EAction::Mulligan; A.Player = 1; A.Replace = FL::PickMulligan(Real, 1); FL::Apply(Real, A, Ev);
 	Screen = EFLScreen::Mulligan; Sync(Real, false);
@@ -547,7 +549,9 @@ void AFLTable::Music()
 }
 void AFLTable::Tick(float Dt)
 {
-	Super::Tick(Dt); BannerTime = FMath::Max(0.f, BannerTime - Dt); HintTime = FMath::Max(0.f, HintTime - Dt);
+	Super::Tick(Dt);
+	if (ToLoad.Num()) { const FString N = ToLoad.Last(); ToLoad.Pop(); if (AFLRig* R = GetWorld()->SpawnActor<AFLRig>()) { R->Setup(N); R->Meshes(Kept); R->Destroy(); } }
+	BannerTime = FMath::Max(0.f, BannerTime - Dt); HintTime = FMath::Max(0.f, HintTime - Dt);
 	Music(); Input(Dt); if (bDemo) Demo(Dt);
 	if (Steps.Num())
 	{

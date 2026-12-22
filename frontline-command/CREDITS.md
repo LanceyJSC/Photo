@@ -4,6 +4,12 @@ Every vehicle, aircraft, weapon and headquarters is modelled for this game in `B
 
 **Ground, rocks, dead wood, grass, brick and bark**: scans from [Poly Haven](https://polyhaven.com), CC0. `Tools/get_scans.py` lists and downloads them.
 
+**Sky**: Kloofendal 48d Partly Cloudy (Pure Sky) from Poly Haven, CC0.
+
+**Scratches, worn plate and dried mud on the vehicles**: Green Metal Rust, Metal Plate 02 and Brown Mud Dry from Poly Haven, CC0.
+
+**Soldiers**: the bodies come from the [MakeHuman](http://www.makehumancommunity.org) base mesh, CC0. Uniforms, kit, helmets and weapons are made for this game.
+
 **Filmed explosion** (`T_Blast`): explosion animation by johndekale, from [OpenGameArt](https://opengameart.org), CC0.
 
 **Music**, from OpenGameArt, CC0, levelled for the game:

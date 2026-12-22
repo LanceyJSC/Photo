@@ -101,6 +101,8 @@ private:
 	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Dots;
 	UPROPERTY() TArray<TObjectPtr<AFLRig>> Rigs;
 	UPROPERTY() TArray<FFLFlying> Flying;
+	UPROPERTY() TArray<TObjectPtr<UObject>> Kept;   // both sides' models, loaded one a frame while the hand is chosen so that no fight stutters
+	TArray<FString> ToLoad;
 	UPROPERTY() TObjectPtr<UAudioComponent> EngineLoop;
 	UPROPERTY() TObjectPtr<UAudioComponent> Score;
 	FString ScoreName; float ScoreLevel = -1;

@@ -3,7 +3,7 @@ from kit import *
 import battlefield as T
 TAN = dict(base=(.36, .262, .142))
 def abrams(p=TAN, marks='21', join=True):
-    k = T.Piece('SM_Abrams'); M = paint('AbramsPaint', rough=.72, wear=1.2, dust=(.155, .10, .058), dust_h=1., streaks=.6, chip=(.085, .07, .055), **p); S, D, G, B = STEEL(), DARK(), glass(), simple('Bore', (.002, .002, .002), .9); RB = RUBBER(); W = simple('MarkBlack', (.03, .028, .024), .8)
+    k = T.Piece('SM_Abrams'); M = paint('AbramsPaint', rough=.72, wear=1.2, dust=(.190, .148, .100), dust_h=1.1, streaks=.6, chip=(.085, .07, .055), **p); S, D, G, B = STEEL(), DARK(), glass(), simple('Bore', (.002, .002, .002), .9); RB = RUBBER(); W = simple('MarkBlack', (.03, .028, .024), .8)
     def strip(a, b, y, r=.012, m=S): k.rod((a[0], y, a[1]), (b[0], y, b[1]), r, m, n=8)
     # ---- hull: long shallow glacis, undercut nose, flat deck, raised engine bay
     k.prism([(3.96, 1.00), (3.90, 1.14), (1.95, 1.50), (-3.55, 1.50), (-3.93, 1.40), (-3.80, .62), (-3.35, .48), (3.05, .48)], -1.06, 1.06, M, bevel=.02)
@@ -23,7 +23,7 @@ def abrams(p=TAN, marks='21', join=True):
             for hx in (x1 - .10, x0 + .10): k.cyl(.018, .02, (hx, out + sy * (th + .006), zb + .07), S, (90, 0, 0), n=6, bevel=0)
             if i in (1, 4): k.box((.26, .03, .025), ((x0 + x1) / 2, out + sy * (th + .03), 1.05), S, bevel=.006)
         # lights, tow eyes and lift rings
-        k.box((.20, .34, .16), (3.62, sy * 1.36, 1.26), M, bevel=.02); [k.cyl(r, .07, (3.71, sy * (1.36 + o), 1.27), D, (0, 90, 0), n=24) or k.cyl(r * .82, .02, (3.745, sy * (1.36 + o), 1.27), simple('Lamp', (.75, .74, .68), .12), (0, 90, 0), n=24) for r, o in ((.062, -.08), (.045, .08))]
+        k.box((.20, .34, .16), (3.62, sy * 1.36, 1.26), M, bevel=.02); [k.cyl(r, .07, (3.71, sy * (1.36 + o), 1.27), D, (0, 90, 0), n=24) or k.cyl(r * .82, .02, (3.745, sy * (1.36 + o), 1.27), simple('Lamp', (.40, .41, .42), .10, .85), (0, 90, 0), n=24) for r, o in ((.062, -.08), (.045, .08))]
         for q in (-.22, .22): k.rod((3.78, sy * 1.36 + q, 1.16), (3.80, sy * 1.36 + q, 1.42), .012, S, n=8)
         k.rod((3.80, sy * 1.36 - .22, 1.42), (3.80, sy * 1.36 + .22, 1.42), .012, S, n=8); k.box((.20, .07, .15), (3.80, sy * .72, .80), S, bevel=.02)
         for t in range(9): a, b = R(-120 + t * 30), R(-90 + t * 30); k.rod((3.93 + .075 * math.cos(a), sy * .72, .78 + .085 * math.sin(a)), (3.93 + .075 * math.cos(b), sy * .72, .78 + .085 * math.sin(b)), .024, S, n=8)

@@ -1,5 +1,5 @@
 """Shared modelling and material helpers for the Frontline Command Blender assets."""
-import bpy, bmesh, math
+import bpy, bmesh, math, os
 from mathutils import Vector, Matrix
 R = math.radians
 
@@ -47,13 +47,17 @@ def paint(name, base, camo=None, scale=1.1, rough=.62, metal=0., wear=1., dust=(
             if pixel: sn = N('ShaderNodeVectorMath', operation='SNAP'); sn.inputs[1].default_value = (pixel,) * 3; L(src, sn.inputs[0]); src = sn.outputs[0]   # square digital camouflage
             L(src, n.inputs['Vector'])
             f = _ramp(nt, n.outputs[0], [(.50, (0, 0, 0)), (.515, (1, 1, 1))]); col = _mix(nt, f, col, c)
-    var = N('ShaderNodeTexNoise', i_Scale=6., i_Detail=8., i_Roughness=.7); L(P, var.inputs['Vector'])
-    col = _mix(nt, .55, col, _ramp(nt, var.outputs[0], [(.3, (.62, .62, .62)), (.7, (1.15, 1.15, 1.15))]), 'MULTIPLY')
+    # scans of real scratched paint, worn plate and dried mud (Poly Haven, CC0), one in each channel, laid on from all sides
+    gm = N('ShaderNodeMapping'); gm.inputs[3].default_value = (.62, .62, .62); L(P, gm.inputs[0]); gi = N('ShaderNodeTexImage'); gi.image = bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'grunge.jpg'), check_existing=True); gi.image.colorspace_settings.name = 'Non-Color'; gi.projection = 'BOX'; gi.projection_blend = .25; L(gm.outputs[0], gi.inputs[0]); gs = N('ShaderNodeSeparateColor'); L(gi.outputs[0], gs.inputs[0]); scr, worn, mud = gs.outputs[0], gs.outputs[1], gs.outputs[2]
+    var = N('ShaderNodeTexNoise', i_Scale=2.2, i_Detail=10., i_Roughness=.72); L(P, var.inputs['Vector']); amt = min(1., .35 + .65 * wear)
+    col = _mix(nt, .55 * amt, col, _ramp(nt, var.outputs[0], [(.3, (.74, .73, .71)), (.7, (1.12, 1.12, 1.12))]), 'MULTIPLY')
+    col = _mix(nt, amt, col, _ramp(nt, worn, [(.10, (.80, .785, .765)), (.5, (1, 1, 1)), (.92, (1.14, 1.135, 1.12))]), 'MULTIPLY'); col = _mix(nt, amt, col, _ramp(nt, scr, [(.0, (.45, .43, .40)), (.30, (.93, .93, .93)), (.62, (1.03, 1.03, 1.03)), (.95, (1.5, 1.47, 1.42))]), 'MULTIPLY')
     ao = N('ShaderNodeAmbientOcclusion', samples=6); ao.inputs['Distance'].default_value = .25
     grime = _ramp(nt, ao.outputs['AO'], [(.35, (.30, .26, .22)), (.85, (1, 1, 1))])
     col = _mix(nt, .85, col, grime, 'MULTIPLY')
     sx = N('ShaderNodeSeparateXYZ'); L(P, sx.inputs[0])
     if streaks:   # rain and dirt runs down the sides
+        streaks *= .55
         sm = N('ShaderNodeMapping'); sm.inputs[3].default_value = (2.4, 2.4, .30); L(P, sm.inputs[0]); sn = N('ShaderNodeTexNoise', i_Scale=2.2, i_Detail=6., i_Roughness=.7); L(sm.outputs[0], sn.inputs['Vector'])
         col = _mix(nt, streaks, col, _ramp(nt, sn.outputs[0], [(.34, (.52, .45, .37)), (.60, (1, 1, 1))]), 'MULTIPLY')
         bn = N('ShaderNodeTexNoise', i_Scale=.75, i_Detail=8., i_Roughness=.6); L(P, bn.inputs['Vector']); col = _mix(nt, streaks, col, _ramp(nt, bn.outputs[0], [(.34, (.66, .61, .54)), (.52, (1, 1, 1)), (.70, (1.14, 1.11, 1.05))]), 'MULTIPLY')
@@ -61,18 +65,25 @@ def paint(name, base, camo=None, scale=1.1, rough=.62, metal=0., wear=1., dust=(
         dn = N('ShaderNodeTexNoise', i_Scale=4., i_Detail=7.); L(P, dn.inputs['Vector'])
         a = N('ShaderNodeMath', operation='MULTIPLY_ADD', i_1=.7, i_2=-.35); L(dn.outputs[0], a.inputs[0])
         s = N('ShaderNodeMath', operation='ADD'); L(sx.outputs[2], s.inputs[0]); L(a.outputs[0], s.inputs[1])
-        d = _ramp(nt, s.outputs[0], [(0, (.8, .8, .8)), (min(dust_h, 1), (.0, .0, .0))]); col = _mix(nt, d, col, dust)
-    bv = N('ShaderNodeBevel', samples=4); bv.inputs[0].default_value = .02
+        d = _ramp(nt, s.outputs[0], [(0, (.62, .62, .62)), (min(dust_h, 1), (.0, .0, .0))]); col = _mix(nt, d, col, dust)
+        # caked mud with hard edges low down, and dust lying on whatever faces up
+        q = N('ShaderNodeMath', operation='MULTIPLY_ADD', i_1=-1.05 / max(.3, min(dust_h, 1.)), i_2=1.0); L(sx.outputs[2], q.inputs[0]); q2 = N('ShaderNodeMath', operation='MULTIPLY_ADD', i_1=.55); L(mud, q2.inputs[0]); L(q.outputs[0], q2.inputs[2]); q3 = N('ShaderNodeMath', operation='MULTIPLY_ADD', i_1=.9); L(dn.outputs[0], q3.inputs[0]); L(q2.outputs[0], q3.inputs[2])
+        caked = _ramp(nt, q3.outputs[0], [(.93, (0, 0, 0)), (1., (.92, .92, .92))]); mc = _ramp(nt, mud, [(.1, tuple(c * .34 for c in dust)), (.8, tuple(c * .82 for c in dust))]); col = _mix(nt, caked, col, mc)
+        ge = N('ShaderNodeNewGeometry'); gn = N('ShaderNodeSeparateXYZ'); L(ge.outputs['Normal'], gn.inputs[0]); up = _ramp(nt, gn.outputs[2], [(.55, (0, 0, 0)), (.95, (1, 1, 1))]); ud = N('ShaderNodeMath', operation='MULTIPLY'); L(up, ud.inputs[0]); L(_ramp(nt, dn.outputs[0], [(.35, (.10,) * 3), (.70, (.55,) * 3)]), ud.inputs[1]); col = _mix(nt, ud.outputs[0], col, dust)
+    bv = N('ShaderNodeBevel', samples=4); bv.inputs[0].default_value = .012
     g = N('ShaderNodeNewGeometry'); dt = N('ShaderNodeVectorMath', operation='DOT_PRODUCT'); L(bv.outputs[0], dt.inputs[0]); L(g.outputs['Normal'], dt.inputs[1])
     wn = N('ShaderNodeTexNoise', i_Scale=22., i_Detail=6.); L(P, wn.inputs['Vector'])
     e = N('ShaderNodeMath', operation='SUBTRACT', i_0=1.); L(dt.outputs['Value'], e.inputs[1])
     e2 = N('ShaderNodeMath', operation='MULTIPLY'); L(e.outputs[0], e2.inputs[0]); L(wn.outputs[0], e2.inputs[1])
     wear_f = _ramp(nt, e2.outputs[0], [(.045, (0, 0, 0)), (.10, (wear * .75,) * 3)])
     col = _mix(nt, wear_f, col, chip); L(col, b.inputs['Base Color'])
-    rr = _ramp(nt, var.outputs[0], [(.3, (rough - .12,) * 3), (.7, (rough + .14,) * 3)]); L(rr, b.inputs['Roughness'])
+    rr = _ramp(nt, worn, [(.1, (min(1, rough + .16),) * 3), (.9, (rough - .10,) * 3)]); L(rr, b.inputs['Roughness'])
     if metal: b.inputs['Metallic'].default_value = metal
     else: L(wear_f, b.inputs['Metallic'])
-    bp = N('ShaderNodeBump', i_Strength=.10, i_Distance=.01); fn = N('ShaderNodeTexNoise', i_Scale=90., i_Detail=3.); L(P, fn.inputs['Vector']); L(fn.outputs[0], bp.inputs['Height']); L(bp.outputs[0], b.inputs['Normal'])
+    fn = N('ShaderNodeTexNoise', i_Scale=90., i_Detail=3.); L(P, fn.inputs['Vector']); bp = N('ShaderNodeBump', i_Strength=.35 * amt, i_Distance=.006); L(scr, bp.inputs['Height']); b2 = N('ShaderNodeBump', i_Distance=.006); L(fn.outputs[0], b2.inputs['Height']); L(bp.outputs[0], b2.inputs['Normal']); b2.inputs['Strength'].default_value = .14
+    if dust_h > 0:   # sanded anti-slip coating on the decks, and mud that stands off the plate
+        L(_ramp(nt, gn.outputs[2], [(.7, (.12,) * 3), (.98, (.55,) * 3)]), b2.inputs['Strength']); b3 = N('ShaderNodeBump', i_Strength=.8, i_Distance=.02); h3 = N('ShaderNodeMath', operation='MULTIPLY'); L(caked, h3.inputs[0]); L(mud, h3.inputs[1]); L(h3.outputs[0], b3.inputs['Height']); L(b2.outputs[0], b3.inputs['Normal']); b2 = b3
+    L(b2.outputs[0], b.inputs['Normal'])
     return m
 def simple(name, col, rough=.5, metal=0., emit=0., noise=.0, nscale=20., bump=0., alpha=None):
     m, nt, b, N = _nodes(name)
@@ -104,6 +115,7 @@ class Kit:
         if mat: me.materials.append(mat)
         if smooth:
             for p in me.polygons: p.use_smooth = True
+        if bevel and mat and mat.name.split('.')[0].endswith('Paint'): bevel *= .42   # armour plate has crisp edges; soft ones make a tank look like a toy
         if bevel:
             b = o.modifiers.new('b', 'BEVEL'); b.width = bevel; b.segments = seg; b.limit_method = 'ANGLE'; b.angle_limit = R(28); b.harden_normals = True
         elif smooth:
@@ -162,9 +174,15 @@ class Kit:
         for sg in ((1, -1) if both else (1,)):
             v = [(x, sg * (y + (z - z0) * math.tan(R(cant)) + d * t), z) for d in (-.5, .5) for x, z in pts]; n = len(pts)
             s.mesh(v, [tuple(range(n)), tuple(range(n, 2 * n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], mat, bevel=min(.01, t * .3))
+    def lathe(s, prof, at, side, mat, n=40):
+        """Turned part on a sideways axle: (radius, distance outwards) points from the outside in."""
+        x, y, z = at; m = len(prof); v = [(x + r * math.cos(2 * math.pi * i / n), y + side * o, z + r * math.sin(2 * math.pi * i / n)) for r, o in prof for i in range(n)]; f = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(m - 1) for i in range(n)]
+        if prof[-1][0] < .03: f.append(tuple((m - 1) * n + i for i in range(n)))
+        return s.mesh(v, f, mat, bevel=0)
     def track(s, y, w, wheels, r, x0, x1, zt, mat_wheel, idler=.8, links=74, sprocket=True):
         """Track run around road wheels, drive sprocket and idler, built from real links."""
-        rub, stl = RUBBER(), STEEL(); ri = r * idler; pts = []
+        rub, stl = RUBBER(), simple('TrackSteel', (.075, .064, .050), .82, .15, noise=.5, nscale=9, bump=.3);   # tracks are dull with mud, never shiny
+        ri = r * idler; pts = []
         def arc(cx, cz, rad, a0, a1, n=9): return [(cx + rad * math.cos(R(a0 + (a1 - a0) * i / n)), cz + rad * math.sin(R(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
         th = .035; path = arc(wheels[0], r + th, r + th, -90, -45, 3) + arc(x1, zt, ri + th, -45, 90) + arc(x0, zt, ri + th, 90, 225) + arc(wheels[-1], r + th, r + th, 225, 270, 3)
         path.append(path[0]); ds = [0]
@@ -183,10 +201,12 @@ class Kit:
         keep = s.part; s.part = f'track{len(TRACKS)}'; s.mesh(v, f, stl, bevel=0, smooth=False); T = dict(y=y, path=path, step=step, links=links, wheels=[]); TRACKS.append(T)
         def wheel(x, z, rad):
             s.part = f'wheel{len(TRACKS) - 1}_{len(T["wheels"])}'; T['wheels'].append((x, z, rad))
-            for o in (-1, 1):
-                yy = y + o * w * .27; s.cyl(rad, w * .3, (x, yy, z), rub, (90, 0, 0), n=36, bevel=.01); s.cyl(rad * .8, w * .33, (x, yy, z), mat_wheel, (90, 0, 0), n=36, bevel=.01)
-            out = y + math.copysign(w * .44, y); s.cyl(rad * .62, .03, (x, out, z), mat_wheel, (90, 0, 0), r2=rad * .62, bevel=.008); s.cyl(rad * .26, .09, (x, out, z), stl, (90, 0, 0), bevel=.012)
-            for i in range(8): a = i * math.pi / 4; s.cyl(rad * .055, .05, (x + rad * .42 * math.cos(a), out, z + rad * .42 * math.sin(a)), stl, (90, 0, 0), n=6, bevel=0)
+            sd = 1 if y > 0 else -1; q = rad
+            for o in (-1, 1): c = sd * o * w * .27; a_, b_ = c - w * .15, c + w * .15; s.lathe([(q * .79, a_), (q * .97, a_), (q, a_ + .012), (q, b_ - .012), (q * .97, b_), (q * .79, b_)], (x, y, z), sd, rub); o * sd < 0 and s.lathe([(q * .80, b_), (q * .80, a_), (q * .3, a_), (q * .02, a_)], (x, y, z), sd, mat_wheel)
+            b_ = w * .42; s.lathe([(q * .80, b_ - w * .28), (q * .80, b_ + .006), (q * .755, b_ + .006), (q * .735, b_ - .010), (q * .66, b_ - .030), (q * .40, b_ - .058), (q * .36, b_ - .050), (q * .34, b_ - .012), (q * .02, b_ - .012)], (x, y, z), sd, mat_wheel)
+            s.lathe([(q * .27, b_ - .02), (q * .27, b_ + .022), (q * .24, b_ + .032), (q * .13, b_ + .034), (q * .12, b_ + .046), (q * .02, b_ + .046)], (x, y, z), sd, stl, 28); n = 10
+            for i in range(n): a = i * 2 * math.pi / n; s.cyl(q * .045, .030, (x + q * .55 * math.cos(a), y + sd * (b_ - .034), z + q * .55 * math.sin(a)), stl, (90, 0, 0), n=6, bevel=0)
+            for i in range(6): a = i * math.pi / 3; s.cyl(q * .022, .016, (x + q * .19 * math.cos(a), y + sd * (b_ + .036), z + q * .19 * math.sin(a)), stl, (90, 0, 0), n=6, bevel=0)
         for x in wheels: wheel(x, r + th, r)
         for x in (x0, x1): wheel(x, zt, ri)
         s.part = keep
@@ -194,9 +214,10 @@ class Kit:
         keep = s.part; T = next((t for t in TRACKS if t['y'] == y), None)
         if not T: T = dict(y=y, path=[], step=0, links=0, wheels=[]); TRACKS.append(T)
         s.part = f'wheel{TRACKS.index(T)}_{len(T["wheels"])}'; T['wheels'].append((x, r, r))
-        s.cyl(r, w, (x, y, r), RUBBER(), (90, 0, 0), n=40, bevel=r * .13, seg=3); out = y + math.copysign(w * .5, y)
-        s.cyl(r * .56, .02, (x, out, r), hub, (90, 0, 0), bevel=.006); s.cyl(r * .22, .09, (x, out, r), hub, (90, 0, 0), bevel=.01)
-        for i in range(8): a = i * math.pi / 4; s.cyl(r * .05, .05, (x + r * .4 * math.cos(a), out, r + r * .4 * math.sin(a)), STEEL(), (90, 0, 0), n=6, bevel=0)
+        sd = 1 if y > 0 else -1; c = (x, y, r); s.lathe([(r * .56, -w * .42), (r * .70, -w * .5), (r * .88, -w * .49), (r * .97, -w * .42), (r * .985, -w * .3), (r * .985, w * .3), (r * .97, w * .42), (r * .90, w * .49), (r * .885, w * .475), (r * .80, w * .505), (r * .70, w * .5), (r * .69, w * .485), (r * .60, w * .465), (r * .56, w * .42)], c, sd, RUBBER(), 48)
+        s.lathe([(r * .585, w * .40), (r * .585, w * .475), (r * .555, w * .475), (r * .535, w * .42), (r * .50, w * .30), (r * .46, w * .20), (r * .33, w * .16), (r * .31, w * .20), (r * .30, w * .30), (r * .22, w * .36), (r * .20, w * .46), (r * .13, w * .48), (r * .02, w * .48)], c, sd, hub, 40); s.lathe([(r * .58, -w * .40), (r * .30, -w * .30), (r * .02, -w * .30)], c, sd, hub, 24)
+        for i in range(10): a = i * math.pi / 5; s.cyl(r * .030, .035, (x + r * .40 * math.cos(a), y + sd * w * .19, r + r * .40 * math.sin(a)), STEEL(), (90, 0, 0), n=6, bevel=0)
+        for i in range(8): a = i * math.pi / 4; s.cyl(r * .016, .02, (x + r * .255 * math.cos(a), y + sd * w * .335, r + r * .255 * math.sin(a)), STEEL(), (90, 0, 0), n=6, bevel=0)
         v, f = [], []; n = 30
         for i in range(n):
             a = 2 * math.pi * i / n

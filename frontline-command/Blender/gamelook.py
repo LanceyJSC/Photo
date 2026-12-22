@@ -6,6 +6,10 @@ def tex(nt, f, col): t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.
 def mat(n):
     if n in bpy.data.materials: return bpy.data.materials[n]
     m = bpy.data.materials.new(n); m.use_nodes = True; nt = m.node_tree; b = next(q for q in nt.nodes if q.type == 'BSDF_PRINCIPLED'); L = nt.links.new; X = nt.nodes.new; T = f'{I}/Textures/T_{n}_'; L(tex(nt, T + 'BC.jpg', 1), b.inputs['Base Color']); s = X('ShaderNodeSeparateColor'); L(tex(nt, T + 'M.jpg', 0), s.inputs[0]); L(s.outputs[1], b.inputs['Roughness']); L(s.outputs[2], b.inputs['Metallic'])
+    if os.path.exists(f'{I}/Detail/{n}.txt'):   # the fine detail layer, as in Unreal's M_Baked
+        k, much = [float(v) for v in open(f'{I}/Detail/{n}.txt').read().split()]; u = X('ShaderNodeUVMap'); mp = X('ShaderNodeMapping'); mp.inputs[3].default_value = (k,) * 3; L(u.outputs[0], mp.inputs[0]); t = X('ShaderNodeTexImage'); t.image = bpy.data.images.load(I + '/Textures/T_Detail_M.jpg', check_existing=True); t.image.colorspace_settings.name = 'Non-Color'; L(mp.outputs[0], t.inputs[0]); d = X('ShaderNodeSeparateColor'); L(t.outputs[0], d.inputs[0])
+        def ma(op, a, b_): q = X('ShaderNodeMath'); q.operation = op; [L(v, q.inputs[i]) if hasattr(v, 'is_linked') else setattr(q.inputs[i], 'default_value', v) for i, v in enumerate((a, b_))]; return q.outputs[0]
+        f = ma('ADD', 1., ma('MULTIPLY', much, ma('ADD', ma('MULTIPLY', d.outputs[0], .9), ma('SUBTRACT', ma('MULTIPLY', d.outputs[1], .45), .675)))); v = X('ShaderNodeVectorMath'); v.operation = 'SCALE'; L(b.inputs['Base Color'].links[0].from_socket, v.inputs[0]); L(f, v.inputs['Scale']); L(v.outputs[0], b.inputs['Base Color']); L(ma('ADD', s.outputs[1], ma('MULTIPLY', ma('SUBTRACT', .5, d.outputs[1]), .22)), b.inputs['Roughness'])
     if os.path.exists(T + 'N.jpg'): c = X('ShaderNodeSeparateColor'); L(tex(nt, T + 'N.jpg', 0), c.inputs[0]); j = X('ShaderNodeCombineColor'); v = X('ShaderNodeMath'); v.operation = 'SUBTRACT'; v.inputs[0].default_value = 1; L(c.outputs[1], v.inputs[1]); L(c.outputs[0], j.inputs[0]); L(v.outputs[0], j.inputs[1]); L(c.outputs[2], j.inputs[2]); q = X('ShaderNodeNormalMap'); L(j.outputs[0], q.inputs[1]); L(q.outputs[0], b.inputs['Normal'])
     return m
 def load(n, M):
@@ -20,7 +24,7 @@ for q in models:
         elif w[0] == 'part': load(f'{n}_{w[1].capitalize()}', M @ Matrix.Translation(piv))
         elif w[0] == 'store': load(f'{n}_Store{w[1]}', M @ Matrix.Translation((f(2), -f(3), f(4))))
         elif w[0] == 'spin': load(f'{n}_{w[1]}', M @ Matrix.Translation((f(3), -f(4), f(5))))
-        elif w[0] == 'wheel': load(f'{n}_Wheel{w[1]}', M @ Matrix.Translation((f(2), -f(3), f(4))) @ Matrix.Rotation(math.pi if w[6] == '1' else 0, 4, 'Z'))
+        elif w[0] == 'wheel': load(f'{n}_Wheel{w[1]}', M @ Matrix.Translation((f(2), -f(3), f(4))) @ Matrix.Rotation(math.pi if w[6] == '-1' else 0, 4, 'Z'))
         elif w[0] == 'track':
             P = [(float(w[i]) / 100, float(w[i + 1]) / 100) for i in range(3, len(w), 2)]; N = int(w[2]); D = [0]; [D.append(D[-1] + math.dist(a, b)) for a, b in zip(P, P[1:])]; src = None; j = 0
             for i in range(N):

@@ -46,6 +46,8 @@ public:
 	AFLRig();
 	void Setup(const FString& Model);
 	void Pose(const FFLPose& P);
+	/** Every model this unit shows, so the table can hold on to them for the length of a match. */
+	void Meshes(TArray<TObjectPtr<UObject>>& Out) const;
 private:
 	UPROPERTY() TObjectPtr<USceneComponent> Ring;
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Gun;

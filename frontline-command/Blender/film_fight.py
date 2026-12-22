@@ -56,34 +56,38 @@ def haze(m):
     """The fog of the real game: things fade with distance."""
     nt=m.node_tree; o=next((q for q in nt.nodes if q.type=='OUTPUT_MATERIAL'),None)
     if not o or not o.inputs[0].links: return
-    src=o.inputs[0].links[0].from_socket; c=nt.nodes.new('ShaderNodeCameraData'); f=nt.nodes.new('ShaderNodeMath'); f.operation='SUBTRACT'; f.inputs[1].default_value=3.5; g=nt.nodes.new('ShaderNodeMath'); g.operation='MULTIPLY'; g.inputs[1].default_value=-.024; e=nt.nodes.new('ShaderNodeMath'); e.operation='EXPONENT'; r=nt.nodes.new('ShaderNodeMath'); r.operation='SUBTRACT'; r.inputs[0].default_value=1.; r.use_clamp=True
-    em=nt.nodes.new('ShaderNodeEmission'); em.inputs[0].default_value=(.40,.33,.27,1); em.inputs[1].default_value=.62; x=nt.nodes.new('ShaderNodeMixShader'); L=nt.links.new; L(c.outputs['View Distance'],f.inputs[0]); L(f.outputs[0],g.inputs[0]); L(g.outputs[0],e.inputs[0]); L(e.outputs[0],r.inputs[1]); L(r.outputs[0],x.inputs[0]); L(src,x.inputs[1]); L(em.outputs[0],x.inputs[2]); L(x.outputs[0],o.inputs[0])
-w=bpy.data.worlds.new('w'); sc.world=w; nt=w.node_tree; bg=nt.nodes['Background']; tc=nt.nodes.new('ShaderNodeTexCoord'); sp=nt.nodes.new('ShaderNodeSeparateXYZ'); cr=nt.nodes.new('ShaderNodeValToRGB'); nt.links.new(tc.outputs['Generated'],sp.inputs[0]); nt.links.new(sp.outputs[2],cr.inputs[0]); nt.links.new(cr.outputs[0],bg.inputs[0]); cr.color_ramp.elements[0].color=(.50,.40,.31,1); cr.color_ramp.elements[1].color=(.16,.22,.32,1); cr.color_ramp.elements[1].position=.6; bg.inputs[1].default_value=.8
-l=bpy.data.lights.new('s','SUN'); l.energy=4.2; l.angle=.02; l.color=(1,.80,.58); s=bpy.data.objects.new('s',l); C.objects.link(s); s.rotation_euler=Vector((8,4.2,-5.6)).to_track_quat('-Z','Y').to_euler()
+    src=o.inputs[0].links[0].from_socket; c=nt.nodes.new('ShaderNodeCameraData'); f=nt.nodes.new('ShaderNodeMath'); f.operation='SUBTRACT'; f.inputs[1].default_value=6.; g=nt.nodes.new('ShaderNodeMath'); g.operation='MULTIPLY'; g.inputs[1].default_value=-.010; e=nt.nodes.new('ShaderNodeMath'); e.operation='EXPONENT'; r=nt.nodes.new('ShaderNodeMath'); r.operation='SUBTRACT'; r.inputs[0].default_value=1.; r.use_clamp=True
+    em=nt.nodes.new('ShaderNodeEmission'); em.inputs[0].default_value=(.335,.345,.350,1); em.inputs[1].default_value=1.; x=nt.nodes.new('ShaderNodeMixShader'); L=nt.links.new; L(c.outputs['View Distance'],f.inputs[0]); L(f.outputs[0],g.inputs[0]); L(g.outputs[0],e.inputs[0]); L(e.outputs[0],r.inputs[1]); L(r.outputs[0],x.inputs[0]); L(src,x.inputs[1]); L(em.outputs[0],x.inputs[2]); L(x.outputs[0],o.inputs[0])
+w=bpy.data.worlds.new('w'); sc.world=w; nt=w.node_tree; bg=nt.nodes['Background']
+import numpy as np
+q=bpy.data.images.load(f'{I}/Textures/T_Sky.jpg'); q.scale(4096,1024); a=np.empty(4096*1024*4,np.float32); q.pixels.foreach_get(a); a=np.roll(a.reshape(1024,4096,4),-round(.177*4096),1); low=np.repeat(a[:1],1024,0); e=bpy.data.images.new('sky',4096,2048); e.pixels.foreach_set(np.concatenate([low,a]).ravel()); et=nt.nodes.new('ShaderNodeTexEnvironment'); et.image=e; nt.links.new(et.outputs[0],bg.inputs[0]); bg.inputs[1].default_value=1.
+l=bpy.data.lights.new('s','SUN'); l.energy=3.6; l.angle=.012; l.color=(1,.88,.74); s=bpy.data.objects.new('s',l); C.objects.link(s); s.rotation_euler=Vector((8,4.2,-5.6)).to_track_quat('-Z','Y').to_euler()
 cd=bpy.data.cameras.new('c'); cam=bpy.data.objects.new('c',cd); C.objects.link(cam); sc.camera=cam
 K=[('Fire',(6,3.9,2.3),.9),('Puff0',(.30,.24,.17),.36),('Puff2',(.05,.045,.04),.65),('Glow',(20,10,4),1),('Puff1',(.5,.47,.43),.45)]
 def blast(a):
     n=f'sp_blast_{a:.1f}'
     if n in bpy.data.materials: return bpy.data.materials[n]
-    m=bpy.data.materials.new(n); m.use_nodes=True; nt=m.node_tree; nt.nodes.clear(); X=nt.nodes.new; L=nt.links.new; t=tex(nt,f'{I}/Textures/T_Blast.png',1); g=X('ShaderNodeGamma'); g.inputs[1].default_value=1.6; e=X('ShaderNodeEmission'); e.inputs[1].default_value=6; q=X('ShaderNodeMixRGB'); q.blend_type='MULTIPLY'; q.inputs[0].default_value=1; q.inputs[2].default_value=(1,.80,.58,1); x=X('ShaderNodeMixShader'); u=X('ShaderNodeMath'); u.operation='MULTIPLY'; u.inputs[1].default_value=a; o=X('ShaderNodeOutputMaterial')
+    m=bpy.data.materials.new(n); m.use_nodes=True; nt=m.node_tree; nt.nodes.clear(); X=nt.nodes.new; L=nt.links.new; t=tex(nt,f'{I}/Textures/T_Blast.png',1); g=X('ShaderNodeGamma'); g.inputs[1].default_value=1.6; e=X('ShaderNodeEmission'); e.inputs[1].default_value=3.2; q=X('ShaderNodeMixRGB'); q.blend_type='MULTIPLY'; q.inputs[0].default_value=1; q.inputs[2].default_value=(1,.78,.578,1); x=X('ShaderNodeMixShader'); u=X('ShaderNodeMath'); u.operation='MULTIPLY'; u.inputs[1].default_value=a; o=X('ShaderNodeOutputMaterial')
     L(t.outputs[0],g.inputs[0]); L(g.outputs[0],q.inputs[1]); L(q.outputs[0],e.inputs[0]); L(t.outputs[1],u.inputs[0]); L(u.outputs[0],x.inputs[0]); L(X('ShaderNodeBsdfTransparent').outputs[0],x.inputs[1]); L(e.outputs[0],x.inputs[2]); L(x.outputs[0],o.inputs[0]); return m
 def sprite(k,a):
     n=f'sp{k}_{a:.1f}'
     if n in bpy.data.materials: return bpy.data.materials[n]
     m=bpy.data.materials.new(n); m.use_nodes=True; nt=m.node_tree; nt.nodes.clear(); t=tex(nt,f'{I}/Textures/T_{K[k][0]}.png',1); e=nt.nodes.new('ShaderNodeEmission'); mm=nt.nodes.new('ShaderNodeMixRGB'); mm.blend_type='MULTIPLY'; mm.inputs[0].default_value=1; mm.inputs[2].default_value=(*K[k][1],1); nt.links.new(t.outputs[0],mm.inputs[1]); nt.links.new(mm.outputs[0],e.inputs[0]); tr=nt.nodes.new('ShaderNodeBsdfTransparent'); mx=nt.nodes.new('ShaderNodeMixShader'); mu=nt.nodes.new('ShaderNodeMath'); mu.operation='MULTIPLY'; mu.inputs[1].default_value=a*K[k][2]; nt.links.new(t.outputs[1],mu.inputs[0]); nt.links.new(mu.outputs[0],mx.inputs[0]); nt.links.new(tr.outputs[0],mx.inputs[1]); nt.links.new(e.outputs[0],mx.inputs[2]); o=nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(mx.outputs[0],o.inputs[0]); return m
 B=lambda v: Vector((v[0]/100,-v[1]/100,v[2]/100))
-r=sc.render; r.engine='CYCLES'; sc.cycles.samples=int(os.environ.get('SPP',10)); sc.cycles.use_denoising=True; sc.cycles.max_bounces=3; sc.cycles.transparent_max_bounces=24; r.resolution_x,r.resolution_y=[int(q) for q in os.environ.get('RES','800x450').split('x')]; r.threads_mode='FIXED'; r.threads=int(os.environ.get('THREADS',2)); sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'
+r=sc.render; r.engine='CYCLES'; sc.cycles.samples=int(os.environ.get('SPP',10)); sc.cycles.use_denoising=True; sc.cycles.max_bounces=3; sc.cycles.transparent_max_bounces=160; r.resolution_x,r.resolution_y=[int(q) for q in os.environ.get('RES','800x450').split('x')]; r.threads_mode='FIXED'; r.threads=int(os.environ.get('THREADS',2)); sc.view_settings.view_transform='AgX'; sc.view_settings.exposure=.55; sc.view_settings.look='AgX - Medium High Contrast'
 for i,fr in enumerate(data):
     tmp=[]
     for p in fr['parts']:
         n,char=p[0][3:],p[1]; v=p[2:]; X,Y,Z=(Vector(v[j:j+3]) for j in (3,6,9)); m=Matrix(((X[0],-Y[0],Z[0],v[0]/100),(-X[1],Y[1],-Z[1],-v[1]/100),(X[2],-Y[2],Z[2],v[2]/100),(0,0,0,1))); me,own=mesh(n); o=put(n,m); tmp.append(o)
         if char>.05: o.material_slots[0].link='OBJECT'; o.material_slots[0].material=mat(own,char)
     cam.location=B(fr['cam']); q=(B(fr['look'])-cam.location).to_track_quat('-Z','Y'); cam.rotation_euler=q.to_euler(); cd.angle=math.radians(fr['fov'])
-    for k,x,y,z,sz,age in fr['puffs']:
+    for k,x,y,z,sz,age,*up in fr['puffs']:
         if k==5 and age<0: continue
         a=(1-age)**1.1
         if a<.05: continue
-        me=bpy.data.meshes.new('q'); h=sz/200; me.from_pydata([(-h,-h,0),(h,-h,0),(h,h,0),(-h,h,0)],[],[(0,1,2,3)]); u=me.uv_layers.new(); [setattr(u.data[j],'uv',c) for j,c in enumerate(((0,0),(1,0),(1,1),(0,1)))]; me.materials.append(blast(min(1,(1-age)*3)) if k==5 else sprite(k,a)); [setattr(d,'uv',((int(53*age**.85)%8+d.uv[0])/8,(7-int(53*age**.85)//8+d.uv[1])/8)) for d in u.data if k==5]; o=bpy.data.objects.new('q',me); C.objects.link(o); o.location=B((x,y,z)); o.rotation_euler=q.to_euler(); o.visible_shadow=False; tmp.append(o)
+        me=bpy.data.meshes.new('q'); h=sz/200; me.from_pydata([(-h,-h,0),(h,-h,0),(h,h,0),(-h,h,0)],[],[(0,1,2,3)]); u=me.uv_layers.new(); [setattr(u.data[j],'uv',c) for j,c in enumerate(((0,0),(1,0),(1,1),(0,1)))]; me.materials.append(blast(min(1,(1-age)*3)) if k==5 else sprite(k,a)); [setattr(d,'uv',((int(53*age**.85)%8+d.uv[0])/8,(7-int(53*age**.85)//8+d.uv[1])/8)) for d in u.data if k==5]; o=bpy.data.objects.new('q',me); C.objects.link(o); o.location=B((x,y,z)); o.rotation_euler=q.to_euler()
+        if k==5: N=(cam.location-o.location).normalized(); T=Vector((up[0],-up[1],up[2])); T=(T-N*T.dot(N)).normalized(); R=T.cross(N); o.matrix_world=Matrix(((R.x,T.x,N.x,0),(R.y,T.y,N.y,0),(R.z,T.z,N.z,0),(0,0,0,1))); o.location=B((x,y,z))+T*.429*sz/100
+        o.visible_shadow=False; tmp.append(o)
     for m in bpy.data.materials:
         if not m.name.startswith('sp') and m.use_nodes and not m.get('haze'): m['haze']=1; haze(m)
     r.filepath=f'{out}_{i}.png'; bpy.ops.render.render(write_still=True); [bpy.data.objects.remove(o) for o in tmp]

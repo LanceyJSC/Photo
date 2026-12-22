@@ -191,7 +191,7 @@ void FFLOrder::PlayMissile()
 	if (K == EPart::First)   // from its launcher
 	{
 		Actors[L].D = D; Actors[L].At = Middle() - D * 120; const float Age = T - .5f; Actors[L].HitAge = Age > 0 ? Age : 99; Drive(L, Actors[L].At, 0, 0); FFLPose& P = Poses[L]; FVector M, Up; Tube(L, 0, M, Up);
-		if (At(.5f)) { Stage->Muzzle(M, Up, 1.5f); Stage->Sound(TEXT("rpg_fire"), 1.f, .7f); }
+		if (At(.5f)) { Stage->Muzzle(M, Up, .58f); Stage->Sound(TEXT("rpg_fire"), 1.f, .7f); }
 		if (Age > 0 && Age < .55f && bPuff) for (int32 Q = 0; Q < 4; Q++) Stage->Dust(P.Pos - D * 70 + FVector(0, 0, 10), FVector(Rnd.FRandRange(-1, 1), Rnd.FRandRange(-1, 1), .25) * 130, 1.7f);
 		FVector Eye = M; if (Age > 0) { const FVector Way = FMath::Lerp(Up, (D * .7 + FVector(0, 0, .7)).GetSafeNormal(), FMath::Min(1.f, Age * .6f)).GetSafeNormal(); Eye = M + FMath::Lerp(Up, Way, .5) * (90 * Age + 520 * Age * Age); Fly(Eye, Way, 1.7f, 1.8f); }
 		Cam = P3(300, 330, 34 + 16 * U); Look = FMath::Lerp(P3(-90, 0, 84), Eye, Age > 0 ? FMath::Min(.75f, Age * 1.4f) : 0.f); Fov = 58; return;
@@ -215,7 +215,7 @@ void FFLOrder::PlayBarrage()
 	if (Parts[Shot].Kind == EPart::First)
 	{
 		Actors[L].D = D; Actors[L].At = Middle() - D * 120; Drive(L, Actors[L].At, 0, 0, -.8f * FMath::Abs(FMath::Sin(T * 21)) * (T > .4f ? 1 : 0)); const FFLPose& P = Poses[L];
-		for (int32 I = 0; I < 9; I++) { const float When = .4f + I * .13f, Age = T - When; FVector O, Up; Tube(L, I, O, Up); if (At(When)) { Stage->Muzzle(O, Up, .7f); Stage->Dust(P.Pos - D * 70 + FVector(0, 0, 14), -D * 120 + FVector(0, 0, 26), 1.6f); if (I % 2 == 0) Stage->Sound(TEXT("rpg_fire"), .8f, 1.f); } if (Age > 0 && Age < .8f) Fly(O + Up * (400 * Age + 1300 * Age * Age - 40), Up, .9f, 1.f); }
+		for (int32 I = 0; I < 9; I++) { const float When = .4f + I * .13f, Age = T - When; FVector O, Up; Tube(L, I, O, Up); if (At(When)) { Stage->Muzzle(O, Up, .5f); Stage->Dust(P.Pos - D * 70 + FVector(0, 0, 14), -D * 120 + FVector(0, 0, 26), 1.6f); if (I % 2 == 0) Stage->Sound(TEXT("rpg_fire"), .8f, 1.f); } if (Age > 0 && Age < .8f) Fly(O + Up * (400 * Age + 1300 * Age * Age - 40), Up, .9f, 1.f); }
 		Cam = P3(225, 290, 32 + 14 * U); Look = P3(-60 + 40 * U, 0, 92 + 40 * U); Fov = 58; return;
 	}
 	for (int32 I = 0; I < First; I++) Stand(I);

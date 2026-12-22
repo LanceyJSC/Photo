@@ -63,10 +63,12 @@ void FFLFight::Enter()
 	}
 }
 
+/** Where the machine gun sticks out of each nation's headquarters (see Blender/command.py). */
+static FVector FLPostGun(const FString& Model) { return Model == TEXT("HQ_us") ? FVector(34, 70, 20) : Model == TEXT("HQ_uk") ? FVector(-52, 63, 76) : Model == TEXT("HQ_ru") ? FVector(-57, 47, 30) : FVector(-57, 60, 38); }
 FVector FFLFight::Aim(int32 I) const { const FState& X = S[I]; return Pose[I].Pos + FVector(0, 0, X.bHQ ? 70 : X.K.Move == EFLMove::Ground ? 42 : X.K.Move == EFLMove::Foot ? 14 : 0); }
 FVector FFLFight::MuzzleOf(int32 I, int32 N) const
 {
-	const FState& X = S[I]; const FFLPose& P = Pose[I]; if (X.K.Move == EFLMove::Foot) return X.bHQ ? P.Pos + FVector(0, 0, 60) : FLSquadTip(P, X.K.Model, N);
+	const FState& X = S[I]; const FFLPose& P = Pose[I]; if (X.K.Move == EFLMove::Foot) return X.bHQ ? P.Pos + P.Rot * FLPostGun(Models[I]) : FLSquadTip(P, X.K.Model, N);
 	const FVector M = X.Rig.Tubes.Num() ? X.Rig.Tubes[N % X.Rig.Tubes.Num()] : X.Rig.Muzzle, C(0, 0, 90); return FTransform(P.Rot, P.Pos, FVector(P.Scale)).TransformPosition(C + P.Body * (X.Rig.Pivot + Turn(0, 0, 1, P.Turret) * (M - X.Rig.Pivot) - C));
 }
 /** How long the camera stays on what was just fired. */
@@ -82,7 +84,7 @@ void FFLFight::Move(float Dt)
 	{
 		FState& X = S[I]; FFLPose& P = Pose[I]; const bool bMine = Sh.Who == I; X.FireAge += Dt; X.HitAge += Dt; if (X.bDead) X.DeadAge += Dt;
 		const FVector D = X.Dir; const float Age = X.FireAge, Hit = X.HitAge, Dead = X.bDead ? X.DeadAge : 0; P.Scale = X.bHQ ? 1.f : X.K.Scale; P.bShow = !bTable; P.Body = FQuat::Identity; P.bDoors = false; P.Gone = X.Gone;
-		const FQuat Face = X.bHQ ? FQuat::Identity : FRotationMatrix::MakeFromXZ(D, FVector::UpVector).ToQuat();
+		const FQuat Face = X.bHQ ? Turn(0, 0, 1, D.X > 0 ? -35 : 35) : FRotationMatrix::MakeFromXZ(D, FVector::UpVector).ToQuat();
 		const float Jolt = X.K.Round == EFLRound::Shell ? 1.f : X.K.Round == EFLRound::Missile ? .35f : .10f;
 		// arriving: steady speed, then braking to a halt on the mark
 		const float V = X.K.Move == EFLMove::Hover ? 460.f : 300.f, Stop = .75f, Brake = .75f; float Back = 0, Speed = 0;
@@ -117,7 +119,7 @@ void FFLFight::Move(float Dt)
 				else { P.Recoil = -14 * Soft(Dead * 3); P.Turret = 22 * Soft(Dead * 2); }
 			}
 			if (Speed > 30 && Puff > .05f) for (int32 E = -1; E <= 1; E += 2) Stage->Dust(From(P.Pos, D, -84, E * 37, 5), -D * 46 + FVector(0, 0, 20), 1.1f * Speed / V);
-			if (!X.bDead && Puff > .05f && (I ? 1 : 0) == Rnd.RandRange(0, 2)) Stage->Trail(From(P.Pos, D, -86, 18, 46), Speed > 1 ? .8f : .35f);   // exhaust
+			if (!X.bDead && Puff > .05f && (I ? 1 : 0) == Rnd.RandRange(0, 2)) Stage->Dust(From(P.Pos, D, -86, 18, 46), D * -26 + FVector(0, 0, 30), Speed > 1 ? .42f : .17f);   // exhaust
 		}
 		else if (X.K.Move == EFLMove::Hover)
 		{
@@ -156,7 +158,7 @@ void FFLFight::Move(float Dt)
 			S[1].Fired = 1; const FFLRigData& R = BatteryRig; const FTransform X(P.Rot, P.Pos, FVector(P.Scale)); const FVector M = X.TransformPosition(R.Tubes.Num() ? R.Tubes[0] : R.Muzzle), Up = P.Rot * R.Gun; const bool bCold = Battery.Launch == EFLLaunch::Cold;
 			// Patriot leaves with its motor burning; the others are thrown out of a standing tube by gas, tip over and only then light
 			FFlying F; F.Model = Battery.Weapon; F.Scale = Battery.Scale; F.bOut = true; F.Pos = M - Up * (bCold ? 60 : 20); F.Dir = Up; F.Vel = Up * (bCold ? 330 : 420); F.Light = bCold ? .55f : 0; F.Goal = (D * (bCold ? .62 : .8) + FVector(0, 0, .6)).GetSafeNormal(); F.Steer = bCold ? 2.4f : .5f; F.Push = 1900; F.Smoke = 1.5f; Air.Add(F);
-			Stage->Muzzle(M, Up, bCold ? .8f : 1.3f); Stage->Sound(bCold ? TEXT("mortar_fire") : TEXT("rpg_fire"), 1.f, bCold ? .7f : .85f); for (int32 A = 0; A < 12; A++) { const double Q = A * PI / 6; Stage->Dust(P.Pos - D * 60 + FVector(0, 0, 8), FVector(FMath::Cos(Q), FMath::Sin(Q), .2) * 120, bCold ? .9f : 1.5f); }
+			Stage->Muzzle(M, Up, bCold ? .45f : .58f); Stage->Sound(bCold ? TEXT("mortar_fire") : TEXT("rpg_fire"), 1.f, bCold ? .7f : .85f); for (int32 A = 0; A < 12; A++) { const double Q = A * PI / 6; Stage->Dust(P.Pos - D * 60 + FVector(0, 0, 8), FVector(FMath::Cos(Q), FMath::Sin(Q), .2) * 120, bCold ? .9f : 1.5f); }
 		}
 	}
 	else Pose[2].bShow = false;
@@ -211,7 +213,7 @@ void FFLFight::Shoot(int32 I, int32 N)
 		const FFlying F = Release(I, N); Air.Add(F); const bool bTube = X.K.Move == EFLMove::Ground;
 		if (bTube || bFoot)   // flame out of the front, and a cloud of dust out of the back
 		{
-			Stage->Muzzle(M, F.Dir, bFoot ? .35f : 1.f); const FVector B = bFoot ? M - F.Dir * 62 : FVector(Pose[I].Pos) - X.Dir * 84 + FVector(0, 0, 40); for (int32 A = 0; A < (bFoot ? 6 : 12); A++) Stage->Dust(B, FVector(-X.Dir.X * Rnd.FRandRange(90, 260), Rnd.FRandRange(-90, 90), Rnd.FRandRange(-10, 60)) * (bFoot ? .6 : 1), bFoot ? .5f : 1.7f);
+			Stage->Muzzle(M, F.Dir, bFoot ? .35f : .55f); const FVector B = bFoot ? M - F.Dir * 62 : FVector(Pose[I].Pos) - X.Dir * 84 + FVector(0, 0, 40); for (int32 A = 0; A < (bFoot ? 6 : 12); A++) Stage->Dust(B, FVector(-X.Dir.X * Rnd.FRandRange(90, 260), Rnd.FRandRange(-90, 90), Rnd.FRandRange(-10, 60)) * (bFoot ? .6 : 1), bFoot ? .5f : 1.7f);
 		}
 		else if (F.Light == 0) Stage->Muzzle(F.Pos - F.Dir * 24, -F.Dir, .3f);
 		if (F.Light > .1f && !bFoot) return;   // its motor is heard when it lights
@@ -275,11 +277,11 @@ void FFLFight::Film(float Dt)
 		else if (M == EFLMove::Ground) { if (View == 0) { Cam = From(Ground, D, 330 * Z, (300 - 20 * U) * Z, 26 + 8 * U); Look = From(P.Pos, D, 6, 0, 52 + 12 * U); Fov = 40; } else { Cam = From(Ground, D, (-430 + 20 * U) * Z, 190 * Z, 104 * Z); Look = From(P.Pos, D, 160, 0, 40); Fov = 36; } }
 		else if (M == EFLMove::Foot) { Cam = From(Ground, D, 215, 205 - 10 * U, 34 + 8 * U); Look = From(Ground, D, -24, 8, 22); Fov = 44; }
 		else if (M == EFLMove::Hover) { Cam = From(X.Base + FVector(0, 0, Hover), D, 330, 330, -180 + 16 * U); Look = P.Pos; Fov = 46; }
-		else { Cam = From(X.Base + D * (-140 + T * 420 * X.K.Speed) + FVector(0, 0, High), D, 60 * Z, 215 * Z, 34); Look = FMath::Lerp(X.Base + D * (-140 + T * 420 * X.K.Speed) + FVector(0, 0, High), P.Pos, .8); Fov = 52; }
+		else { Cam = From(X.Base + D * (-140 + T * 420 * X.K.Speed) + FVector(0, 0, High), D, 150 * Z, 350 * Z, 46); Look = FMath::Lerp(X.Base + D * (-140 + T * 420 * X.K.Speed) + FVector(0, 0, High), P.Pos, .8); Fov = 52; }
 		break;
 	}
 	if (bTable) { Fade = Sh.Kind == EShot::Dive ? FMath::Clamp((T - Len + .13f) / .12f, 0.f, 1.f) : FMath::Clamp(1 - T / .16f, 0.f, 1.f); return; }
-	Cam.Z = FMath::Max(Cam.Z, (double)Stage->Ground(Cam.X, Cam.Y) + 13); Cam += FVector(FMath::PerlinNoise1D(Clock * .9f), FMath::PerlinNoise1D(Clock * 1.1f + 7), FMath::PerlinNoise1D(Clock * 1.3f + 3)) * 3;   // hand held
+	Cam.Z = FMath::Max(Cam.Z, (double)Stage->Ground(Cam.X, Cam.Y) + (X.bHQ && (Sh.Kind == EShot::Fire || Sh.Kind == EShot::Impact) ? 78 : 13));   // above the tall grass when a headquarters is in view Cam += FVector(FMath::PerlinNoise1D(Clock * .9f), FMath::PerlinNoise1D(Clock * 1.1f + 7), FMath::PerlinNoise1D(Clock * 1.3f + 3)) * 3;   // hand held
 	const bool bFirst = Shots[Index - 1].Kind == EShot::Dive, bLast = Shots[Index + 1].Kind == EShot::Home; Fade = FMath::Max(bFirst ? FMath::Clamp(1 - T / .16f, 0.f, 1.f) : 0.f, bLast ? FMath::Clamp((T - Len + .14f) / .13f, 0.f, 1.f) : 0.f);
 }
 

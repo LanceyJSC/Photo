@@ -63,6 +63,12 @@ void AFLRig::Setup(const FString& Model)
 	int32 N = 0; for (const FFLRigData::FTrack& T : Data->Tracks) N += T.Links; if (N) Links = Many(Model + TEXT("_Link"), N);
 }
 
+void AFLRig::Meshes(TArray<TObjectPtr<UObject>>& Out) const
+{
+	for (UStaticMesh* M : Frames) if (M) Out.Add(M);
+	TArray<UStaticMeshComponent*> All; GetComponents(All); for (UStaticMeshComponent* C : All) if (C->GetStaticMesh()) Out.Add(C->GetStaticMesh());
+}
+
 void AFLRig::Pose(const FFLPose& P)
 {
 	SetActorHiddenInGame(!P.bShow); if (!P.bShow) return;

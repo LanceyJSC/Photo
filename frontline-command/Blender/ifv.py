@@ -2,12 +2,12 @@
 They share small parts such as skirts, hatches, sights and stowage, but each has its own hull, running gear and turret."""
 from kit import *
 import battlefield as T
-DESERT = dict(base=(.330, .245, .145)); BRITISH = dict(base=(.060, .072, .036), camo=[(.016, .017, .014)], scale=.75); NATO = dict(base=(.070, .085, .040), camo=[(.085, .055, .030), (.016, .017, .014)], scale=.85); RUSSIAN = dict(base=(.045, .062, .036)); CHINESE = dict(base=(.055, .080, .030), camo=[(.190, .115, .045), (.018, .026, .014)], scale=.9, pixel=.10)
+DESERT = dict(base=(.325, .258, .170)); BRITISH = dict(base=(.060, .072, .036), camo=[(.016, .017, .014)], scale=.75); NATO = dict(base=(.070, .085, .040), camo=[(.085, .055, .030), (.016, .017, .014)], scale=.85); RUSSIAN = dict(base=(.045, .062, .036)); CHINESE = dict(base=(.055, .080, .030), camo=[(.190, .115, .045), (.018, .026, .014)], scale=.9, pixel=.10)
 
 class Build:
     def __init__(s, name, pal, **k):
-        s.k = T.Piece('SM_' + name); s.M = paint(name + 'Paint', rough=.70, wear=.9, streaks=.55, chip=(.09, .082, .068), **{**dict(dust=(.175, .132, .085), dust_h=1.0), **k}, **pal)
-        s.S, s.D, s.G, s.RB, s.B = STEEL(), DARK(), glass(), RUBBER(), simple('Bore', (.002, .002, .002), .9); s.LAMP = simple('Lamp', (.75, .74, .68), .12); s.TARP = simple('Tarp', (.080, .078, .046), .95, noise=.35, nscale=8, bump=.9); s.RED = simple('TailLamp', (.35, .012, .008), .2); s.WOOD = simple('Haft', (.17, .10, .05), .85, noise=.4, nscale=12)
+        s.k = T.Piece('SM_' + name); s.M = paint(name + 'Paint', rough=.70, wear=.9, streaks=.55, chip=(.09, .082, .068), **{**dict(dust=(.190, .150, .102), dust_h=1.1), **k}, **pal)
+        s.S, s.D, s.G, s.RB, s.B = STEEL(), DARK(), glass(), RUBBER(), simple('Bore', (.002, .002, .002), .9); s.LAMP = simple('Lamp', (.40, .41, .42), .10, .85); s.TARP = simple('Tarp', (.080, .078, .046), .95, noise=.35, nscale=8, bump=.9); s.RED = simple('TailLamp', (.35, .012, .008), .2); s.WOOD = simple('Haft', (.17, .10, .05), .85, noise=.4, nscale=12)
     def tiles(s, q, nu, nv, th, gap=.007, m=None, bolts=True, skip=()):
         """Plates laid over the flat face with corners q (a-b along u, a-d along v), standing th proud of it."""
         k = s.k; m = m or s.M; a, b, c, d = map(Vector, q); at = lambda u, v: a.lerp(b, u).lerp(d.lerp(c, u), v); n = (b - a).cross(d - a).normalized(); lu, lv = max(.01, (b - a).length), max(.01, (d - a).length); gu, gv = gap / lu, gap / lv

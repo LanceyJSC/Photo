@@ -27,6 +27,14 @@ def basket(s, x0, x1, w, z, h):
     for q in (z, z + h * .5, z + h): [k.rod((x0, e * w, q), (x1, e * w, q), .014, s.S, n=8) for e in (-1, 1)]; k.rod((x0, -w, q), (x0, w, q), .014, s.S, n=8)
     for i in range(7): y = -w + 2 * w * i / 6; k.rod((x0, y, z), (x0, y, z + h), .012, s.S, n=8); k.rod((x0, y, z), (x1, y, z), .010, s.S, n=8)
     [k.rod((x, e * w, z), (x, e * w, z + h), .012, s.S, n=8) for x in (x0 + (x1 - x0) * .5,) for e in (-1, 1)]
+    # what a crew really carries: rolled tarps, rucksacks, jerrycans, a net thrown over some of it
+    k = s.k; rnd = __import__('random').Random(int(abs(x0) * 100 + w * 1000)); can = simple('Can', (.058, .064, .036), .6, noise=.3, nscale=14, bump=.15); sand = simple('Sack', (.150, .122, .078), .95, noise=.35, nscale=9, bump=.8); a, b = min(x0, x1), max(x0, x1); d = b - a; y = -w + .10; cx = (a + b) / 2
+    while y < w - .16:
+        q = rnd.random(); m = rnd.choice((s.TARP, sand, s.TARP))
+        if q < .42: u = rnd.uniform(.26, .36); k.box((min(d * .85, .42), u, h * rnd.uniform(.75, 1.15)), (cx, y + u / 2, z + h * .48), m, rot=(rnd.uniform(-7, 7), rnd.uniform(-6, 6), rnd.uniform(-9, 9)), bevel=.085, seg=4); k.box((min(d * .6, .26), u * .7, .10), (cx, y + u / 2, z + h * 1.0), m, rot=(0, 0, rnd.uniform(-12, 12)), bevel=.04, seg=3); [k.box((min(d * .87, .435), .022, h * .95), (cx, y + u / 2 + e, z + h * .48), s.D, rot=(0, 0, 0), bevel=.004) for e in (-.07, .07)]
+        elif q < .66: u = .17; k.box((min(d * .8, .34), u, .44), (cx, y + u / 2, z + .23), can, rot=(rnd.uniform(-3, 3), 0, rnd.uniform(-4, 4)), bevel=.028, seg=3); k.rod((cx - .08, y + u / 2, z + .475), (cx + .08, y + u / 2, z + .475), .012, s.D, n=8)
+        else: u = rnd.uniform(.55, .85); u = min(u, w - .1 - y); r = .115; [k.rod((cx + e, y, z + r + f), (cx + e, y + u, z + r + f + rnd.uniform(-.02, .02)), r, mm, n=18, bevel=.03) for e, f, mm in ((-.09, 0, m), (.10, .02, sand), (0, .17, s.TARP))]; [k.rod((cx + e, y + t * u - .012, z + r + f), (cx + e, y + t * u + .012, z + r + f), r + .008, s.D, n=18) for e, f in ((-.09, 0), (.10, .02), (0, .17)) for t in (.2, .8)]
+        y += u + rnd.uniform(.02, .06)
 def slats(s, sy, x0, x1, y, z0, z1, n=9, m=None): k = s.k; [k.box((x1 - x0, .016, .022), ((x0 + x1) / 2, sy * y, z0 + (z1 - z0) * i / (n - 1)), m or s.M, bevel=0) for i in range(n)]; [k.box((.035, .05, z1 - z0 + .04), (x, sy * (y - .03), (z0 + z1) / 2), m or s.M, bevel=0) for x in (x0, (x0 + x1) / 2, x1)]
 def drums(s, x, z, r=.29, l=.95): [s.k.rod((x, e * (l / 2 + .06) - l / 2, z), (x, e * (l / 2 + .06) + l / 2, z), r, s.M, n=32, bevel=.03) or s.k.rod((x, e * (l / 2 + .06) + o - .02, z), (x, e * (l / 2 + .06) + o + .02, z), r * 1.03, s.D, n=32) for e in (-1, 1) for o in (-.25, .25)]
 def skirt(s, sy, x0, x1, z0, z1, y, n, th, hull):

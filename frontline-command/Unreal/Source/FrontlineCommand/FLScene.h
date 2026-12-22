@@ -6,6 +6,7 @@
 /** The open battlefield: ground, trenches, ruins, woods, sky, light and fog. */
 class UDirectionalLightComponent;
 class UExponentialHeightFogComponent;
+class UStaticMeshComponent;
 
 UCLASS()
 class AFLScene : public AActor
@@ -18,5 +19,6 @@ public:
 private:
 	UPROPERTY() TObjectPtr<UDirectionalLightComponent> Sun;
 	UPROPERTY() TObjectPtr<UExponentialHeightFogComponent> Fog;
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> Dome;
 	void Scatter();
 };

@@ -3,7 +3,7 @@ from kit import *
 import battlefield as T
 GREEN = dict(base=(.058, .070, .038))
 def t90(p=GREEN, marks='204', join=True):
-    k = T.Piece('SM_T90'); M = paint('T90Paint', rough=.70, wear=.8, dust=(.165, .125, .080), dust_h=.95, streaks=.55, chip=(.075, .068, .055), **p); S, D, G, B = STEEL(), DARK(), glass(), simple('Bore', (.002, .002, .002), .9); RB = RUBBER(); SK = simple('SkirtRubber', (.050, .049, .044), .88, noise=.4, nscale=9, bump=.4)
+    k = T.Piece('SM_T90'); M = paint('T90Paint', rough=.70, wear=.8, dust=(.180, .142, .096), dust_h=1.05, streaks=.55, chip=(.075, .068, .055), **p); S, D, G, B = STEEL(), DARK(), glass(), simple('Bore', (.002, .002, .002), .9); RB = RUBBER(); SK = simple('SkirtRubber', (.050, .049, .044), .88, noise=.4, nscale=9, bump=.4)
     LAMP = simple('Lamp', (.75, .74, .68), .12)
     def tiles(q, nu, nv, th, gap, m=M, bolts=True, skip=()):
         """Armour blocks laid over the flat face with corners q (a-b along u, a-d along v), standing th proud of it."""

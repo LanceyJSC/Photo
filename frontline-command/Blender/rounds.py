@@ -47,6 +47,23 @@ def pole():
     k = Kit('p'); w = simple('PoleWood', (.085, .062, .044), .9, noise=.5, nscale=9, bump=.5); q = simple('Insulator', (.10, .16, .14), .2); k.rod((0, 0, -.6), (.10, .06, 7.5), .15, w, r2=.11, n=14)
     for z, b in ((7.0, 1.1), (6.4, .85)): k.box((.10, b * 2, .12), (.09, .05, z), w, rot=(2, 0, 0), bevel=.01); [(k.rod((.09, .05 + y * b * .85, z + .05), (.09, .05 + y * b * .85, z + .22), .016, STEEL(), n=8), k.rod((.09, .05 + y * b * .85, z + .20), (.09, .05 + y * b * .85, z + .33), .045, q, r2=.03, n=10)) for y in (-1, -.5, .5, 1)]
     k.rod((.02, .03, 5.4), (.09, .05 + .8, 6.95), .022, STEEL(), n=8); k.rod((.02, .03, 5.4), (.09, .05 - .8, 6.95), .022, STEEL(), n=8); X.full(k.join(), 'Pole', 512)
-JOBS = {**{n: (lambda n=n: round_(n)) for n in ROUNDS}, 'Tomahawk': tomahawk, 'StormShadow': storm, 'Debris': debris, 'Pole': pole}
+from mathutils import Quaternion
+def sky():
+    """The dome the sky is painted on, 600 across the radius, seen from inside. The sun of the photograph lies where the light of a fight comes from.
+    A ring in the colour of the haze covers the far edge of the plain, so ground and sky meet without a line."""
+    n, m = 96, 24; v, uv, f = [], [], []; u = lambda a: .600 - (a - 207.7) / 360
+    rows = [(480., -.40, .001), (600., -.40, .001)] + [(600 * math.cos(R(e)), 600 * math.sin(R(e)), max(.001, e / 90)) for e in (90 * (j / m) ** 1.35 for j in range(m + 1))]
+    for r, z, t in rows: v += [(max(r, .01) * math.cos(R(a)), max(r, .01) * math.sin(R(a)), z) for a in (360 * i / n for i in range(n + 1))]; uv += [(u(360 * i / n), t) for i in range(n + 1)]
+    w = n + 1; f = [(j * w + i, (j + 1) * w + i, (j + 1) * w + i + 1, j * w + i + 1) for j in range(len(rows) - 1) for i in range(n)]; me = bpy.data.meshes.new('Sky'); me.from_pydata(v, [], f); q = me.uv_layers.new(name='UVMap'); [setattr(q.data[l.index], 'uv', uv[l.vertex_index]) for l in me.loops]; o = bpy.data.objects.new('Sky', me); bpy.context.collection.objects.link(o); X.fbx(o, 'SM_Sky')
+def poles():
+    """Puts a line of telephone poles across the far side of the field into scatter.bin; run after anything that writes that file."""
+    import struct, random; p = os.path.join(X.DATA, 'scatter.bin'); raw = open(p, 'rb').read(); n, = struct.unpack_from('<i', raw); at = 4; keep = []
+    for _ in range(n): nm, c = struct.unpack_from('<16si', raw, at); e = at + 20 + c * 32; nm.rstrip(b'\0') != b'Pole' and keep.append(raw[at:e]); at = e
+    h = open(os.path.join(X.DATA, 'heights.bin'), 'rb').read(); x0, y0, st, w, d = struct.unpack_from('<fffii', h); r = random.Random(4); L = []
+    for i in range(6):
+        x, y = -2650 + i * 1060 + r.uniform(-30, 30), -640 - i * 34; c, q = round((x - x0) / st), round((y0 - y) / st)
+        if 0 <= c < w and 0 <= q < d: k = Quaternion((r.uniform(-1, 1), r.uniform(-1, 1), 0), R(r.uniform(0, 5))) @ Quaternion((0, 0, 1), R(90 + r.uniform(-8, 8))); L.append(struct.pack('<8f', x, y, struct.unpack_from('<h', h, 20 + 2 * (q * w + c))[0] * .1, k.x, k.y, k.z, k.w, .25))
+    open(p, 'wb').write(struct.pack('<i', len(keep) + 1) + b''.join(keep) + struct.pack('<16si', b'Pole', len(L)) + b''.join(L)); print('INFO poles', len(L))
+JOBS = {**{n: (lambda n=n: round_(n)) for n in ROUNDS}, 'Tomahawk': tomahawk, 'StormShadow': storm, 'Debris': debris, 'Pole': pole, 'Sky': sky, 'poles': poles}
 if __name__ == '__main__':
     for j in sys.argv[1:] if sys.argv[1:] != ['all'] else JOBS: kit.reset(); JOBS[j]()

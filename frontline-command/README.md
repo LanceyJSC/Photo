@@ -41,6 +41,11 @@ cd frontline-command/Unreal
 
 - `Blender/export.py <name ...>` makes the models and textures in `Unreal/Import` and the grass, rock and tree positions in `Unreal/Content/Data`. `Blender/check_export.py` renders them back as a check.
 - `Tools/get_scans.py <cache>` then `Blender/nature.py <cache> scans masks edge ruins trees scatter` builds the battlefield from scanned surfaces. Run `scatter` again after `export.py props`, which writes the older layout.
+- `Blender/uniform.py` drapes a real cloth uniform over a body (saved in `uniform.npz`); `Blender/soldier.py <MakeHuman data> all <us|uk|ru|cn>` dresses and poses each nation's infantry, and `at` makes the anti-tank teams.
+- `Blender/rounds.py all Sky poles` makes shells, missiles, wreckage, the sky dome and the roadside poles. Run `poles` again after `nature.py scatter`.
+- `Blender/command.py <us|uk|ru|cn>` builds each nation's field headquarters.
+- `Blender/gamelook.py` pictures any exported model in daylight exactly as the game receives it. Use it to compare with photographs.
+- `Tools/make_blast.py` simulates a shell burst (fire, smoke, earth) and films it for every explosion and cannon blast.
 - `Tools/build_cards.py` paints the card faces from the card table and `Art/photos`.
 
 ## Sounds

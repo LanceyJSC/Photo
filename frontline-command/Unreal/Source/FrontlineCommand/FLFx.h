@@ -16,7 +16,8 @@ struct FFLPuff
 	FVector Pos = FVector::ZeroVector, Vel = FVector::ZeroVector;
 	FLinearColor Color = FLinearColor::White;
 	float Age = 0, Life = 0, Size0 = 1, Size1 = 1, Spin = 0, Angle = 0, Gravity = 0, Drag = 0, FadeIn = .1f;
-	bool bNumber = false, bBlast = false;
+	bool bNumber = false, bBlast = false, bFlip = false;
+	FVector Along = FVector::UpVector;   // which way a filmed explosion bursts: up from the ground, or out of a gun
 };
 USTRUCT()
 struct FFLLamp
@@ -46,7 +47,7 @@ public:
 	virtual void BeginPlay() override;
 	virtual void Tick(float Dt) override;
 	void Muzzle(const FVector& Pos, const FVector& Dir, float Size);
-	void Explosion(const FVector& Pos, float Size);
+	void Explosion(const FVector& Pos, float Size, float Drop = 0);   // Drop: how far below Pos the ground lies, if it is close
 	void Tracer(const FVector& From, const FVector& To, float Time, float Size);
 	void Trail(const FVector& Pos, float Size);
 	void Dust(const FVector& Pos, const FVector& Vel, float Size);
@@ -60,7 +61,7 @@ public:
 private:
 	FFLPuff& Add(const TCHAR* Sprite, const FVector& Pos, const FVector& Vel, float Life, float S0, float S1, const FLinearColor& C);
 	void Lamp(const FVector& Pos, float Power, float Life);
-	void Blast(const FVector& Pos, const FVector& Vel, float Delay, float Life, float Size);   // plays the filmed explosion
+	void Blast(const FVector& Base, const FVector& Along, float Delay, float Life, float Size);   // plays the filmed explosion, bursting from Base
 	void Throw(TArray<FFLChunk>& From, int32& Turn, const FVector& Pos, float Size, int32 Count, float Big);
 	UPROPERTY() TArray<FFLPuff> Puffs;
 	UPROPERTY() TArray<FFLPuff> Numbers;

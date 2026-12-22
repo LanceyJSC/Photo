@@ -4,7 +4,6 @@
 #include "Components/ExponentialHeightFogComponent.h"
 #include "Components/HierarchicalInstancedStaticMeshComponent.h"
 #include "Components/PostProcessComponent.h"
-#include "Components/SkyAtmosphereComponent.h"
 #include "Components/SkyLightComponent.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
@@ -16,12 +15,12 @@ AFLScene::AFLScene()
 	USceneComponent* Root = CreateDefaultSubobject<USceneComponent>(TEXT("Root")); SetRootComponent(Root); Root->SetMobility(EComponentMobility::Movable);
 	// low, warm, late-afternoon sun from behind the enemy's left
 	Sun = CreateDefaultSubobject<UDirectionalLightComponent>(TEXT("Sun")); Sun->SetupAttachment(Root); Sun->SetMobility(EComponentMobility::Movable);
-	SetFightLight(false); Sun->SetIntensity(9.f); Sun->SetLightColor(FLinearColor(1.f, .80f, .58f)); Sun->SetAtmosphereSunLight(true); Sun->LightSourceAngle = 1.2f;
+	SetFightLight(false); Sun->SetIntensity(8.f); Sun->SetLightColor(FLinearColor(1.f, .88f, .74f)); Sun->LightSourceAngle = .7f;
 	Sun->DynamicShadowDistanceMovableLight = 6000.f; Sun->DynamicShadowCascades = 4; Sun->ContactShadowLength = .02f;
-	USkyAtmosphereComponent* Sky = CreateDefaultSubobject<USkyAtmosphereComponent>(TEXT("Sky")); Sky->SetupAttachment(Root);
 	USkyLightComponent* Fill = CreateDefaultSubobject<USkyLightComponent>(TEXT("SkyLight")); Fill->SetupAttachment(Root); Fill->SetMobility(EComponentMobility::Movable); Fill->bRealTimeCapture = true; Fill->SetIntensity(1.6f); Fill->LowerHemisphereColor = FLinearColor(.34f, .28f, .19f);   // light off the ground, or aircraft are black from below
 	Fog = CreateDefaultSubobject<UExponentialHeightFogComponent>(TEXT("Fog")); Fog->SetupAttachment(Root);
-	Fog->SetFogDensity(.16f); Fog->SetFogHeightFalloff(.12f); Fog->SetStartDistance(1500.f); Fog->SetFogMaxOpacity(.86f); Fog->SetFogInscatteringColor(FLinearColor(.40f, .31f, .24f));
+	// the haze has the colour of the lowest part of the photographed sky (Blender/sky.py) and stops short of the dome, so the plain fades into it
+	Fog->SetFogHeightFalloff(.05f); Fog->SetFogMaxOpacity(1.f); Fog->SetFogInscatteringColor(FLinearColor(.335f, .345f, .350f)); Fog->SetDirectionalInscatteringColor(FLinearColor::Black); Fog->SetFogCutoffDistance(47000.f); SetFightLight(false);
 	UPostProcessComponent* Post = CreateDefaultSubobject<UPostProcessComponent>(TEXT("Post")); Post->SetupAttachment(Root); Post->bUnbound = true;
 	FPostProcessSettings& S = Post->Settings;
 	S.bOverride_AutoExposureMethod = true; S.AutoExposureMethod = AEM_Manual; S.bOverride_AutoExposureApplyPhysicalCameraExposure = true; S.AutoExposureApplyPhysicalCameraExposure = false; S.bOverride_AutoExposureBias = true; S.AutoExposureBias = .6f;
@@ -33,7 +32,8 @@ AFLScene::AFLScene()
 void AFLScene::SetFightLight(bool bFight)
 {
 	if (Sun) Sun->SetRelativeRotation((bFight ? FVector(8, -4.2, -5.6) : FVector(9, 6.5, -5.2)).Rotation());
-	if (Fog) { Fog->SetFogDensity(bFight ? .30f : .16f); Fog->SetStartDistance(bFight ? 350.f : 1500.f); }   // haze in fights, so distance can be seen
+	if (Fog) { Fog->SetFogDensity(bFight ? .10f : .07f); Fog->SetStartDistance(bFight ? 600.f : 1300.f); }   // a little more haze in fights, so distance can be seen
+	if (Dome) Dome->SetRelativeRotation(FRotator(0, bFight ? 0 : 63.7, 0));   // the photographed sun stays where the light comes from
 }   // fights are filmed with the sun over the camera's shoulder
 
 void AFLScene::BeginPlay()
@@ -41,7 +41,8 @@ void AFLScene::BeginPlay()
 	Super::BeginPlay();
 	for (const TCHAR* N : {TEXT("GroundNear"), TEXT("GroundFar"), TEXT("GroundEdge"), TEXT("RuinBrick"), TEXT("RuinPlaster"), TEXT("RuinTimber"), TEXT("Wire")}) Part(this, GetRootComponent(), Mesh(N));
 	// plain ground out to the horizon, hidden by the fog
-	UStaticMeshComponent* Far = Part(this, GetRootComponent(), Mesh(TEXT("Quad")), Mat(TEXT("M_Horizon")), false); Far->SetRelativeLocation(FVector(0, -2000, -45)); Far->SetRelativeScale3D(FVector(1200, 1200, 1));
+	UStaticMeshComponent* Far = Part(this, GetRootComponent(), Mesh(TEXT("Quad")), Mat(TEXT("M_Horizon")), false); Far->SetRelativeLocation(FVector(0, -2000, -45)); Far->SetRelativeScale3D(FVector(1000, 1000, 1));
+	Dome = Part(this, GetRootComponent(), Mesh(TEXT("Sky")), Mat(TEXT("M_Sky")), false); SetFightLight(false);
 	Scatter();
 }
 
