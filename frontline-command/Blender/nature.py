@@ -7,7 +7,7 @@ from export import OUT, DATA, fbx
 CACHE = sys.argv[1] if len(sys.argv) > 1 else ''; TEX = os.path.join(OUT, 'Textures')
 NEAR, FAR = (-8.5, 8.5, -5., 5.5), (T.X0 - 1, T.X1 + 1, T.Y0 - 1, T.Y1 + 1.5)   # the areas the two ground models' textures cover
 TRACK = -2.62   # the dirt track where fights are filmed
-RUINS = [(-7.6, 1.2, 12, 0, 2.3), (7.9, .9, -20, 1, 2.5), (-6.9, 6.6, 5, 1, 2.8), (8.6, -3.9, 30, 0, 2.2), (1.6, 7.0, -8, 0, 2.9), (5.6, 7.9, 14, 1, 3.2), (-2.6, 8.4, 20, 0, 3.), (-13, 5, 40, 0, 3.4), (13, 6, -35, 0, 3.6), (9.5, 13, 10, 1, 3.8), (-4, 14, -12, 0, 4.), (3, 13.4, 25, 1, 3.8)]
+RUINS = [(-7.6, 1.2, 12, 0, 2.3), (7.9, .9, -20, 1, 2.5), (-6.9, 6.6, 5, 1, 2.8), (12.6, -5.4, 30, 0, 2.2), (1.6, 7.0, -8, 0, 2.9), (5.6, 7.9, 14, 1, 3.2), (-2.6, 8.4, 20, 0, 3.), (-13, 5, 40, 0, 3.4), (13, 6, -35, 0, 3.6), (9.5, 13, 10, 1, 3.8), (-4, 14, -12, 0, 4.), (3, 13.4, 25, 1, 3.8)]
 def step(a, b, x): t = min(1., max(0., (x - a) / (b - a))); return t * t * (3 - 2 * t)
 def grassy(x, y): return noise.fractal((x * .9, y * .9, 40), 1., 2., 5)
 def rut(x, y): d = y - TRACK - .05 * math.sin(x * .8); return max(math.exp(-((d - s) / .085) ** 2) for s in (-.33, .33)) * step(13., 11., abs(x))
@@ -51,6 +51,18 @@ def masks():
         with get_context('fork').Pool(n) as P:
             for rows, out in P.imap_unordered(mask_rows, [(x0, x1, y0, y1, w, h, list(range(k, h, n * 6))) for k in range(n * 6)]): a[rows] = np.array(out, 'f')
         store(a[..., :3], name + '_M', 93); store(a[..., 3:], name + '_Tint', 93)
+
+def edge():
+    """Open country beyond the modelled battlefield, so aircraft never see it end. The far ground's texture repeats over it."""
+    st = 1.5; xs = [-110 + st * i for i in range(147)]; ys = [-90 + st * i for i in range(90)]; I = {}; v, f = [], []
+    def at(x, y):
+        if (x, y) not in I: out = max(T.X0 - x, x - T.X1, T.Y0 - y, 0.); I[x, y] = len(v); v.append((x, y, sum(T.height(x + e, y + f) for e in (-.7, 0, .7) for f in (-.7, 0, .7)) / 9 - .06 - .5 * step(4, 0, out) * (out < 0) + .5 * noise.fractal((x * .05, y * .05, 9), 1., 2., 3) * step(0, 25, out)))
+        return I[x, y]
+    for x in xs[:-1]:
+        for y in ys[:-1]:
+            if x + st > T.X0 + st and x < T.X1 - st and y + st > T.Y0 + st: continue   # hidden under the battlefield
+            f.append((at(x, y), at(x + st, y), at(x + st, y + st), at(x, y + st)))
+    me = bpy.data.meshes.new('GroundEdge'); me.from_pydata(v, [], f); me.shade_smooth(); uv = me.uv_layers.new(name='UVMap'); uv.data.foreach_set('uv', [c for l in me.loops for c in ((v[l.vertex_index][0] - FAR[0]) / (FAR[1] - FAR[0]), (v[l.vertex_index][1] - FAR[2]) / (FAR[3] - FAR[2]))]); o = bpy.data.objects.new('GroundEdge', me); bpy.context.collection.objects.link(o); fbx(o, 'SM_GroundEdge')
 
 # ---------- scanned models ----------
 def load(n):
@@ -133,7 +145,9 @@ def scatter():
     """Rewrites scatter.bin: new rocks, dead wood and grass; the sandbags and trees stay where they were."""
     p = os.path.join(DATA, 'scatter.bin'); f = open(p, 'rb'); old = {}
     for _ in range(struct.unpack('<i', f.read(4))[0]): n, c = struct.unpack('<16si', f.read(20)); old[n.split(b'\0')[0].decode()] = [struct.unpack('<8f', f.read(32)) for _ in range(c)]
-    G = {k: v for k, v in old.items() if k.startswith(('Sandbag', 'Bark_'))}; G.update({k.replace('Tree', 'Bark_'): v for k, v in old.items() if k.startswith('Tree')}); rnd = random.Random(31)
+    G = {k: v for k, v in old.items() if k.startswith(('Sandbag', 'Bark_'))}; open_ = lambda v: abs(v[0]) < 1750 and 90 < v[1] < 620   # no trees between the camera and a fight
+    G.update({k.replace('Tree', 'Bark_'): v for k, v in old.items() if k.startswith('Tree')}); rnd = random.Random(31)
+    for k in G: G[k] = [v for v in G[k] if not (k.startswith('Bark') and open_(v))]
     def put(name, x, y, sc, tilt=0., sink=0.):
         q = Euler((rnd.uniform(-tilt, tilt), rnd.uniform(-tilt, tilt), rnd.uniform(0, 6.283))).to_quaternion(); G.setdefault(name, []).append((x * 100, -y * 100, (T.height(x, y) - sink) * 100, -q.x, q.y, -q.z, q.w, sc))
     track = lambda x, y, w: abs(y - TRACK) < w and abs(x) < 12.6; house = lambda x, y, k=.62: any(math.hypot(x - cx, y - cy) < sc * k for cx, cy, _, _, sc in RUINS); wide = lambda: (rnd.uniform(-17, 17), rnd.uniform(-7, 17))
@@ -149,7 +163,7 @@ def scatter():
     for m, c, s in (('LogA', 16, .30), ('LogB', 12, .27), ('Stump', 14, .27)):
         for i in range(c):
             x, y = wide()
-            while track(x, y, 1.2) or house(x, y) or abs(y) < .5: x, y = wide()
+            while abs(x) < 17.5 and -6.2 < y < -.9 or house(x, y) or abs(y) < .5: x, y = wide()
             put(m, x, y, s * rnd.uniform(.8, 1.3), .06, .01)
     for q in range(4):   # thin blades fill in further away
         for v in old.get(f'Grass{q}', [])[::3 if 'Tree0' in old else 1]: x, y = v[0] / 100, -v[1] / 100; grassy(x, y) > -.1 and not house(x, y, .42) and G.setdefault(f'Grass{q}', []).append((*v[:7], min(1.2, v[7])))
@@ -168,4 +182,4 @@ def trees():
             for a, l in enumerate(p.loop_indices): c = me.vertices[me.loops[l].vertex_index].co; uv.data[l].uv = ((0, 1, 1, 0)[a] * .33 + (p.index % 3) * .33, c.length * 2.2)
         o = bpy.data.objects.new('t', me); bpy.context.collection.objects.link(o); fbx(o, f'SM_Bark_{i}')
 if __name__ == '__main__':
-    for j in sys.argv[2:]: kit.reset(); dict(masks=masks, scans=scans, ruins=ruins, scatter=scatter, trees=trees)[j]()
+    for j in sys.argv[2:]: kit.reset(); dict(masks=masks, edge=edge, scans=scans, ruins=ruins, scatter=scatter, trees=trees)[j]()

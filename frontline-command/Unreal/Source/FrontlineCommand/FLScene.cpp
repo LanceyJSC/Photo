@@ -20,7 +20,7 @@ AFLScene::AFLScene()
 	Sun->DynamicShadowDistanceMovableLight = 6000.f; Sun->DynamicShadowCascades = 4; Sun->ContactShadowLength = .02f;
 	USkyAtmosphereComponent* Sky = CreateDefaultSubobject<USkyAtmosphereComponent>(TEXT("Sky")); Sky->SetupAttachment(Root);
 	USkyLightComponent* Fill = CreateDefaultSubobject<USkyLightComponent>(TEXT("SkyLight")); Fill->SetupAttachment(Root); Fill->SetMobility(EComponentMobility::Movable); Fill->bRealTimeCapture = true; Fill->SetIntensity(1.6f);
-	UExponentialHeightFogComponent* Fog = CreateDefaultSubobject<UExponentialHeightFogComponent>(TEXT("Fog")); Fog->SetupAttachment(Root);
+	Fog = CreateDefaultSubobject<UExponentialHeightFogComponent>(TEXT("Fog")); Fog->SetupAttachment(Root);
 	Fog->SetFogDensity(.16f); Fog->SetFogHeightFalloff(.12f); Fog->SetStartDistance(1500.f); Fog->SetFogMaxOpacity(.86f); Fog->SetFogInscatteringColor(FLinearColor(.40f, .31f, .24f));
 	UPostProcessComponent* Post = CreateDefaultSubobject<UPostProcessComponent>(TEXT("Post")); Post->SetupAttachment(Root); Post->bUnbound = true;
 	FPostProcessSettings& S = Post->Settings;
@@ -30,12 +30,16 @@ AFLScene::AFLScene()
 	S.bOverride_AmbientOcclusionIntensity = true; S.AmbientOcclusionIntensity = .7f; S.bOverride_AmbientOcclusionRadius = true; S.AmbientOcclusionRadius = 40.f;
 }
 
-void AFLScene::SetFightLight(bool bFight) { if (Sun) Sun->SetRelativeRotation((bFight ? FVector(8, -4.2, -5.6) : FVector(9, 6.5, -5.2)).Rotation()); }   // fights are filmed with the sun over the camera's shoulder
+void AFLScene::SetFightLight(bool bFight)
+{
+	if (Sun) Sun->SetRelativeRotation((bFight ? FVector(8, -4.2, -5.6) : FVector(9, 6.5, -5.2)).Rotation());
+	if (Fog) { Fog->SetFogDensity(bFight ? .30f : .16f); Fog->SetStartDistance(bFight ? 350.f : 1500.f); }   // haze in fights, so distance can be seen
+}   // fights are filmed with the sun over the camera's shoulder
 
 void AFLScene::BeginPlay()
 {
 	Super::BeginPlay();
-	for (const TCHAR* N : {TEXT("GroundNear"), TEXT("GroundFar"), TEXT("RuinBrick"), TEXT("RuinPlaster"), TEXT("RuinTimber"), TEXT("Wire")}) Part(this, GetRootComponent(), Mesh(N));
+	for (const TCHAR* N : {TEXT("GroundNear"), TEXT("GroundFar"), TEXT("GroundEdge"), TEXT("RuinBrick"), TEXT("RuinPlaster"), TEXT("RuinTimber"), TEXT("Wire")}) Part(this, GetRootComponent(), Mesh(N));
 	// plain ground out to the horizon, hidden by the fog
 	UStaticMeshComponent* Far = Part(this, GetRootComponent(), Mesh(TEXT("Quad")), Mat(TEXT("M_Horizon")), false); Far->SetRelativeLocation(FVector(0, -2000, -45)); Far->SetRelativeScale3D(FVector(1200, 1200, 1));
 	Scatter();

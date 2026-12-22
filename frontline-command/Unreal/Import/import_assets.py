@@ -99,13 +99,14 @@ def blast():
     for i, chan in enumerate((('R', 'G'), ('B', 'A'))):
         ap = node(m, u.MaterialExpressionAppendVector, -1100, 200 + i * 300); ME.connect_material_expressions(c, chan[0], ap, 'A'); ME.connect_material_expressions(c, chan[1], ap, 'B'); ad = node(m, u.MaterialExpressionAdd, -950, i * 300); ME.connect_material_expressions(uv, '', ad, 'A'); ME.connect_material_expressions(ap, '', ad, 'B'); s = texp(m, f'Film{i}', 'T_Blast', i * 300); ME.connect_material_expressions(ad, '', s, 'UVs'); t.append(s)
     mix = scalar(m, 'Mix', 0., 900); col = lerp(m, t[0], 'RGB', t[1], 'RGB', mix, '', -400, 0); al = lerp(m, t[0], 'A', t[1], 'A', mix, '', -400, 300); pw = node(m, u.MaterialExpressionPower, -250, 0, const_exponent=1.6); ME.connect_material_expressions(col, '', pw, 'Base')
-    ME.connect_material_property(mul(m, pw, '', scalar(m, 'Heat', 8., 1050), '', -100, 0), '', P.MP_EMISSIVE_COLOR); fade = node(m, u.MaterialExpressionDepthFade, -250, 500, fade_distance_default=24.); ME.connect_material_property(mul(m, mul(m, al, '', scalar(m, 'Fade', 1., 1200), '', -250, 300), '', fade, '', -100, 300), '', P.MP_OPACITY); return done(m)
+    ME.connect_material_property(mul(m, pw, '', colour(m, 'Heat', (6., 4.8, 3.5, 0), 1050), '', -100, 0), '', P.MP_EMISSIVE_COLOR); fade = node(m, u.MaterialExpressionDepthFade, -250, 500, fade_distance_default=24.); ME.connect_material_property(mul(m, mul(m, al, '', scalar(m, 'Fade', 1., 1200), '', -250, 300), '', fade, '', -100, 300), '', P.MP_OPACITY); return done(m)
 blast()
-TILES = {'GroundNear': (24.286, 15.), 'GroundFar': (100., 79.286)}   # repeats of the 2.8 m surfaces across each ground model
+TILES = {'GroundNear': (24.286, 15.), 'GroundFar': (100., 79.286), 'GroundEdge': (100., 79.286)}   # repeats of the 2.8 m surfaces across each ground model
 for n, (a, b) in TILES.items():
+    own = 'GroundFar' if n == 'GroundEdge' else n
     p = G + 'Materials/MI_' + n
     if EA.does_asset_exist(p): EA.delete_asset(p)
-    i = TOOLS.create_asset('MI_' + n, G + 'Materials', u.MaterialInstanceConstant, u.MaterialInstanceConstantFactoryNew()); ME.set_material_instance_parent(i, gm); ME.set_material_instance_texture_parameter_value(i, 'Mask', EA.load_asset(G + f'Textures/T_{n}_M')); ME.set_material_instance_texture_parameter_value(i, 'Tint', EA.load_asset(G + f'Textures/T_{n}_Tint')); ME.set_material_instance_vector_parameter_value(i, 'Tiles', u.LinearColor(a, b, 0, 0)); ME.update_material_instance(i); EA.load_asset(G + 'Meshes/SM_' + n).set_material(0, i)
+    i = TOOLS.create_asset('MI_' + n, G + 'Materials', u.MaterialInstanceConstant, u.MaterialInstanceConstantFactoryNew()); ME.set_material_instance_parent(i, gm); ME.set_material_instance_texture_parameter_value(i, 'Mask', EA.load_asset(G + f'Textures/T_{own}_M')); ME.set_material_instance_texture_parameter_value(i, 'Tint', EA.load_asset(G + f'Textures/T_{own}_Tint')); ME.set_material_instance_vector_parameter_value(i, 'Tiles', u.LinearColor(a, b, 0, 0)); ME.update_material_instance(i); EA.load_asset(G + 'Meshes/SM_' + n).set_material(0, i)
 painted = [stem(f)[3:] for f in fb]; painted += [q for q in (stem(f)[2:-3] for f in tex if f.endswith('_BC.jpg')) if q not in painted and q not in ('Soil', 'Turf', 'Stones')]   # some textures are shared by several models, such as Stone by Stone_0 to Stone_9
 for n in painted:
     mesh = EA.load_asset(G + 'Meshes/SM_' + n) if EA.does_asset_exist(G + 'Meshes/SM_' + n) else None

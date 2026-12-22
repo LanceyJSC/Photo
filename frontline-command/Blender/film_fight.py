@@ -7,8 +7,8 @@ R0=H+'/../Unreal/'; I=R0+'Import'; data=json.load(open(sys.argv[1])); out=sys.ar
 def tex(nt,p,col): t=nt.nodes.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(p,check_existing=True); t.image.colorspace_settings.name='sRGB' if col else 'Non-Color'; return t
 def ground(n):
     """The same layers as M_Ground in Unreal/Import/import_assets.py."""
-    m=bpy.data.materials.new(n+'_0'); m.use_nodes=True; nt=m.node_tree; b=next(q for q in nt.nodes if q.type=='BSDF_PRINCIPLED'); L=nt.links.new; X=nt.nodes.new
-    tiles={'GroundNear':(17/.7,10.5/.7),'GroundFar':((T.X1-T.X0+2)/.7,(T.Y1-T.Y0+2.5)/.7)}[n]; uv=X('ShaderNodeTexCoord'); mp=X('ShaderNodeMapping'); mp.inputs[3].default_value=(*tiles,1); L(uv.outputs['UV'],mp.inputs[0])
+    own='GroundFar' if n=='GroundEdge' else n; m=bpy.data.materials.new(n+'_0'); m.use_nodes=True; nt=m.node_tree; b=next(q for q in nt.nodes if q.type=='BSDF_PRINCIPLED'); L=nt.links.new; X=nt.nodes.new
+    tiles={'GroundNear':(17/.7,10.5/.7),'GroundFar':((T.X1-T.X0+2)/.7,(T.Y1-T.Y0+2.5)/.7)}['GroundFar' if n=='GroundEdge' else n]; uv=X('ShaderNodeTexCoord'); mp=X('ShaderNodeMapping'); mp.inputs[3].default_value=(*tiles,1); L(uv.outputs['UV'],mp.inputs[0])
     def px(name,col,tiled=True):
         t=tex(nt,f'{I}/Textures/T_{name}.jpg',col)
         if tiled: L(mp.outputs[0],t.inputs[0])
@@ -22,9 +22,9 @@ def ground(n):
         for i,v in enumerate((f,p,q)): L(v,e.inputs[i]) if hasattr(v,'is_linked') else setattr(e.inputs[i],'default_value',v)
         return e.outputs[0]
     def sep(v): q=X('ShaderNodeSeparateColor'); L(v,q.inputs[0]); return q.outputs
-    k=sep(px(n+'_M',0,False)); soil,turf,stone=px('Soil_BC',1),px('Turf_BC',1),px('Stones_BC',1); sg,tg,rg=sep(soil)[1],sep(turf)[1],sep(stone)[1]
+    k=sep(px(own+'_M',0,False)); soil,turf,stone=px('Soil_BC',1),px('Turf_BC',1),px('Stones_BC',1); sg,tg,rg=sep(soil)[1],sep(turf)[1],sep(stone)[1]
     clamp=lambda v: ma('MINIMUM',ma('MAXIMUM',v,0.),1.); g=clamp(ma('ADD',ma('MULTIPLY_ADD',k[0],2.4,-.75),ma('MULTIPLY',ma('SUBTRACT',tg,ma('MULTIPLY',sg,2.)),2.5))); r=clamp(ma('ADD',ma('MULTIPLY_ADD',k[2],2.2,-.6),ma('MULTIPLY',ma('SUBTRACT',rg,.12),3.)))
-    c=mix(r,mix(g,soil,turf),stone); c=mix(1.,c,mix(1.,px(n+'_Tint',0,False),(2,2,2,1),'MULTIPLY'),'MULTIPLY'); L(mix(1.,c,mix(k[1],(1,1,1,1),(.38,.36,.34,1)),'MULTIPLY'),b.inputs['Base Color'])
+    c=mix(r,mix(g,soil,turf),stone); c=mix(1.,c,mix(1.,px(own+'_Tint',0,False),(2,2,2,1),'MULTIPLY'),'MULTIPLY'); L(mix(1.,c,mix(k[1],(1,1,1,1),(.38,.36,.34,1)),'MULTIPLY'),b.inputs['Base Color'])
     ro=mix(r,mix(g,sep(px('Soil_M',0))[1],sep(px('Turf_M',0))[1]),sep(px('Stones_M',0))[1]); L(mix(k[1],ro,(.07,.07,.07,1)),b.inputs['Roughness'])
     nn=mix(k[1],mix(r,mix(g,px('Soil_N',0),px('Turf_N',0)),px('Stones_N',0)),(.5,.5,1,1)); s3=sep(nn); j=X('ShaderNodeCombineColor'); L(s3[0],j.inputs[0]); L(ma('SUBTRACT',1.,s3[1]),j.inputs[1]); L(s3[2],j.inputs[2]); nm=X('ShaderNodeNormalMap'); L(j.outputs[0],nm.inputs[1]); L(nm.outputs[0],b.inputs['Normal']); return m
 def mat(n,char=0):
@@ -42,7 +42,7 @@ def mesh(n):   # n without SM_
     if n in M: return M[n]
     old=set(bpy.data.objects); bpy.ops.import_scene.fbx(filepath=f'{I}/Meshes/SM_{n}.fbx'); o=(set(bpy.data.objects)-old).pop(); bpy.context.view_layer.update(); me=o.data; me.transform(o.matrix_world); bpy.data.objects.remove(o); own=n if os.path.exists(f'{I}/Textures/T_{n}_BC.jpg') else n.rsplit('_',1)[0]; me.materials.clear(); me.materials.append(mat(own)); M[n]=(me,own); return M[n]
 def put(n,m=None): o=bpy.data.objects.new(n,mesh(n)[0]); C.objects.link(o); o.matrix_world=m or Matrix(); return o
-for n in ('GroundNear','GroundFar','RuinBrick','RuinPlaster','RuinTimber','Wire'): put(n)
+for n in ('GroundNear','GroundFar','GroundEdge','RuinBrick','RuinPlaster','RuinTimber','Wire'): put(n)
 f=open(R0+'Content/Data/scatter.bin','rb'); G,=struct.unpack('<i',f.read(4))
 for g in range(G):
     nm,cnt=struct.unpack('<16si',f.read(20)); nm=nm.split(b'\0')[0].decode()
@@ -52,10 +52,21 @@ for g in range(G):
         lane=abs(x)<1250 and abs(y-262)<(170 if nm.startswith(('Grass','Tuft')) else 85)
         if lane and not nm.startswith(('Grass','Tuft')): continue
         put(nm,Matrix.Translation((x/100,-y/100,z/100))@Quaternion((w,-a,b,-c)).to_matrix().to_4x4()@Matrix.Diagonal((s,s,s*(.32 if lane and nm.startswith('Grass') else 1),1)))
+def haze(m):
+    """The fog of the real game: things fade with distance."""
+    nt=m.node_tree; o=next((q for q in nt.nodes if q.type=='OUTPUT_MATERIAL'),None)
+    if not o or not o.inputs[0].links: return
+    src=o.inputs[0].links[0].from_socket; c=nt.nodes.new('ShaderNodeCameraData'); f=nt.nodes.new('ShaderNodeMath'); f.operation='SUBTRACT'; f.inputs[1].default_value=3.5; g=nt.nodes.new('ShaderNodeMath'); g.operation='MULTIPLY'; g.inputs[1].default_value=-.024; e=nt.nodes.new('ShaderNodeMath'); e.operation='EXPONENT'; r=nt.nodes.new('ShaderNodeMath'); r.operation='SUBTRACT'; r.inputs[0].default_value=1.; r.use_clamp=True
+    em=nt.nodes.new('ShaderNodeEmission'); em.inputs[0].default_value=(.40,.33,.27,1); em.inputs[1].default_value=.62; x=nt.nodes.new('ShaderNodeMixShader'); L=nt.links.new; L(c.outputs['View Distance'],f.inputs[0]); L(f.outputs[0],g.inputs[0]); L(g.outputs[0],e.inputs[0]); L(e.outputs[0],r.inputs[1]); L(r.outputs[0],x.inputs[0]); L(src,x.inputs[1]); L(em.outputs[0],x.inputs[2]); L(x.outputs[0],o.inputs[0])
 w=bpy.data.worlds.new('w'); sc.world=w; nt=w.node_tree; bg=nt.nodes['Background']; tc=nt.nodes.new('ShaderNodeTexCoord'); sp=nt.nodes.new('ShaderNodeSeparateXYZ'); cr=nt.nodes.new('ShaderNodeValToRGB'); nt.links.new(tc.outputs['Generated'],sp.inputs[0]); nt.links.new(sp.outputs[2],cr.inputs[0]); nt.links.new(cr.outputs[0],bg.inputs[0]); cr.color_ramp.elements[0].color=(.50,.40,.31,1); cr.color_ramp.elements[1].color=(.16,.22,.32,1); cr.color_ramp.elements[1].position=.6; bg.inputs[1].default_value=.8
 l=bpy.data.lights.new('s','SUN'); l.energy=4.2; l.angle=.02; l.color=(1,.80,.58); s=bpy.data.objects.new('s',l); C.objects.link(s); s.rotation_euler=Vector((8,4.2,-5.6)).to_track_quat('-Z','Y').to_euler()
 cd=bpy.data.cameras.new('c'); cam=bpy.data.objects.new('c',cd); C.objects.link(cam); sc.camera=cam
 K=[('Fire',(6,3.9,2.3),.9),('Puff0',(.30,.24,.17),.36),('Puff2',(.05,.045,.04),.65),('Glow',(20,10,4),1),('Puff1',(.5,.47,.43),.45)]
+def blast(a):
+    n=f'sp_blast_{a:.1f}'
+    if n in bpy.data.materials: return bpy.data.materials[n]
+    m=bpy.data.materials.new(n); m.use_nodes=True; nt=m.node_tree; nt.nodes.clear(); X=nt.nodes.new; L=nt.links.new; t=tex(nt,f'{I}/Textures/T_Blast.png',1); g=X('ShaderNodeGamma'); g.inputs[1].default_value=1.6; e=X('ShaderNodeEmission'); e.inputs[1].default_value=6; q=X('ShaderNodeMixRGB'); q.blend_type='MULTIPLY'; q.inputs[0].default_value=1; q.inputs[2].default_value=(1,.80,.58,1); x=X('ShaderNodeMixShader'); u=X('ShaderNodeMath'); u.operation='MULTIPLY'; u.inputs[1].default_value=a; o=X('ShaderNodeOutputMaterial')
+    L(t.outputs[0],g.inputs[0]); L(g.outputs[0],q.inputs[1]); L(q.outputs[0],e.inputs[0]); L(t.outputs[1],u.inputs[0]); L(u.outputs[0],x.inputs[0]); L(X('ShaderNodeBsdfTransparent').outputs[0],x.inputs[1]); L(e.outputs[0],x.inputs[2]); L(x.outputs[0],o.inputs[0]); return m
 def sprite(k,a):
     n=f'sp{k}_{a:.1f}'
     if n in bpy.data.materials: return bpy.data.materials[n]
@@ -69,7 +80,10 @@ for i,fr in enumerate(data):
         if char>.05: o.material_slots[0].link='OBJECT'; o.material_slots[0].material=mat(own,char)
     cam.location=B(fr['cam']); q=(B(fr['look'])-cam.location).to_track_quat('-Z','Y'); cam.rotation_euler=q.to_euler(); cd.angle=math.radians(fr['fov'])
     for k,x,y,z,sz,age in fr['puffs']:
+        if k==5 and age<0: continue
         a=(1-age)**1.1
         if a<.05: continue
-        me=bpy.data.meshes.new('q'); h=sz/200; me.from_pydata([(-h,-h,0),(h,-h,0),(h,h,0),(-h,h,0)],[],[(0,1,2,3)]); u=me.uv_layers.new(); [setattr(u.data[j],'uv',c) for j,c in enumerate(((0,0),(1,0),(1,1),(0,1)))]; me.materials.append(sprite(k,a)); o=bpy.data.objects.new('q',me); C.objects.link(o); o.location=B((x,y,z)); o.rotation_euler=q.to_euler(); o.visible_shadow=False; tmp.append(o)
+        me=bpy.data.meshes.new('q'); h=sz/200; me.from_pydata([(-h,-h,0),(h,-h,0),(h,h,0),(-h,h,0)],[],[(0,1,2,3)]); u=me.uv_layers.new(); [setattr(u.data[j],'uv',c) for j,c in enumerate(((0,0),(1,0),(1,1),(0,1)))]; me.materials.append(blast(min(1,(1-age)*3)) if k==5 else sprite(k,a)); [setattr(d,'uv',((int(53*age**.85)%8+d.uv[0])/8,(7-int(53*age**.85)//8+d.uv[1])/8)) for d in u.data if k==5]; o=bpy.data.objects.new('q',me); C.objects.link(o); o.location=B((x,y,z)); o.rotation_euler=q.to_euler(); o.visible_shadow=False; tmp.append(o)
+    for m in bpy.data.materials:
+        if not m.name.startswith('sp') and m.use_nodes and not m.get('haze'): m['haze']=1; haze(m)
     r.filepath=f'{out}_{i}.png'; bpy.ops.render.render(write_still=True); [bpy.data.objects.remove(o) for o in tmp]

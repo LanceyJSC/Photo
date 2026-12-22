@@ -14,7 +14,7 @@ A modern-day military card game, being rebuilt as a downloadable game in C++ and
 
 - It is a card game first. Units on the board are their photo cards; 3D vehicles appear only while units fight.
 - Card photos are real photographs, credited in `Art/photos/credits.json`.
-- All 3D models are built for this game in Blender, from reference photos.
+- All vehicles, aircraft and weapons are built for this game in Blender, from reference photos. Ground, rocks, plants and brick come from free CC0 scans; see `CREDITS.md`.
 - Sounds are real recordings matched to the unit: a tank gun for a tank, rotor and cannon for an attack helicopter, and so on. The game has its own music.
 - New cards and factions are added as data, not code.
 
@@ -39,8 +39,9 @@ cd frontline-command/Unreal
 ### Rebuilding the game files
 
 - `Blender/export.py <name ...>` makes the models and textures in `Unreal/Import` and the grass, rock and tree positions in `Unreal/Content/Data`. `Blender/check_export.py` renders them back as a check.
+- `Tools/get_scans.py <cache>` then `Blender/nature.py <cache> scans masks edge ruins trees scatter` builds the battlefield from scanned surfaces. Run `scatter` again after `export.py props`, which writes the older layout.
 - `Tools/build_cards.py` paints the card faces from the card table and `Art/photos`.
 
 ## Sounds
 
-`Tools/build_sounds.py` builds `Art/sounds` from real recordings (CC0 or CC BY); every clip is credited in `Art/sounds/credits.json`.
+`Tools/build_sounds.py` builds `Art/sounds` from real recordings (CC0 or CC BY); every clip is credited in `Art/sounds/credits.json`. `Art/music` holds the menu and battle music.

@@ -2,9 +2,9 @@
 
 namespace
 {
-constexpr double Half = 460;               // each side stands this far from the middle of the stage
+constexpr double Half = 900;               // each side stands this far from the middle of the stage: 72 m between them
 const FVector Middle(0, 262, 0);           // open ground on the player's side of the trenches
-constexpr float High = 400, Hover = 175;   // how high jets and helicopters fly
+constexpr float High = 700, Hover = 300;   // how high jets and helicopters fly
 float Soft(float T) { T = FMath::Clamp(T, 0.f, 1.f); return T * T * (3 - 2 * T); }
 bool Flies(EFLMove M) { return M == EFLMove::Hover || M == EFLMove::Pass; }
 FQuat Turn(double X, double Y, double Z, float Degrees) { return FQuat(FVector(X, Y, Z), FMath::DegreesToRadians(Degrees)); }
@@ -33,6 +33,7 @@ void FFLFight::Begin(IFLStage* InStage, const FSide& A, const FSide& B, bool bLe
 	auto HitTime = [this](int32 Victim, bool bBattery = false, bool bFinal = true) { const FState& V = S[Victim]; const FFLFighter& G = bBattery ? Battery : S[1 - Victim].K; if (bPin && !bBattery) return 2.5f; return FlightTime(G.Round) + .1f + (G.Shots - 1) * G.Gap * .8f + (!bFinal ? .95f : V.bHQ && V.bDies ? 3.2f : V.bDies ? (V.K.Move == EFLMove::Pass || V.K.Move == EFLMove::Hover ? 2.5f : 2.0f) : 1.05f); };
 	Shots.Add({EShot::Dive, 0, bQuick ? .35f : .50f});
 	if (!bQuick) Shots.Add({EShot::Advance, 0, S[0].K.Move == EFLMove::Foot ? 1.1f : S[0].K.Move == EFLMove::Pass ? 1.4f : 1.75f});
+	if (!bQuick && S[0].K.Move != EFLMove::Pass && (S[1].bHQ || S[1].K.Move != EFLMove::Pass)) Shots.Add({EShot::Wide, 0, 1.5f});
 	if (bAirDefence) { Models.Add(Battery.Model); Shots.Add({EShot::Launch, 0, bQuick ? 1.0f : 1.35f}); Shots.Add({EShot::Impact, 0, HitTime(0, true, bStopped || !bReturn), true, bStopped || !bReturn}); }
 	if (!bAirDefence || !bStopped)
 	{
@@ -112,7 +113,7 @@ void FFLFight::Move(float Dt)
 			const float Nose = 11 * Speed / V - 9 * Dip + 1.5f * FMath::Sin(Clock * 1.1f); P.Rot = Face * Turn(0, 1, 0, Nose + 2.5f * FMath::Exp(-4.f * Hit) * FMath::Sin(13 * Hit)) * Turn(1, 0, 0, 2.5f * FMath::Sin(Clock * .9f));
 			if (X.bDead)   // spins down and crashes
 			{
-				const float Low = Stage->Ground(P.Pos.X + D.X * 90, P.Pos.Y) + 24, Z = Hover - 210 * Dead * Dead; P.Pos += D * 90 * FMath::Min(1.f, Dead); P.Pos.Z = FMath::Max(Low, Z); P.Char = FMath::Clamp(Dead * 2, 0.f, 1.f); const float Q = X.bCrashed ? X.Fall.X : Dead;
+				const float Low = Stage->Ground(P.Pos.X + D.X * 90, P.Pos.Y) + 24, Z = Hover - 260 * Dead * Dead; P.Pos += D * 90 * FMath::Min(1.f, Dead); P.Pos.Z = FMath::Max(Low, Z); P.Char = FMath::Clamp(Dead * 2, 0.f, 1.f); const float Q = X.bCrashed ? X.Fall.X : Dead;
 				P.Rot = Face * Turn(0, 0, 1, 330 * Q) * Turn(0, 1, 0, 24 * Q) * Turn(1, 0, 0, 20 * Q); if (Z <= Low && !X.bCrashed) { X.bCrashed = true; X.Fall.X = Dead; Stage->Explosion(P.Pos, 1.7f); Stage->Sound(TEXT("explosion"), 1.f, .75f); }
 			}
 			else if (Puff > .05f) { const double A = Rnd.FRandRange(0, 6.28f), G = Stage->Ground(P.Pos.X, P.Pos.Y); const FVector O(FMath::Cos(A), FMath::Sin(A), 0); Stage->Dust(FVector(P.Pos.X, P.Pos.Y, G + 6) + O * 60, O * 150 + FVector(0, 0, 14), 1.1f); }
@@ -121,11 +122,11 @@ void FFLFight::Move(float Dt)
 		{
 			// aircraft never stop: each shot catches them somewhere along a pass
 			const float K = X.K.Speed; double Along = 0; float Alt = High, Bank = 0; bool bSee = !bTable;
-			if (Sh.Kind == EShot::Advance && bMine) { Along = (T - .75f) * 2500 * K; Alt = 250 * FMath::Sqrt(X.K.Size) + 60 * T; Bank = -14 * Soft(T - .7f); }
+			if (Sh.Kind == EShot::Advance && bMine) { Along = (T - .75f) * 2500 * K; Alt = 340 * FMath::Sqrt(X.K.Size) + 60 * T; Bank = -14 * Soft(T - .7f); }
 			else if (Sh.Kind == EShot::Fire && bMine) { Along = -500 + T * 620 * K; Bank = 9 * FMath::Sin(T * 1.3f); }
 			else if (Sh.Kind == EShot::Fire) { Along = -160 + T * 120; }
 			else if (bMine) { Along = -140 + T * 420 * K; Bank = 5; }
-			else { Along = Half * 2 + (T - 1.25f) * 2300 * K; Alt = 330; bSee = !bTable && T > .5f; Bank = 16; }
+			else { Along = Half * 2 + (T - 1.25f) * 2300 * K; Alt = 520; bSee = !bTable && T > .5f; Bank = 16; }
 			P.bShow = bSee; P.Pos = X.Base + D * Along + FVector(0, bMine || Sh.Kind == EShot::Fire ? 0 : -60, Alt); P.Rot = Face * Turn(1, 0, 0, Bank) * Turn(0, 1, 0, 2 * FMath::Exp(-4.f * Hit) * FMath::Sin(17 * Hit));
 			if (X.bDead) { P.Pos.Z -= 85 * Dead * Dead; P.Rot = P.Rot * Turn(0, 1, 0, 11 * Dead) * Turn(1, 0, 0, 75 * Dead * Dead); P.Char = FMath::Clamp(Dead, 0.f, .9f); if (Dead > 1.75f && !X.bCrashed) { X.bCrashed = true; Stage->Explosion(P.Pos, 2.2f); Stage->Sound(TEXT("explosion"), 1.f, .8f); } if (X.bCrashed) P.bShow = false; }
 		}
@@ -182,17 +183,21 @@ void FFLFight::Film(float Dt)
 	case EShot::Dive: { const float E = FMath::Square(U); Cam = FMath::Lerp(HomePos, CardPos[0] + FVector(0, 120, 135), E); Look = FMath::Lerp(HomeLook, CardPos[0], FMath::Min(1.f, E * 1.6f)); Fov = FMath::Lerp(HomeFov, 48.f, E); Bars = Soft(U); break; }
 	case EShot::Home: { const float E = Soft((T - .45f) / (Len - .45f)); const FVector C = CardPos[1]; Cam = FMath::Lerp(C + FVector(0, 330, 370) - FVector(0, 18, 22) * T, HomePos, E); Look = FMath::Lerp(C, HomeLook, E); Fov = FMath::Lerp(50.f, HomeFov, E); Bars = 1 - Soft(U * 2); break; }
 	case EShot::Advance:
-		if (M == EFLMove::Ground) { Cam = From(Ground, D, 175 * Z, 165 * Z, 36 + 8 * U); Look = From(P.Pos, D, 30, 0, 32); Fov = 52 - 6 * U; }
-		else if (M == EFLMove::Foot) { Cam = From(Ground, D, -92 + 26 * U, 44 - 8 * U, 50 - 6 * U); Look = From(Ground, D, 130, -10, 14); Fov = 56; }
-		else if (M == EFLMove::Hover) { Cam = From(Ground, D, 210, 190, 34 + 20 * U); Look = From(P.Pos, D, 0, 0, 5); Fov = 54 - 4 * U; }
-		else { Cam = From(Ground, D, 60, 120, 26); Look = P.Pos; Fov = 66; }
+		if (M == EFLMove::Ground) { Cam = From(Ground, D, 330 * Z, 300 * Z, 24 + 6 * U); Look = From(P.Pos, D, 40, 0, 40); Fov = 40 - 3 * U; }
+		else if (M == EFLMove::Foot) { Cam = From(Ground, D, -170 + 34 * U, 78 - 8 * U, 50 - 6 * U); Look = From(Ground, D, 420, -20, 20); Fov = 42; }
+		else if (M == EFLMove::Hover) { Cam = From(Ground, D, 420, 330, 28 + 14 * U); Look = From(P.Pos, D, 0, 0, -20); Fov = 48 - 4 * U; }
+		else { Cam = From(Ground, D, 60, 120, 26); Look = P.Pos - FVector(0, 0, 90); Fov = 62; }
 		break;
+	case EShot::Wide:   // from behind the attacker, looking across the whole field at the other side
+	{
+		const bool bFoot = M == EFLMove::Foot, bUp = M == EFLMove::Hover; const FVector To = Aim(1); Cam = From(P.Pos, D, (bFoot ? -250 : bUp ? -760 : -640 * Z) + 60 * U, bFoot ? 84 : 250, bFoot ? 62 : bUp ? 130 : 128 * Z); Look = FMath::Lerp(P.Pos + FVector(0, 0, 30), To, bFoot ? .16 : .30); Fov = 38; break;
+	}
 	case EShot::Fire:
 	{
 		const float Punch = X.FireAge < 2 ? 5 * X.K.Flash * FMath::Exp(-7 * X.FireAge) : 0; const FVector To = Aim(1 - I);
-		if (M == EFLMove::Ground) { if (View == 0) { Cam = From(P.Pos, D, (-215 + 26 * U) * Z, 78 * Z, 104 * Z); Look = FMath::Lerp(From(P.Pos, D, 90, 0, 60), To, .45); Fov = 44; } else { Cam = From(P.Pos, D, (250 - 14 * U) * Z, 118 * Z, 30 * Z); Look = From(P.Pos, D, 34, 0, X.K.Round == EFLRound::Missile ? 74 : 48); Fov = 50; } }
-		else if (M == EFLMove::Foot) { if (View == 0) { Cam = From(P.Pos, D, -66 + 6 * U, 24, 42); Look = From(P.Pos, D, 300, -6, 24); Fov = 54; } else { Cam = From(P.Pos, D, 84, 46, 27); Look = From(P.Pos, D, 6, 0, 17); Fov = 48; } }
-		else if (M == EFLMove::Hover) { if (View == 0) { Cam = From(P.Pos, D, -420 + 24 * U, 150, 80); Look = FMath::Lerp(P.Pos, To, .30); Fov = 48; } else { Cam = From(P.Pos, D, 235, 150, -46); Look = From(P.Pos, D, 10, 0, 2); Fov = 50; } }
+		if (M == EFLMove::Ground) { if (View == 0) { Cam = From(P.Pos, D, (-460 + 30 * U) * Z, 150 * Z, 112 * Z); Look = FMath::Lerp(From(P.Pos, D, 90, 0, 56), To, .55); Fov = 30; } else { Cam = From(P.Pos, D, (400 - 18 * U) * Z, 215 * Z, 24 * Z); Look = From(P.Pos, D, 30, 0, X.K.Round == EFLRound::Missile ? 78 : 52); Fov = 40; } }
+		else if (M == EFLMove::Foot) { if (View == 0) { Cam = From(P.Pos, D, -130 + 8 * U, 46, 46); Look = From(P.Pos, D, 600, -10, 26); Fov = 38; } else { Cam = From(P.Pos, D, 150, 84, 24); Look = From(P.Pos, D, 6, 0, 20); Fov = 38; } }
+		else if (M == EFLMove::Hover) { if (View == 0) { Cam = From(P.Pos, D, -640 + 30 * U, 230, 96); Look = FMath::Lerp(P.Pos, To, .35); Fov = 38; } else { Cam = From(P.Pos, D, 380, 250, -110); Look = From(P.Pos, D, 10, 0, -6); Fov = 42; } }
 		else { if (View == 0) { Cam = From(P.Pos, D, -250 * Z + 40 * U, 95 * Z, 48 * Z); Look = From(P.Pos, D, 330, 0, X.K.Round == EFLRound::Bomb ? -130 : -40); } else { Cam = From(P.Pos, D, 190 * Z, 145 * Z, -34 * Z); Look = From(P.Pos, D, 0, 0, -12); } Fov = 54; }
 		Fov += Punch; break;
 	}
@@ -201,10 +206,10 @@ void FFLFight::Film(float Dt)
 		const FVector G = S[1].Dir; Cam = From(FVector(Pose[2].Pos), G, 285, 185, 34 + 10 * U); const FVector Tube = From(FVector(Pose[2].Pos), G, 8, 0, 66); Look = Rounds.Num() ? FMath::Lerp(Tube, Rounds[0].Pos, FMath::Min(.8f, (T - .45f) * 1.5f)) : Tube; Fov = 54; break;
 	}
 	case EShot::Impact:
-		if (X.bHQ) { Cam = From(Ground, D, 215 + 16 * U, 330, 82 + 14 * U); Look = From(Ground, D, 0, 0, 70); Fov = 48; }
-		else if (M == EFLMove::Ground) { if (View == 0) { Cam = From(Ground, D, 165 * Z, (195 - 16 * U) * Z, 46 + 8 * U); Look = From(P.Pos, D, 6, 0, 38 + 10 * U); Fov = 48; } else { Cam = From(Ground, D, (-205 + 14 * U) * Z, 128 * Z, 96 * Z); Look = From(P.Pos, D, 70, 0, 34); Fov = 50; } }
-		else if (M == EFLMove::Foot) { Cam = From(Ground, D, 96, 100 - 8 * U, 44 + 6 * U); Look = From(Ground, D, 0, 0, 16); Fov = 48; }
-		else if (M == EFLMove::Hover) { Cam = From(X.Base + FVector(0, 0, Hover), D, 180, 270, -70 + 10 * U); Look = P.Pos; Fov = 52; }
+		if (X.bHQ) { Cam = From(Ground, D, 430 + 16 * U, 320, 44 + 20 * U); Look = From(Ground, D, 0, 0, 84); Fov = 46; }
+		else if (M == EFLMove::Ground) { if (View == 0) { Cam = From(Ground, D, 330 * Z, (300 - 20 * U) * Z, 26 + 8 * U); Look = From(P.Pos, D, 6, 0, 52 + 12 * U); Fov = 40; } else { Cam = From(Ground, D, (-430 + 20 * U) * Z, 190 * Z, 104 * Z); Look = From(P.Pos, D, 160, 0, 40); Fov = 36; } }
+		else if (M == EFLMove::Foot) { Cam = From(Ground, D, 190, 180 - 10 * U, 32 + 6 * U); Look = From(Ground, D, 0, 0, 26); Fov = 40; }
+		else if (M == EFLMove::Hover) { Cam = From(X.Base + FVector(0, 0, Hover), D, 330, 330, -180 + 16 * U); Look = P.Pos; Fov = 46; }
 		else { Cam = From(X.Base + D * (-140 + T * 420 * X.K.Speed) + FVector(0, 0, High), D, 60 * Z, 215 * Z, 34); Look = FMath::Lerp(X.Base + D * (-140 + T * 420 * X.K.Speed) + FVector(0, 0, High), P.Pos, .8); Fov = 52; }
 		break;
 	}
@@ -227,7 +232,7 @@ bool FFLFight::Step(float Dt)
 		if (Sh.Kind == EShot::Impact && !F.bHit)   // incoming rounds follow their target, which may be moving
 		{
 			const FFLFighter& A = Gun; const FVector D = S[F.Victim].Dir; F.To = Aim(F.Victim); const bool bLob = A.Move == EFLMove::Pass || FCString::Strcmp(A.Model, TEXT("Howitzer")) == 0 || FCString::Strcmp(A.Model, TEXT("Launcher")) == 0;
-			F.From = F.To + (Sh.bBattery ? D * 520 - FVector(0, 0, 430) : F.bBomb ? D * 190 + FVector(0, 0, 640) : D * 900 + FVector(0, 0, A.Round == EFLRound::Missile ? (bLob ? 520 : 60) : bLob ? 620 : 24));
+			F.From = F.To + (Sh.bBattery ? D * 520 - FVector(0, 0, 430) : F.bBomb ? D * 190 + FVector(0, 0, 640) : D * 1700 + FVector(0, 0, A.Round == EFLRound::Missile ? (bLob ? 520 : 60) : bLob ? 620 : 24));
 			if (A.Round == EFLRound::Shell || A.Round == EFLRound::Bullet) { if (F.Age - Dt < 0) Stage->Tracer(F.From, F.To, F.Time, A.Flash); }
 		}
 		const bool bSolid = Gun.Round == EFLRound::Missile || F.bBomb; const float A = FMath::Min(1.f, F.Age / F.Time);
