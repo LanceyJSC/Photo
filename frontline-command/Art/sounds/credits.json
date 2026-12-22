@@ -1,0 +1,312 @@
+[
+ {
+  "file": "gun_abrams_1.wav",
+  "sound": "M1A1 Abrams main gun",
+  "title": "m1a1_abrams_canon_shot_1.flac",
+  "author": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/s/67519/",
+  "changes": "trimmed, levelled, echo added",
+  "seconds": 3.47
+ },
+ {
+  "file": "gun_abrams_2.wav",
+  "sound": "M1A1 Abrams main gun",
+  "title": "m1a1_abrams_canon_shot_2.flac",
+  "author": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/s/67521/",
+  "changes": "trimmed, levelled, echo added",
+  "seconds": 2.77
+ },
+ {
+  "file": "gun_abrams_3.wav",
+  "sound": "M1A1 Abrams main gun",
+  "title": "m1a1_abrams_canon_shot_3.flac",
+  "author": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/s/67522/",
+  "changes": "trimmed, levelled, echo added",
+  "seconds": 3.38
+ },
+ {
+  "file": "gun_howitzer_1.wav",
+  "sound": "Howitzer",
+  "title": "howitzer_gun_shot_1.flac",
+  "author": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/s/67505/",
+  "changes": "trimmed, levelled, echo added",
+  "seconds": 3.21
+ },
+ {
+  "file": "gun_howitzer_2.wav",
+  "sound": "Howitzer",
+  "title": "howitzer_gun_shot_3.flac",
+  "author": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/s/67508/",
+  "changes": "trimmed, levelled, echo added",
+  "seconds": 2.98
+ },
+ {
+  "file": "gun_howitzer_3.wav",
+  "sound": "Howitzer",
+  "title": "Howitzer Artillery Gun Shot Sound Effect 01",
+  "author": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/s/161343/",
+  "changes": "trimmed, levelled, echo added",
+  "seconds": 3.2
+ },
+ {
+  "file": "gun_apache_1.wav",
+  "sound": "M230 chain gun, the Apache cannon",
+  "title": "m230_chain_gun_burst_1.flac",
+  "author": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/s/67560/",
+  "changes": "trimmed, levelled, echo added",
+  "seconds": 4.0
+ },
+ {
+  "file": "gun_apache_2.wav",
+  "sound": "M230 chain gun, the Apache cannon",
+  "title": "m230_chain_gun_burst_3.flac",
+  "author": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/s/67562/",
+  "changes": "trimmed, levelled, echo added",
+  "seconds": 4.39
+ },
+ {
+  "file": "gun_bradley_1.wav",
+  "sound": "M242 chain gun, the Bradley cannon",
+  "title": "m242_chain_gun_quick_burst_1.flac",
+  "author": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/s/67578/",
+  "changes": "trimmed, levelled, echo added",
+  "seconds": 4.09
+ },
+ {
+  "file": "gun_bradley_2.wav",
+  "sound": "M242 chain gun, the Bradley cannon",
+  "title": "m242_chain_gun_slow_burst_2.flac",
+  "author": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/s/67580/",
+  "changes": "trimmed, levelled, echo added",
+  "seconds": 5.5
+ },
+ {
+  "file": "mg_m240_1.wav",
+  "sound": "M240H machine gun",
+  "title": "m240h_machine_gun_burst_1.flac",
+  "author": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/s/67564/",
+  "changes": "trimmed, levelled, echo added",
+  "seconds": 3.28
+ },
+ {
+  "file": "mg_m240_2.wav",
+  "sound": "M240H machine gun",
+  "title": "m240h_machine_gun_burst_3.flac",
+  "author": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/s/67566/",
+  "changes": "trimmed, levelled, echo added",
+  "seconds": 2.85
+ },
+ {
+  "file": "mg_50cal.wav",
+  "sound": ".50 calibre machine gun",
+  "title": "50 Cal MG",
+  "author": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/s/239138/",
+  "changes": "trimmed, levelled, echo added",
+  "seconds": 5.5
+ },
+ {
+  "file": "rifle_m16_1.wav",
+  "sound": "M16 rifle, single shot",
+  "title": "M16 Single Shot 1.flac",
+  "author": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/s/162398/",
+  "changes": "trimmed, levelled, echo added",
+  "seconds": 3.18
+ },
+ {
+  "file": "rifle_m16_2.wav",
+  "sound": "M16 rifle, single shot",
+  "title": "M16 Single Shot 2.flac",
+  "author": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/s/162397/",
+  "changes": "trimmed, levelled, echo added",
+  "seconds": 3.33
+ },
+ {
+  "file": "rifle_firefight.wav",
+  "sound": "Rifle firefight",
+  "title": "rifle_firefight_1.flac",
+  "author": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/s/67593/",
+  "changes": "trimmed, levelled, echo added",
+  "seconds": 7.5
+ },
+ {
+  "file": "mortar_fire.wav",
+  "sound": "M224 mortar firing",
+  "title": "M224 Mortar Firing Close 03",
+  "author": "Nanashi",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "source": "https://freesound.org/s/426161/",
+  "changes": "trimmed, levelled, echo added",
+  "seconds": 4.5
+ },
+ {
+  "file": "mortar_impact.wav",
+  "sound": "M224 mortar impact",
+  "title": "M224 Mortar Impact Medium Distance 02",
+  "author": "Nanashi",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "source": "https://freesound.org/s/426163/",
+  "changes": "trimmed, levelled, echo added",
+  "seconds": 4.24
+ },
+ {
+  "file": "rpg_fire.wav",
+  "sound": "RPG launcher",
+  "title": "rpg launcher  three shots.wav",
+  "author": "klangfabrik",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/s/249298/",
+  "changes": "trimmed, levelled, echo added",
+  "seconds": 5.5
+ },
+ {
+  "file": "engine_leopard2.wav",
+  "sound": "Leopard 2A4 tank accelerating",
+  "title": "WAR-TANK, LEOPARD-ACCELERATION, TURBO-Leopard 2A4 engine acceleration, close by-0002.wav",
+  "author": "JoniHeinonen",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "source": "https://freesound.org/s/161886/",
+  "changes": "trimmed, levelled",
+  "seconds": 12.0
+ },
+ {
+  "file": "engine_tank_loop.wav",
+  "sound": "Tank engine loop",
+  "title": "Tank Engine Loop.flac",
+  "author": "qubodup",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "source": "https://freesound.org/s/200303/",
+  "changes": "trimmed, levelled",
+  "seconds": 5.05
+ },
+ {
+  "file": "heli_apache_pass.wav",
+  "sound": "Apache helicopter fly-over",
+  "title": "HeloFlyby.aif",
+  "author": "CussinSailor",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/s/420442/",
+  "changes": "trimmed, levelled",
+  "seconds": 6.71
+ },
+ {
+  "file": "heli_oh58_loop.wav",
+  "sound": "OH-58 helicopter loop",
+  "title": "OH-58 Helicopter Loop.flac",
+  "author": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/s/184412/",
+  "changes": "trimmed, levelled",
+  "seconds": 6.0
+ },
+ {
+  "file": "jet_f16_takeoff.wav",
+  "sound": "F-16 taking off",
+  "title": "F16 takeoff 2.WAV",
+  "author": "Sandermotions",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/s/276291/",
+  "changes": "trimmed, levelled",
+  "seconds": 14.0
+ },
+ {
+  "file": "jet_f35_pass.wav",
+  "sound": "F-35A low fly-by",
+  "title": "F35 Jet Low-Flyby.mp3",
+  "author": "johnnythesalesman",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "source": "https://freesound.org/s/431473/",
+  "changes": "trimmed, levelled",
+  "seconds": 8.83
+ },
+ {
+  "file": "jet_f35c_pass.wav",
+  "sound": "F-35C lift-off and fly-by",
+  "title": "F-35C Liftoff and Fly-by",
+  "author": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/s/162408/",
+  "changes": "trimmed, levelled",
+  "seconds": 12.0
+ },
+ {
+  "file": "jet_f15_launch.wav",
+  "sound": "F-15 launch",
+  "title": "F-15 Launch.flac",
+  "author": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/s/187708/",
+  "changes": "trimmed, levelled",
+  "seconds": 10.0
+ },
+ {
+  "file": "jet_a10_pass.wav",
+  "sound": "A-10 fly-by",
+  "title": "A-10 Thunderbolt \"Warthog\" Jet Flyby.flac",
+  "author": "qubodup",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "source": "https://freesound.org/s/189644/",
+  "changes": "trimmed, levelled",
+  "seconds": 5.78
+ },
+ {
+  "file": "explosion_1.wav",
+  "sound": "Explosion",
+  "title": "Explosion gMPnaYlErS0",
+  "author": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/s/174281/",
+  "changes": "trimmed, levelled, echo added",
+  "seconds": 4.38
+ },
+ {
+  "file": "explosion_2.wav",
+  "sound": "Explosive charge",
+  "title": "Explosive 1 v2 [DOD 130303].flac",
+  "author": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/s/182431/",
+  "changes": "trimmed, levelled, echo added",
+  "seconds": 5.4
+ },
+ {
+  "file": "explosion_grenade.wav",
+  "sound": "M67 grenade explosion",
+  "title": "m67_fragmentation_grenade_explosion_2.flac",
+  "author": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://freesound.org/s/67470/",
+  "changes": "trimmed, levelled, echo added",
+  "seconds": 3.58
+ }
+]
