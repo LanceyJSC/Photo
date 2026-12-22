@@ -2,6 +2,7 @@
 #include "CoreMinimal.h"
 #include "FLRig.h"
 #include "FLUnits.h"
+#include "FLBattle.h"
 
 /** What a fight asks of the game while it plays: smoke, sound and the shape of the ground. */
 struct IFLStage
@@ -17,6 +18,9 @@ struct IFLStage
 	virtual void Trail(const FVector& Pos, float Size) = 0;
 	virtual void Dust(const FVector& Pos, const FVector& Vel, float Size) = 0;
 	virtual void Burn(const FVector& Pos, float Size) = 0;
+	virtual void Flame(const FVector& Pos, const FVector& Dir, float Size) = 0;   // a rocket motor burning, asked for every frame
+	virtual void Wreck(const FVector& Pos, float Size) = 0;        // a vehicle blowing up: torn metal, burning fragments
+	virtual void Far(const FVector& Pos, float Size) = 0;          // a shell landing in the distance
 	virtual void Results() = 0;                                    // back at the table: show the damage on the cards
 };
 
@@ -27,7 +31,7 @@ void FLStand(const IFLStage& Stage, const FVector& At, const FVector& D, double 
 class FFLFilm
 {
 public:
-	struct FRound { FVector Pos = FVector::ZeroVector, Dir = FVector::ForwardVector; bool bBomb = false; float Scale = .24f; };
+	struct FRound { FString Model; FVector Pos = FVector::ZeroVector, Dir = FVector::ForwardVector; float Scale = .25f; };   // Model is the missile, shell or bomb itself
 	virtual ~FFLFilm() = default;
 	virtual bool Step(float Dt) = 0;   // true once it is over
 	virtual void Skip() = 0;           // jump to the result
@@ -44,7 +48,7 @@ public:
 class FFLFight : public FFLFilm
 {
 public:
-	struct FSide { FFLFighter K; bool bHQ = false, bDies = false; int32 Damage = 0; FString Model; };   // Damage is what this side takes
+	struct FSide { FFLFighter K; bool bHQ = false, bDies = false; int32 Damage = 0; FString Model, Nation; };   // Damage is what this side takes; Nation is us, uk, ru or cn
 	enum class EShot : uint8 { Dive, Advance, Fire, Impact, Home, Launch, Wide };   // Wide: both sides seen across the field
 
 	/** Side 0 attacks. bLeft: the attacker belongs to the player and stands on the left.
@@ -52,18 +56,19 @@ public:
 	void Begin(IFLStage* InStage, const FSide& Attacker, const FSide& Defender, bool bLeft, bool bAirDefence, bool bStopped, bool bReturn, bool bPins, bool bQuick, const FVector& CardA, const FVector& CardB, const FVector& Home, const FVector& HomeAt, float InHomeFov, int32 Seed);
 	virtual bool Step(float Dt) override;
 	virtual void Skip() override;
-	virtual const FFLPose& PoseOf(int32 I) const override { return Pose[I]; }
+	virtual const FFLPose& PoseOf(int32 I) const override { return I < Own ? Pose[I] : Field.PoseOf(I - Own); }
 
 	FFLPose Pose[3];              // attacker, defender, air defence battery
 	EShot Now() const { return Shots[Index].Kind; }
 	int32 Who() const { return Shots[Index].Who; }
 private:
 	struct FShot { EShot Kind; int32 Who; float Len; bool bBattery = false, bFinal = true; };   // bFinal: no later shot hits the same side
-	struct FState { FFLFighter K; FFLRigData Rig; bool bHQ = false, bDies = false, bDead = false, bCrashed = false, bLit = false; int32 Damage = 0, Fired = 0, Hits = 0; float FireAge = 99, HitAge = 99, DeadAge = 0, Swing = 24, Travel = 0; FVector Base = FVector::ZeroVector, Dir = FVector::ForwardVector, Fall = FVector::ZeroVector; };
-	struct FFlying { FVector From, To; float Age, Time; bool bBomb, bHit; int32 Victim; };
-	void Enter(); void Move(float Dt); void Shoot(int32 I, int32 N); void Strike(int32 Victim, int32 N, int32 Total); void Film(float Dt);
-	FVector Aim(int32 I) const; FVector MuzzleOf(int32 I) const; float Pre(int32 I) const; float FlightTime(EFLRound R) const;
+	struct FState { FFLFighter K; FFLRigData Rig; bool bHQ = false, bDies = false, bDead = false, bCrashed = false, bLit = false; int32 Damage = 0, Fired = 0, Hits = 0; uint32 Gone = 0; float FireAge = 99, HitAge = 99, DeadAge = 0, Swing = 24; FVector Base = FVector::ZeroVector, Dir = FVector::ForwardVector, Fall = FVector::ZeroVector; };
+	/** A round in the air. Incoming ones run From -> To in Time; outgoing ones (bOut) fly by themselves: they keep the speed of what carried them, fall until their motor lights at Light, then speed up and turn towards Goal. */
+	struct FFlying { FString Model; float Scale = .25f, Age = 0, Time = 0; bool bHit = false, bOut = false; int32 Victim = 0; FVector From = FVector::ZeroVector, To = FVector::ZeroVector, Pos = FVector::ZeroVector, Vel = FVector::ZeroVector, Dir = FVector::ForwardVector, Goal = FVector::ForwardVector; float Light = 0, Push = 2400, Steer = 0, Smoke = 1, Run = 0; bool bLit = false; };
+	void Enter(); void Move(float Dt); void Shoot(int32 I, int32 N); void Strike(int32 Victim, int32 N, int32 Total); void Film(float Dt); void Fly(FFlying& F, float Dt); FFlying Release(int32 I, int32 N);
+	FVector Aim(int32 I) const; FVector MuzzleOf(int32 I, int32 N = 0) const; FString RoundOf(int32 I) const; float After(int32 I) const; float Pre(int32 I) const; float FlightTime(EFLRound R) const;
 	FVector From(const FVector& P, const FVector& D, double Ahead, double Near, double Up) const { return P + D * Ahead + FVector(0, Near, Up); }
-	IFLStage* Stage = nullptr; FState S[2]; TArray<FShot> Shots; TArray<FFlying> Air; FFLFighter Battery, Gun; int32 Index = 0, View = 0; float Puff = 0, Clock = 0; bool bResults = false, bPin = false; FRandomStream Rnd{1};
+	IFLStage* Stage = nullptr; FState S[2]; TArray<FShot> Shots; TArray<FFlying> Air; FFLFighter Battery, Gun; FFLRigData BatteryRig; FFLBattle Field; int32 Own = 2, Index = 0, View = 0; float Puff = 0, Clock = 0; bool bResults = false, bPin = false; FRandomStream Rnd{1};
 	FVector CardPos[2], HomePos, HomeLook, Follow; float HomeFov = 60;
 };

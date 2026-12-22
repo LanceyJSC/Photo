@@ -38,25 +38,27 @@ inline EFLScene SceneFor(const FL::FCard& C)
 class FFLOrder : public FFLFilm
 {
 public:
-	/** Side 0 played the card. Cast: whoever is hit or helped; for Support the arriving vehicle comes first; for Fortify it is the headquarters. */
-	void Begin(IFLStage* InStage, EFLScene InKind, const TArray<FFLFight::FSide>& Cast, bool bLeft, bool bQuick, const FVector& CardAt, const FVector& Home, const FVector& HomeAt, float InHomeFov, int32 Seed);
+	/** Nation played the card against Enemy. Cast: whoever is hit or helped; for Support the arriving vehicle comes first; for Fortify it is the headquarters. */
+	void Begin(IFLStage* InStage, EFLScene InKind, const TArray<FFLFight::FSide>& Cast, const FString& Nation, const FString& Enemy, bool bLeft, bool bQuick, const FVector& CardAt, const FVector& Home, const FVector& HomeAt, float InHomeFov, int32 Seed);
 	virtual bool Step(float Dt) override;
 	virtual void Skip() override;
-	virtual const FFLPose& PoseOf(int32 I) const override { return Poses[I]; }
+	virtual const FFLPose& PoseOf(int32 I) const override { return I < Poses.Num() ? Poses[I] : Field.PoseOf(I - Poses.Num()); }
 private:
 	struct FActor { FFLFighter K; FFLRigData Rig; bool bHQ = false, bDies = false, bDead = false; float DeadAge = 0, HitAge = 99; FVector At = FVector::ZeroVector, D = FVector::ForwardVector; };
 	enum class EPart : uint8 { Dive, First, Second, Third, Home };
 	struct FPart { EPart Kind; float Len; };
-	int32 Add(const TCHAR* Model, float Scale = .25f); int32 Add(const FFLFight::FSide& S);
+	int32 Add(const FString& Model, float Scale = .25f); int32 Add(const FFLFight::FSide& S);
 	bool At(float When) const { return T >= When && T - Delta < When; }   // true for the one frame that passes When
 	void Enter(); void Play();
 	void PlayLorries(); void PlayAirDrop(); void PlayRecon(); void PlayFortify(); void PlaySupport(); void PlayMissile(); void PlayBarrage(); void PlayMine();
 	void Drive(int32 I, const FVector& Mark, double Back, float Speed, float Rock = 0);    // a vehicle Back short of its mark
 	void Stand(int32 I); void Hurt(int32 I, float Size);
-	void Fly(const FVector& Pos, const FVector& Dir, float Size, float Smoke);
+	void Fly(const FVector& Pos, const FVector& Dir, float Smoke, float Burn = 0);   // one frame of a missile; Burn: its motor is still alight
+	void Tube(int32 I, int32 N, FVector& Mouth, FVector& Out) const;    // the mouth of a launch tube and the way it points
 	float G(double X, double Y) const { return Stage->Ground(X, Y); }
 	FVector P3(double Ahead, double Near, double Up) const { const FVector P = Middle() + D * Ahead + FVector(0, Near, 0); return P + FVector(0, 0, G(P.X, P.Y) + Up); }   // relative to the middle of the stage and the ground there
 	static FVector Middle() { return FVector(0, 262, 0); }
 	IFLStage* Stage = nullptr; EFLScene Kind = EFLScene::Convoy; TArray<FActor> Actors; TArray<FFLPose> Poses; TArray<FPart> Parts; TArray<FVector> Falls;
+	FFLBattle Field; FString Weapon; float Run = 0;
 	FVector D = FVector::ForwardVector, CardPos, HomePos, HomeLook; float HomeFov = 60, Delta = 0, Clock = 0, Puff = 0; bool bPuff = false, bResults = false; int32 First = 0; FRandomStream Rnd{1};
 };

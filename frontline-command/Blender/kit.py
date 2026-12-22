@@ -34,7 +34,7 @@ def _mix(nt, f, a, b, mode='MIX'):
         else: s.default_value = v if not isinstance(v, tuple) else (*v[:3], 1)
     return m.outputs[2]
 
-def paint(name, base, camo=None, scale=1.1, rough=.62, metal=0., wear=1., dust=(.27, .21, .14), dust_h=.45, streaks=0., chip=(.34, .33, .30)):
+def paint(name, base, camo=None, scale=1.1, rough=.62, metal=0., wear=1., dust=(.27, .21, .14), dust_h=.45, streaks=0., chip=(.34, .33, .30), pixel=0.):
     """Painted metal: camo patches, edge chips from bevel curvature, grime in crevices, dust low down."""
     m, nt, b, N = _nodes(name)
     if not nt: return m
@@ -43,7 +43,9 @@ def paint(name, base, camo=None, scale=1.1, rough=.62, metal=0., wear=1., dust=(
     if camo:
         for i, c in enumerate(camo):
             n = N('ShaderNodeTexNoise', i_Scale=scale * (1 + .25 * i), i_Detail=2.5, i_Roughness=.45, i_Distortion=.5)
-            mp = N('ShaderNodeMapping'); mp.inputs[1].default_value = (i * 7.3, i * 3.1, i * 5.7); L(P, mp.inputs[0]); L(mp.outputs[0], n.inputs['Vector'])
+            mp = N('ShaderNodeMapping'); mp.inputs[1].default_value = (i * 7.3, i * 3.1, i * 5.7); L(P, mp.inputs[0]); src = mp.outputs[0]
+            if pixel: sn = N('ShaderNodeVectorMath', operation='SNAP'); sn.inputs[1].default_value = (pixel,) * 3; L(src, sn.inputs[0]); src = sn.outputs[0]   # square digital camouflage
+            L(src, n.inputs['Vector'])
             f = _ramp(nt, n.outputs[0], [(.50, (0, 0, 0)), (.515, (1, 1, 1))]); col = _mix(nt, f, col, c)
     var = N('ShaderNodeTexNoise', i_Scale=6., i_Detail=8., i_Roughness=.7); L(P, var.inputs['Vector'])
     col = _mix(nt, .55, col, _ramp(nt, var.outputs[0], [(.3, (.62, .62, .62)), (.7, (1.15, 1.15, 1.15))]), 'MULTIPLY')

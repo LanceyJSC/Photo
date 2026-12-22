@@ -19,6 +19,15 @@ class SFLHud;
 enum class EFLScreen : uint8 { Menu, Mulligan, Play, Over };
 
 /** Runs a match: input, the computer opponent, card layout, camera and fight scenes. The rules live in Rules/FLRules. */
+/** A missile, shell or bomb kept ready to be shown again. */
+USTRUCT()
+struct FFLFlying
+{
+	GENERATED_BODY()
+	UPROPERTY() TObjectPtr<AFLRig> Rig;
+	FString Model; bool bUsed = false;
+};
+
 UCLASS()
 class AFLTable : public AActor
 {
@@ -91,8 +100,7 @@ private:
 	UPROPERTY() TObjectPtr<AFLFx> Fx;
 	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Dots;
 	UPROPERTY() TArray<TObjectPtr<AFLRig>> Rigs;
-	UPROPERTY() TArray<TObjectPtr<AFLRig>> Missiles;
-	UPROPERTY() TArray<TObjectPtr<AFLRig>> Bombs;
+	UPROPERTY() TArray<FFLFlying> Flying;
 	UPROPERTY() TObjectPtr<UAudioComponent> EngineLoop;
 	UPROPERTY() TObjectPtr<UAudioComponent> Score;
 	FString ScoreName; float ScoreLevel = -1;

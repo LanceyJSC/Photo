@@ -1,9 +1,9 @@
 """Look-dev render of one model: python studio.py tank out.png [olive|sand|grey] [samples]"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import kit; from kit import *; import vehicles as V; from abrams import abrams, TAN; from t90 import t90, GREEN; V.ALL.update(abrams=abrams, t90=t90); V.TAN, V.GREEN = TAN, GREEN
+import kit; from kit import *; import vehicles as V; from abrams import abrams, TAN; from t90 import t90, GREEN; from ifv import IFV; from aircraft import AIR; from armour import ARMOUR; from launchers import LAUNCH; from helicopters import HELI; V.ALL.update(abrams=abrams, t90=t90, **{q: (lambda p, f=f: f()) for q, f in IFV.items()}, **{q: (lambda p, f=f: f().k.join()) for q, f in AIR.items()}, **{q: (lambda p, f=f[0]: f()) for q, f in ARMOUR.items()}, **{q: (lambda p, f=f[0]: f().k.join()) for q, f in LAUNCH.items()}, **{q: (lambda p, f=f: f().k.join()) for q, f in HELI.items()}); V.TAN, V.GREEN = TAN, GREEN
 n, out = sys.argv[1:3]; pal = {'olive': V.OLIVE, 'sand': V.SAND, 'grey': V.GREY, 'tan': V.TAN, 'green': V.GREEN}[sys.argv[3] if len(sys.argv) > 3 else 'olive']
 kit.reset(); o = V.ALL[n](pal); sc = bpy.context.scene; print(n, len(o.data.polygons), 'faces')
-air = n in ('jet', 'helicopter', 'drone', 'bomber'); ex = max(o.dimensions)
+air = n in ('jet', 'helicopter', 'drone', 'bomber', *AIR); ex = max(o.dimensions)
 f = Kit('floor'); f.box((200, 200, .1), (0, 0, -.05 - (2.5 if air and n != 'helicopter' else 0)), simple('Floor', (.10, .09, .075), .8, noise=.35, nscale=1.2, bump=.5), bevel=0)
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.32, .42, .60, 1); w.node_tree.nodes['Background'].inputs[1].default_value = .35
 def light(kind, loc, e, size, col):
