@@ -71,8 +71,8 @@ def howitzer(p):
     k.boxes((.4, .55, .35), [(-3.05, y, 2.35) for y in (-.7, 0, .7)], simple('Stow.x', (.12, .105, .07), .95, noise=.35, nscale=9, bump=.6), bevel=.08, seg=4)
     return k.join()
 
-def launcher(p):
-    k = Kit('SM_RocketLauncher'); M = paint('LauncherPaint', **p); S, D, G = STEEL(), DARK(), glass()
+def _lorry(k, M, S, D, G):
+    """Six wheeled army lorry chassis and cab, shared by the rocket launcher and the cargo truck."""
     for y in (-.45, .45): k.box((7.0, .14, .26), (-.1, y, .92), D)
     for sy in (-1, 1):
         for x in (2.45, -1.30, -2.55): k.tyre(x, sy * 1.05, .56, .38, M)
@@ -87,6 +87,9 @@ def launcher(p):
         k.cyl(.12, .05, (3.45, sy * .82, 1.25), D, (0, 90, 0)); k.cyl(.10, .03, (3.47, sy * .82, 1.25), simple('Lamp', (.8, .78, .7), .1), (0, 90, 0)); k.box((.10, .16, .12), (-3.62, sy * .9, 1.0), simple('TailLamp', (.4, .02, .01), .25))
     k.box((.22, 2.35, .34), (3.52, 0, .90), M, bevel=.03); k.boxes((.03, .9, .035), [(3.435, 0, 1.12 + i * .065) for i in range(6)], D, bevel=.005); k.cyl(.36, .05, (2.1, .35, 2.52), M, n=32)
     k.rod((1.5, -.95, 2.5), (1.4, -.97, 4.0), .010, D, r2=.004, n=8); k.cyl(.30, 1.0, (1.0, .75, 1.72), M, bevel=.03); k.box((.45, 1.0, .9), (1.05, -.4, 1.65), M, bevel=.03)
+
+def launcher(p):
+    k = Kit('SM_RocketLauncher'); M = paint('LauncherPaint', **p); S, D, G = STEEL(), DARK(), glass(); _lorry(k, M, S, D, G)
     # launcher pod, raised to fire
     k.cyl(.85, .16, (-2.0, 0, 1.33), S, n=40, bevel=.02); k.box((1.2, 1.5, .5), (-2.35, 0, 1.62), M, bevel=.04); A = 32; c, s = math.cos(R(A)), math.sin(R(A))
     def Q(d, y, h): return (-2.9 + d * c - h * s, y, 1.75 + d * s + h * c)
@@ -169,9 +172,9 @@ def bomber(p):
         k.wing(((8.9, 8.2), .6, -.1), ((8.4, 8.0), 1.75, -.35), .05, .02, M, both=False) if sy > 0 else None
         k.mesh([(9.05, sy * .16, .74), (9.05, sy * .58, .60), (8.35, sy * .72, .80), (8.35, sy * .16, 1.0)], [(0, 1, 2, 3)], G, bevel=0, loc=(0, 0, .02)); k.mesh([(8.28, sy * .74, .78), (8.28, sy * .86, .52), (7.75, sy * .92, .58), (7.75, sy * .80, .86)], [(0, 1, 2, 3)], G, bevel=0, loc=(0, sy * .03, .02))
     return k.join()
-def nest(p):
-    """Infantry position: a tripod machine gun behind sandbags, with its ammunition."""
-    k = Kit('SM_Nest'); S, D, M = STEEL(), DARK(), paint('NestPaint', **p); rnd = random.Random(4); bags = [simple(f'Bag{i}', c, .96, noise=.5, nscale=26, bump=1.) for i, c in enumerate(((.125, .098, .055), (.10, .082, .047), (.088, .080, .046)))]
+def nest(p, missile=False):
+    """Infantry position behind sandbags: a tripod machine gun, or an anti-tank missile launcher."""
+    k = Kit('SM_AtNest' if missile else 'SM_Nest'); S, D, M = STEEL(), DARK(), paint('NestPaint', **p); rnd = random.Random(4); bags = [simple(f'Bag{i}', c, .96, noise=.5, nscale=26, bump=1.) for i, c in enumerate(((.125, .098, .055), (.10, .082, .047), (.088, .080, .046)))]
     for row in range(5):   # horseshoe of filled bags, open at the back
         n = 17 - row; rad = 1.34 - row * .022
         for i in range(n):
@@ -181,9 +184,16 @@ def nest(p):
     z = .74; piv = Vector((.28, 0, z - .12))
     for a in (0, 128, -128): k.rod(piv, (piv.x + .62 * math.cos(R(a)), .62 * math.sin(R(a)), .03), .022, D, n=12); k.box((.10, .07, .03), (piv.x + .62 * math.cos(R(a)), .62 * math.sin(R(a)), .02), D, rot=(0, 0, a))
     k.cyl(.045, .12, (piv.x, 0, z - .08), S, n=20)
-    k.part = 'gun'; k.box((.62, .075, .12), (.18, 0, z), D, bevel=.012); k.box((.30, .085, .035), (.24, 0, z + .072), D, bevel=.008); k.rod((.48, 0, z + .015), (1.18, 0, z + .015), .017, D, n=16); k.rod((.50, 0, z + .015), (.78, 0, z + .015), .030, S, n=16); k.rod((1.16, 0, z + .015), (1.25, 0, z + .015), .025, D, n=16); k.rod((.50, 0, z - .04), (1.0, 0, z - .04), .011, D, n=10)
-    k.box((.26, .045, .13), (-.24, 0, z - .02), D, bevel=.02, taper=(1, .9)); k.box((.05, .035, .13), (-.04, 0, z - .11), D, rot=(0, 14, 0), bevel=.01); k.box((.02, .03, .05), (1.10, 0, z + .05), D, bevel=0); k.box((.03, .05, .05), (.30, 0, z + .11), D, bevel=.004)
-    for i in range(16): t = i / 15; k.rod((.26, .07 + .20 * t, z + .03 - .30 * t * t), (.26 + .055, .07 + .20 * t, z + .03 - .30 * t * t), .0075, simple('Cartridge', (.55, .33, .10), .3, 1.), n=8)
+    if missile:
+        T = simple('TubeGreen', (.062, .070, .036), .6, noise=.25, nscale=12, bump=.15); q = z + .10; k.part = 'gun'; k.rod((-.62, 0, q), (.78, 0, q), .078, T, n=36, bevel=.006)
+        for x in (-.62, -.30, .34, .74): k.rod((x, 0, q), (x + .045, 0, q), .088, D, n=36, bevel=.006)
+        k.rod((.772, 0, q), (.79, 0, q), .070, simple('Bore', (.002, .002, .002), .9), n=32); k.rod((-.632, 0, q), (-.618, 0, q), .070, D, n=32); k.box((.46, .10, .10), (.10, 0, z - .03), D, bevel=.015)
+        k.box((.30, .15, .21), (.12, .20, z + .10), T, bevel=.02); k.box((.02, .10, .10), (.275, .20, z + .13), glass(), bevel=.006); k.rod((-.03, .20, z + .10), (-.12, .20, z + .10), .032, D, n=20); k.box((.05, .20, .06), (.10, .10, z + .02), S, bevel=.01); k.rod((-.10, -.10, z - .02), (-.24, -.12, z - .10), .014, D, n=10)
+        for i in range(2): k.part = 'body'; k.rod((-.95 + .02 * i, -.05 + i * .20, .09), (.12 + .02 * i, .66 + i * .20, .09), .078, T, n=30, bevel=.006); k.rod((-.97 + .02 * i, -.063 + i * .20, .09), (-.91 + .02 * i, -.023 + i * .20, .09), .088, D, n=30)
+    else:
+        k.part = 'gun'; k.box((.62, .075, .12), (.18, 0, z), D, bevel=.012); k.box((.30, .085, .035), (.24, 0, z + .072), D, bevel=.008); k.rod((.48, 0, z + .015), (1.18, 0, z + .015), .017, D, n=16); k.rod((.50, 0, z + .015), (.78, 0, z + .015), .030, S, n=16); k.rod((1.16, 0, z + .015), (1.25, 0, z + .015), .025, D, n=16); k.rod((.50, 0, z - .04), (1.0, 0, z - .04), .011, D, n=10)
+        k.box((.26, .045, .13), (-.24, 0, z - .02), D, bevel=.02, taper=(1, .9)); k.box((.05, .035, .13), (-.04, 0, z - .11), D, rot=(0, 14, 0), bevel=.01); k.box((.02, .03, .05), (1.10, 0, z + .05), D, bevel=0); k.box((.03, .05, .05), (.30, 0, z + .11), D, bevel=.004)
+        for i in range(16): t = i / 15; k.rod((.26, .07 + .20 * t, z + .03 - .30 * t * t), (.26 + .055, .07 + .20 * t, z + .03 - .30 * t * t), .0075, simple('Cartridge', (.55, .33, .10), .3, 1.), n=8)
     k.part = 'body'
     G = simple('CanGreen', (.055, .065, .032), .6, noise=.2)
     for x, y, r in ((.26, .36, 4), (-.35, .62, 30), (-.42, .84, 24), (-.30, -.70, -15)): k.box((.30, .16, .20), (x, y, .10 if x < 0 else .33), G, rot=(0, 0, r), bevel=.012); k.box((.10, .02, .02), (x, y, .215 if x < 0 else .445), S, rot=(0, 0, r), bevel=0)
@@ -200,4 +210,50 @@ def bomb(p):
     for a in range(0, 360, 90): k.box((.42, .30, .014), (-.98, .20 * math.cos(R(a + 45)), .20 * math.sin(R(a + 45))), G, rot=(a + 45, 0, 0), bevel=.004)
     return k.join()
 
-ALL = dict(tank=tank, howitzer=howitzer, launcher=launcher, jet=jet, helicopter=helicopter, drone=drone, bomber=bomber, nest=nest, missile=missile, bomb=bomb)
+def truck(p):
+    """Covered cargo truck for supplies and reinforcements."""
+    k = Kit('SM_CargoTruck'); M = paint('TruckPaint', **p); S, D, G = STEEL(), DARK(), glass(); _lorry(k, M, S, D, G); C = simple('Canvas', (.088, .090, .052), .95, noise=.35, nscale=5, bump=.7); W = simple('Planks', (.16, .115, .07), .9, noise=.45, nscale=10, bump=.6)
+    k.box((4.15, 2.36, .12), (-1.55, 0, 1.36), M, bevel=.015); k.boxes((.10, 2.30, .10), [(x, 0, 1.26) for x in (.2, -.9, -2.0, -3.1)], D, bevel=.01)
+    for sy in (-1, 1):
+        k.boxes((4.10, .05, .17), [(-1.55, sy * 1.17, 1.52 + i * .19) for i in range(3)], W, bevel=.012); k.boxes((.07, .07, .62), [(.45 - i * 1.0, sy * 1.21, 1.70) for i in range(5)], S, bevel=.01)
+        k.boxes((.03, .02, .16), [(.30 - i * .42, sy * 1.225, 1.98) for i in range(10)], D, bevel=.004)
+    k.boxes((.05, 2.30, .17), [(-3.62, 0, 1.52 + i * .19) for i in range(3)], W, bevel=.012)
+    # canvas over hoops: sagging between them
+    n = 33; arc = [(-1.20, 1.95), (-1.20, 2.75), (-1.12, 3.02), (-.90, 3.17), (-.45, 3.25), (0, 3.27), (.45, 3.25), (.90, 3.17), (1.12, 3.02), (1.20, 2.75), (1.20, 1.95)]; v, f = [], []
+    for i in range(n):
+        x = .50 - i * 4.10 / (n - 1); sag = .055 * abs(math.sin(i * math.pi / 8))
+        for j, (y, z) in enumerate(arc): t = 1 - sag * (.5 if j in (0, 10) else 1); v.append((x, y * t + .012 * math.sin(i * 1.7 + j), z - sag * (1.1 if 2 < j < 8 else 0)))
+    m = len(arc)
+    for i in range(n - 1): f += [(i * m + j, i * m + j + 1, (i + 1) * m + j + 1, (i + 1) * m + j) for j in range(m - 1)]
+    k.mesh(v, f, C, bevel=0); k.mesh(v[:m], [tuple(range(m))], C, bevel=0); dark = simple('Inside', (.010, .010, .008), .95); q = [(-3.56, y * .97, z - .03) for y, z in arc]; k.mesh(q, [tuple(range(m))], dark, bevel=0)
+    for y in (-1.02, 1.02): k.box((.05, .34, 1.0), (-3.61, y, 2.45), C, bevel=.03, seg=3)
+    k.boxes((.55, .5, .42), [(-3.35, y, 1.68) for y in (-.6, 0, .6)], simple('Crates', (.12, .10, .05), .9, noise=.4, nscale=9, bump=.5), bevel=.02); return k.join()
+
+def crate(p):
+    """Air-dropped pallet hanging under its parachute. The origin is under the pallet."""
+    k = Kit('SM_AirDrop'); W = simple('Planks', (.17, .125, .075), .9, noise=.45, nscale=9, bump=.6); O = simple('CrateGreen', (.085, .092, .05), .85, noise=.35, nscale=7, bump=.35); S = STEEL(); T = simple('Strap', (.035, .035, .03), .9); H = simple('Chute', (.135, .140, .085), .92, noise=.18, nscale=4, bump=.2)
+    k.boxes((1.5, .16, .04), [(0, -.62 + i * .205, .16) for i in range(7)], W, bevel=.008); k.boxes((.12, 1.4, .12), [(x, 0, .08) for x in (-.62, 0, .62)], W, bevel=.01)
+    for x in (-.37, .37): k.box((.70, 1.25, .62), (x, 0, .50), O, bevel=.015); k.box((.70, 1.25, .46), (x, 0, 1.05), O, bevel=.015); k.boxes((.05, 1.28, .05), [(x + o, 0, z) for o in (-.28, .28) for z in (.24, .78, 1.26)], S, bevel=.006)
+    k.boxes((1.52, .06, 1.15), [(0, y, .72) for y in (-.3, .3)], T, bevel=.01); k.boxes((.06, 1.32, 1.15), [(0, 0, .725)], T, bevel=.01); top = (0, 0, 2.5); [k.rod((x, y, 1.28), top, .014, T, n=6) for x in (-.7, .7) for y in (-.6, .6)]
+    g, r = 24, 8; v, f = [], []   # canopy with scalloped gores
+    for i in range(r + 1):
+        a = R(100 * i / r); 
+        for j in range(g * 2): b = math.pi * j / g; q = 3.3 * math.sin(a) * (1 if j % 2 else .955) + (.12 if i == 0 else 0); v.append((q * math.cos(b), q * math.sin(b), 6.6 + 2.5 * math.cos(a) + (0 if j % 2 or i < r else .10)))
+    n = g * 2
+    for i in range(r): f += [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for j in range(n)]
+    f += [tuple(reversed(q)) for q in f]; v2 = v + [(x * .995, y * .995, z - .015) for x, y, z in v]; h = len(f) // 2; f = f[:h] + [tuple(i + len(v) for i in q) for q in f[h:]]; k.mesh(v2, f, H, bevel=0)
+    for j in range(0, n, 4): x, y, z = v[r * n + j + 1]; k.rod((x, y, z), top, .010, T, n=5)
+    return k.join()
+
+def barrier(p):
+    """Four earth-filled wire baskets with a row of sandbags on top."""
+    k = Kit('SM_EarthBarrier'); F = simple('Felt', (.27, .225, .155), .97, noise=.35, nscale=6, bump=.8); S = STEEL(); E = simple('Fill', (.13, .10, .065), .98, noise=.5, nscale=9, bump=1.); B = simple('SandbagCloth', (.24, .195, .13), .95, noise=.3, nscale=16, bump=.6); random.seed(5)
+    for i in range(4):
+        x = -1.65 + i * 1.10; k.box((1.08, 1.05, 1.36), (x, 0, .68), F, bevel=.11, seg=4); k.box((.92, .90, .10), (x, 0, 1.36), E, bevel=.05, seg=3)
+        for sy in (-1, 1): [k.rod((x - .54, sy * .545, z), (x + .54, sy * .545, z), .007, S, n=5) for z in [.06 + q * .16 for q in range(9)]]; [k.rod((x + o, sy * .545, .03), (x + o, sy * .545, 1.38), .007, S, n=5) for o in [-.54 + q * .18 for q in range(7)]]
+    for sx in (-1, 1): [k.rod((sx * 2.21, y, .03), (sx * 2.21, y, 1.38), .007, S, n=5) for y in [-.5 + q * .2 for q in range(6)]]; [k.rod((sx * 2.21, -.52, z), (sx * 2.21, .52, z), .007, S, n=5) for z in [.06 + q * .16 for q in range(9)]]
+    for r, z in ((0, 1.47), (1, 1.63)):
+        for i in range(8 - r): k.box((.60, .36, .19), (-1.93 + i * .55 + r * .27, random.uniform(-.05, .05) - .1, z), B, rot=(random.uniform(-4, 4), random.uniform(-4, 4), random.uniform(-9, 9)), bevel=.085, seg=4)
+    return k.join()
+
+ALL = dict(tank=tank, howitzer=howitzer, launcher=launcher, jet=jet, helicopter=helicopter, drone=drone, bomber=bomber, nest=nest, atnest=lambda p: nest(p, True), missile=missile, bomb=bomb, truck=truck, crate=crate, barrier=barrier)

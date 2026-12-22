@@ -8,7 +8,7 @@ class ACameraActor;
 class AFLCard;
 class AFLRig;
 class AFLScene;
-class FFLFight;
+class FFLFilm;
 struct FFLStage;
 class AFLFx;
 class UAudioComponent;
@@ -56,7 +56,11 @@ private:
 	void Queue(TFunction<bool(float, float)> F) { Steps.Add(MakeShared<FStep>(FStep{MoveTemp(F)})); }
 	void Do(const FL::FAction& A);
 	void QueueEvents(const std::vector<FL::FEvent>& Ev, const FL::FState& After);
-	void QueueFight(int32 From, int32 To, int32 ToDamage, int32 FromDamage, bool bIntercepted, const FL::FState& Before);
+	struct FClash { int32 From = 0, To = 0, ToDamage = 0, FromDamage = 0, DefenceDamage = 0; bool bAirDefence = false, bStopped = false, bPins = false; };
+	void QueueFight(const FClash& C, const FL::FState& Before, const FL::FState& After);
+	void QueueScene(int32 Card, int32 Player, const std::vector<int32>& Cast, const std::vector<FL::FEvent>& Outcome, const FL::FState& Before, const FL::FState& After);
+	void QueueFilm(const FString& Label, TFunction<TSharedPtr<FFLFilm>()> Start, TFunction<void()> Results);
+	void Show(const FL::FEvent& E);      // damage, healing and bonuses appearing on a card
 	void Sync(const FL::FState& S, bool bKeepDead);
 	void Layout();
 	void Glows();
@@ -89,7 +93,7 @@ private:
 	UPROPERTY() TObjectPtr<UAudioComponent> EngineLoop;
 	UPROPERTY() TObjectPtr<AFLScene> Field;
 	bool bFilming = false;
-	TSharedPtr<FFLFight> Fight; TSharedPtr<FFLStage> Stage;
+	TSharedPtr<FFLFilm> Film; TSharedPtr<FFLStage> Stage;
 	TArray<int16> Heights; float GridX = 0, GridY = 0, GridStep = 0; int32 GridW = 0, GridH = 0;
 	TSharedPtr<SFLHud> Hud;
 	TSet<int32> Swap;                    // cards marked for replacement
@@ -97,5 +101,5 @@ private:
 	FL::FAction Pending; bool bPending = false;   // a unit has been placed and now needs a target for its effect
 	FVector RayFrom = FVector::ZeroVector, RayDir = FVector::ForwardVector;
 	FVector CamPos, CamLook, CamPosGoal, CamLookGoal; float CamSpeed = 4.f;
-	float Think = 0, DemoTime = 0; bool bDemo = false; int32 DemoShots = 0; TSet<FString> DemoModels; int32 DemoFights = 0, DemoShot = -1, DemoNext = 0; bool bShow = false, bNoShots = false; TMap<int32, TArray<float>> DemoFrames;
+	float Think = 0, DemoTime = 0; bool bDemo = false; int32 DemoShots = 0; TSet<FString> DemoModels; int32 DemoFights = 0, DemoShot = -1, DemoNext = 0; bool bShow = false, bNoShots = false; TMap<FString, TArray<float>> DemoFrames; FString DemoName;
 };

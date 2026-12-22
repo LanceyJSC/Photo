@@ -13,6 +13,11 @@ inline FFLFighter FighterFor(const FL::FCard& C)
 {
 	static const TMap<FString, FFLFighter> Special = {
 		{TEXT("us_abrams"), {TEXT("Abrams"), TEXT("gun_abrams"), TEXT("engine_tank_loop"), EFLMove::Ground, 1, 0.f, FVector(585, 0, 198), 1.f}},
+		{TEXT("ru_t90"), {TEXT("T90"), TEXT("gun_abrams"), TEXT("engine_leopard2"), EFLMove::Ground, 1, 0.f, FVector(608, 0, 174), 1.f}},
+		{TEXT("us_javelin"), {TEXT("AtNest"), TEXT("rpg_fire"), TEXT(""), EFLMove::Foot, 1, 0.f, FVector(82, 0, 84), .4f, EFLRound::Missile}},
+		{TEXT("uk_nlaw"), {TEXT("AtNest"), TEXT("rpg_fire"), TEXT(""), EFLMove::Foot, 1, 0.f, FVector(82, 0, 84), .4f, EFLRound::Missile}},
+		{TEXT("ru_kornet"), {TEXT("AtNest"), TEXT("rpg_fire"), TEXT(""), EFLMove::Foot, 1, 0.f, FVector(82, 0, 84), .4f, EFLRound::Missile}},
+		{TEXT("cn_hj12"), {TEXT("AtNest"), TEXT("rpg_fire"), TEXT(""), EFLMove::Foot, 1, 0.f, FVector(82, 0, 84), .4f, EFLRound::Missile}},
 		{TEXT("us_bradley"), {TEXT("Tank"), TEXT("gun_bradley"), TEXT("engine_tank_loop"), EFLMove::Ground, 5, .16f, FVector(640, 0, 200), .45f, EFLRound::Bullet}},
 		{TEXT("uk_warrior"), {TEXT("Tank"), TEXT("gun_bradley"), TEXT("engine_leopard2"), EFLMove::Ground, 5, .16f, FVector(640, 0, 200), .45f, EFLRound::Bullet}},
 		{TEXT("uk_ajax"), {TEXT("Tank"), TEXT("gun_bradley"), TEXT("engine_leopard2"), EFLMove::Ground, 5, .16f, FVector(640, 0, 200), .45f, EFLRound::Bullet}},

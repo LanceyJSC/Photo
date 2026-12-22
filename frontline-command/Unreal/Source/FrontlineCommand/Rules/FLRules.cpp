@@ -280,7 +280,7 @@ bool Apply(FState& S, const FAction& A, FEvents& Ev)
 			const FUnit U = MakeUnit(S, Id, P); const bool bFront = A.Pos == FrontPos;
 			if (bFront) { S.Front.push_back(U); S.FrontOwner = P; } else Pl.Support.insert(Pl.Support.begin() + A.Pos, U);
 			Log(S, Nm(S, P) + " deploys " + C.Name + (bFront ? " straight into the frontline" : "") + ".");
-			Ev.push_back({EEvent::Deploy, U.Uid}); RunEffect(S, P, C, Target, Ev);
+			Ev.push_back({EEvent::Deploy, U.Uid, 0, 0, Id, P}); RunEffect(S, P, C, Target, Ev);
 			if (bFront) TriggerCounter(S, Q, EEffect::CmMine, U.Uid, Ev);
 		}
 		else if (C.Type == EType::Counter) { Pl.Counters.push_back(Id); Log(S, Nm(S, P) + " sets a countermeasure."); Ev.push_back({EEvent::Set, 0, 0, 0, -1, P}); }

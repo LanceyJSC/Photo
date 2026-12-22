@@ -20,7 +20,7 @@ struct FFLRigData
 {
 	struct FWheel { int32 Kind; FVector At; float Radius; bool bFlip; };
 	struct FTrack { float Y; int32 Links; TArray<FVector> Path; TArray<float> Along; };
-	bool bRigged = false; FVector Pivot = FVector::ZeroVector, Gun = FVector(1, 0, 0), Muzzle = FVector::ZeroVector;
+	bool bRigged = false, bTurret = false, bGun = false; FVector Pivot = FVector::ZeroVector, Gun = FVector(1, 0, 0), Muzzle = FVector::ZeroVector;
 	TArray<FWheel> Wheels; TArray<FTrack> Tracks;
 	static const FFLRigData& For(const FString& Model);
 };
