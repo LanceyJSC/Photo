@@ -14,7 +14,7 @@ void AFLFx::BeginPlay()
 {
 	Super::BeginPlay();
 	auto Make = [this](FFLPuff& P, const TCHAR* M) { P.Comp = Part(this, GetRootComponent(), Mesh(TEXT("Quad")), Mat(M), false); P.Mat = P.Comp->CreateDynamicMaterialInstance(0); P.Comp->SetVisibility(false); };
-	Puffs.SetNum(260); for (FFLPuff& P : Puffs) Make(P, TEXT("M_Sprite"));
+	Puffs.SetNum(460); for (FFLPuff& P : Puffs) Make(P, TEXT("M_Sprite"));
 	Numbers.SetNum(12); for (FFLPuff& P : Numbers) { Make(P, TEXT("M_Number")); P.bNumber = true; }
 	auto MakeLight = [this](const FLinearColor& C, float Radius) { UPointLightComponent* L = NewObject<UPointLightComponent>(this); L->SetMobility(EComponentMobility::Movable); L->SetupAttachment(GetRootComponent()); L->RegisterComponent(); L->SetIntensityUnits(ELightUnits::Candelas); L->SetLightColor(C); L->SetAttenuationRadius(Radius); L->SetIntensity(0); L->SetCastShadows(false); return L; };
 	Lamps.SetNum(5); for (FFLLamp& L : Lamps) L.Light = MakeLight(FLinearColor(1.f, .52f, .18f), 900);
@@ -47,6 +47,18 @@ void AFLFx::Explosion(const FVector& Pos, float S)
 }
 void AFLFx::Tracer(const FVector& From, const FVector& To, float Time, float S) { FFLPuff& P = Add(TEXT("Glow"), From, (To - From) / Time, Time, 15 * S, 15 * S, FLinearColor(22, 11, 4, 1)); P.FadeIn = 0; }
 void AFLFx::Trail(const FVector& Pos, float S) { FFLPuff& P = Add(TEXT("Puff1"), Pos, Rnd.VRand() * 8, 1.1f, 9 * S, 40 * S, FLinearColor(.55f, .52f, .48f, .5f)); P.Drag = 1; }
+void AFLFx::Dust(const FVector& Pos, const FVector& Vel, float S) { FFLPuff& P = Add(Rnd.RandRange(0, 1) ? TEXT("Puff1") : TEXT("Puff0"), Pos + Rnd.VRand() * 6, Vel + Rnd.VRand() * 12, Rnd.FRandRange(.9f, 1.7f), 16 * S, 78 * S, FLinearColor(.30f, .235f, .16f, .34f)); P.Drag = 2.2f; P.FadeIn = .10f; }
+void AFLFx::Spark(const FVector& Pos, float S)
+{
+	Add(TEXT("Flash"), Pos, FVector::ZeroVector, .07f, 22 * S, 40 * S, FLinearColor(14, 9, 5, 1)); FFLPuff& D = Add(TEXT("Puff0"), Pos, FVector(0, 0, 40) + Rnd.VRand() * 20, .7f, 10 * S, 44 * S, FLinearColor(.26f, .21f, .15f, .5f)); D.Drag = 2;
+	for (int32 I = 0; I < 4; I++) { FVector V = Rnd.VRand(); V.Z = FMath::Abs(V.Z) + .3; FFLPuff& P = Add(TEXT("Glow"), Pos, V * Rnd.FRandRange(110, 260), Rnd.FRandRange(.15f, .4f), 5 * S, 1.5f * S, FLinearColor(18, 9, 3, 1)); P.Gravity = 420; }
+	Shake = FMath::Max(Shake, 1.6f * S);
+}
+void AFLFx::Burn(const FVector& Pos, float S)
+{
+	const FVector O(Rnd.FRandRange(-16, 16) * S, Rnd.FRandRange(-16, 16) * S, 0); FFLPuff& F = Add(TEXT("Fire"), Pos + O, FVector(6, 2, 70) * S, .55f, 40 * S, 18 * S, FLinearColor(6, 3.6f, 2.f, .9f)); F.FadeIn = .08f;
+	FFLPuff& P = Add(TEXT("Puff2"), Pos + O + FVector(0, 0, 22 * S), FVector(20, 5, 82) * S, 2.4f, 34 * S, 150 * S, FLinearColor(.035f, .031f, .028f, .6f)); P.FadeIn = .25f;
+}
 void AFLFx::Number(const FVector& Pos, int32 Value, const FLinearColor& C)
 {
 	FFLPuff& P = Numbers[NextNumber]; NextNumber = (NextNumber + 1) % Numbers.Num(); SetNumber(P.Mat, Value); P.Mat->SetVectorParameterValue(TEXT("Color"), C); P.Mat->SetScalarParameterValue(TEXT("Lift"), .9f);

@@ -41,7 +41,7 @@ def abrams(p=TAN, marks='21', join=True):
     for sy in (-1, 1): k.box((.07, .26, .13), (-3.70, sy * 1.42, 1.36), M, bevel=.015); k.boxes((.02, .09, .06), [(-3.745, sy * (1.42 + o), 1.36) for o in (-.06, .06)], simple('TailLamp', (.35, .012, .008), .2), bevel=.006); k.box((.05, .60, .36), (-3.80, sy * 1.47, .98), RB, bevel=.008); k.box((.16, .10, .16), (-3.90, sy * .72, .66), S, bevel=.02)
     k.box((.10, .30, .24), (-3.98, -.62, 1.24), M, bevel=.015); k.cyl(.10, .16, (-3.90, 0, .60), S, bevel=.02)
     # ---- turret: swept cheeks, slab sides, long bustle
-    k.cyl(1.12, .12, (.35, 0, 1.55), D, n=64); Z0, Z1 = 1.60, 2.36
+    k.part = 'turret'; k.cyl(1.12, .12, (.35, 0, 1.55), D, n=64); Z0, Z1 = 1.60, 2.36
     plan = [(1.98, .46), (1.02, 1.66), (.70, 1.74), (-2.18, 1.62), (-2.30, 1.52)]; top = [(1.30, .52), (.62, 1.34), (.36, 1.42), (-2.18, 1.38), (-2.30, 1.30)]; low = [(1.62, .44), (.95, 1.42), (.62, 1.50), (-.70, 1.48), (-2.24, 1.42)]; zl = [1.62, 1.62, 1.62, 1.62, 1.86]; zm = [1.88, 1.86, 1.86, 1.90, 1.94]
     ring = lambda q, zz: [(x, y, z) for (x, y), z in zip(q, zz)] + [(x, -y, z) for (x, y), z in reversed(list(zip(q, zz)))]
     zt = [2.30, 2.36, 2.37, 2.40, 2.40]; v = ring(low, zl) + ring(plan, zm) + ring(top, zt); n = 10
@@ -50,9 +50,9 @@ def abrams(p=TAN, marks='21', join=True):
         for a, b in (((1.93, .50, 1.90), (1.29, .56, 2.312)), ((1.04, 1.64, 1.885), (.64, 1.33, 2.368)), ((1.50, 1.06, 1.905), (.98, .92, 2.342))): k.rod((a[0], sy * a[1], a[2]), (b[0], sy * b[1], b[2]), .011, M, n=8)
     # mantlet and 120 mm gun: thermal sleeve, bore evacuator, muzzle reference sensor
     gz = 1.98; k.prism([(2.28, 1.80), (2.28, 2.12), (1.42, 2.36), (1.35, 1.68), (2.0, 1.66)], -.44, .44, M, bevel=.05, seg=4); k.box((.30, .13, .13), (2.10, -.52, 2.02), M, bevel=.02); k.cyl(.028, .10, (2.27, -.32, 2.03), B, (0, 90, 0), n=12); k.rod((2.20, 0, gz), (2.46, 0, gz), .185, M, n=40, bevel=.02)
-    k.rod((2.40, 0, gz), (3.02, 0, gz), .150, M, r2=.118, n=40); k.rod((3.0, 0, gz), (5.74, 0, gz), .100, M, r2=.088, n=40); k.rod((3.72, 0, gz), (4.42, 0, gz), .148, M, n=40, bevel=.035); k.rod((3.62, 0, gz), (3.72, 0, gz), .108, M, r2=.148, n=40); k.rod((4.42, 0, gz), (4.54, 0, gz), .148, M, r2=.104, n=40)
+    k.part = 'gun'; k.rod((2.40, 0, gz), (3.02, 0, gz), .150, M, r2=.118, n=40); k.rod((3.0, 0, gz), (5.74, 0, gz), .100, M, r2=.088, n=40); k.rod((3.72, 0, gz), (4.42, 0, gz), .148, M, n=40, bevel=.035); k.rod((3.62, 0, gz), (3.72, 0, gz), .108, M, r2=.148, n=40); k.rod((4.42, 0, gz), (4.54, 0, gz), .148, M, r2=.104, n=40)
     [k.rod((x, 0, gz), (x + .035, 0, gz), r, S, n=40) for x, r in ((3.02, .124), (3.34, .112), (3.60, .112), (4.60, .108), (4.98, .104), (5.36, .100))]; k.rod((5.70, 0, gz), (5.81, 0, gz), .102, M, n=40, bevel=.01); k.rod((5.795, 0, gz), (5.814, 0, gz), .061, B, n=32); k.box((.10, .06, .055), (5.72, 0, gz + .115), D, bevel=.01)
-    # smoke launchers, storage rails and baskets along the sides
+    k.part = 'turret'   # smoke launchers, storage rails and baskets along the sides
     for sy in (-1, 1):
         k.box((.42, .10, .34), (.40, sy * 1.76, 2.02), M, rot=(0, 0, sy * 3), bevel=.015)
         for i in range(3):
@@ -83,6 +83,6 @@ def abrams(p=TAN, marks='21', join=True):
     for y in (-1.12, 1.12): k.cyl(.065, .16, (-2.05, y, R0 + .09), D, n=24, bevel=.02); [k.cyl(.036 - i * .004, .03, (-2.05, y, R0 + .20 + i * .034), S, n=16, bevel=0) for i in range(4)]; k.rod((-2.05, y, R0 + .3), (-2.32, y * 1.02, R0 + 2.35), .010, D, r2=.0035, n=8)
     [k.rod((x, y, R0 - .02), (x, y, R0 + .07), .014, S, n=8) or k.rod((x - .07, y, R0 + .07), (x + .07, y, R0 + .07), .014, S, n=8) for x, y in ((.15, 1.28), (.15, -1.28), (-1.98, 1.25), (-1.98, -1.25))]
     # markings
-    t = k.text('B' + marks, .30, (.22, -1.834, 1.02), W, depth=.001); t.rotation_euler = (R(90), 0, 0); t = k.text('B' + marks, .30, (.22, 1.834, 1.02), W, depth=.001); t.rotation_euler = (R(90), 0, R(180))
+    k.part = 'body'; t = k.text('B' + marks, .30, (.22, -1.834, 1.02), W, depth=.001); t.rotation_euler = (R(90), 0, 0); t = k.text('B' + marks, .30, (.22, 1.834, 1.02), W, depth=.001); t.rotation_euler = (R(90), 0, R(180))
     return k.join() if join else k
 BRASS_ = lambda: simple('Cartridge', (.55, .33, .10), .3, 1.)

@@ -73,14 +73,45 @@ def card_parts():
     k = blank(T.Piece('HQPlate')); k.rounded(1.30, .46, .08, 0, .08, F); k.rounded(1.30, .46, .08, .07, .11, B, hole=(1.20, .36), bevel=.006); k.badge('def', 0, (.36, 0, .10), .27); full(k.join(), 'HQPlate', 512)
     me = bpy.data.meshes.new('q'); me.from_pydata([(-.5, -.5, 0), (.5, -.5, 0), (.5, .5, 0), (-.5, .5, 0)], [], [(0, 1, 2, 3)]); uv = me.uv_layers.new(name='UVMap'); [setattr(uv.data[i], 'uv', p) for i, p in enumerate(((0, 0), (1, 0), (1, 1), (0, 1)))]; o = bpy.data.objects.new('q', me); bpy.context.collection.objects.link(o); fbx(o, 'SM_Quad')
     k = Kit('a'); k.box((1, 2, 3), (.5, 1, 1.5), T.STEEL() if hasattr(T, 'STEEL') else STEEL(), bevel=0); fbx(k.join(), 'SM_Axis')   # import check: proves axes and scale survived
+# turret pivot (x), gun direction in the x-z plane, muzzle
+GUNS = dict(Abrams=((.35, 0), (1, 0), (5.85, 0, 1.98)), Tank=((0, 0), (1, 0), (6.44, 0, 2.02)), Howitzer=((-.6, 0), (math.cos(R(24)), math.sin(R(24))), (1.15 + 6.97 * math.cos(R(24)), 0, 2.42 + 6.97 * math.sin(R(24)))), Launcher=((0, 0), (1, 0), (1.0, 0, 3.3)), Nest=((.28, 0), (1, 0), (1.26, 0, .755)))
+def rigged(o, name, res=2048):
+    """Bakes the whole vehicle once, then saves its body, turret, gun, one of each wheel and one track link apart, with rig_<name>.txt saying where they go.
+    Turret and gun are centred on the turret ring, wheels on their axle, the link on its own middle. Unreal axes, centimetres."""
+    tr, names = [dict(t) for t in kit.TRACKS], list(kit.PARTS); unwrap(o); bake(o, name, res); L = []; cm = lambda *p: ' '.join(f'{c * 100:.2f}' for c in p); piv, gd, mz = GUNS[name]
+    def take(pred):
+        a = o.data
+        bm = bmesh.new(); bm.from_mesh(a); lay = bm.faces.layers.int['part']; bmesh.ops.delete(bm, geom=[f for f in bm.faces if not pred(f, names[f[lay]])], context='FACES'); b = bpy.data.meshes.new('part'); bm.to_mesh(b); bm.free(); [b.materials.append(m) for m in a.materials]; p = bpy.data.objects.new('part', b); bpy.context.collection.objects.link(p); return p
+    def part(suffix, pred, at): p = take(pred); p.data.transform(Matrix.Translation(-Vector(at))); fbx(p, f'SM_{name}_{suffix}'); return p
+    L.append(f'turret {cm(piv[0], -piv[1], 0)}'); L.append(f'gun {gd[0]:.4f} {gd[1]:.4f}'); L.append(f'muzzle {cm(mz[0], -mz[1], mz[2])}'); at = (piv[0], piv[1], 0)
+    if 'turret' in names: part('Turret', lambda f, n: n == 'turret', at)
+    if 'gun' in names: part('Gun', lambda f, n: n == 'gun', at)
+    if tr:
+        side = next(i for i, t in enumerate(tr) if t['y'] > 0); t = tr[side]; ws = t['wheels']; kinds = {}
+        for i, (x, z, r) in enumerate(ws): kinds.setdefault(round(r, 3), i)
+        for k, (r, i) in enumerate(kinds.items()): x, z, _ = ws[i]; part(f'Wheel{k}', lambda f, n, i=i: n == f'wheel{side}_{i}', (x, t['y'], z))
+        for q in tr:
+            for x, z, r in q['wheels']: L.append(f"wheel {list(kinds).index(round(r, 3))} {cm(x, -q['y'], z, r)} {1 if q['y'] > 0 else -1}")
+            if q['links']: L.append(f"track {cm(-q['y'])} {q['links']} " + ' '.join(cm(*p) for p in q['path']))
+        if t['links']:
+            # one link from the middle of the flat bottom run
+            path, step = t['path'], t['step']; ds = [0]
+            for a, b in zip(path, path[1:]): ds.append(ds[-1] + math.dist(a, b))
+            flat = ds[-2]; xs = [path[-2][0] + (i * step - flat) for i in range(t['links']) if i * step > flat + step]; cx = xs[len(xs) // 2]
+            p = part('Link', lambda f, n: n == f'track{side}' and abs(f.calc_center_median().x - cx) < step * .5 and f.calc_center_median().z < .12, (cx, t['y'], path[-1][1])); print('INFO link faces', len(p.data.polygons))
+    fbx(take(lambda f, n: not (n in ('turret', 'gun') or n.startswith(('wheel', 'track')))), 'SM_' + name); open(os.path.join(DATA, f'rig_{name}.txt'), 'w').write('\n'.join(L) + '\n')
 def vehicle(kind, pal, name):
     o = abrams() if kind == 'abrams' else V.ALL[kind](getattr(V, pal)); bpy.context.view_layer.update()
-    full(o, name, 2048)
+    rigged(o, name) if name in GUNS else full(o, name, 512 if name in ('Missile', 'Bomb') else 2048)
+def heights():
+    """Ground heights on a grid, so vehicles follow the terrain: x0 y0 step columns rows, then tenths of a centimetre."""
+    x0, y0, st, nx, ny = -30., -8.5, .1, 601, 301
+    with open(os.path.join(DATA, 'heights.bin'), 'wb') as F: F.write(struct.pack('<fffii', x0 * 100, -y0 * 100, st * 100, nx, ny)); F.write(struct.pack(f'<{nx * ny}h', *(max(-32000, min(32000, round(T.height(x0 + i * st, y0 + j * st) * 1000))) for j in range(ny) for i in range(nx))))
 def heli():
     """Fuselage and main rotor apart, so the rotor can spin. The rotor mesh is centred on its hub."""
     o = V.helicopter(V.OLIVE); p = split(o, lambda c: 3.2 < c.z < 3.79 and math.hypot(c.x, c.y) < 7); print('INFO rotor', len(p.data.polygons), 'faces')
     p.data.transform(Matrix.Translation((0, 0, -3.62))); full(p, 'Rotor', 512); full(o, 'Helicopter', 2048)
-JOBS = dict(terrain=terrain, props=props, ruin=ruin, wire=wire, card=card_parts, abrams=lambda: vehicle('abrams', '', 'Abrams'), heli=heli, **{n.lower(): (lambda k=k, p=p, n=n: vehicle(k, p, n)) for n, k, p in (('Tank', 'tank', 'OLIVE'), ('Howitzer', 'howitzer', 'OLIVE'), ('Launcher', 'launcher', 'OLIVE'), ('Jet', 'jet', 'GREY'), ('Drone', 'drone', 'GREY'), ('Bomber', 'bomber', 'GREY'))}, **{'hq_' + n: (lambda n=n: full(T.hq(n), 'HQ_' + n, 2048)) for n in ('us', 'uk', 'ru', 'cn')})
+JOBS = dict(terrain=terrain, heights=heights, props=props, ruin=ruin, wire=wire, card=card_parts, abrams=lambda: vehicle('abrams', '', 'Abrams'), heli=heli, **{n.lower(): (lambda k=k, p=p, n=n: vehicle(k, p, n)) for n, k, p in (('Nest', 'nest', 'OLIVE'), ('Missile', 'missile', 'GREY'), ('Bomb', 'bomb', 'GREY'), ('Tank', 'tank', 'OLIVE'), ('Howitzer', 'howitzer', 'OLIVE'), ('Launcher', 'launcher', 'OLIVE'), ('Jet', 'jet', 'GREY'), ('Drone', 'drone', 'GREY'), ('Bomber', 'bomber', 'GREY'))}, **{'hq_' + n: (lambda n=n: full(T.hq(n), 'HQ_' + n, 2048)) for n in ('us', 'uk', 'ru', 'cn')})
 if __name__ == '__main__':
     os.makedirs(DATA, exist_ok=True)
     for j in sys.argv[1:]: kit.reset(); T.Piece.fonts.clear(); JOBS[j]()

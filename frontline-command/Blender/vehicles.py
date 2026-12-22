@@ -1,5 +1,5 @@
 """Frontline Command unit models. +X is forward, Z is up, units are metres."""
-import math
+import math, random
 from kit import *
 OLIVE = dict(base=(.105, .115, .058), camo=[(.055, .042, .026), (.018, .02, .016)])
 SAND = dict(base=(.42, .33, .20), camo=[(.30, .21, .12)])
@@ -22,11 +22,12 @@ def tank(p):
     k.box((.62, .55, .06), (2.35, 0, 1.55), M, rot=(0, 9, 0)); k.boxes((.05, .16, .07), [(2.68, y, 1.55) for y in (-.18, 0, .18)], G, bevel=.01)
     # turret
     T = [(1.75, -.62), (1.95, -.30), (1.95, .30), (1.75, .62), (1.15, 1.52), (-1.55, 1.42), (-2.05, 1.25), (-2.05, -1.25), (-1.55, -1.42), (1.15, -1.52)]
-    k.cyl(1.10, .10, (0, 0, 1.63), D, n=48); k.slab(T, 1.68, 2.36, M, inset=.075, bevel=.035)
+    k.part = 'turret'; k.cyl(1.10, .10, (0, 0, 1.63), D, n=48); k.slab(T, 1.68, 2.36, M, inset=.075, bevel=.035)
     k.box((.55, .62, .52), (1.98, 0, 2.02), M, taper=(.75, .8), bevel=.05); k.rod((2.2, 0, 2.02), (2.62, 0, 2.02), .19, M, r2=.14, n=32)
-    k.rod((2.5, 0, 2.02), (6.35, 0, 2.02), .095, M, r2=.085, n=32); k.rod((4.1, 0, 2.02), (4.75, 0, 2.02), .145, M, n=32, bevel=.02)
+    k.part = 'gun'; k.rod((2.5, 0, 2.02), (6.35, 0, 2.02), .095, M, r2=.085, n=32); k.rod((4.1, 0, 2.02), (4.75, 0, 2.02), .145, M, n=32, bevel=.02)
     k.rod((6.28, 0, 2.02), (6.42, 0, 2.02), .105, S, n=32); k.rod((6.41, 0, 2.02), (6.435, 0, 2.02), .062, simple('Bore', (.002, .002, .002), .9), n=24)
     for x in (2.95, 3.5, 5.3, 5.9): k.rod((x, 0, 2.02), (x + .05, 0, 2.02), .105, S, n=32)
+    k.part = 'turret'
     for sy in (-1, 1):   # smoke launchers, side bins, cheek modules
         for i in range(4):
             for j in range(2): a = (.85 - i * .19, sy * (1.50 - .015 * i), 1.92 + j * .17); k.rod(a, (a[0] + .20, a[1] + sy * .16, a[2] + .10), .055, D, n=14)
@@ -55,10 +56,11 @@ def howitzer(p):
         k.cyl(.09, .08, (2.95, sy * 1.1, 1.36), D, (0, 60, 0)); k.boxes((.7, .06, .34), [(-1.9 + i * .82, sy * 1.65, 1.42) for i in range(3)], M, bevel=.015)
     k.boxes((.05, 1.0, .03), [(2.05 - i * .1, -.6, 1.70 + i * .035) for i in range(7)], D, bevel=.005, rot=(0, 25, 0)); k.cyl(.30, .06, (1.35, .62, 1.90), M, n=32)
     T = [(1.35, -.95), (1.35, .95), (1.05, 1.52), (-2.65, 1.52), (-2.85, 1.25), (-2.85, -1.25), (-2.65, -1.52), (1.05, -1.52)]
-    k.cyl(1.25, .10, (-.6, 0, 1.92), D, n=48); k.slab(T, 1.96, 3.05, M, inset=.06, bevel=.04); E = R(24); c, s = math.cos(E), math.sin(E); P = lambda d: (1.15 + d * c, 0, 2.42 + d * s)
-    k.box((.65, .75, .80), (1.25, 0, 2.48), M, rot=(0, -24, 0), bevel=.06, taper=(.8, .85)); k.rod(P(.2), P(1.2), .23, M, r2=.17, n=32, bevel=.015); k.rod(P(1.1), P(6.3), .115, M, r2=.10, n=32); k.rod(P(3.0), P(3.6), .165, M, n=32, bevel=.02)
-    k.rod(P(6.25), P(6.95), .165, S, n=28, bevel=.02); k.rod(P(6.94), P(6.965), .085, simple('Bore', (.002, .002, .002), .9), n=24)
+    k.part = 'turret'; k.cyl(1.25, .10, (-.6, 0, 1.92), D, n=48); k.slab(T, 1.96, 3.05, M, inset=.06, bevel=.04); E = R(24); c, s = math.cos(E), math.sin(E); P = lambda d: (1.15 + d * c, 0, 2.42 + d * s)
+    k.box((.65, .75, .80), (1.25, 0, 2.48), M, rot=(0, -24, 0), bevel=.06, taper=(.8, .85)); k.rod(P(.2), P(1.2), .23, M, r2=.17, n=32, bevel=.015); k.part = 'gun'; k.rod(P(1.1), P(6.3), .115, M, r2=.10, n=32); k.rod(P(3.0), P(3.6), .165, M, n=32, bevel=.02)
+    k.part = 'gun'; k.rod(P(6.25), P(6.95), .165, S, n=28, bevel=.02); k.rod(P(6.94), P(6.965), .085, simple('Bore', (.002, .002, .002), .9), n=24)
     for d in (6.42, 6.62, 6.80): k.rod(P(d), P(d + .055), .17, D, n=28)
+    k.part = 'turret'
     for y in (-.22, .22): q, r = P(.4), P(1.9); k.rod((q[0], y, q[2] + .13), (r[0], y, r[2] + .13), .05, S)
     for sy in (-1, 1):
         k.boxes((.85, .16, .55), [(-2.0 + i * .95, sy * 1.55, 2.42) for i in range(3)], M, bevel=.02); k.boxes((.04, .03, .10), [(-2.0 + i * .95, sy * 1.645, 2.58) for i in range(3)], S, bevel=.006)
@@ -84,7 +86,7 @@ def launcher(p):
         k.box((.16, .04, .04), (1.85, sy * 1.165, 1.62), S); k.rod((3.2, sy * 1.1, 1.9), (3.35, sy * 1.36, 1.95), .018, D, n=8); k.box((.08, .16, .34), (3.35, sy * 1.40, 1.98), D, bevel=.02)
         k.cyl(.12, .05, (3.45, sy * .82, 1.25), D, (0, 90, 0)); k.cyl(.10, .03, (3.47, sy * .82, 1.25), simple('Lamp', (.8, .78, .7), .1), (0, 90, 0)); k.box((.10, .16, .12), (-3.62, sy * .9, 1.0), simple('TailLamp', (.4, .02, .01), .25))
     k.box((.22, 2.35, .34), (3.52, 0, .90), M, bevel=.03); k.boxes((.03, .9, .035), [(3.435, 0, 1.12 + i * .065) for i in range(6)], D, bevel=.005); k.cyl(.36, .05, (2.1, .35, 2.52), M, n=32)
-    k.rod((1.5, -.95, 2.5), (1.4, -.97, 4.0), .010, D, r2=.004, n=8); k.cyl(.30, 1.0, (1.0, .75, 1.72), M, bevel=.03); k.box((.45, 1.0, .9), (1.05, -.4, 1.65), M, bevel=.03); k.tyre(0, 0, .01, .01, M)
+    k.rod((1.5, -.95, 2.5), (1.4, -.97, 4.0), .010, D, r2=.004, n=8); k.cyl(.30, 1.0, (1.0, .75, 1.72), M, bevel=.03); k.box((.45, 1.0, .9), (1.05, -.4, 1.65), M, bevel=.03)
     # launcher pod, raised to fire
     k.cyl(.85, .16, (-2.0, 0, 1.33), S, n=40, bevel=.02); k.box((1.2, 1.5, .5), (-2.35, 0, 1.62), M, bevel=.04); A = 32; c, s = math.cos(R(A)), math.sin(R(A))
     def Q(d, y, h): return (-2.9 + d * c - h * s, y, 1.75 + d * s + h * c)
@@ -167,4 +169,35 @@ def bomber(p):
         k.wing(((8.9, 8.2), .6, -.1), ((8.4, 8.0), 1.75, -.35), .05, .02, M, both=False) if sy > 0 else None
         k.mesh([(9.05, sy * .16, .74), (9.05, sy * .58, .60), (8.35, sy * .72, .80), (8.35, sy * .16, 1.0)], [(0, 1, 2, 3)], G, bevel=0, loc=(0, 0, .02)); k.mesh([(8.28, sy * .74, .78), (8.28, sy * .86, .52), (7.75, sy * .92, .58), (7.75, sy * .80, .86)], [(0, 1, 2, 3)], G, bevel=0, loc=(0, sy * .03, .02))
     return k.join()
-ALL = dict(tank=tank, howitzer=howitzer, launcher=launcher, jet=jet, helicopter=helicopter, drone=drone, bomber=bomber)
+def nest(p):
+    """Infantry position: a tripod machine gun behind sandbags, with its ammunition."""
+    k = Kit('SM_Nest'); S, D, M = STEEL(), DARK(), paint('NestPaint', **p); rnd = random.Random(4); bags = [simple(f'Bag{i}', c, .96, noise=.5, nscale=26, bump=1.) for i, c in enumerate(((.125, .098, .055), (.10, .082, .047), (.088, .080, .046)))]
+    for row in range(5):   # horseshoe of filled bags, open at the back
+        n = 17 - row; rad = 1.34 - row * .022
+        for i in range(n):
+            t = R(-118 + (i + (row % 2) * .5) * 236 / n); x, y = rad * math.cos(t) * .92 + .15, rad * math.sin(t)
+            if row >= 4 and abs(math.degrees(t)) < 26: continue   # gap to fire through
+            o = k.box((.33, .50, .165), (x + rnd.uniform(-.03, .03), y + rnd.uniform(-.03, .03), .075 + row * .122 + rnd.uniform(-.012, .012)), bags[rnd.randrange(3)], rot=(rnd.uniform(-9, 9), rnd.uniform(-9, 9), math.degrees(t) + rnd.uniform(-13, 13)), bevel=.080, seg=5, taper=(.80, .84))
+    z = .74; piv = Vector((.28, 0, z - .12))
+    for a in (0, 128, -128): k.rod(piv, (piv.x + .62 * math.cos(R(a)), .62 * math.sin(R(a)), .03), .022, D, n=12); k.box((.10, .07, .03), (piv.x + .62 * math.cos(R(a)), .62 * math.sin(R(a)), .02), D, rot=(0, 0, a))
+    k.cyl(.045, .12, (piv.x, 0, z - .08), S, n=20)
+    k.part = 'gun'; k.box((.62, .075, .12), (.18, 0, z), D, bevel=.012); k.box((.30, .085, .035), (.24, 0, z + .072), D, bevel=.008); k.rod((.48, 0, z + .015), (1.18, 0, z + .015), .017, D, n=16); k.rod((.50, 0, z + .015), (.78, 0, z + .015), .030, S, n=16); k.rod((1.16, 0, z + .015), (1.25, 0, z + .015), .025, D, n=16); k.rod((.50, 0, z - .04), (1.0, 0, z - .04), .011, D, n=10)
+    k.box((.26, .045, .13), (-.24, 0, z - .02), D, bevel=.02, taper=(1, .9)); k.box((.05, .035, .13), (-.04, 0, z - .11), D, rot=(0, 14, 0), bevel=.01); k.box((.02, .03, .05), (1.10, 0, z + .05), D, bevel=0); k.box((.03, .05, .05), (.30, 0, z + .11), D, bevel=.004)
+    for i in range(16): t = i / 15; k.rod((.26, .07 + .20 * t, z + .03 - .30 * t * t), (.26 + .055, .07 + .20 * t, z + .03 - .30 * t * t), .0075, simple('Cartridge', (.55, .33, .10), .3, 1.), n=8)
+    k.part = 'body'
+    G = simple('CanGreen', (.055, .065, .032), .6, noise=.2)
+    for x, y, r in ((.26, .36, 4), (-.35, .62, 30), (-.42, .84, 24), (-.30, -.70, -15)): k.box((.30, .16, .20), (x, y, .10 if x < 0 else .33), G, rot=(0, 0, r), bevel=.012); k.box((.10, .02, .02), (x, y, .215 if x < 0 else .445), S, rot=(0, 0, r), bevel=0)
+    k.box((.34, .30, .52), (-.72, -.30, .27), simple('Pack', (.11, .105, .06), .95, noise=.35, nscale=9, bump=.7), rot=(0, -12, 20), bevel=.09, seg=4); k.box((.60, .36, .22), (-.05, -.74, .11), simple('Crate', (.16, .105, .05), .8, noise=.4, nscale=6), rot=(0, 0, 12), bevel=.012)
+    return k.join()
+
+def missile(p):
+    k = Kit('SM_Missile'); W, D = simple('MissileBody', (.42, .43, .42), .4, noise=.1), DARK(); k.rod((-1.5, 0, 0), (1.1, 0, 0), .09, W, n=28); k.rod((1.1, 0, 0), (1.55, 0, 0), .09, D, r2=.012, n=28); k.rod((.55, 0, 0), (.63, 0, 0), .093, simple('Band', (.45, .30, .02), .5), n=28); k.rod((-1.56, 0, 0), (-1.5, 0, 0), .07, D, n=24)
+    for a in range(0, 360, 90): k.box((.30, .34, .014), (-1.30, .22 * math.cos(R(a + 45)), .22 * math.sin(R(a + 45))), W, rot=(a + 45, 0, 0), bevel=.004); k.box((.24, .20, .012), (.35, .15 * math.cos(R(a + 45)), .15 * math.sin(R(a + 45))), W, rot=(a + 45, 0, 0), bevel=.004)
+    return k.join()
+
+def bomb(p):
+    k = Kit('SM_Bomb'); G = simple('BombBody', (.075, .085, .045), .55, noise=.2); k.loft([(1.1, 0, .02, .02, 2), (.95, 0, .10, .10, 2), (.6, 0, .19, .19, 2), (.1, 0, .22, .22, 2), (-.5, 0, .19, .19, 2), (-1.0, 0, .11, .11, 2)], G); k.rod((.70, 0, 0), (.78, 0, 0), .172, simple('Band', (.45, .30, .02), .5), r2=.150, n=28)
+    for a in range(0, 360, 90): k.box((.42, .30, .014), (-.98, .20 * math.cos(R(a + 45)), .20 * math.sin(R(a + 45))), G, rot=(a + 45, 0, 0), bevel=.004)
+    return k.join()
+
+ALL = dict(tank=tank, howitzer=howitzer, launcher=launcher, jet=jet, helicopter=helicopter, drone=drone, bomber=bomber, nest=nest, missile=missile, bomb=bomb)

@@ -92,8 +92,10 @@ STEEL = lambda: simple('Steel', (.13, .125, .115), .42, .9, noise=.45, nscale=14
 DARK = lambda: simple('GunMetal', (.035, .036, .038), .45, .7, noise=.3)
 
 # ---------- geometry ----------
+TRACKS, PARTS = [], []   # filled while a vehicle is built, read by export.py
 class Kit:
-    def __init__(s, name): s.name = name; s.obs = []
+    part = 'body'        # name given to whatever is added next, so export.py can cut the model into moving parts
+    def __init__(s, name): s.name = name; s.obs = []; TRACKS.clear(); PARTS[:] = ['body']
     def _add(s, me, mat, loc, rot, bevel, seg=2, smooth=True, name='p'):
         o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o)
         o.location = loc; o.rotation_euler = [R(a) for a in rot]
@@ -104,7 +106,7 @@ class Kit:
             b = o.modifiers.new('b', 'BEVEL'); b.width = bevel; b.segments = seg; b.limit_method = 'ANGLE'; b.angle_limit = R(28); b.harden_normals = True
         elif smooth:
             es = o.modifiers.new('e', 'EDGE_SPLIT'); es.split_angle = R(32)
-        s.obs.append(o); return o
+        o['part'] = s.part; s.obs.append(o); return o
     def mesh(s, v, f, mat, loc=(0, 0, 0), rot=(0, 0, 0), bevel=.012, mirror=False, **k):
         me = bpy.data.meshes.new('m'); me.from_pydata(v, [], f); bm = bmesh.new(); bm.from_mesh(me)
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
@@ -176,15 +178,20 @@ class Kit:
                 for du, dy, dn in ((-1, -1, -1), (1, -1, -1), (1, 1, -1), (-1, 1, -1), (-1, -1, 1), (1, -1, 1), (1, 1, 1), (-1, 1, 1)):
                     q = Vector((cx, y + oy, cz)) + u * du * sx + nn * (on + dn * sz); v.append((q.x, y + oy + dy * sy, q.z))
                 f += [tuple(k + e for e in t) for t in ((0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7))]
-        s.mesh(v, f, stl, bevel=0, smooth=False)
+        keep = s.part; s.part = f'track{len(TRACKS)}'; s.mesh(v, f, stl, bevel=0, smooth=False); T = dict(y=y, path=path, step=step, links=links, wheels=[]); TRACKS.append(T)
         def wheel(x, z, rad):
+            s.part = f'wheel{len(TRACKS) - 1}_{len(T["wheels"])}'; T['wheels'].append((x, z, rad))
             for o in (-1, 1):
                 yy = y + o * w * .27; s.cyl(rad, w * .3, (x, yy, z), rub, (90, 0, 0), n=36, bevel=.01); s.cyl(rad * .8, w * .33, (x, yy, z), mat_wheel, (90, 0, 0), n=36, bevel=.01)
             out = y + math.copysign(w * .44, y); s.cyl(rad * .62, .03, (x, out, z), mat_wheel, (90, 0, 0), r2=rad * .62, bevel=.008); s.cyl(rad * .26, .09, (x, out, z), stl, (90, 0, 0), bevel=.012)
             for i in range(8): a = i * math.pi / 4; s.cyl(rad * .055, .05, (x + rad * .42 * math.cos(a), out, z + rad * .42 * math.sin(a)), stl, (90, 0, 0), n=6, bevel=0)
         for x in wheels: wheel(x, r + th, r)
         for x in (x0, x1): wheel(x, zt, ri)
+        s.part = keep
     def tyre(s, x, y, r, w, hub):
+        keep = s.part; T = next((t for t in TRACKS if t['y'] == y), None)
+        if not T: T = dict(y=y, path=[], step=0, links=0, wheels=[]); TRACKS.append(T)
+        s.part = f'wheel{TRACKS.index(T)}_{len(T["wheels"])}'; T['wheels'].append((x, r, r))
         s.cyl(r, w, (x, y, r), RUBBER(), (90, 0, 0), n=40, bevel=r * .13, seg=3); out = y + math.copysign(w * .5, y)
         s.cyl(r * .56, .02, (x, out, r), hub, (90, 0, 0), bevel=.006); s.cyl(r * .22, .09, (x, out, r), hub, (90, 0, 0), bevel=.01)
         for i in range(8): a = i * math.pi / 4; s.cyl(r * .05, .05, (x + r * .4 * math.cos(a), out, r + r * .4 * math.sin(a)), STEEL(), (90, 0, 0), n=6, bevel=0)
@@ -196,10 +203,10 @@ class Kit:
                 for da, dy, dr in ((-.05, .02, 0), (.05, .02, 0), (.05, .48, 0), (-.05, .48, 0), (-.05, .02, 1), (.05, .02, 1), (.05, .48, 1), (-.05, .48, 1)):
                     q = r * .985 + dr * .03; v.append((x + q * math.cos(a2 + da), y + sg * dy * w, r + q * math.sin(a2 + da)))
                 f += [tuple(k + e for e in t) for t in ((0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7))]
-        s.mesh(v, f, RUBBER(), bevel=0, smooth=False)
+        s.mesh(v, f, RUBBER(), bevel=0, smooth=False); s.part = keep
     def join(s):
         """Bake modifiers and merge into one mesh, origin at ground level."""
-        dg = bpy.context.evaluated_depsgraph_get(); bm = bmesh.new(); mats = []
+        dg = bpy.context.evaluated_depsgraph_get(); bm = bmesh.new(); mats = []; lay = bm.faces.layers.int.new('part'); done = 0
         for o in s.obs:
             e = o.evaluated_get(dg); me = bpy.data.meshes.new_from_object(e); me.transform(o.matrix_world); mp = []
             if o.matrix_world.determinant() < 0: me.flip_normals()
@@ -207,7 +214,10 @@ class Kit:
                 if m not in mats: mats.append(m)
                 mp.append(mats.index(m))
             for p in me.polygons: p.material_index = mp[p.material_index] if mp else 0
-            bm.from_mesh(me)
+            bm.from_mesh(me); bm.faces.ensure_lookup_table(); lay = bm.faces.layers.int['part']; n = o.get('part', 'body')
+            if n not in PARTS: PARTS.append(n)
+            for i in range(done, len(bm.faces)): bm.faces[i][lay] = PARTS.index(n)
+            done = len(bm.faces)
         for o in s.obs: bpy.data.objects.remove(o)
         me = bpy.data.meshes.new(s.name); bm.to_mesh(me); bm.free()
         for m in mats: me.materials.append(m)

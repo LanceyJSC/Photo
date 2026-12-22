@@ -1,19 +1,25 @@
 #include "FLTable.h"
 #include "FLAssets.h"
 #include "FLCard.h"
+#include "FLFight.h"
 #include "FLFx.h"
 #include "FLHud.h"
+#include "FLRig.h"
+#include "FLScene.h"
 #include "FLUnits.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Components/AudioComponent.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
+#include "EngineUtils.h"
+#include "Camera/PlayerCameraManager.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "HAL/PlatformMisc.h"
 #include "Kismet/GameplayStatics.h"
 #include "Misc/CommandLine.h"
+#include "Misc/FileHelper.h"
 #include "Misc/Parse.h"
 #include "Misc/Paths.h"
 #include "UnrealClient.h"
@@ -31,6 +37,28 @@ FQuat Tilt(double Degrees) { return FQuat(FVector(1, 0, 0), FMath::DegreesToRadi
 float Ease(float T) { T = FMath::Clamp(T, 0.f, 1.f); return T * T * (3 - 2 * T); }
 }
 
+/** Passes what a fight asks for on to the effects and sound of the running game. */
+struct FFLStage : IFLStage
+{
+	AFLTable& T; TFunction<void()> OnResults; explicit FFLStage(AFLTable& In) : T(In) {}
+	virtual float Ground(double X, double Y) const override { return T.GroundAt(X, Y); }
+	virtual void Sound(const FString& N, float V, float P) override { T.Play(N, V, P); }
+	virtual void Engine(const FString& N, float V) override
+	{
+		if (T.EngineLoop) T.EngineLoop->FadeOut(.7f, 0);
+		T.EngineLoop = nullptr; if (N.IsEmpty()) return;
+		if (USoundBase* B = Snd(N)) T.EngineLoop = UGameplayStatics::SpawnSound2D(&T, B, V);
+	}
+	virtual void Muzzle(const FVector& P, const FVector& D, float S) override { T.Fx->Muzzle(P, D, S); }
+	virtual void Explosion(const FVector& P, float S) override { T.Fx->Explosion(P, S); }
+	virtual void Spark(const FVector& P, float S) override { T.Fx->Spark(P, S); }
+	virtual void Tracer(const FVector& A, const FVector& B, float L, float S) override { T.Fx->Tracer(A, B, L, S); }
+	virtual void Trail(const FVector& P, float S) override { T.Fx->Trail(P, S); }
+	virtual void Dust(const FVector& P, const FVector& V, float S) override { T.Fx->Dust(P, V, S); }
+	virtual void Burn(const FVector& P, float S) override { T.Fx->Burn(P, S); }
+	virtual void Results() override { if (OnResults) OnResults(); }
+};
+
 AFLTable::AFLTable() { PrimaryActorTick.bCanEverTick = true; USceneComponent* R = CreateDefaultSubobject<USceneComponent>(TEXT("Root")); SetRootComponent(R); R->SetMobility(EComponentMobility::Movable); }
 
 void AFLTable::BeginPlay()
@@ -42,7 +70,7 @@ void AFLTable::BeginPlay()
 	for (int32 I = 0; I < 16; I++) { UStaticMeshComponent* D = Part(this, GetRootComponent(), Mesh(TEXT("Quad")), Mat(TEXT("M_Sprite")), false); if (UMaterialInstanceDynamic* M = D->CreateDynamicMaterialInstance(0)) M->SetVectorParameterValue(TEXT("Color"), FLinearColor(5, 1.6f, .3f, 1)); D->SetVisibility(false); Dots.Add(D); }
 	SAssignNew(Hud, SFLHud).Table(this);
 	if (GEngine && GEngine->GameViewport) GEngine->GameViewport->AddViewportWidgetContent(Hud.ToSharedRef(), 10);
-	Quality = 0; CycleQuality();
+	Quality = 0; CycleQuality(); LoadGround();
 	bDemo = FParse::Param(FCommandLine::Get(), TEXT("FLDemo")); FParse::Value(FCommandLine::Get(), TEXT("FLMine="), Mine); FParse::Value(FCommandLine::Get(), TEXT("FLTheirs="), Theirs); Mine = FMath::Clamp(Mine, 0, 3); Theirs = FMath::Clamp(Theirs, 0, 3); if (bDemo) StartMatch();
 }
 void AFLTable::EndPlay(const EEndPlayReason::Type Reason)
@@ -67,10 +95,17 @@ void AFLTable::ClearTable()
 	for (TPair<int32, TObjectPtr<AFLCard>>& P : Units) if (P.Value) P.Value->Destroy();
 	for (TPair<int32, TObjectPtr<AFLCard>>& P : Hand) if (P.Value) P.Value->Destroy();
 	for (AFLCard* C : Backs) if (C) C->Destroy();
-	for (AActor* A : Models) if (A) A->Destroy();
+	if (Stage) Stage->Engine(FString(), 0);
+	for (AFLRig* R : Rigs) if (R) R->Destroy();
+	for (AFLRig* R : Missiles) if (R) R->Destroy();
+	for (AFLRig* R : Bombs) if (R) R->Destroy();
+	Rigs.Empty(); Missiles.Empty(); Bombs.Empty(); Fight.Reset(); Bars = 0; if (Field && bFilming) Field->SetFightLight(false);
+	bFilming = false; UGameplayStatics::SetGlobalTimeDilation(this, 1.f);
+	if (APlayerCameraManager* M = UGameplayStatics::GetPlayerCameraManager(this, 0)) M->StopCameraFade();
+	if (Camera) Camera->GetCameraComponent()->SetFieldOfView(Fov);
 	if (Preview) Preview->Destroy();
 	if (BigCard) BigCard->Destroy();
-	Units.Empty(); Hand.Empty(); Backs.Empty(); Models.Empty(); Swap.Empty(); Preview = nullptr; BigCard = nullptr; PreviewCard = -1; Options.clear(); DragHand = DragUnit = HoverHand = 0; Gap = -1; bGapFront = bPending = false;
+	Units.Empty(); Hand.Empty(); Backs.Empty(); Swap.Empty(); Preview = nullptr; BigCard = nullptr; PreviewCard = -1; Options.clear(); DragHand = DragUnit = HoverHand = 0; Gap = -1; bGapFront = bPending = false;
 	CamPosGoal = HomePos; CamLookGoal = HomeLook; CamSpeed = 2.5f; ShowArrow(nullptr, FVector::ZeroVector);
 }
 void AFLTable::ToMenu() { ClearTable(); Shown = Real = FL::FState(); Screen = EFLScreen::Menu; CamPosGoal = HomePos + FVector(0, 260, 120); }
@@ -140,79 +175,76 @@ void AFLTable::QueueEvents(const std::vector<FL::FEvent>& Ev, const FL::FState& 
 }
 
 // ---------- the fight ----------
-struct AFLTable::FFight
+void AFLTable::LoadGround()
 {
-	FFLFighter A, D; bool bModelA = false, bModelD = false, bStopped = false, bNear = true, bReturn = false; TWeakObjectPtr<AActor> MA, MD; TWeakObjectPtr<UStaticMeshComponent> RotorA, RotorD; TWeakObjectPtr<UAudioComponent> Engine;
-	FVector PA, PB, Dir; int32 Fired = 0, FiredBack = 0; bool bHitDone = false, bBackDone = false, bCam = false; int32 DamageTo = 0, DamageFrom = 0, From = 0, To = 0; float Skip = 0;
-};
+	// written by Blender/export.py: first point, spacing, columns and rows, then heights in tenths of a centimetre, row by row away from the player
+	TArray<uint8> Raw; if (!FFileHelper::LoadFileToArray(Raw, *(FPaths::ProjectContentDir() / TEXT("Data/heights.bin"))) || Raw.Num() < 20) return;
+	FMemory::Memcpy(&GridX, Raw.GetData(), 4); FMemory::Memcpy(&GridY, Raw.GetData() + 4, 4); FMemory::Memcpy(&GridStep, Raw.GetData() + 8, 4); FMemory::Memcpy(&GridW, Raw.GetData() + 12, 4); FMemory::Memcpy(&GridH, Raw.GetData() + 16, 4);
+	if (GridW < 2 || GridH < 2 || GridStep <= 0 || Raw.Num() < 20 + GridW * GridH * 2) { GridW = 0; return; }
+	Heights.SetNum(GridW * GridH); FMemory::Memcpy(Heights.GetData(), Raw.GetData() + 20, GridW * GridH * 2);
+}
+float AFLTable::GroundAt(double X, double Y) const
+{
+	if (GridW < 2) return 0;
+	const double U = FMath::Clamp((X - GridX) / GridStep, 0.0, GridW - 1.001), V = FMath::Clamp((GridY - Y) / GridStep, 0.0, GridH - 1.001); const int32 I = (int32)U, J = (int32)V; const double A = U - I, B = V - J;
+	auto H = [this](int32 C, int32 R) { return Heights[R * GridW + C] * .1; };
+	return (float)((H(I, J) * (1 - A) + H(I + 1, J) * A) * (1 - B) + (H(I, J + 1) * (1 - A) + H(I + 1, J + 1) * A) * B);
+}
+void AFLTable::HideCards(bool bHide)
+{
+	for (TPair<int32, TObjectPtr<AFLCard>>& P : Units) if (P.Value) P.Value->SetActorHiddenInGame(bHide);
+	for (TPair<int32, TObjectPtr<AFLCard>>& P : Hand) if (P.Value) P.Value->SetActorHiddenInGame(bHide);
+	for (AFLCard* C : Backs) if (C) C->SetActorHiddenInGame(bHide);
+	if (Preview) Preview->SetActorHiddenInGame(bHide);
+}
 void AFLTable::QueueFight(int32 From, int32 To, int32 ToDamage, int32 FromDamage, bool bIntercepted, const FL::FState& Before)
 {
 	const FL::FUnit* A = FL::FindUnit(Before, From); const FL::FUnit* B = FL::FindUnit(Before, To); if (!A || !B) return;
-	TSharedRef<FFight> F = MakeShared<FFight>(); F->A = FighterFor(Def(A->Card)); F->D = B->bHQ ? FFLFighter{TEXT(""), TEXT("mg_50cal"), TEXT(""), EFLMove::Foot, 6, .1f, FVector(0, 0, 60), .3f} : FighterFor(Def(B->Card));
-	F->bModelA = *F->A.Model != 0; F->bModelD = !B->bHQ && *F->D.Model != 0; F->bStopped = bIntercepted; F->bNear = A->Owner == 0; F->DamageTo = ToDamage; F->DamageFrom = FromDamage; F->From = From; F->To = To; F->bReturn = FromDamage > 0 && !bIntercepted;
-	Queue([this, F](float T0, float Dt) -> bool
+	FFLFight::FSide Sides[2]; const FL::FUnit* U[2] = {A, B}; const int32 Taken[2] = {FromDamage, ToDamage};
+	for (int32 I = 0; I < 2; I++)
 	{
-		auto Spawn = [this](const FFLFighter& K, TWeakObjectPtr<UStaticMeshComponent>& Rotor) -> AActor*
+		FFLFight::FSide& S = Sides[I]; S.bHQ = U[I]->bHQ; S.Damage = Taken[I]; const int32 Left = S.bHQ ? Before.Players[U[I]->Owner].HQ : U[I]->Defense; S.bDies = Taken[I] > 0 && Taken[I] >= Left;
+		if (S.bHQ) S.K = {TEXT(""), TEXT("mg_50cal"), TEXT(""), EFLMove::Foot, 1, 0.f, FVector(0, 0, 60), .3f}; else S.K = FighterFor(Def(U[I]->Card));
+	}
+	const FString Base = B->bHQ ? FString(TEXT("HQ_")) + Code(Before.Players[B->Owner].Nation) : FString(Sides[1].K.Model); const bool bLeft = A->Owner == 0, bReturn = FromDamage > 0 && !bIntercepted;
+	Queue([this, Sides0 = Sides[0], Sides1 = Sides[1], Base, bLeft, bReturn, bIntercepted, From, To, ToDamage, FromDamage](float T0, float Dt) -> bool
+	{
+		auto Mark = [this](int32 Uid, int32 Damage)
 		{
-			AActor* M = GetWorld()->SpawnActor<AActor>(); USceneComponent* R = NewObject<USceneComponent>(M); R->SetMobility(EComponentMobility::Movable); M->SetRootComponent(R); R->RegisterComponent(); Part(M, R, Mesh(K.Model));
-			if (K.Move == EFLMove::Hover) { Rotor = Part(M, R, Mesh(TEXT("Rotor"))); Rotor->SetRelativeLocation(FVector(0, 0, 362)); }
-			M->SetActorHiddenInGame(true); Models.Add(M); return M;
+			if (Damage <= 0) return;
+			const FVector P = UnitPos(Uid); Fx->Number(P + FVector(0, 0, 60), Damage, FLinearColor(1, .14f, .05f)); if (TObjectPtr<AFLCard>* C = Units.Find(Uid)) { (*C)->SetNumbers((*C)->Attack, FMath::Max(0, (*C)->Defense - Damage), true, false); (*C)->Kick(FVector(0, 0, 24)); }
 		};
+		auto Results = [=]() { Mark(To, ToDamage); Mark(From, FromDamage); };
+		if (FightStyle == 2) { if (T0 == 0) { const FVector P = UnitPos(bIntercepted ? From : To); Fx->Explosion(P, .8f); Play(TEXT("explosion"), .8f); Results(); } return T0 > .7f; }
 		if (T0 == 0)
 		{
-			F->PA = UnitPos(F->From); F->PB = UnitPos(F->To); F->Dir = (F->PB - F->PA).GetSafeNormal2D(); if (F->Dir.IsNearlyZero()) F->Dir = FVector(0, -1, 0);
-			if (F->bModelA) F->MA = Spawn(F->A, F->RotorA);
-			if (F->bModelD) F->MD = Spawn(F->D, F->RotorD);
-			// stand behind whichever unit is on the player's side, looking past it at the enemy
-			const FVector P = F->bNear ? F->PA : F->PB, E = F->bNear ? F->PB : F->PA, L = (E - P).GetSafeNormal2D(), Rt = FVector::CrossProduct(FVector::UpVector, L);
-			const double Side = P.X > 120 ? -1 : 1; CamPosGoal = P - L * 255 + Rt * 300 * Side + FVector(0, 0, 185); CamLookGoal = P + L * FMath::Min(200.0, (E - P).Size2D() * .5) + Rt * 40 * Side + FVector(0, 0, 45); CamSpeed = 4.2f;
-			if (*F->A.Engine) if (USoundBase* S = Snd(F->A.Engine)) F->Engine = UGameplayStatics::SpawnSound2D(this, S, .45f);
+			if (!Stage) Stage = MakeShared<FFLStage>(*this);
+			Stage->OnResults = Results; Fight = MakeShared<FFLFight>(); Fight->Begin(Stage.Get(), Sides0, Sides1, bLeft, bIntercepted, bReturn, FightStyle == 1, UnitPos(From), UnitPos(To), HomePos, HomeLook, Fov, FMath::Rand());
+			for (const FString& N : {FString(Sides0.K.Model), Base}) { AFLRig* R = GetWorld()->SpawnActor<AFLRig>(); R->Setup(N); R->SetActorHiddenInGame(true); Rigs.Add(R); }
+			DemoShot = -1; DemoFights++;
 		}
-		if (bWasDown && T0 > .4f) F->Skip += Dt * 3;   // hold the mouse to hurry the scene along
-		const float T = T0 + F->Skip, Fire = F->A.Move == EFLMove::Pass ? 1.55f : 1.75f, Last = Fire + (F->A.Shots - 1) * F->A.Gap, Impact = Fire + .20f, Back = Last + 1.15f, BackEnd = Back + (F->D.Shots - 1) * F->D.Gap, End = (F->bReturn ? BackEnd : Last) + 1.35f;
-		const float Up = Ease((T - .45f) / .8f) * (1 - Ease((T - End + .2f) / .55f));
-		auto Pose = [&](AActor* M, UStaticMeshComponent* Rotor, const FFLFighter& K, const FVector& P, const FVector& D, float LastShot, bool bAttacker)
+		const APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0); if (!bDemo && T0 > .25f && PC && (PC->WasInputKeyJustPressed(EKeys::LeftMouseButton) || PC->WasInputKeyJustPressed(EKeys::SpaceBar))) Fight->Skip();
+		const bool bDone = Fight->Step(FMath::Min(Dt, .05f));
+		for (int32 I = 0; I < 2; I++) if (Rigs.IsValidIndex(I) && Rigs[I]) Rigs[I]->Pose(Fight->Pose[I]);
+		int32 Used[2] = {0, 0};   // missiles and bombs in the air
+		for (const FFLFight::FRound& R : Fight->Rounds) { TArray<TObjectPtr<AFLRig>>& Pool = R.bBomb ? Bombs : Missiles; int32& N = Used[R.bBomb ? 1 : 0]; if (N == Pool.Num()) { AFLRig* M = GetWorld()->SpawnActor<AFLRig>(); M->Setup(R.bBomb ? TEXT("Bomb") : TEXT("Missile")); Pool.Add(M); } FFLPose P; P.bShow = true; P.Pos = R.Pos; P.Rot = FRotationMatrix::MakeFromXZ(R.Dir, FVector(0, .1, 1)).ToQuat(); P.Scale = R.bBomb ? .28f : .24f; Pool[N++]->Pose(P); }
+		for (int32 I = Used[0]; I < Missiles.Num(); I++) Missiles[I]->SetActorHiddenInGame(true);
+		for (int32 I = Used[1]; I < Bombs.Num(); I++) Bombs[I]->SetActorHiddenInGame(true);
+		if (!Field) for (TActorIterator<AFLScene> It(GetWorld()); It; ++It) Field = *It;
+		if (Field && bFilming == Fight->bTable) { bFilming = !Fight->bTable; Field->SetFightLight(bFilming); }
+		HideCards(!Fight->bTable); Bars = Fight->Bars; UGameplayStatics::SetGlobalTimeDilation(this, Fight->Slow);
+		APlayerCameraManager* M = UGameplayStatics::GetPlayerCameraManager(this, 0); if (M) M->SetManualCameraFade(Fight->Fade, FLinearColor::Black, false);
+		CamPos = CamPosGoal = Fight->Cam; CamLook = CamLookGoal = Fight->Look; UCameraComponent* Lens = Camera->GetCameraComponent(); Lens->SetFieldOfView(Fight->Fov);
+		const bool bBlur = Quality > 1 && !Fight->bTable; Lens->PostProcessSettings.bOverride_DepthOfFieldFocalDistance = bBlur; Lens->PostProcessSettings.DepthOfFieldFocalDistance = FVector::Dist(Fight->Cam, Fight->Look); Lens->PostProcessSettings.bOverride_DepthOfFieldFstop = bBlur; Lens->PostProcessSettings.DepthOfFieldFstop = 2.2f;
+		if (bDemo && DemoFights <= 12)   // one picture near the middle of every camera shot
 		{
-			if (!M) return;
-			const float Since = T - LastShot; const FVector Recoil = K.Move == EFLMove::Ground && Since > 0 ? -D * 14 * FMath::Exp(-Since * 7) : FVector::ZeroVector;
-			FVector L = P + Recoil; float S = .25f; FQuat Q = FRotationMatrix::MakeFromXZ(D, FVector::UpVector).ToQuat();
-			if (K.Move == EFLMove::Ground) { L.Z += FMath::Lerp(-46.f, 8.f, Up); S *= FMath::Max(.02f, Up); if (Since > 0) Q = Q * FQuat(FVector(0, 1, 0), -.05 * FMath::Exp(-Since * 6)); }
-			else if (K.Move == EFLMove::Hover) { L.Z += 125 * Up + 5 * FMath::Sin(T * 2.3f); S *= FMath::Max(.02f, Up); Q = Q * FQuat(FVector(0, 1, 0), .09); }
-			else if (bAttacker) { const float R = (T - .55f) / 2.1f; L = FMath::Lerp(P - D * 700, F->PB + D * 1100, R) + FVector(0, 0, 175 + 60 * FMath::Square(R - .5f) * 4); S *= K.Model == FString(TEXT("Bomber")) ? .62f : .8f; if (R < 0 || R > 1) S = .001f; }
-			else { L.Z += 165 * Up + 4 * FMath::Sin(T * 1.7f); S *= FMath::Max(.02f, Up) * .7f; }
-			M->SetActorHiddenInGame(S < .01f); M->SetActorTransform(FTransform(Q, L, FVector(S))); if (Rotor) Rotor->SetRelativeRotation(FRotator(0, T * 1500, 0));
-		};
-		Pose(F->MA.Get(), F->RotorA.Get(), F->A, F->PA, F->Dir, Fire + FMath::Max(0, F->Fired - 1) * F->A.Gap, true); Pose(F->MD.Get(), F->RotorD.Get(), F->D, F->PB, -F->Dir, F->FiredBack ? Back + (F->FiredBack - 1) * F->D.Gap : 99, false);
-		auto Shoot = [&](AActor* M, const FFLFighter& K, int32 N, const FVector& P, const FVector& Target, const FVector& D)
-		{
-			FVector Tip = M ? M->GetActorTransform().TransformPosition(K.Muzzle) : P + D * 60 + K.Muzzle; if (K.Move == EFLMove::Foot) Tip += FVector(FMath::FRandRange(-34.f, 34.f), FMath::FRandRange(-34.f, 34.f), 0);
-			const FVector Aim = Target + FVector(FMath::FRandRange(-35.f, 35.f), FMath::FRandRange(-35.f, 35.f), 26); Fx->Muzzle(Tip, (Aim - Tip).GetSafeNormal(), K.Flash); Fx->Tracer(Tip, Aim, .18f, K.Flash);
-			if (N == 0 || K.Gap > .15f) Play(K.Fire, K.Move == EFLMove::Foot ? .75f : 1.f);   // machine gun recordings already hold the whole burst
-		};
-		auto Land = [&](int32 Uid, const FVector& P, int32 Damage, float Size)
-		{
-			Fx->Explosion(P + FVector(0, 0, 12), Size); Play(TEXT("explosion"), .9f); Fx->Number(P + FVector(0, 0, 120), Damage, FLinearColor(1, .14f, .05f));
-			if (TObjectPtr<AFLCard>* C = Units.Find(Uid)) { (*C)->SetNumbers((*C)->Attack, FMath::Max(0, (*C)->Defense - Damage), true, false); (*C)->Kick(FVector(0, 0, 22)); }
-		};
-		if (bDemo && F->bModelA && !F->bStopped && T >= Fire + .12f && !DemoModels.Contains(F->A.Model)) { DemoModels.Add(F->A.Model); FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("Demo/fight_%s.png"), F->A.Model), true, false); }
-		if (F->bStopped)   // shot down before it could fire
-		{
-			if (T > Fire - .25f && !F->bHitDone) { F->bHitDone = true; Land(F->From, F->MA.IsValid() ? F->MA->GetActorLocation() - FVector(0, 0, 12) : F->PA, F->DamageFrom, 1.1f); if (F->MA.IsValid()) { F->MA->Destroy(); F->MA = nullptr; } }
+			const int32 Id = (int32)Fight->Now() * 2 + Fight->Who(); const float At = Fight->Now() == FFLFight::EShot::Fire ? 1.02f : .62f;
+			if (Id != DemoShot && Fight->Time() > At) { DemoShot = Id; static const TCHAR* Names[] = {TEXT("1dive"), TEXT("2advance"), TEXT("3fire"), TEXT("4impact"), TEXT("5home")}; FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("Demo/fight%02d_%s_%s%d.png"), DemoFights, Sides0.K.Model, Names[(int32)Fight->Now()], Fight->Who()), true, false); }
 		}
-		else
-		{
-			while (F->Fired < F->A.Shots && T >= Fire + F->Fired * F->A.Gap) { Shoot(F->MA.Get(), F->A, F->Fired, F->PA, F->PB, F->Dir); F->Fired++; }
-			if (T >= Impact + (F->A.Shots - 1) * F->A.Gap && !F->bHitDone) { F->bHitDone = true; Land(F->To, F->PB, F->DamageTo, F->A.Move == EFLMove::Foot ? .55f : 1.15f); }
-			if (F->bReturn)
-			{
-				while (F->FiredBack < F->D.Shots && T >= Back + F->FiredBack * F->D.Gap) { Shoot(F->MD.Get(), F->D, F->FiredBack, F->PB, F->PA, -F->Dir); F->FiredBack++; }
-				if (T >= BackEnd + .2f && !F->bBackDone) { F->bBackDone = true; Land(F->From, F->PA, F->DamageFrom, F->D.Move == EFLMove::Foot ? .5f : 1.f); }
-			}
-		}
-		if (T > End - .1f && !F->bCam) { F->bCam = true; CamPosGoal = HomePos; CamLookGoal = HomeLook; CamSpeed = 3.4f; if (F->Engine.IsValid()) F->Engine->FadeOut(.6f, 0); }
-		if (T < End + .5f) return false;
-		for (TWeakObjectPtr<AActor> M : {F->MA, F->MD}) if (M.IsValid()) M->Destroy();
-		Models.Empty(); return true;
+		if (!bDone) return false;
+		for (AFLRig* R : Rigs) if (R) R->Destroy();
+		Rigs.Empty(); Fight.Reset(); Bars = 0; CamPosGoal = HomePos; CamLookGoal = HomeLook; CamSpeed = 3.4f; Lens->SetFieldOfView(Fov); if (M) M->StopCameraFade();
+		return true;
 	});
 }
 
@@ -394,6 +426,7 @@ void AFLTable::MoveCamera(float Dt)
 	const float K = 1 - FMath::Exp(-CamSpeed * Dt); CamPos = FMath::Lerp(CamPos, CamPosGoal, K); CamLook = FMath::Lerp(CamLook, CamLookGoal, K); const float T = GetWorld()->GetTimeSeconds();
 	const FVector Jolt = FVector(FMath::PerlinNoise1D(T * 23), FMath::PerlinNoise1D(T * 27 + 9), FMath::PerlinNoise1D(T * 25 + 5)) * (Fx ? Fx->Shake : 0); Camera->SetActorLocationAndRotation(CamPos + Jolt, (CamLook - CamPos).Rotation());
 	// the hand would hang in the air during a fight, so hide it while the camera is away
+	if (Fight && !Fight->bTable) return;
 	const bool bAway = FVector::Dist(CamPos, HomePos) > 320 && Screen == EFLScreen::Play;
 	for (TPair<int32, TObjectPtr<AFLCard>>& P : Hand) if (P.Value) P.Value->SetActorHiddenInGame(bAway);
 	for (AFLCard* C : Backs) if (C) C->SetActorHiddenInGame(bAway);
@@ -406,7 +439,7 @@ void AFLTable::Demo(float Dt)
 	DemoTime += Dt; if (Screen == EFLScreen::Mulligan && DemoTime > 2) ConfirmMulligan();
 	static const float At[] = {1.5f, 6, 14, 22, 30, 38, 46, 54, 62, 70};
 	if (DemoShots < UE_ARRAY_COUNT(At) && DemoTime > At[DemoShots]) { DemoShots++; FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("Demo/shot_%02d.png"), DemoShots), true, false); }
-	if (DemoTime > 74) FPlatformMisc::RequestExit(false);
+	if (DemoTime > 110) FPlatformMisc::RequestExit(false);
 }
 void AFLTable::Tick(float Dt)
 {

@@ -4,6 +4,8 @@
 #include "FLScene.generated.h"
 
 /** The open battlefield: ground, trenches, ruins, woods, sky, light and fog. */
+class UDirectionalLightComponent;
+
 UCLASS()
 class AFLScene : public AActor
 {
@@ -11,6 +13,8 @@ class AFLScene : public AActor
 public:
 	AFLScene();
 	virtual void BeginPlay() override;
+	void SetFightLight(bool bFight);
 private:
+	UPROPERTY() TObjectPtr<UDirectionalLightComponent> Sun;
 	void Scatter();
 };

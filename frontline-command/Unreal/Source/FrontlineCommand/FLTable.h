@@ -6,6 +6,10 @@
 
 class ACameraActor;
 class AFLCard;
+class AFLRig;
+class AFLScene;
+class FFLFight;
+struct FFLStage;
 class AFLFx;
 class UAudioComponent;
 class UStaticMeshComponent;
@@ -31,15 +35,21 @@ public:
 	void EndTurn();
 	void ToMenu();
 	void CycleQuality();
+	void CycleFights() { FightStyle = (FightStyle + 1) % 3; }
 	bool CanEndTurn() const;
 	EFLScreen Screen = EFLScreen::Menu;
 	int32 Mine = 0, Theirs = 2, Quality = 1;
+	int32 FightStyle = 0;                // 0 full scenes, 1 short, 2 none
+	float Bars = 0;                      // film bars at the top and bottom of a fight
 	FL::FState Shown;                    // what is on the table right now; the real state may be a fight ahead
 	FString Banner, Hint; float BannerTime = 0, HintTime = 0;
 
 private:
 	struct FStep { TFunction<bool(float T, float Dt)> Run; };
-	struct FFight;
+	friend struct FFLStage;
+	void LoadGround();
+	float GroundAt(double X, double Y) const;
+	void HideCards(bool bHide);
 	void Say(const FString& Text, float Time = 1.6f) { Banner = Text; BannerTime = Time; }
 	void Tip(const FString& Text) { Hint = Text; HintTime = 2.6f; }
 	void Play(const FString& Sound, float Volume = 1.f, float Pitch = 1.f);
@@ -73,12 +83,19 @@ private:
 	UPROPERTY() TObjectPtr<ACameraActor> Camera;
 	UPROPERTY() TObjectPtr<AFLFx> Fx;
 	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Dots;
-	UPROPERTY() TArray<TObjectPtr<AActor>> Models;
+	UPROPERTY() TArray<TObjectPtr<AFLRig>> Rigs;
+	UPROPERTY() TArray<TObjectPtr<AFLRig>> Missiles;
+	UPROPERTY() TArray<TObjectPtr<AFLRig>> Bombs;
+	UPROPERTY() TObjectPtr<UAudioComponent> EngineLoop;
+	UPROPERTY() TObjectPtr<AFLScene> Field;
+	bool bFilming = false;
+	TSharedPtr<FFLFight> Fight; TSharedPtr<FFLStage> Stage;
+	TArray<int16> Heights; float GridX = 0, GridY = 0, GridStep = 0; int32 GridW = 0, GridH = 0;
 	TSharedPtr<SFLHud> Hud;
 	TSet<int32> Swap;                    // cards marked for replacement
 	int32 HoverHand = 0, DragHand = 0, DragUnit = 0, Gap = -1, PreviewCard = -1; bool bWasDown = false, bGapFront = false;
 	FL::FAction Pending; bool bPending = false;   // a unit has been placed and now needs a target for its effect
 	FVector RayFrom = FVector::ZeroVector, RayDir = FVector::ForwardVector;
 	FVector CamPos, CamLook, CamPosGoal, CamLookGoal; float CamSpeed = 4.f;
-	float Think = 0, DemoTime = 0; bool bDemo = false; int32 DemoShots = 0; TSet<FString> DemoModels;
+	float Think = 0, DemoTime = 0; bool bDemo = false; int32 DemoShots = 0; TSet<FString> DemoModels; int32 DemoFights = 0, DemoShot = -1;
 };

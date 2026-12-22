@@ -39,6 +39,9 @@ public:
 	void Explosion(const FVector& Pos, float Size);
 	void Tracer(const FVector& From, const FVector& To, float Time, float Size);
 	void Trail(const FVector& Pos, float Size);
+	void Dust(const FVector& Pos, const FVector& Vel, float Size);
+	void Spark(const FVector& Pos, float Size);
+	void Burn(const FVector& Pos, float Size);
 	void Number(const FVector& Pos, int32 Value, const FLinearColor& C);
 	float Shake = 0;   // the camera reads this
 private:

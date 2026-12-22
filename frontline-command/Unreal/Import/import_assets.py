@@ -56,7 +56,8 @@ def done(m, inst=False):
     ME.recompile_material(m); EA.save_loaded_asset(m); return m
 def baked(name, two):
     m = material(name, two=two); bc = texp(m, 'BC', 'T_Plate_BC', -400); mk = texp(m, 'Masks', 'T_Plate_M', 0, ST.SAMPLERTYPE_MASKS); n = texp(m, 'Normal', 'T_Plate_N', 400, ST.SAMPLERTYPE_NORMAL)
-    ME.connect_material_property(bc, 'RGB', P.MP_BASE_COLOR); ME.connect_material_property(mk, 'G', P.MP_ROUGHNESS); ME.connect_material_property(mk, 'B', P.MP_METALLIC); ME.connect_material_property(n, 'RGB', P.MP_NORMAL)
+    soot = node(m, u.MaterialExpressionLinearInterpolate, -350, -400); ME.connect_material_expressions(bc, 'RGB', soot, 'A'); ME.connect_material_expressions(mul(m, bc, 'RGB', scalar(m, 'Soot', .055, 950), '', -500, -600), '', soot, 'B'); ME.connect_material_expressions(scalar(m, 'Char', 0., 1100), '', soot, 'Alpha')   # Char 1 = burnt out
+    ME.connect_material_property(soot, '', P.MP_BASE_COLOR); ME.connect_material_property(mk, 'G', P.MP_ROUGHNESS); ME.connect_material_property(mk, 'B', P.MP_METALLIC); ME.connect_material_property(n, 'RGB', P.MP_NORMAL)
     ME.connect_material_property(mul(m, mul(m, bc, 'RGB', mk, 'R', -350, -200), '', scalar(m, 'Glow', 12., 700), '', -150, -200), '', P.MP_EMISSIVE_COLOR); return done(m, True)
 def baked_flat(name):   # no normal map, for grass and wire
     m = material(name, two=True); bc = texp(m, 'BC', 'T_Plate_BC', -400); mk = texp(m, 'Masks', 'T_Plate_M', 0, ST.SAMPLERTYPE_MASKS); ME.connect_material_property(bc, 'RGB', P.MP_BASE_COLOR); ME.connect_material_property(mk, 'G', P.MP_ROUGHNESS); ME.connect_material_property(mk, 'B', P.MP_METALLIC); return done(m, True)
@@ -70,12 +71,17 @@ m = material('M_Sprite', u.BlendMode.BLEND_TRANSLUCENT, True, True); t = texp(m,
 m = material('M_Flat', u.BlendMode.BLEND_TRANSLUCENT, True, True); c = colour(m, 'Color', (1, 1, 1, .5), 0); ME.connect_material_property(c, '', P.MP_EMISSIVE_COLOR); ME.connect_material_property(c, 'A', P.MP_OPACITY); done(m)
 for f in fb:
     n = stem(f)[3:]; mesh = EA.load_asset(G + 'Meshes/SM_' + n)
-    if not mesh or not EA.does_asset_exist(G + f'Textures/T_{n}_BC'): continue
+    if not mesh or not EA.does_asset_exist(G + f'Textures/T_{n}_BC'): continue   # moving parts such as Tank_Turret are painted below
     has_n = EA.does_asset_exist(G + f'Textures/T_{n}_N'); parent = flat if not has_n else thin if n.startswith('HQ_') else solid; p = G + 'Materials/MI_' + n
     if EA.does_asset_exist(p): EA.delete_asset(p)
     i = TOOLS.create_asset('MI_' + n, G + 'Materials', u.MaterialInstanceConstant, u.MaterialInstanceConstantFactoryNew()); ME.set_material_instance_parent(i, parent)
     for par, suf in (('BC', 'BC'), ('Masks', 'M')) + ((('Normal', 'N'),) if has_n else ()): ME.set_material_instance_texture_parameter_value(i, par, EA.load_asset(G + f'Textures/T_{n}_{suf}'))
     ME.update_material_instance(i); mesh.set_material(0, i)
+for f in fb:   # turrets, guns, wheels and track links use the paint of the vehicle they belong to
+    n = stem(f)[3:]; own = n.rsplit('_', 1)[0]
+    if '_' in n and not EA.does_asset_exist(G + 'Materials/MI_' + n):
+        if EA.does_asset_exist(G + 'Materials/MI_' + own): EA.load_asset(G + 'Meshes/SM_' + n).set_material(0, EA.load_asset(G + 'Materials/MI_' + own))
+        else: fails.append(f'no paint for {n}')
 EA.save_directory(G, only_if_is_dirty=False, recursive=True)
 for x in fails: u.log_error('FLIMPORT FAILED ' + x)
 note('DONE' if not fails else f'FINISHED WITH {len(fails)} PROBLEMS')

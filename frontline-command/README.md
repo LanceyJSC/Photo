@@ -5,10 +5,10 @@ A modern-day military card game, being rebuilt as a downloadable game in C++ and
 | Folder | What it is | State |
 | --- | --- | --- |
 | `Unreal/Source/FrontlineCommand/Rules` | The full game rules and computer opponent in plain C++ | Done, tested |
-| `Tests` | Replays 400 games to check the C++ rules against the original version. Run `Tests/run.sh` | Done |
+| `Tests` | `run.sh` replays 400 games to check the C++ rules against the original version; `fights/run.sh` checks the fight scenes | Done |
 | `Blender` | Scripts that build the battlefield, HQs, vehicles, cards and unit plates | In progress |
 | `Art` | Card photos, flags, font, and photo credits | In progress |
-| `Unreal` | The game: battlefield, cards, camera, fights, effects, sound and menus | Built and run on a Mac in Unreal 5.8; demo pictures checked |
+| `Unreal` | The game: battlefield, cards, camera, fights, effects, sound and menus | Runs on a Mac in Unreal 5.8; the new fight scenes have not been built there yet |
 
 ## Design rules
 
@@ -33,6 +33,8 @@ cd frontline-command/Unreal
 - `Import/import_assets.py` runs inside Unreal and makes everything under `Content/FL`, which is not stored in git. It checks the scale and direction of the models and ends with `FLIMPORT DONE` when all is well.
 - The game starts in Unreal's empty map; the code builds the battlefield. `FLScene` is the landscape and light, `FLTable` runs the match, camera and fights, `FLCard` is a card, `FLFx` the smoke and explosions, `FLHud` the menus, and `Rules/` the rules.
 - `FLUnits.h` says which model and sounds each unit uses in a fight.
+- `FLFight` directs each fight: the camera shots, driving, aiming, firing and wrecks. `FLRig` moves a vehicle's turret, gun, wheels and tracks, using the `rig_*.txt` files that `Blender/export.py` writes.
+- `Tests/fights/run.sh` plays hundreds of match-ups without Unreal. `Blender/film_fight.py` renders moments from one.
 
 ### Rebuilding the game files
 

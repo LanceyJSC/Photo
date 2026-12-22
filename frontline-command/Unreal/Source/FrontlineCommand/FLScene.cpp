@@ -15,8 +15,8 @@ AFLScene::AFLScene()
 {
 	USceneComponent* Root = CreateDefaultSubobject<USceneComponent>(TEXT("Root")); SetRootComponent(Root); Root->SetMobility(EComponentMobility::Movable);
 	// low, warm, late-afternoon sun from behind the enemy's left
-	UDirectionalLightComponent* Sun = CreateDefaultSubobject<UDirectionalLightComponent>(TEXT("Sun")); Sun->SetupAttachment(Root); Sun->SetMobility(EComponentMobility::Movable);
-	Sun->SetRelativeRotation(FVector(9, 6.5, -5.2).Rotation()); Sun->SetIntensity(9.f); Sun->SetLightColor(FLinearColor(1.f, .80f, .58f)); Sun->SetAtmosphereSunLight(true); Sun->LightSourceAngle = 1.2f;
+	Sun = CreateDefaultSubobject<UDirectionalLightComponent>(TEXT("Sun")); Sun->SetupAttachment(Root); Sun->SetMobility(EComponentMobility::Movable);
+	SetFightLight(false); Sun->SetIntensity(9.f); Sun->SetLightColor(FLinearColor(1.f, .80f, .58f)); Sun->SetAtmosphereSunLight(true); Sun->LightSourceAngle = 1.2f;
 	Sun->DynamicShadowDistanceMovableLight = 6000.f; Sun->DynamicShadowCascades = 4; Sun->ContactShadowLength = .02f;
 	USkyAtmosphereComponent* Sky = CreateDefaultSubobject<USkyAtmosphereComponent>(TEXT("Sky")); Sky->SetupAttachment(Root);
 	USkyLightComponent* Fill = CreateDefaultSubobject<USkyLightComponent>(TEXT("SkyLight")); Fill->SetupAttachment(Root); Fill->SetMobility(EComponentMobility::Movable); Fill->bRealTimeCapture = true; Fill->SetIntensity(1.6f);
@@ -29,6 +29,8 @@ AFLScene::AFLScene()
 	S.bOverride_ColorContrast = true; S.ColorContrast = FVector4(1.06, 1.06, 1.06, 1.0); S.bOverride_ColorSaturation = true; S.ColorSaturation = FVector4(.94, .94, .94, 1.0);
 	S.bOverride_AmbientOcclusionIntensity = true; S.AmbientOcclusionIntensity = .7f; S.bOverride_AmbientOcclusionRadius = true; S.AmbientOcclusionRadius = 40.f;
 }
+
+void AFLScene::SetFightLight(bool bFight) { if (Sun) Sun->SetRelativeRotation((bFight ? FVector(8, -4.2, -5.6) : FVector(9, 6.5, -5.2)).Rotation()); }   // fights are filmed with the sun over the camera's shoulder
 
 void AFLScene::BeginPlay()
 {
@@ -54,7 +56,9 @@ void AFLScene::Scatter()
 		for (int32 I = 0; I < Count && bOk; I++)
 		{
 			float F[8] = {}; Read(F, sizeof(F)); if (!bOk) break;
-			Places.Add(FTransform(FQuat(F[3], F[4], F[5], F[6]).GetNormalized(), FVector(F[0], F[1], F[2]), FVector(F[7])));
+			// the strip where fights are filmed: short trampled grass, nothing to drive into
+			const bool bLane = FMath::Abs(F[0]) < 1250 && FMath::Abs(F[1] - 262) < (bGrass ? 170 : 85); if (bLane && !bGrass) continue;
+			Places.Add(FTransform(FQuat(F[3], F[4], F[5], F[6]).GetNormalized(), FVector(F[0], F[1], F[2]), FVector(F[7], F[7], F[7] * (bLane ? .32 : 1.0))));
 		}
 		UHierarchicalInstancedStaticMeshComponent* C = NewObject<UHierarchicalInstancedStaticMeshComponent>(this);
 		C->SetMobility(EComponentMobility::Movable); C->SetStaticMesh(Mesh(N)); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetCastShadow(!bGrass); C->SetupAttachment(GetRootComponent()); C->RegisterComponent();
