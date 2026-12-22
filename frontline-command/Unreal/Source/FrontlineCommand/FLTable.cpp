@@ -140,7 +140,7 @@ void AFLTable::Show(const FL::FEvent& E)
 {
 	TObjectPtr<AFLCard>* C = Units.Find(E.Unit); if (!C || !*C) return;
 	const FVector P = UnitPos(E.Unit); const bool bHQ = (*C)->Look == EFLLook::HQ;
-	if (E.Type == FL::EEvent::Damage) { Fx->Explosion(P, .75f); Fx->Number(P + FVector(0, 0, 70), E.Value, FLinearColor(1, .14f, .05f)); Play(TEXT("explosion"), .8f); (*C)->Kick(FVector(0, 0, 26)); if (!bHQ || E.Value) (*C)->SetNumbers((*C)->Attack, FMath::Max(0, (*C)->Defense - E.Value), true, false); }
+	if (E.Type == FL::EEvent::Damage) { Fx->Explosion(P, .75f, 2); Fx->Number(P + FVector(0, 0, 70), E.Value, FLinearColor(1, .14f, .05f)); Play(TEXT("explosion"), .8f); (*C)->Kick(FVector(0, 0, 26)); if (!bHQ || E.Value) (*C)->SetNumbers((*C)->Attack, FMath::Max(0, (*C)->Defense - E.Value), true, false); }
 	else { Fx->Number(P + FVector(0, 0, 60), E.Value, FLinearColor(.15f, 1.f, .25f)); (*C)->SetNumbers((*C)->Attack + (E.Type == FL::EEvent::Buff ? E.Value : 0), (*C)->Defense + E.Value, false, true); }
 }
 void AFLTable::QueueEvents(const std::vector<FL::FEvent>& Ev, const FL::FState& After)
@@ -192,7 +192,7 @@ void AFLTable::QueueEvents(const std::vector<FL::FEvent>& Ev, const FL::FState& 
 		case EEvent::Damage: case EEvent::Heal: case EEvent::Buff: Queue([this, E](float T, float) { if (T == 0) Show(E); return T > .5f; }); break;
 		case EEvent::Pin: { const FString N = Name(E.Unit); Queue([this, N](float T, float) { if (T == 0) Say(N.ToUpper() + TEXT(" IS PINNED"), 1.4f); return T > .5f; }); break; }
 		case EEvent::Die:
-			Queue([this, E](float T, float) { if (T == 0) { if (TObjectPtr<AFLCard>* C = Units.Find(E.Unit)) { const FVector P = (*C)->GetActorLocation(); Fx->Explosion(P, 1.15f); Play(TEXT("explosion"), 1.f, .85f); (*C)->bDying = true; (*C)->Speed = 5; (*C)->Goal.SetLocation(P - FVector(0, 0, 60)); (*C)->Goal.SetScale3D(FVector(.05)); } } return T > .55f; }); break;
+			Queue([this, E](float T, float) { if (T == 0) { if (TObjectPtr<AFLCard>* C = Units.Find(E.Unit)) { const FVector P = (*C)->GetActorLocation(); Fx->Explosion(P, 1.15f, 2); Play(TEXT("explosion"), 1.f, .85f); (*C)->bDying = true; (*C)->Speed = 5; (*C)->Goal.SetLocation(P - FVector(0, 0, 60)); (*C)->Goal.SetScale3D(FVector(.05)); } } return T > .55f; }); break;
 		case EEvent::Set: Queue([this, E, S](float T, float) { if (T == 0) { Sync(S, true); Say(E.Player ? TEXT("THE ENEMY SETS A COUNTERMEASURE") : TEXT("COUNTERMEASURE SET"), 1.4f); } return T > .6f; }); break;
 		case EEvent::Order:
 			Queue([this, E, S](float T, float)
@@ -255,10 +255,10 @@ void AFLTable::QueueScene(int32 Card, int32 Player, const std::vector<int32>& Ca
 	const EFLScene Kind = SceneFor(Def(Card)); TArray<FFLFight::FSide> Sides;
 	for (int32 Uid : Cast) { int32 Damage = 0; for (const FL::FEvent& E : Outcome) if (E.Type == FL::EEvent::Damage && E.Unit == Uid) Damage += E.Value; Sides.Add(SideFor(Uid, Damage, Before, After)); if (Sides.Last().Model.IsEmpty()) return; }
 	const int32 Marker = Cast.empty() ? FL::HQId(Player) : Cast.back();
-	const FString Mine = NationCode(Before.Players[Player].Nation), Theirs = NationCode(Before.Players[1 - Player].Nation);
-	QueueFilm(Str(Def(Card).Art), [this, Kind, Sides, Player, Marker, Mine, Theirs]() -> TSharedPtr<FFLFilm>
+	const FString MyCode = NationCode(Before.Players[Player].Nation), TheirCode = NationCode(Before.Players[1 - Player].Nation);
+	QueueFilm(Str(Def(Card).Art), [this, Kind, Sides, Player, Marker, MyCode, TheirCode]() -> TSharedPtr<FFLFilm>
 	{
-		TSharedPtr<FFLOrder> F = MakeShared<FFLOrder>(); F->Begin(Stage.Get(), Kind, Sides, Mine, Theirs, Player == 0, FightStyle == 1, UnitPos(Marker), HomePos, HomeLook, Fov, FMath::Rand()); return F;
+		TSharedPtr<FFLOrder> F = MakeShared<FFLOrder>(); F->Begin(Stage.Get(), Kind, Sides, MyCode, TheirCode, Player == 0, FightStyle == 1, UnitPos(Marker), HomePos, HomeLook, Fov, FMath::Rand()); return F;
 	}, [this, Outcome]() { for (const FL::FEvent& E : Outcome) Show(E); });
 }
 void AFLTable::QueueFilm(const FString& Label, TFunction<TSharedPtr<FFLFilm>()> Start, TFunction<void()> Results)
@@ -285,7 +285,7 @@ void AFLTable::QueueFilm(const FString& Label, TFunction<TSharedPtr<FFLFilm>()> 
 		}
 		for (FFLFlying& F : Flying) if (!F.bUsed) F.Rig->SetActorHiddenInGame(true);
 		if (!Field) for (TActorIterator<AFLScene> It(GetWorld()); It; ++It) Field = *It;
-		if (Field && bFilming == Film->bTable) { bFilming = !Film->bTable; Field->SetFightLight(bFilming); }
+		if (Field && bFilming == Film->bTable) { bFilming = !Film->bTable; Field->SetFightLight(bFilming); if (bFilming && Fx) Fx->Clear(); }
 		HideCards(!Film->bTable); Bars = Film->Bars; UGameplayStatics::SetGlobalTimeDilation(this, Film->Slow);
 		APlayerCameraManager* M = UGameplayStatics::GetPlayerCameraManager(this, 0); if (M) M->SetManualCameraFade(Film->Fade, FLinearColor::Black, false);
 		CamPos = CamPosGoal = Film->Cam; CamLook = CamLookGoal = Film->Look; UCameraComponent* Lens = Camera->GetCameraComponent(); Lens->SetFieldOfView(Film->Fov);
@@ -502,6 +502,9 @@ void AFLTable::Demo(float Dt)
 		static const FStaged Bill[] = {{"us8", "ru7", 9, 2, Plain}, {"ru7", "us8", 9, 2, Plain}, {"ru9", "us10", 9, 0, Plain}, {"us10", "ru7", 1, 1, Plain}, {"us13", "ru6", 9, 0, Plain}, {"ru6", "us13", 9, 1, Plain}, {"us14", "ru9", 9, 0, Plain}, {"us15", "", 9, 0, Plain}, {"ru11", "us12", 9, 0, Plain},
 			{"us7", "ru1", 1, 9, Plain}, {"us1", "cn14", 9, 1, Plain}, {"cn15", "us8", 0, 9, Stopped}, {"us12", "ru7", 9, 1, Through}, {"us5", "ru7", 9, 1, Plain}, {"us8", "ru4", 9, 0, Plain}, {"uk10", "ru7", 0, 0, Pins},
 			{"us16", "ru7", 9, 0, Scene}, {"uk15", "ru9", 9, 0, Scene}, {"ru15", "", 9, 0, Scene}, {"ru16", "us8,us1,us10", 9, 0, Scene}, {"ru18", "us8", 9, 0, Scene}, {"us17", "-", 0, 0, Scene}, {"uk16", "-", 0, 0, Scene}, {"cn17", "-", 0, 0, Scene}, {"us14", "-", 0, 0, Scene}, {"uk17", "us", 0, 0, Scene}, {"us7", "us7,us8", 0, 0, Scene}};
+		// -FLOnly=1+9+14 stages just those, for a quick second look
+		static const TArray<FString> Only = [] { FString W; TArray<FString> L; if (FParse::Value(FCommandLine::Get(), TEXT("FLOnly="), W)) W.ParseIntoArray(L, TEXT("+")); return L; }();
+		while (Only.Num() && DemoNext < (int32)UE_ARRAY_COUNT(Bill) && !Only.Contains(FString::FromInt(DemoNext + 1))) { DemoNext++; DemoFights++; }
 		if (DemoNext >= (int32)UE_ARRAY_COUNT(Bill)) DemoTime = 1001;
 		else
 		{

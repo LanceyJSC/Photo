@@ -91,7 +91,7 @@ void FFLOrder::Stand(int32 I)
 	FActor& X = Actors[I]; FFLPose& P = Poses[I]; X.HitAge += Delta; if (X.bDead) X.DeadAge += Delta;
 	if (X.bHQ)
 	{
-		const float Sink = X.bDead ? Smooth((X.DeadAge - .9f) / 1.6f) : 0; P.bShow = true; P.Pos = X.At + FVector(0, 0, G(X.At.X, X.At.Y) - 8 - 26 * Sink); P.Rot = Spin(1, 0, 0, 5 * Sink); P.Char = X.bDead ? FMath::Clamp(X.DeadAge * .5f, 0.f, .9f) : 0;
+		const float Sink = X.bDead ? Smooth((X.DeadAge - .9f) / 1.6f) : 0; P.bShow = true; P.Pos = X.At + FVector(0, 0, G(X.At.X, X.At.Y) - 8 - 26 * Sink); P.Rot = Spin(1, 0, 0, 5 * Sink) * Spin(0, 0, 1, X.D.X > 0 ? -55 : 55); P.Char = X.bDead ? FMath::Clamp(X.DeadAge * .5f, 0.f, .9f) : 0;
 		if (X.bDead) for (float W : {.45f, .9f, 1.35f, 1.8f}) if (X.DeadAge >= W && X.DeadAge - Delta < W) { Stage->Explosion(P.Pos + FVector(Rnd.FRandRange(-75, 75), Rnd.FRandRange(-20, 50), Rnd.FRandRange(40, 110)), 1.7f); Stage->Sound(TEXT("explosion"), 1.f, .75f); }
 		if (X.bDead && bPuff) Stage->Burn(P.Pos + FVector(Rnd.FRandRange(-60, 60), Rnd.FRandRange(-30, 30), 80), 1.4f);
 		return;
@@ -170,7 +170,7 @@ void FFLOrder::PlayFortify()
 		const float Up = Age < 0 ? 85 * Age * Age * 14 : 0; P.bShow = Age > -.32f; P.Pos = FVector(S.X, S.Y, G(S.X, S.Y) - 2 + Up + (Age > 0 ? 3 * FMath::Exp(-9 * Age) * FMath::Abs(FMath::Sin(22 * Age)) : 0)); P.Rot = Facing(FVector(-Out.Y, Out.X, 0));
 		if (bBuild && At(When)) { Stage->Sound(TEXT("mortar_impact"), .55f, .75f); for (int32 Q = 0; Q < 10; Q++) { const double R = Q * PI / 5; Stage->Dust(P.Pos + FVector(0, 0, 5), FVector(FMath::Cos(R), FMath::Sin(R), .2) * 85, 1.f); } }
 	}
-	if (bBuild) { Cam = P3(400 - 45 * U, 400, 165); Look = P3(35, 20, 45); Fov = 52; } else { Cam = P3(300, 250 - 30 * U, 34 + 6 * U); Look = P3(0, 0, 62); Fov = 50; }
+	if (bBuild) { Cam = P3(400 - 45 * U, 400, 165); Look = P3(35, 20, 45); Fov = 52; } else { Cam = P3(330, 300 - 30 * U, 135 + 10 * U); Look = P3(0, 0, 62); Fov = 50; }
 }
 void FFLOrder::PlaySupport()
 {

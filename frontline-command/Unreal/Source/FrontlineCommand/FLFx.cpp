@@ -28,14 +28,20 @@ void AFLFx::BeginPlay()
 FFLPuff& AFLFx::Add(const TCHAR* Sprite, const FVector& Pos, const FVector& Vel, float Life, float S0, float S1, const FLinearColor& C)
 {
 	FFLPuff& P = Puffs[Next]; Next = (Next + 1) % Puffs.Num();
-	P.Mat->SetTextureParameterValue(TEXT("Sprite"), Tex(Sprite)); P.Pos = Pos; P.Vel = Vel; P.Life = Life; P.Age = 0; P.Size0 = S0; P.Size1 = S1; P.Color = C; P.Angle = Rnd.FRandRange(0, 360); P.Spin = Rnd.FRandRange(-14, 14); P.Gravity = 0; P.Drag = 0; P.FadeIn = .04f; P.Comp->SetVisibility(true); return P;
+	P.Mat->SetTextureParameterValue(TEXT("Sprite"), Tex(Sprite)); P.Pos = Pos; P.Vel = Vel; P.Life = Life; P.Age = 0; P.Size0 = S0; P.Size1 = S1; P.Color = C; P.Angle = Rnd.FRandRange(0, 360); P.Spin = Rnd.FRandRange(-14, 14); P.Gravity = 0; P.Drag = 0; P.FadeIn = .04f; P.bKeep = false; P.Comp->SetVisibility(true); return P;
 }
 void AFLFx::Lamp(const FVector& Pos, float Power, float Life) { FFLLamp& L = Lamps[NextLamp]; NextLamp = (NextLamp + 1) % Lamps.Num(); L.Light->SetWorldLocation(Pos); L.Age = 0; L.Life = Life; L.Power = Power; }
 
-void AFLFx::Blast(const FVector& Base, const FVector& Along, float Delay, float Life, float Size)
+void AFLFx::Blast(const FVector& Base, const FVector& Along, float Delay, float Life, float Size, float Wide)
 {
 	FFLPuff& P = Blasts[NextBlast]; NextBlast = (NextBlast + 1) % Blasts.Num();
-	P.Pos = Base; P.Along = Along; P.Vel = FVector::ZeroVector; P.Drag = 0; P.Gravity = 0; P.Age = -Delay; P.Life = Life; P.Size0 = P.Size1 = Size; P.Angle = Rnd.FRandRange(-6, 6); P.Spin = 0; P.bFlip = Rnd.FRand() < .5f; P.Color = FLinearColor(1, 1, 1, 1); P.Comp->SetVisibility(false);
+	P.Pos = Base; P.Along = Along; P.Vel = FVector::ZeroVector; P.Drag = 0; P.Gravity = 0; P.Age = -Delay; P.Life = Life; P.Size0 = P.Size1 = Size; P.Angle = Rnd.FRandRange(-6, 6); P.Spin = 0; P.bFlip = Rnd.FRand() < .5f; P.Color = FLinearColor(1, 1, 1, 1); P.Wide = Wide; P.Comp->SetVisibility(false);
+}
+void AFLFx::Clear()
+{
+	for (FFLPuff& P : Puffs) if (!P.bKeep) { P.Life = 0; P.Comp->SetVisibility(false); }
+	for (FFLPuff& P : Blasts) { P.Life = 0; P.Comp->SetVisibility(false); }
+	for (TArray<FFLChunk>* All : {&Chunks, &Metal}) for (FFLChunk& C : *All) { C.Life = 0; C.Comp->SetVisibility(false); }
 }
 void AFLFx::Throw(TArray<FFLChunk>& From, int32& Turn, const FVector& Pos, float S, int32 Count, float Big)
 {
@@ -68,7 +74,7 @@ void AFLFx::Far(const FVector& Pos, float S)
 void AFLFx::Muzzle(const FVector& Pos, const FVector& Dir, float S)
 {
 	Add(TEXT("Flash"), Pos + Dir * 12 * S, Dir * 60, .11f, 60 * S, 105 * S, FLinearColor(5, 3.1f, 1.5f, 1)); Add(TEXT("Glow"), Pos + Dir * 10 * S, FVector::ZeroVector, .12f, 95 * S, 120 * S, FLinearColor(1.7f, .75f, .24f, .55f));
-	if (S >= .6f) Blast(Pos - Dir * 3 * S, Dir, 0, .95f, 112 * S);   // a cannon: a real burst of burning gas along the barrel; rocket launches stay below this size
+	if (S >= .6f) Blast(Pos - Dir * 9 * S, Dir, 0, .95f, 125 * S, .62f);   // a cannon: a real burst of burning gas along the barrel; rocket launches stay below this size
 	else Add(TEXT("Fire"), Pos + Dir * 12 * S, Dir * 190 * S, .08f, 26 * S, 40 * S, FLinearColor(3.6f, 2.2f, 1.2f, .9f));
 	for (int32 I = 0; I < 7; I++) { FFLPuff& P = Add(I % 2 ? TEXT("Puff1") : TEXT("Puff0"), Pos + Dir * I * 7 * S, Dir * Rnd.FRandRange(40, 210) * S + Rnd.VRand() * 26 * S, Rnd.FRandRange(.9f, 1.8f), 18 * S, 74 * S, FLinearColor(.36f, .32f, .27f, .42f)); P.Drag = 3; }
 	Lamp(Pos + Dir * 34 * S + FVector(0, 0, 14), 34 * S, .16f); Shake = FMath::Max(Shake, 5.f * S);
@@ -82,7 +88,7 @@ void AFLFx::Explosion(const FVector& Pos, float S, float Drop)
 	for (int32 I = 0; I < 9; I++) { FVector V = Rnd.VRand(); V.Z = FMath::Abs(V.Z) * .8 + .35; FFLPuff& P = Add(I % 3 ? TEXT("Puff2") : TEXT("Puff0"), Pos + V * 12 * S, V * Rnd.FRandRange(40, 130) * S, Rnd.FRandRange(2.f, 4.2f), 40 * S, 165 * S, FLinearColor(.062f, .055f, .048f, .62f)); P.Drag = 1.8f; P.FadeIn = .14f; }
 	for (int32 I = 0; I < 10; I++) { const double A = I * PI / 5; FFLPuff& P = Add(I % 2 ? TEXT("Puff0") : TEXT("Puff1"), Pos - FVector(0, 0, 8), FVector(FMath::Cos(A), FMath::Sin(A), .10) * 270 * S, 1.4f, 22 * S, 100 * S, FLinearColor(.20f, .16f, .11f, .40f)); P.Drag = 3.4f; }   // the shock wave lifts a ring of dust
 	for (int32 I = 0; I < 14; I++) { FVector V = Rnd.VRand(); V.Z = FMath::Abs(V.Z) + .5; FFLPuff& P = Add(TEXT("Glow"), Pos, V * Rnd.FRandRange(150, 420) * S, Rnd.FRandRange(.4f, 1.f), 4 * S, 1.2f * S, FLinearColor(9, 3.6f, 1, 1)); P.Gravity = 520; }
-	FFLPuff& G = Add(TEXT("Scorch"), Pos, FVector::ZeroVector, 7.f, 110 * S, 118 * S, FLinearColor(1, 1, 1, .8f)); G.Drag = -1;   // lies flat on the ground
+	if (Drop > 0) { FFLPuff& G = Add(TEXT("Scorch"), Pos - FVector(0, 0, Drop - 1.5), FVector::ZeroVector, 7.f, 110 * S, 118 * S, FLinearColor(1, 1, 1, .8f)); G.Drag = -1; }   // lies flat on the ground
 	Lamp(Pos + FVector(0, 0, 85 * S), 34 * S * S, .45f); Shake = FMath::Max(Shake, 11.f * S);
 }
 void AFLFx::Tracer(const FVector& From, const FVector& To, float Time, float S) { FFLPuff& P = Add(TEXT("Glow"), From, (To - From) / Time, Time, 11 * S, 11 * S, FLinearColor(9, 4.2f, 1.4f, 1)); P.FadeIn = 0; }
@@ -111,8 +117,8 @@ void AFLFx::Tick(float Dt)
 	if (Emit > .16f)   // one puff of battlefield smoke, taking each fire in turn
 	{
 		Emit = 0; const int32 I = Rnd.RandRange(0, UE_ARRAY_COUNT(FireAt) - 1); const float S = I < 2 ? 1.f : 1.7f;
-		FFLPuff& P = Add(I % 2 ? TEXT("Puff0") : TEXT("Puff2"), FireAt[I] + FVector(Rnd.FRandRange(-22, 22), Rnd.FRandRange(-22, 22), 45), FVector(16, 5, 62) * S, 8.f, 55 * S, 300 * S, FLinearColor(.055f, .048f, .042f, .55f)); P.FadeIn = 1.2f;
-		FFLPuff& F = Add(TEXT("Fire"), FireAt[I] + FVector(Rnd.FRandRange(-20, 20), Rnd.FRandRange(-20, 20), 14), FVector(5, 0, 60) * S, .8f, 42 * S, 20 * S, FLinearColor(5, 3, 1.8f, .85f)); F.FadeIn = .15f;
+		FFLPuff& P = Add(I % 2 ? TEXT("Puff0") : TEXT("Puff2"), FireAt[I] + FVector(Rnd.FRandRange(-22, 22), Rnd.FRandRange(-22, 22), 45), FVector(16, 5, 62) * S, 8.f, 55 * S, 300 * S, FLinearColor(.055f, .048f, .042f, .55f)); P.FadeIn = 1.2f; P.bKeep = true;
+		FFLPuff& F = Add(TEXT("Fire"), FireAt[I] + FVector(Rnd.FRandRange(-20, 20), Rnd.FRandRange(-20, 20), 14), FVector(5, 0, 60) * S, .8f, 42 * S, 20 * S, FLinearColor(5, 3, 1.8f, .85f)); F.FadeIn = .15f; F.bKeep = true;
 	}
 	const APlayerCameraManager* Cam = UGameplayStatics::GetPlayerCameraManager(this, 0);
 	const FVector Eye = Cam ? Cam->GetCameraLocation() : FVector(0, 900, 1000); const FRotationMatrix CamM(Cam ? Cam->GetCameraRotation() : FRotator::ZeroRotator); const FVector Up = CamM.GetUnitAxis(EAxis::Z);
@@ -128,7 +134,8 @@ void AFLFx::Tick(float Dt)
 		const FVector N = bGround ? FVector::UpVector : (Eye - P.Pos).GetSafeNormal(), A = bGround ? FVector::RightVector : Up;   // the quad faces +Z with the top of its picture at -Y
 		const FVector Along = P.bBlast ? (P.Along - N * (P.Along | N)).GetSafeNormal() : A, Top = Along.IsNearlyZero() ? A : Along;
 		const FQuat Q = FQuat(N, FMath::DegreesToRadians(P.Angle)) * FRotationMatrix::MakeFromZY(N, -Top).ToQuat();
-		P.Comp->SetWorldTransform(FTransform(Q, P.bBlast ? P.Pos + Top * 42.9 * S : P.Pos, FVector(P.bBlast && P.bFlip ? -S : S, S, 1)));   // the film's ground line is 7% above the bottom of its picture
+		const double Long = P.bBlast && P.Wide < 1 ? FMath::Lerp(.5, 1.0, (P.Along - N * (P.Along | N)).Size()) : 1;   // a jet of flame coming towards the camera looks shorter
+		P.Comp->SetWorldTransform(FTransform(Q, P.bBlast ? P.Pos + Top * 42.9 * S * Long : P.Pos, FVector((P.bBlast && P.bFlip ? -S : S) * (P.bBlast ? P.Wide : 1.f), S * Long, 1)));   // the film's ground line is 7% above the bottom of its picture
 		if (P.bBlast)   // two neighbouring frames of the film, blended
 		{
 			const float F = FMath::Pow(T, .85f) * 53.f; const int32 A0 = (int32)F, A1 = A0 + 1; P.Mat->SetVectorParameterValue(TEXT("Cells"), FLinearColor((A0 % 8) / 8.f, (A0 / 8) / 8.f, (A1 % 8) / 8.f, (A1 / 8) / 8.f)); P.Mat->SetScalarParameterValue(TEXT("Mix"), F - A0); P.Mat->SetScalarParameterValue(TEXT("Fade"), FMath::Min(1.f, (1 - T) * 3));
@@ -136,7 +143,7 @@ void AFLFx::Tick(float Dt)
 		else if (!P.bNumber)
 		{
 			// smoke drifting right up to the camera thins out instead of blacking out the whole picture
-			const float Near = bGround ? 1.f : FMath::Clamp(((float)FVector::Dist(Eye, P.Pos) - 45 * S - 25) / 110.f, 0.f, 1.f);
+			const float Near = bGround ? 1.f : FMath::Clamp(((float)FVector::Dist(Eye, P.Pos) - 65 * S - 30) / (110.f + 80 * S), 0.f, 1.f);
 			FLinearColor C = P.Color; C.A *= Near * FMath::Clamp(P.FadeIn > 0 ? P.Age / P.FadeIn : 1.f, 0.f, 1.f) * FMath::Pow(1 - T, bGround ? .5f : 1.1f); P.Comp->SetVisibility(C.A > .004f); P.Mat->SetVectorParameterValue(TEXT("Color"), C);
 		}
 	};

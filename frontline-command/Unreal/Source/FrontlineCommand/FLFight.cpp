@@ -84,7 +84,7 @@ void FFLFight::Move(float Dt)
 	{
 		FState& X = S[I]; FFLPose& P = Pose[I]; const bool bMine = Sh.Who == I; X.FireAge += Dt; X.HitAge += Dt; if (X.bDead) X.DeadAge += Dt;
 		const FVector D = X.Dir; const float Age = X.FireAge, Hit = X.HitAge, Dead = X.bDead ? X.DeadAge : 0; P.Scale = X.bHQ ? 1.f : X.K.Scale; P.bShow = !bTable; P.Body = FQuat::Identity; P.bDoors = false; P.Gone = X.Gone;
-		const FQuat Face = X.bHQ ? Turn(0, 0, 1, D.X > 0 ? -35 : 35) : FRotationMatrix::MakeFromXZ(D, FVector::UpVector).ToQuat();
+		const FQuat Face = X.bHQ ? Turn(0, 0, 1, D.X > 0 ? -55 : 55) : FRotationMatrix::MakeFromXZ(D, FVector::UpVector).ToQuat();
 		const float Jolt = X.K.Round == EFLRound::Shell ? 1.f : X.K.Round == EFLRound::Missile ? .35f : .10f;
 		// arriving: steady speed, then braking to a halt on the mark
 		const float V = X.K.Move == EFLMove::Hover ? 460.f : 300.f, Stop = .75f, Brake = .75f; float Back = 0, Speed = 0;
@@ -109,7 +109,7 @@ void FFLFight::Move(float Dt)
 			const float Rock = Rough + Idle + Dip * 3.4f - 4.6f * Jolt * FMath::Exp(-3.6f * Age) * FMath::Sin(9 * Age) + 3.6f * FMath::Exp(-4.f * Hit) * FMath::Sin(13 * Hit), Roll = 2.2f * FMath::Exp(-4.f * Hit) * FMath::Sin(15 * Hit) + (Speed > 1 ? FMath::Clamp((float)Yaw * 9, -2.f, 2.f) + .5f * FMath::Sin(Clock * 5.1f) : 0);
 			P.Rot = FRotationMatrix::MakeFromXZ((D + FVector(0, Yaw, 0)).GetSafeNormal(), FVector::UpVector).ToQuat() * Turn(0, 1, 0, Slope) * Turn(1, 0, 0, -Lean); P.Body = Turn(0, 1, 0, Rock) * Turn(1, 0, 0, Roll);
 			P.Pos -= D * 6.0 * Jolt * FMath::Exp(-5.f * Age) * (Age < 90 ? 1 : 0) * FMath::Min(1.f, Age * 25);
-			P.Travel = -Back; const float Kick = X.K.Shots > 1 ? 9.f : 52.f; P.Recoil = X.K.Round != EFLRound::Missile && Age < 5 ? Kick * FMath::Min(1.f, Age * 40) * FMath::Exp((X.K.Shots > 1 ? -28.f : -4.5f) * Age) : 0;
+			P.Travel = -Back; const float Kick = X.K.Shots > 1 ? 9.f : 24.f; P.Recoil = X.K.Round != EFLRound::Missile && Age < 5 ? Kick * FMath::Min(1.f, Age * 40) * FMath::Exp((X.K.Shots > 1 ? -28.f : -4.5f) * Age) : 0;
 			// the turret looks for its target while the hull arrives, then swings on to it
 			const bool bAiming = Sh.Kind == EShot::Fire && bMine, bAimed = X.Fired > 0; P.Turret = bAimed ? 0 : X.Swing * (X.K.bArc ? .4f : 1.f) * (bAiming ? 1 - Soft(T / (Pre(I) * .85f)) : 1.f);
 			if (X.bDead)
@@ -246,7 +246,7 @@ void FFLFight::Film(float Dt)
 	case EShot::Advance:
 		if (M == EFLMove::Ground) { Cam = From(Ground, D, 330 * Z, 300 * Z, 24 + 6 * U); Look = From(P.Pos, D, 40, 0, 40); Fov = 40 - 3 * U; }
 		else if (M == EFLMove::Foot) { Cam = From(Ground, D, 230 - 30 * U, 200 - 20 * U, 30 + 8 * U); Look = From(Ground, D, -40 + 20 * U, 6, 24); Fov = 44; }
-		else if (M == EFLMove::Hover) { Cam = From(Ground, D, 420, 330, 28 + 14 * U); Look = From(P.Pos, D, 0, 0, -20); Fov = 48 - 4 * U; }
+		else if (M == EFLMove::Hover) { Cam = From(Ground, D, 420, 330, 28 + 14 * U); Look = From(P.Pos, D, 0, 0, 0); Fov = 58 - 4 * U; }
 		else { Cam = From(Ground, D, 60, 120, 26); Look = P.Pos - FVector(0, 0, 90); Fov = 62; }
 		break;
 	case EShot::Wide:   // from behind the attacker, looking across the whole field at the other side
@@ -256,9 +256,9 @@ void FFLFight::Film(float Dt)
 	case EShot::Fire:
 	{
 		const float Punch = X.FireAge < 2 ? 5 * X.K.Flash * FMath::Exp(-7 * X.FireAge) : 0; const FVector To = Aim(1 - I);
-		if (M == EFLMove::Ground) { if (View == 0) { Cam = From(P.Pos, D, (-460 + 30 * U) * Z, 150 * Z, 112 * Z); Look = FMath::Lerp(From(P.Pos, D, 90, 0, 56), To, Flies(S[1 - I].K.Move) && !S[1 - I].bHQ ? .20 : .55); Fov = 30; } else { Cam = From(P.Pos, D, (400 - 18 * U) * Z, 215 * Z, 24 * Z); Look = From(P.Pos, D, 30, 0, X.K.Round == EFLRound::Missile ? 78 : 52); Fov = 40; } }
+		if (M == EFLMove::Ground) { if (View == 0) { Cam = From(P.Pos, D, (-460 + 30 * U) * Z, 150 * Z, 112 * Z); Look = FMath::Lerp(From(P.Pos, D, 90, 0, 56), To, Flies(S[1 - I].K.Move) && !S[1 - I].bHQ ? .20 : .55); Fov = 30; } else { Cam = From(P.Pos, D, (400 - 18 * U) * Z, 215 * Z, 24 * Z); const bool bHigh = X.K.bArc && X.K.Round == EFLRound::Shell; Look = From(P.Pos, D, bHigh ? 60 : 30, 0, X.K.Round == EFLRound::Missile ? 78 : bHigh ? 92 : 52); Fov = bHigh ? 54 : 44; } }
 		else if (M == EFLMove::Foot) { if (View == 0) { Cam = From(P.Pos, D, -215 + 14 * U, 128, 64); Look = From(P.Pos, D, 330, -20, 22); Fov = 40; } else { Cam = From(P.Pos, D, 190 - 14 * U, 175, 30); Look = From(P.Pos, D, -14, 12, 24); Fov = 44; } if (Air.Num()) Look = FMath::Lerp(Look, Air[0].Pos, .25 * Soft((X.FireAge - .1f) * 3)); }
-		else if (M == EFLMove::Hover) { if (View == 0) { Cam = From(P.Pos, D, -640 + 30 * U, 230, 96); Look = FMath::Lerp(P.Pos, To, .35); Fov = 38; } else { Cam = From(P.Pos, D, 380, 250, -110); Look = From(P.Pos, D, 10, 0, -6); Fov = 42; } }
+		else if (M == EFLMove::Hover) { if (View == 0) { Cam = From(P.Pos, D, -640 + 30 * U, 230, 96); Look = FMath::Lerp(P.Pos, To, .35); Fov = 38; } else { Cam = From(P.Pos, D, 380, 250, -110); Look = From(P.Pos, D, 10, 0, 10); Fov = 54; } }
 		else   // beside and a little below, to see the weapon leave, fall clear and light
 		{
 			const double Ride = X.Fired ? FMath::Min(1.0, X.FireAge * 1.2) : 0; const bool bBomb = X.K.Round == EFLRound::Bomb; if (View == 0) { Cam = From(P.Pos, D, (-190 + 60 * U) * Z, 205 * Z, (bBomb ? -62 : -40) * Z); Look = From(P.Pos, D, 55 * Z, 20, bBomb ? -40 : -14); } else { Cam = From(P.Pos, D, (225 - 30 * U) * Z, 175 * Z, (bBomb ? -70 : -52) * Z); Look = From(P.Pos, D, 0, 20, bBomb ? -50 : -14); }
@@ -276,12 +276,13 @@ void FFLFight::Film(float Dt)
 		if (X.bHQ) { Cam = From(Ground, D, 430 + 16 * U, 320, 44 + 20 * U); Look = From(Ground, D, 0, 0, 84); Fov = 46; }
 		else if (M == EFLMove::Ground) { if (View == 0) { Cam = From(Ground, D, 330 * Z, (300 - 20 * U) * Z, 26 + 8 * U); Look = From(P.Pos, D, 6, 0, 52 + 12 * U); Fov = 40; } else { Cam = From(Ground, D, (-430 + 20 * U) * Z, 190 * Z, 104 * Z); Look = From(P.Pos, D, 160, 0, 40); Fov = 36; } }
 		else if (M == EFLMove::Foot) { Cam = From(Ground, D, 215, 205 - 10 * U, 34 + 8 * U); Look = From(Ground, D, -24, 8, 22); Fov = 44; }
-		else if (M == EFLMove::Hover) { Cam = From(X.Base + FVector(0, 0, Hover), D, 330, 330, -180 + 16 * U); Look = P.Pos; Fov = 46; }
+		else if (M == EFLMove::Hover) { Cam = From(X.Base + FVector(0, 0, Hover), D, 330, 330, -180 + 16 * U); Look = P.Pos; Fov = 54; }
 		else { Cam = From(X.Base + D * (-140 + T * 420 * X.K.Speed) + FVector(0, 0, High), D, 150 * Z, 350 * Z, 46); Look = FMath::Lerp(X.Base + D * (-140 + T * 420 * X.K.Speed) + FVector(0, 0, High), P.Pos, .8); Fov = 52; }
 		break;
 	}
 	if (bTable) { Fade = Sh.Kind == EShot::Dive ? FMath::Clamp((T - Len + .13f) / .12f, 0.f, 1.f) : FMath::Clamp(1 - T / .16f, 0.f, 1.f); return; }
-	Cam.Z = FMath::Max(Cam.Z, (double)Stage->Ground(Cam.X, Cam.Y) + (X.bHQ && (Sh.Kind == EShot::Fire || Sh.Kind == EShot::Impact) ? 78 : 13));   // above the tall grass when a headquarters is in view Cam += FVector(FMath::PerlinNoise1D(Clock * .9f), FMath::PerlinNoise1D(Clock * 1.1f + 7), FMath::PerlinNoise1D(Clock * 1.3f + 3)) * 3;   // hand held
+	Cam.Z = FMath::Max(Cam.Z, (double)Stage->Ground(Cam.X, Cam.Y) + (X.bHQ && (Sh.Kind == EShot::Fire || Sh.Kind == EShot::Impact) ? 78 : 13));   // above the tall grass when a headquarters is in view
+	Cam += FVector(FMath::PerlinNoise1D(Clock * .9f), FMath::PerlinNoise1D(Clock * 1.1f + 7), FMath::PerlinNoise1D(Clock * 1.3f + 3)) * 3;   // hand held
 	const bool bFirst = Shots[Index - 1].Kind == EShot::Dive, bLast = Shots[Index + 1].Kind == EShot::Home; Fade = FMath::Max(bFirst ? FMath::Clamp(1 - T / .16f, 0.f, 1.f) : 0.f, bLast ? FMath::Clamp((T - Len + .14f) / .13f, 0.f, 1.f) : 0.f);
 }
 

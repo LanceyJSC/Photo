@@ -16,7 +16,7 @@ struct FFLPuff
 	FVector Pos = FVector::ZeroVector, Vel = FVector::ZeroVector;
 	FLinearColor Color = FLinearColor::White;
 	float Age = 0, Life = 0, Size0 = 1, Size1 = 1, Spin = 0, Angle = 0, Gravity = 0, Drag = 0, FadeIn = .1f;
-	bool bNumber = false, bBlast = false, bFlip = false;
+	bool bNumber = false, bBlast = false, bFlip = false, bKeep = false; float Wide = 1;
 	FVector Along = FVector::UpVector;   // which way a filmed explosion bursts: up from the ground, or out of a gun
 };
 USTRUCT()
@@ -57,11 +57,12 @@ public:
 	void Wreck(const FVector& Pos, float Size);                       // torn metal and burning fragments
 	void Far(const FVector& Pos, float Size);                         // a shell landing in the distance
 	void Number(const FVector& Pos, int32 Value, const FLinearColor& C);
+	void Clear();                                                     // a new film starts: takes away what the last one left in the air
 	float Shake = 0;   // the camera reads this
 private:
 	FFLPuff& Add(const TCHAR* Sprite, const FVector& Pos, const FVector& Vel, float Life, float S0, float S1, const FLinearColor& C);
 	void Lamp(const FVector& Pos, float Power, float Life);
-	void Blast(const FVector& Base, const FVector& Along, float Delay, float Life, float Size);   // plays the filmed explosion, bursting from Base
+	void Blast(const FVector& Base, const FVector& Along, float Delay, float Life, float Size, float Wide = 1);   // plays the filmed explosion, bursting from Base
 	void Throw(TArray<FFLChunk>& From, int32& Turn, const FVector& Pos, float Size, int32 Count, float Big);
 	UPROPERTY() TArray<FFLPuff> Puffs;
 	UPROPERTY() TArray<FFLPuff> Numbers;

@@ -71,16 +71,18 @@ def baked(name, two):
     f = plus(mul(m, plus(add(times(dm, 'R', .9, -450, 1400), '', times(dm, 'G', .45, -450, 1500), '', -300, 1450), '', -.675, -200, 1450), '', amt, '', -100, 1450), '', 1., 0, 1450); rough = add(mk, 'G', mul(m, plus(times(dm, 'G', -.22, -300, 1600), '', .11, -200, 1600), '', amt, '', -100, 1600), '', 0, 1600)
     bend = mul(m, mul(m, dn, 'RGB', node(m, u.MaterialExpressionConstant3Vector, -450, 1900, constant=u.LinearColor(.6, .6, 0, 0)), '', -300, 1800), '', amt, '', -150, 1800)
     ME.connect_material_property(mul(m, soot, '', f, '', 100, -400), '', P.MP_BASE_COLOR); ME.connect_material_property(rough, '', P.MP_ROUGHNESS); ME.connect_material_property(mk, 'B', P.MP_METALLIC); ME.connect_material_property(add(n, 'RGB', bend, '', 50, 400), '', P.MP_NORMAL)
-    ME.connect_material_property(mul(m, mul(m, bc, 'RGB', mk, 'R', -350, -200), '', scalar(m, 'Glow', 12., 700), '', -150, -200), '', P.MP_EMISSIVE_COLOR); return done(m, True)
+    ME.connect_material_property(scalar(m, 'Shine', .5, 2200), '', P.MP_SPECULAR); ME.connect_material_property(mul(m, mul(m, bc, 'RGB', mk, 'R', -350, -200), '', scalar(m, 'Glow', 12., 700), '', -150, -200), '', P.MP_EMISSIVE_COLOR); return done(m, True)
 def baked_flat(name):   # no normal map, for grass and wire
-    m = material(name, two=True); bc = texp(m, 'BC', 'T_Plate_BC', -400); mk = texp(m, 'Masks', 'T_Plate_M', 0, ST.SAMPLERTYPE_MASKS); ME.connect_material_property(bc, 'RGB', P.MP_BASE_COLOR); ME.connect_material_property(mk, 'G', P.MP_ROUGHNESS); ME.connect_material_property(mk, 'B', P.MP_METALLIC); return done(m, True)
+    m = material(name, two=True); bc = texp(m, 'BC', 'T_Plate_BC', -400); mk = texp(m, 'Masks', 'T_Plate_M', 0, ST.SAMPLERTYPE_MASKS); ME.connect_material_property(bc, 'RGB', P.MP_BASE_COLOR); ME.connect_material_property(mk, 'G', P.MP_ROUGHNESS); ME.connect_material_property(mk, 'B', P.MP_METALLIC); ME.connect_material_property(scalar(m, 'Shine', .15, 700), '', P.MP_SPECULAR); return done(m, True)
 solid, thin, flat = baked('M_Baked', False), baked('M_BakedTwoSided', True), baked_flat('M_BakedFlat')
 m = material('M_Face'); t = texp(m, 'Face', 'T_CardBack', -200); d = colour(m, 'Tint', (1, 1, 1, 1), 200); b = mul(m, t, 'RGB', d, '', -350, 0); ME.connect_material_property(b, '', P.MP_BASE_COLOR); ME.connect_material_property(mul(m, b, '', scalar(m, 'Lift', .16, 500), '', -150, 200), '', P.MP_EMISSIVE_COLOR); ME.connect_material_property(scalar(m, 'Rough', .9, 650), '', P.MP_ROUGHNESS); ME.connect_material_property(scalar(m, 'Shine', 0., 800), '', P.MP_SPECULAR); done(m)   # no shine, or the low sun washes the photos out
 # the photographed sky, lit by itself. Marked as sky, so the light from above follows it too
 t = EA.load_asset(G + 'Textures/T_Sky')
 if t: t.set_editor_property('address_y', u.TextureAddress.TA_CLAMP); t.set_editor_property('mip_gen_settings', u.TextureMipGenSettings.TMGS_NO_MIPMAPS); t.set_editor_property('lod_group', u.TextureGroup.TEXTUREGROUP_SKYBOX)
 m = material('M_Sky', unlit=True, two=True); m.set_editor_property('is_sky', True); t = texp(m, 'Sky', 'T_Sky', 0); ME.connect_material_property(mul(m, t, 'RGB', scalar(m, 'Bright', 1., 300), '', -300, 0), '', P.MP_EMISSIVE_COLOR); done(m)
-m = material('M_Horizon'); ME.connect_material_property(colour(m, 'Color', (.075, .068, .030, 1), 0), '', P.MP_BASE_COLOR); ME.connect_material_property(scalar(m, 'Rough', 1., 300), '', P.MP_ROUGHNESS); ME.connect_material_property(scalar(m, 'Shine', 0., 450), '', P.MP_SPECULAR); done(m)
+# the plain turns into the colour of the haze by itself as it nears the horizon, so it meets the lowest part of the sky without a line
+m = material('M_Horizon'); far = node(m, u.MaterialExpressionSaturate, -300, 700); ME.connect_material_expressions(fixed(m, u.MaterialExpressionMultiply, fixed(m, u.MaterialExpressionSubtract, node(m, u.MaterialExpressionPixelDepth, -900, 700), '', 6000., -700, 700), '', 1 / 26000., -500, 700), '', far, ''); black = node(m, u.MaterialExpressionConstant3Vector, -500, 900, constant=u.LinearColor(0, 0, 0, 0))
+ME.connect_material_property(lerp(m, colour(m, 'Color', (.075, .068, .030, 1), 0), '', black, '', far, '', -150, 0), '', P.MP_BASE_COLOR); ME.connect_material_property(lerp(m, black, '', colour(m, 'Haze', (.335, .345, .350, 1), 1100), '', far, '', -150, 900), '', P.MP_EMISSIVE_COLOR); ME.connect_material_property(scalar(m, 'Rough', 1., 300), '', P.MP_ROUGHNESS); ME.connect_material_property(scalar(m, 'Shine', 0., 450), '', P.MP_SPECULAR); done(m)
 m = material('M_Number', u.BlendMode.BLEND_MASKED); uv = node(m, u.MaterialExpressionTextureCoordinate, -1200, 0, u_tiling=.125, v_tiling=.25); off = node(m, u.MaterialExpressionVectorParameter, -1200, 200, parameter_name='UVOff', default_value=u.LinearColor(0, 0, 0, 0)); mask = node(m, u.MaterialExpressionComponentMask, -1050, 200, r=True, g=True, b=False, a=False); ME.connect_material_expressions(off, '', mask, '')
 add = node(m, u.MaterialExpressionAdd, -900, 0); ME.connect_material_expressions(uv, '', add, 'A'); ME.connect_material_expressions(mask, '', add, 'B'); t = texp(m, 'Numbers', 'T_Numbers', 0); ME.connect_material_expressions(add, '', t, 'UVs'); c = colour(m, 'Color', (.88, .80, .62, 1), 300)
 ME.connect_material_property(c, '', P.MP_BASE_COLOR); ME.connect_material_property(mul(m, c, '', scalar(m, 'Lift', .45, 500), '', -300, 300), '', P.MP_EMISSIVE_COLOR); ME.connect_material_property(t, 'A', P.MP_OPACITY_MASK); done(m)
@@ -95,20 +97,29 @@ def ground():
     ADD, SUB, MUL = u.MaterialExpressionAdd, u.MaterialExpressionSubtract, u.MaterialExpressionMultiply
     def edge(channel, a, ab, b, bb, k, y):   # clamp(mask * a - b + surface * k)
         e = node(m, ADD, -150, y); ME.connect_material_expressions(fixed(m, SUB, fixed(m, MUL, mask, channel, ab, -450, y), '', bb, -300, y), '', e, 'A'); ME.connect_material_expressions(fixed(m, MUL, a, b, k, -300, y + 120), '', e, 'B'); s = node(m, u.MaterialExpressionSaturate, 0, y); ME.connect_material_expressions(e, '', s, ''); return s
-    diff = node(m, SUB, -450, -1000); ME.connect_material_expressions(T['Turf', 'BC'], 'G', diff, 'A'); ME.connect_material_expressions(fixed(m, MUL, T['Soil', 'BC'], 'G', 2., -600, -1000), '', diff, 'B')
-    g, r = edge('R', diff, 2.4, '', .75, 2.5, -1200), edge('B', T['Stones', 'BC'], 2.2, 'G', .96, 3., -900)
+    # far away the scans fade to their average colour, or their repeats show as rows of dots on the hills
+    far = node(m, u.MaterialExpressionSaturate, -100, 2300); ME.connect_material_expressions(fixed(m, MUL, fixed(m, SUB, node(m, u.MaterialExpressionPixelDepth, -500, 2300), '', 1800., -350, 2300), '', 1 / 4500., -220, 2300), '', far, '')
+    MEAN = dict(Soil=(.112, .069, .032), Turf=(.106, .0955, .028), Stones=(.092, .063, .032)); full, green = {}, {}
+    for i, (n, c) in enumerate(MEAN.items()):
+        full[n] = lerp(m, T[n, 'BC'], 'RGB', node(m, u.MaterialExpressionConstant3Vector, -300, 2450 + i * 200, constant=u.LinearColor(*c, 0)), '', far, '', -100, 2450 + i * 200)
+        green[n] = lerp(m, T[n, 'BC'], 'G', node(m, u.MaterialExpressionConstant, -300, 2550 + i * 200, r=c[1]), '', far, '', -100, 2550 + i * 200)
+    diff = node(m, SUB, -450, -1000); ME.connect_material_expressions(green['Turf'], '', diff, 'A'); ME.connect_material_expressions(fixed(m, MUL, green['Soil'], '', 2., -600, -1000), '', diff, 'B')
+    g, r = edge('R', diff, 2.4, '', .75, 2.5, -1200), edge('B', green['Stones'], 2.2, '', .96, 3., -900)
     def three(s, y, out='RGB'): return lerp(m, lerp(m, T['Soil', s], out, T['Turf', s], out, g, '', 200, y), '', T['Stones', s], out, r, '', 380, y)
-    col = mul(m, three('BC', -600), '', fixed(m, MUL, tint, 'RGB', 2., 200, -1150), '', 560, -600); wet = colour(m, 'Wet', (.38, .36, .34, 1), 1700)
+    col = mul(m, lerp(m, lerp(m, full['Soil'], '', full['Turf'], '', g, '', 200, -600), '', full['Stones'], '', r, '', 380, -600), '', fixed(m, MUL, tint, 'RGB', 2., 200, -1150), '', 560, -600); wet = colour(m, 'Wet', (.38, .36, .34, 1), 1700)
     ME.connect_material_property(lerp(m, col, '', mul(m, col, '', wet, '', 700, -400), '', mask, 'G', 880, -600), '', P.MP_BASE_COLOR); ME.connect_material_property(lerp(m, three('M', 200, 'G'), '', scalar(m, 'WetRough', .07, 1900), '', mask, 'G', 880, 200), '', P.MP_ROUGHNESS)
-    flat_n = node(m, u.MaterialExpressionConstant3Vector, 560, 900, constant=u.LinearColor(0, 0, 1, 0)); ME.connect_material_property(lerp(m, three('N', 700), '', flat_n, '', mask, 'G', 880, 700), '', P.MP_NORMAL); return done(m)
+    flat_n = node(m, u.MaterialExpressionConstant3Vector, 560, 900, constant=u.LinearColor(0, 0, 1, 0)); ME.connect_material_property(lerp(m, three('N', 700), '', flat_n, '', mask, 'G', 880, 700), '', P.MP_NORMAL)
+    ME.connect_material_property(lerp(m, scalar(m, 'Shine', .10, 2100), '', node(m, u.MaterialExpressionConstant, 700, 1100, r=.5), '', mask, 'G', 880, 1100), '', P.MP_SPECULAR); return done(m)   # dry earth hardly shines; with the usual shine it looked like snow against the sun
 gm = ground()
 def blast():
     """The filmed explosion: 64 frames in a square sheet. Cells holds the corners of two frames and Mix blends them."""
     m = material('M_Blast', u.BlendMode.BLEND_TRANSLUCENT, True, True); uv = node(m, u.MaterialExpressionTextureCoordinate, -1300, 0, u_tiling=.125, v_tiling=.125); c = colour(m, 'Cells', (0, 0, .125, 0), 700); t = []
     for i, chan in enumerate((('R', 'G'), ('B', 'A'))):
         ap = node(m, u.MaterialExpressionAppendVector, -1100, 200 + i * 300); ME.connect_material_expressions(c, chan[0], ap, 'A'); ME.connect_material_expressions(c, chan[1], ap, 'B'); ad = node(m, u.MaterialExpressionAdd, -950, i * 300); ME.connect_material_expressions(uv, '', ad, 'A'); ME.connect_material_expressions(ap, '', ad, 'B'); s = texp(m, f'Film{i}', 'T_Blast', i * 300); ME.connect_material_expressions(ad, '', s, 'UVs'); t.append(s)
-    mix = scalar(m, 'Mix', 0., 900); col = lerp(m, t[0], 'RGB', t[1], 'RGB', mix, '', -400, 0); al = lerp(m, t[0], 'A', t[1], 'A', mix, '', -400, 300); pw = node(m, u.MaterialExpressionPower, -250, 0, const_exponent=1.6); ME.connect_material_expressions(col, '', pw, 'Base')
-    ME.connect_material_property(mul(m, pw, '', colour(m, 'Heat', (3.2, 2.5, 1.85, 0), 1050), '', -100, 0), '', P.MP_EMISSIVE_COLOR); fade = node(m, u.MaterialExpressionDepthFade, -250, 500, fade_distance_default=24.); ME.connect_material_property(mul(m, mul(m, al, '', scalar(m, 'Fade', 1., 1200), '', -250, 300), '', fade, '', -100, 300), '', P.MP_OPACITY); return done(m)
+    mix = scalar(m, 'Mix', 0., 900); col = lerp(m, t[0], 'RGB', t[1], 'RGB', mix, '', -400, 0); al = lerp(m, t[0], 'A', t[1], 'A', mix, '', -400, 300); pw = node(m, u.MaterialExpressionPower, -250, 0, const_exponent=1.3); ME.connect_material_expressions(col, '', pw, 'Base')
+    hot = node(m, u.MaterialExpressionSaturate, -120, 1050); red = node(m, u.MaterialExpressionComponentMask, -200, 950, r=True, g=False, b=False, a=False); ME.connect_material_expressions(pw, '', red, '')
+    ME.connect_material_expressions(fixed(m, u.MaterialExpressionSubtract, fixed(m, u.MaterialExpressionMultiply, red, '', 1.6, -180, 1000), '', .3, -150, 1000), '', hot, '')   # the brightest parts of the film are cream: only they are turned to orange fire, the smoke keeps its grey
+    ME.connect_material_property(mul(m, pw, '', lerp(m, colour(m, 'Smoke', (2.15, 1.7, 1.3, 0), 1050), '', colour(m, 'Heat', (2.4, 1.2, .45, 0), 1250), '', hot, '', -110, 1100), '', -100, 0), '', P.MP_EMISSIVE_COLOR); fade = node(m, u.MaterialExpressionDepthFade, -250, 500, fade_distance_default=24.); ME.connect_material_property(mul(m, mul(m, al, '', scalar(m, 'Fade', 1., 1200), '', -250, 300), '', fade, '', -100, 300), '', P.MP_OPACITY); return done(m)
 blast()
 TILES = {'GroundNear': (24.286, 15.), 'GroundFar': (100., 79.286), 'GroundEdge': (100., 79.286)}   # repeats of the 2.8 m surfaces across each ground model
 for n, (a, b) in TILES.items():
@@ -124,6 +135,8 @@ for n in painted:
     if EA.does_asset_exist(p): EA.delete_asset(p)
     i = TOOLS.create_asset('MI_' + n, G + 'Materials', u.MaterialInstanceConstant, u.MaterialInstanceConstantFactoryNew()); ME.set_material_instance_parent(i, parent)
     for par, suf in (('BC', 'BC'), ('Masks', 'M')) + ((('Normal', 'N'),) if has_n else ()): ME.set_material_instance_texture_parameter_value(i, par, EA.load_asset(G + f'Textures/T_{n}_{suf}'))
+    if has_n and n.startswith(('Stone', 'Ruin', 'Soldier', 'Tuft')): ME.set_material_instance_scalar_parameter_value(i, 'Shine', .15)
+    if n == 'Debris': ME.set_material_instance_scalar_parameter_value(i, 'Char', .7)   # sooty, or torn metal shines like new in the flash
     tile = os.path.join(SRC, 'Detail', n + '.txt')
     if has_n and os.path.exists(tile): rep, much = [float(v) for v in open(tile).read().split()]; ME.set_material_instance_scalar_parameter_value(i, 'DetailTile', rep); ME.set_material_instance_scalar_parameter_value(i, 'Detail', much)
     ME.update_material_instance(i); mesh and mesh.set_material(0, i)
