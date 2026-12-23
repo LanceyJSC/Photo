@@ -109,8 +109,8 @@ void AFLFx::Throw(TArray<FFLChunk>& From, int32& Turn, const FVector& Pos, float
 // ---------- what the game asks for ----------
 void AFLFx::Flame(const FVector& Pos, const FVector& Dir, float S)
 {
-	FFLPuff& G = Add(TEXT("Glow"), Pos, FVector::ZeroVector, .045f, 40 * S, 34 * S, FLinearColor(3.f, 1.5f, .55f, .8f)); G.FadeIn = 0;
-	for (int32 I = 0; I < 2; I++) { FFLPuff& F = Add(TEXT("Fire"), Pos - Dir * (7 + I * 12) * S, -Dir * 60, .055f, (17 - I * 4) * S, 9 * S, FLinearColor(6.f, 3.8f, 2.f, .9f)); F.FadeIn = 0; }
+	FFLPuff& G = Add(TEXT("Glow"), Pos, FVector::ZeroVector, .018f, 40 * S, 34 * S, FLinearColor(3.f, 1.5f, .55f, .8f)); G.FadeIn = 0;
+	for (int32 I = 0; I < 3; I++) { FFLPuff& F = Add(TEXT("Fire"), Pos - Dir * (6 + I * 10) * S, FVector::ZeroVector, .018f, (18 - I * 4) * S, (17 - I * 4) * S, FLinearColor(6.f, 3.8f, 2.f, .9f)); F.FadeIn = 0; }   // for one picture only: it is asked for again, further on, in the next
 }
 void AFLFx::Wreck(const FVector& Pos, float S)
 {
@@ -129,7 +129,7 @@ void AFLFx::Far(const FVector& Pos, float S)
 void AFLFx::Muzzle(const FVector& Pos, const FVector& Dir, float S)
 {
 	Add(TEXT("Flash"), Pos + Dir * 12 * S, Dir * 60, .07f, 50 * S, 90 * S, FLinearColor(9, 5.4f, 2.4f, 1)); Add(TEXT("Glow"), Pos + Dir * 10 * S, FVector::ZeroVector, .10f, 85 * S, 110 * S, FLinearColor(1.7f, .75f, .24f, .45f));
-	if (S >= .3f) { FFLPyro& B = Pyro(EFLPyro::Muzzle, Pos - Dir * 4 * S, 1.5f, 150 * S, 175 * S, Powder, 1.8f); B.Along = Dir; B.Vel = FVector(10, 3, 8); }   // burning gas driven out along the barrel, then its smoke
+	if (S >= .3f) { FFLPyro& B = Pyro(EFLPyro::Muzzle, Pos - Dir * 8 * S, 1.5f, 205 * S, 240 * S, Powder, 1.3f); B.Along = Dir; B.Vel = FVector(10, 3, 8); }   // burning gas driven out along the barrel, then its smoke
 	else Add(TEXT("Fire"), Pos + Dir * 12 * S, Dir * 190 * S, .05f, 26 * S, 40 * S, FLinearColor(6.f, 3.6f, 1.8f, .9f));
 	if (S >= .3f) for (int32 I = 0; I < 4; I++) { FFLPyro& P = Pyro(EFLPyro::Billow, Pos + Dir * (20 + I * 22) * S, Rnd.FRandRange(1.8f, 3.2f), 34 * S, 150 * S, Powder); P.Vel = Dir * Rnd.FRandRange(60, 190) * S + FVector(12, 4, 10); P.Drag = 2.4f; P.FadeIn = .12f; P.Fade = .42f; }
 	Lamp(Pos + Dir * 34 * S + FVector(0, 0, 14), 60 * S, .14f); Shake = FMath::Max(Shake, 5.f * S);
@@ -151,7 +151,7 @@ void AFLFx::Explosion(const FVector& Pos, float S, float Drop)
 	Lamp(Pos + FVector(0, 0, 85 * S), 60 * S * S, .5f); Shake = FMath::Max(Shake, 11.f * S);
 }
 void AFLFx::Tracer(const FVector& From, const FVector& To, float Time, float S) { FFLPuff& P = Add(TEXT("Glow"), From, (To - From) / Time, Time, 8 * S, 8 * S, FLinearColor(16, 7.4f, 2.4f, 1)); P.FadeIn = 0; }
-void AFLFx::Trail(const FVector& Pos, float S) { FFLPyro& P = Pyro(EFLPyro::Billow, Pos, 3.f, 11 * S, 78 * S, White); P.Vel = Rnd.VRand() * 6 + FVector(5, 2, 2); P.Drag = 1; P.FadeIn = .04f; P.Fade = .62f; P.Start = Rnd.FRandRange(.28f, .42f); }
+void AFLFx::Trail(const FVector& Pos, float S) { FFLPyro& P = Pyro(EFLPyro::Billow, Pos + Rnd.VRand() * 2 * S, 3.4f, 34 * S, 92 * S, White); P.Vel = Rnd.VRand() * 5 + FVector(5, 2, 2); P.Drag = 1; P.FadeIn = .04f; P.Fade = .5f; P.Start = Rnd.FRandRange(.40f, .52f); }
 void AFLFx::Dust(const FVector& Pos, const FVector& Vel, float S) { FFLPyro& P = Pyro(EFLPyro::Billow, Pos + Rnd.VRand() * 6, Rnd.FRandRange(1.4f, 2.8f), 18 * S, 112 * S, Dry); P.Vel = Vel + Rnd.VRand() * 12; P.Drag = 2.f; P.FadeIn = .14f; P.Fade = .42f; }
 void AFLFx::Spark(const FVector& Pos, float S)
 {
@@ -194,7 +194,7 @@ void AFLFx::Tick(float Dt)
 	auto Step = [&](FFLPuff& P)
 	{
 		if (P.Life <= 0) return;
-		P.Age += Dt; if (P.Age >= P.Life) { P.Life = 0; P.Comp->SetVisibility(false); return; }
+		P.Age += P.Age > 0 ? Dt : FMath::Min(Dt, P.Life * .4f); if (P.Age >= P.Life) { P.Life = 0; P.Comp->SetVisibility(false); return; }
 		const float T = P.Age / P.Life; const bool bGround = P.Drag < 0; if (P.Trail > 0) Wisp(P.Pos, P.Vel, P.Trail, P.Run, Dt);
 		if (!bGround) { P.Vel.Z -= P.Gravity * Dt; P.Vel *= FMath::Exp(-P.Drag * Dt); P.Pos += P.Vel * Dt; } P.Angle += P.Spin * Dt;
 		const float S = FMath::Lerp(P.Size0, P.Size1, P.bNumber ? FMath::Min(1.f, T * 5) : FMath::Sqrt(T)) / 100.f;

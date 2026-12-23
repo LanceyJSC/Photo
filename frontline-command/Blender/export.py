@@ -2,7 +2,7 @@
 python export.py <asset ...>   assets: see JOBS at the bottom. Output: Unreal/Import and Unreal/Content/Data.
 Textures: _BC base colour, _N normal (DirectX), _M masks (R emissive, G roughness, B metallic)."""
 import sys, os, struct, numpy as np; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import kit; from kit import *; import battlefield as T, vehicles as V; from abrams import abrams; from t90 import t90; from carriers import IFV, GUN; from jets import AIR; from armour import ARMOUR, GUN2; from launchers import LAUNCH; from helicopters import HELI
+import kit; from kit import *; import battlefield as T, vehicles as V; from abrams import abrams; from t90 import t90; from carriers import IFV, GUN; from jets import AIR; from armour import ARMOUR, GUN2; from launchers import LAUNCH, cargo; from helicopters import HELI
 OUT = os.path.join(HERE, '..', 'Unreal', 'Import'); DATA = os.path.join(HERE, '..', 'Unreal', 'Content', 'Data')
 def select(o):
     bpy.context.view_layer.update(); [q.select_set(False) for q in bpy.context.view_layer.objects if q]
@@ -122,7 +122,7 @@ def rigged(o, name, res=2048):
     fbx(take(lambda f, n: not (n in ('turret', 'gun') or n.startswith(('wheel', 'track')))), 'SM_' + name); open(os.path.join(DATA, f'rig_{name}.txt'), 'w').write('\n'.join(L) + '\n')
 def vehicle(kind, pal, name):
     if kind in IFV: kit.TRACKS.clear()
-    o = IFV[kind]() if kind in IFV else ARMOUR[kind][0]() if kind in ARMOUR else abrams() if kind == 'abrams' else t90() if kind == 't90' else V.ALL[kind](getattr(V, pal)); bpy.context.view_layer.update()
+    o = IFV[kind]() if kind in IFV else ARMOUR[kind][0]() if kind in ARMOUR else abrams() if kind == 'abrams' else t90() if kind == 't90' else cargo().k.join() if kind == 'truck' else V.ALL[kind](getattr(V, pal)); bpy.context.view_layer.update()
     rigged(o, name) if name in GUNS else full(o, name, 512 if name in ('Missile', 'Bomb') else 1024 if name in ('Crate', 'Barrier') else 2048)
 def launcher(kind, name):
     """A rocket or missile launcher. Its rig file also lists the mouth of every loaded tube."""

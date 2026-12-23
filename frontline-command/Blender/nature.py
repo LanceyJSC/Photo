@@ -161,22 +161,29 @@ class Shell:
         me = bpy.data.meshes.new(name); me.from_pydata([tuple(p) for p in s.v], [], s.f); uv = me.uv_layers.new(name='UVMap'); uv.data.foreach_set('uv', [c for q in s.uv for c in q]); o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o); fbx(o, 'SM_' + name)
 def wall(br, pl, a, b, top, holes, plaster, seed, rnd):
     """A broken wall from a to b (ground points). top(t) is its height; bricks are missing along the break and round the holes; plaster has fallen off in patches."""
-    d = b - a; L = d.length; d.normalize(); out = Vector((d.y, -d.x, 0)); nx = max(3, round(L / BW)); nz = 192; keep = set()
+    d = b - a; L = d.length; d.normalize(); out = Vector((d.y, -d.x, 0)); nx = max(3, round(L / BW)); nz = 192; keep = {}
+    def solid(u, z):   # is there still wall here? The break is a line with big steps and small ones
+        if not 0 <= u <= 1: return False
+        x = u * L; ragged = .10 * noise.fractal((x * 4 + seed, z * 3, 3), 1., 2., 4)
+        if z > top(u) + ragged or z > .30 and noise.fractal((x * 2.6 + seed, z * 2.8, 9), 1., 2., 4) > .74 - .35 * z: return False
+        return not any(abs(u - hu) * L < hw / 2 + max(0., .11 * noise.fractal((z * 5 + seed, hu * 9, 1), 1., 2., 4)) and z0 - .01 < z < z1 + max(0., .16 * noise.fractal((x * 5, seed, 2), 1., 2., 4)) for hu, hw, z0, z1 in holes)
     for j in range(nz):
         for i in range(nx):
-            u, z = (i + .5 * (j % 2)) / nx, j * BH
-            if z + BH > top(u) + .05 * noise.fractal((u * L * 9 + seed, z * 7, 3), 1., 2., 3) + rnd.uniform(-.012, .012): continue
-            if noise.fractal((u * L * 3.1 + seed, z * 3.4, 9), 1., 2., 3) > .62 - .55 * z: continue   # shell holes
-            if any(abs(u - hu) * L < hw / 2 + max(0., .055 * noise.fractal((z * 8 + seed, hu * 9, 1), 1., 2., 3)) + rnd.uniform(-.006, .012) and z0 - .01 < z < z1 + max(0., .10 * noise.fractal((u * L * 7, seed, 2), 1., 2., 3)) for hu, hw, z0, z1 in holes): continue
-            keep.add((i, j))
+            u0 = (i + .5 * (j % 2)) / nx; z = (j + .5) * BH; q = [k for k in range(5) if solid(u0 + (k + .5) / 5 / nx, z)]
+            if q: keep[i, j] = (q[0] / 5, 1 - (q[-1] + 1) / 5)   # how much of the brick has gone at each end
+    seen, todo = set(), [q for q in keep if q[1] == 0]   # whatever nothing holds up has fallen
+    while todo:
+        q = todo.pop()
+        if q in seen: continue
+        seen.add(q); i, j = q; e = j % 2; todo += [w for w in ((i, j + 1), (i - 1 + 2 * e, j + 1), (i - 1, j), (i + 1, j), (i, j - 1), (i - 1 + 2 * e, j - 1)) if w in keep and w not in seen]
+    keep = {q: v for q, v in keep.items() if q in seen}
     G = lambda i, j, s: a + d * ((i + .5 * (j % 2)) * BW) + out * s + Vector((0, 0, j * BH)); z = lambda q: Vector((0, 0, q))
     for i, j in keep:
         bare = not plaster or noise.fractal((i * .11 + seed, j * .05, 4), 1., 2., 3) > .30 or any((i + e, j + f) not in keep for e in (-1, 0, 1) for f in (0, 1, 2, 3)); m = br if bare else pl; o = TH / 2 - (.006 if bare and plaster else 0) + rnd.uniform(-.002, .002); tile = .575 if bare else .80
         lo, hi, jag = (i - 1, j) not in keep, (i + 1, j) not in keep, rnd.random() < .72   # bricks along a break are snapped off raggedly
-        snap = lambda e: (rnd.uniform(0, .62) if jag else 0) * BW if e else 0.
-        c0, c1 = {1: snap(lo), -1: snap(lo)}, {1: snap(hi), -1: snap(hi)}
-        if lo and hi: c0 = {1: 0., -1: 0.}
-        up = [k for k in ((i, j + 1), (i - 1 + 2 * (j % 2), j + 1)) if k in keep]; h = {e: BH * (1 - (rnd.uniform(0, .55) if len(up) == 0 and jag else 0)) for e in (0, 1, 2, 3)}
+        snap = lambda k: min(.8, max(0., k + (rnd.uniform(-.12, .12) if jag else 0))) * BW
+        c0, c1 = ({e: snap(keep[i, j][w]) if t else 0. for e in (1, -1)} for w, t in ((0, lo), (1, hi)))
+        up = [k for k in ((i, j + 1), (i - 1 + 2 * (j % 2), j + 1)) if k in keep]; h = {e: BH * (1 - (rnd.uniform(0, .45) if len(up) == 0 and jag else 0)) for e in (0, 1, 2, 3)}
         A, B, C_, D_ = G(i, j, o) + d * c0[1], G(i + 1, j, o) - d * c1[1], G(i + 1, j, -o) - d * c1[-1], G(i, j, -o) + d * c0[-1]
         for s, p0, p1, h0, h1 in ((1, A, B, h[0], h[1]), (-1, D_, C_, h[3], h[2])):
             u0, u1, v0, v1 = (i + .5 * (j % 2)) * BW / tile, (i + 1 + .5 * (j % 2)) * BW / tile, j * BH / tile, (j + 1) * BH / tile; q, t = [p0, p1, p1 + z(h1), p0 + z(h0)], [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]; m.quad(q if s > 0 else q[::-1], t if s > 0 else t[::-1])

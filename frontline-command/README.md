@@ -34,19 +34,20 @@ cd frontline-command/Unreal
 - `Import/import_assets.py` runs inside Unreal and makes everything under `Content/FL`, which is not stored in git. It checks the scale and direction of the models and ends with `FLIMPORT DONE` when all is well.
 - The game starts in Unreal's empty map; the code builds the battlefield. `FLScene` is the landscape and light, `FLTable` runs the match, camera and fights, `FLCard` is a card, `FLFx` the smoke and explosions, `FLHud` the menus, and `Rules/` the rules.
 - `FLUnits.h` says which model and sounds each unit uses in a fight.
-- `FLFight` directs each fight: the camera shots, driving, aiming, firing and wrecks. `FLOrder` films cards that are not fights: supplies, fortifying, missile strikes, barrages, mines. `FLDoom` destroys vehicles: ammunition burning out, the blast, thrown turrets and parts. `FLFx` draws fire and smoke. `FLRig` moves a vehicle's turret, gun, wheels and tracks, using the `rig_*.txt` files that `Blender/export.py` writes.
+- `FLFight` directs each fight, with `FLBattle` running the wider battle behind it (tank platoons, artillery, supplies, a gunship, wrecks): the camera shots, driving, aiming, firing and wrecks. `FLOrder` films cards that are not fights: supplies, fortifying, missile strikes, barrages, mines. `FLDoom` destroys vehicles: ammunition burning out, the blast, thrown turrets and parts. `FLFx` draws fire and smoke. `FLRig` moves a vehicle's turret, gun, wheels and tracks, using the `rig_*.txt` files that `Blender/export.py` writes.
 - `Tests/fights/run.sh` plays hundreds of match-ups without Unreal. `Blender/film_fight.py` renders moments from one.
 
 ### Rebuilding the game files
 
 - `Blender/export.py <name ...>` makes the models and textures in `Unreal/Import` and the grass, rock and tree positions in `Unreal/Content/Data`. `Blender/check_export.py` renders them back as a check.
-- `Tools/get_scans.py <cache>` then `Blender/nature.py <cache> scans masks edge ruins trees scatter` builds the battlefield from scanned surfaces. Run `scatter` again after `export.py props`, which writes the older layout.
+- `Tools/get_scans.py <cache>` then `Blender/nature.py <cache> scans masks edge ruins trees grass bags scatter` builds the battlefield from scanned surfaces, with grass modelled blade by blade, woven sandbags and brick walls broken brick by brick. Run `scatter` again after `export.py props`, which writes the older layout.
 - `Blender/uniform.py` drapes a real cloth uniform over a body (saved in `uniform.npz`); `Blender/soldier.py <MakeHuman data> all <us|uk|ru|cn>` dresses and poses each nation's infantry, and `at` makes the anti-tank teams.
 - `Blender/rounds.py all Sky poles` makes shells, missiles, wreckage, the sky dome and the roadside poles. Run `poles` again after `nature.py scatter`.
 - `Blender/command.py <us|uk|ru|cn>` builds each nation's field headquarters.
 - `Blender/gamelook.py` pictures any exported model in daylight exactly as the game receives it. Use it to compare with photographs.
 - `Tools/make_pyro.py` simulates every fire, explosion, muzzle blast and smoke cloud in 3D and films them (`T_Pyro_*`), with separate light from each side so the game can light them by its own sun.
 - `Blender/country.py <cache> land cards trees farm places` builds the 2.5 km of countryside round the battlefield: fields, woods, villages, pylons (`Content/Data/country.bin`).
+- Vehicles: `abrams.py`, `t90.py`, `armour.py` (other tanks and guns), `carriers.py`, `launchers.py` (rocket and missile launchers, supply truck), `jets.py`, `helicopters.py`. `airparts.py` holds the cockpits, intakes and rotor heads aircraft share. Canopies are clear: they are exported as `SM_<name>_Glass` and drawn with `M_Canopy`.
 - `Blender/parts.py` holds the hatches, sights, wheels, tools and stowage that the vehicle models share.
 - `Tools/build_cards.py` paints the card faces from the card table and `Art/photos`.
 

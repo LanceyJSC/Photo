@@ -25,7 +25,7 @@ def ground(n):
     k=sep(px(own+'_M',0,False)); soil,turf,stone=px('Soil_BC',1),px('Turf_BC',1),px('Stones_BC',1); sg,tg,rg=sep(soil)[1],sep(turf)[1],sep(stone)[1]
     clamp=lambda v: ma('MINIMUM',ma('MAXIMUM',v,0.),1.); g=clamp(ma('ADD',ma('MULTIPLY_ADD',k[0],2.4,-.75),ma('MULTIPLY',ma('SUBTRACT',tg,ma('MULTIPLY',sg,2.)),2.5))); r=clamp(ma('ADD',ma('MULTIPLY_ADD',k[2],2.2,-.6),ma('MULTIPLY',ma('SUBTRACT',rg,.12),3.)))
     c=mix(r,mix(g,soil,turf),stone); c=mix(1.,c,mix(1.,px(own+'_Tint',0,False),(2,2,2,1),'MULTIPLY'),'MULTIPLY'); L(mix(1.,c,mix(k[1],(1,1,1,1),(.38,.36,.34,1)),'MULTIPLY'),b.inputs['Base Color'])
-    ro=mix(r,mix(g,sep(px('Soil_M',0))[1],sep(px('Turf_M',0))[1]),sep(px('Stones_M',0))[1]); L(mix(k[1],ro,(.07,.07,.07,1)),b.inputs['Roughness'])
+    ro=mix(r,mix(g,sep(px('Soil_M',0))[1],sep(px('Turf_M',0))[1]),sep(px('Stones_M',0))[1]); L(mix(k[1],ro,(.07,.07,.07,1)),b.inputs['Roughness']); L(mix(k[1],(.10,.10,.10,1),(.5,.5,.5,1)),b.inputs['Specular IOR Level'])
     nn=mix(k[1],mix(r,mix(g,px('Soil_N',0),px('Turf_N',0)),px('Stones_N',0)),(.5,.5,1,1)); s3=sep(nn); j=X('ShaderNodeCombineColor'); L(s3[0],j.inputs[0]); L(ma('SUBTRACT',1.,s3[1]),j.inputs[1]); L(s3[2],j.inputs[2]); nm=X('ShaderNodeNormalMap'); L(j.outputs[0],nm.inputs[1]); L(nm.outputs[0],b.inputs['Normal']); return m
 def mat(n,char=0):
     k=f'{n}_{round(char,1)}'
@@ -75,7 +75,7 @@ cd=bpy.data.cameras.new('c'); cd.clip_end=2000; cam=bpy.data.objects.new('c',cd)
 def film(q):
     """One picture of simulated fire or smoke, lit exactly as M_Pyro in Unreal/Import/import_assets.py does it."""
     name,m,cells,sun,sky,smoke,(mix,fire,fade)=q[0],q[1:13],q[13:17],q[17:21],q[21:25],q[25:29],q[29:32]; C=lambda s,u,v: sheet(name[:-1]+s)[int(v*8+.5)*SH:int(v*8+.5)*SH+SH,int(u*8+.5)*SH:int(u*8+.5)*SH+SH]
-    A,H=[C(s,*cells[:2])*(1-mix)+C(s,*cells[2:])*mix for s in 'AB']; L=lambda f: (A@np.array(f[:3],'f')+H[...,0]*f[3])[...,None]; x=H[...,1:2]; o=H[...,2:3]*fade; return np.concatenate([(L(sun)*np.array((3.3,2.85,2.35),'f')+L(sky)*np.array((.55,.62,.72),'f'))*np.array(smoke[:3],'f')*o+np.concatenate([x**2*9,x**3*5.5,x**5*3.2],-1)*fire*fade,o],-1)
+    A,H=[C(s,*cells[:2])*(1-mix)+C(s,*cells[2:])*mix for s in 'AB']; L=lambda f: (A@np.array(f[:3],'f')+H[...,0]*f[3])[...,None]; x=H[...,1:2]; o=H[...,2:3]*fade; return np.concatenate([(L(sun)*np.array((3.3,2.85,2.35),'f')+L(sky)*np.array((.55,.62,.72),'f'))*np.array(smoke[:3],'f')*o+np.concatenate([x**2*9,x**3*7.4,x**5*2.2],-1)*fire*fade,o],-1)
 SHEETS,SH={},256
 def sheet(n):
     if n not in SHEETS: from PIL import Image; SHEETS[n]=np.asarray(Image.open(f'{os.environ.get("PYRO",I+"/Textures")}/{n}.jpg').convert('RGB').resize((SH*8,SH*8),2),np.float32)/255
@@ -89,7 +89,7 @@ def quad(a,m,k):
     """A picture that covers what is behind it and adds its own light."""
     h,w=a.shape[:2]; im=bpy.data.images.new(f'sp{k}',w,h,alpha=True,float_buffer=True); im.alpha_mode='CHANNEL_PACKED'; im.colorspace_settings.name='Non-Color'; im.pixels.foreach_set(a[::-1].astype('f').ravel()); mt=bpy.data.materials.new(f'sp{k}'); mt.use_nodes=True; nt=mt.node_tree; nt.nodes.clear(); X=nt.nodes.new; L=nt.links.new
     t=X('ShaderNodeTexImage'); t.image=im; t.extension='EXTEND'; e=X('ShaderNodeEmission'); g=X('ShaderNodeBsdfTransparent'); v=X('ShaderNodeMath'); v.operation='SUBTRACT'; v.inputs[0].default_value=1; ad=X('ShaderNodeAddShader'); o=X('ShaderNodeOutputMaterial'); L(t.outputs[0],e.inputs[0]); L(t.outputs[1],v.inputs[1]); L(v.outputs[0],g.inputs[0]); L(e.outputs[0],ad.inputs[0]); L(g.outputs[0],ad.inputs[1]); L(ad.outputs[0],o.inputs[0])
-    me=bpy.data.meshes.new('q'); me.from_pydata([(-.5,-.5,0),(.5,-.5,0),(.5,.5,0),(-.5,.5,0)],[],[(0,1,2,3)]); u=me.uv_layers.new(); [setattr(u.data[j],'uv',c) for j,c in enumerate(((0,0),(1,0),(1,1),(0,1)))]; me.materials.append(mt); ob=bpy.data.objects.new('q',me); C.objects.link(ob); ob.matrix_world=place(m); ob.visible_shadow=False; ob.visible_diffuse=False; ob.visible_glossy=False; return ob
+    me=bpy.data.meshes.new('q'); me.from_pydata([(-.5,-.5,0),(.5,-.5,0),(.5,.5,0),(-.5,.5,0)],[],[(0,1,2,3)]); u=me.uv_layers.new(); [setattr(u.data[j],'uv',c) for j,c in enumerate(((0,0),(1,0),(1,1),(0,1)))]; me.materials.append(mt); ob=bpy.data.objects.new('q',me); C.objects.link(ob); ob.matrix_world=place(m); ob.location+=(cam.location-ob.location).normalized()*.004*(k%50); ob.visible_shadow=False; ob.visible_diffuse=False; ob.visible_glossy=False; return ob
 def place(v): X,Y,Z=(Vector(v[j:j+3]) for j in (3,6,9)); return Matrix(((X[0],-Y[0],Z[0],v[0]/100),(-X[1],Y[1],-Z[1],-v[1]/100),(X[2],-Y[2],Z[2],v[2]/100),(0,0,0,1)))
 B=lambda v: Vector((v[0]/100,-v[1]/100,v[2]/100))
 r=sc.render; r.engine='CYCLES'; sc.cycles.samples=int(os.environ.get('SPP',10)); sc.cycles.use_denoising=True; sc.cycles.max_bounces=3; sc.cycles.transparent_max_bounces=300; r.resolution_x,r.resolution_y=[int(q) for q in os.environ.get('RES','800x450').split('x')]; r.threads_mode='FIXED'; r.threads=int(os.environ.get('THREADS',2)); sc.view_settings.view_transform='AgX'; sc.view_settings.exposure=float(os.environ.get('EXP','-.25')); sc.view_settings.look='AgX - Medium High Contrast'

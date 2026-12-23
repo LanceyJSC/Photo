@@ -144,7 +144,7 @@ def pyro():
     light = both(ADD, lit('SunFrom', ('SunLight', (3.3, 2.85, 2.35, 0)), (.3, .3, .3, .3), 1700), '', lit('SkyFrom', ('SkyLight', (.55, .62, .72, 0)), (.2, .2, .4, .2), 2150), '', 350, 1800)
     body = both(MUL, both(MUL, light, '', colour(m, 'Smoke', (.1, .09, .08, 0), 2600), '', 500, 1800), '', solid_, '', 650, 1500)
     h2 = both(MUL, hot, '', hot, '', -50, 700); h3 = both(MUL, h2, '', hot, '', 50, 800); h5 = both(MUL, h3, '', h2, '', 150, 900); tint = lambda h, v, y: both(MUL, h, '', node(m, u.MaterialExpressionConstant3Vector, 100, y + 80, constant=u.LinearColor(*v, 0)), '', 300, y)
-    flame = both(MUL, both(ADD, both(ADD, tint(h2, (9., 0, 0), 700), '', tint(h3, (0, 5.5, 0), 850), '', 450, 750), '', tint(h5, (0, 0, 3.2), 1000), '', 550, 800), '', scalar(m, 'Fire', 1., 1250), '', 650, 800)   # from dull red through orange to nearly white
+    flame = both(MUL, both(ADD, both(ADD, tint(h2, (9., 0, 0), 700), '', tint(h3, (0, 7.4, 0), 850), '', 450, 750), '', tint(h5, (0, 0, 2.2), 1000), '', 550, 800), '', scalar(m, 'Fire', 1., 1250), '', 650, 800)   # from dull red through orange to nearly white
     near = both(MUL, node(m, u.MaterialExpressionDepthFade, 400, 1300, fade_distance_default=30.), '', scalar(m, 'Fade', 1., 2750), '', 600, 1300)   # softens where smoke meets the ground or a vehicle
     ME.connect_material_property(both(MUL, both(ADD, body, '', flame, '', 800, 1000), '', near, '', 950, 1000), '', P.MP_EMISSIVE_COLOR); ME.connect_material_property(both(MUL, solid_, '', near, '', 950, 1300), '', P.MP_OPACITY); return done(m)
 pyro()

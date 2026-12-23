@@ -197,7 +197,7 @@ void FFLFight::Fly(FFlying& F, float Dt)
 		F.Dir = FMath::Lerp(F.Dir, F.Goal, FMath::Min(1.f, F.Steer * Dt)).GetSafeNormal(); const double V = FMath::Max(120.0, FVector::DotProduct(F.Vel, F.Dir)) + (bDives ? 260 : F.Push) * Dt; F.Vel = FMath::Lerp(F.Vel, F.Dir * V, FMath::Min(1.f, 9 * Dt)); if (bDives) F.Vel = F.Dir * V;
 	}
 	F.Pos += F.Vel * Dt; if (!F.bLit) return;
-	const FVector Tail = F.Pos - F.Dir * (F.Smoke < 1 ? 14 : 44); Stage->Flame(Tail, F.Dir, F.Smoke); F.Run += F.Vel.Size() * Dt; const float Every = 20 * F.Smoke; int32 Most = 6; while (F.Run > Every && Most--) { F.Run -= Every; Stage->Trail(Tail - F.Dir * F.Run, F.Smoke); }
+	const FVector Tail = F.Pos - F.Dir * (F.Smoke < 1 ? 14 : 44); Stage->Flame(Tail, F.Dir, F.Smoke); F.Run += F.Vel.Size() * Dt; const float Every = 12 * F.Smoke; int32 Most = 10; while (F.Run > Every && Most--) { F.Run -= Every; Stage->Trail(Tail - F.Dir * F.Run, F.Smoke); }
 }
 void FFLFight::Shoot(int32 I, int32 N)
 {
@@ -312,7 +312,7 @@ bool FFLFight::Step(float Dt)
 		const FFLFighter& A = Gun; const FVector D = S[F.Victim].Dir; F.To = Aim(F.Victim); const bool bMissile = A.Round == EFLRound::Missile, bAir = A.Move == EFLMove::Pass && !(Flies(S[F.Victim].K.Move) && !S[F.Victim].bHQ);
 		F.From = F.To + (Sh.bBattery ? D * 520 - FVector(0, 0, 430) : A.Round == EFLRound::Bomb ? D * 190 + FVector(0, 0, 640) : bMissile && A.bArc ? D * (A.Move == EFLMove::Foot ? 520 : 900) + FVector(0, 0, A.Move == EFLMove::Foot ? 760 : 900) : A.bArc ? D * 1100 + FVector(0, 0, 900) : bMissile ? D * 1700 + FVector(0, 0, bAir ? 560 : A.Move == EFLMove::Pass ? 60 : 24) : D * 1700 + FVector(0, 0, 24));
 		if (A.Round == EFLRound::Shell || A.Round == EFLRound::Bullet) { if (F.Age - Dt < 0) Stage->Tracer(F.From, F.To, F.Time, A.Flash); }
-		else if (F.Age < F.Time) { const float U = F.Age / F.Time; const FVector Way = (F.To - F.From).GetSafeNormal(), P = FMath::Lerp(F.From, F.To, U); Show(P, Way); if (bMissile && A.Launch != EFLLaunch::Dive) { F.Run += FVector::Dist(F.From, F.To) / F.Time * Dt; int32 Most = 4; while (F.Run > 30 && Most--) { F.Run -= 30; Stage->Trail(P - Way * (40 + F.Run), .8f); } } }
+		else if (F.Age < F.Time) { const float U = F.Age / F.Time; const FVector Way = (F.To - F.From).GetSafeNormal(), P = FMath::Lerp(F.From, F.To, U); Show(P, Way); if (bMissile && A.Launch != EFLLaunch::Dive) { F.Run += FVector::Dist(F.From, F.To) / F.Time * Dt; int32 Most = 10; while (F.Run > 14 && Most--) { F.Run -= 14; Stage->Trail(P - Way * (40 + F.Run), .8f); } } }
 		if (F.Age >= F.Time) { F.bHit = true; Strike(F.Victim, W.Hits, Air.Num()); }
 	}
 	if (Sh.Kind == EShot::Impact && W.bDies && Sh.bFinal && W.Hits >= Air.Num() && Air.Num())   // the killing blow: a beat later it goes up
