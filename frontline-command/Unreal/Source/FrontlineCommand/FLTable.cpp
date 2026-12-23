@@ -77,7 +77,7 @@ void AFLTable::BeginPlay()
 	SAssignNew(Hud, SFLHud).Table(this);
 	if (GEngine && GEngine->GameViewport) GEngine->GameViewport->AddViewportWidgetContent(Hud.ToSharedRef(), 10);
 	Quality = 0; CycleQuality(); LoadGround();
-	bDemo = FParse::Param(FCommandLine::Get(), TEXT("FLDemo")); bShow = bDemo && FParse::Param(FCommandLine::Get(), TEXT("FLShow")); bWatch = bDemo && FParse::Param(FCommandLine::Get(), TEXT("FLWatch")); if (bShow) FightStyle = 0; bNoShots = FParse::Param(FCommandLine::Get(), TEXT("FLNoShots")); FParse::Value(FCommandLine::Get(), TEXT("FLMine="), Mine); FParse::Value(FCommandLine::Get(), TEXT("FLTheirs="), Theirs); Mine = FMath::Clamp(Mine, 0, 3); Theirs = FMath::Clamp(Theirs, 0, 3); if (bDemo) StartMatch(); if (bWatch) { std::vector<FL::FEvent> WatchEvents; Record([] { FL::FAction A; A.Type = FL::EAction::Mulligan; A.Player = 0; return A; }(), WatchEvents); while (Real.Phase == FL::EPhase::Play && (int32)Story.size() < 900) if (!Record(FL::PickAction(Real, Real.Active, (uint32)FMath::Rand()), WatchEvents)) break; Sync(Real, false); Screen = EFLScreen::Over; Theatre->Prepare(Story, FMath::Rand()); }   // -FLWatch: a whole match in the blink of an eye, then its film in all three views
+	bDemo = FParse::Param(FCommandLine::Get(), TEXT("FLDemo")); bShow = bDemo && FParse::Param(FCommandLine::Get(), TEXT("FLShow")); bWatch = bDemo && FParse::Param(FCommandLine::Get(), TEXT("FLWatch")); bHits = bWatch && FParse::Param(FCommandLine::Get(), TEXT("FLHits")); FParse::Value(FCommandLine::Get(), TEXT("FLFor="), HitsFor); if (bShow) FightStyle = 0; bNoShots = FParse::Param(FCommandLine::Get(), TEXT("FLNoShots")); FParse::Value(FCommandLine::Get(), TEXT("FLMine="), Mine); FParse::Value(FCommandLine::Get(), TEXT("FLTheirs="), Theirs); Mine = FMath::Clamp(Mine, 0, 3); Theirs = FMath::Clamp(Theirs, 0, 3); if (bDemo) StartMatch(); if (bWatch) { std::vector<FL::FEvent> WatchEvents; Record([] { FL::FAction A; A.Type = FL::EAction::Mulligan; A.Player = 0; return A; }(), WatchEvents); while (Real.Phase == FL::EPhase::Play && (int32)Story.size() < 900) if (!Record(FL::PickAction(Real, Real.Active, (uint32)FMath::Rand()), WatchEvents)) break; Sync(Real, false); Screen = EFLScreen::Over; Theatre->Prepare(Story, FMath::Rand()); }   // -FLWatch: a whole match in the blink of an eye, then its film in all three views
 }
 void AFLTable::EndPlay(const EEndPlayReason::Type Reason)
 {
@@ -591,13 +591,19 @@ void AFLTable::Demo(float Dt)
 		FFileHelper::SaveStringToFile(Out, *(FPaths::ProjectSavedDir() / TEXT("Demo/speed.txt"))); FPlatformMisc::RequestExit(false);
 	}
 }
-/** -FLDemo -FLWatch: films a battle in every view and saves a picture every few seconds as Demo/watch_*.png, with how smoothly it ran as Demo/speed.txt. */
+/** -FLHits as well: only the film, for four minutes, with (-FLFor=seconds: longer or shorter) three pictures of every vehicle and aircraft that is lost, Demo/hit_*.png: the flash, the fire and the smoke.
+ *  -FLDemo -FLWatch: films a battle in every view and saves a picture every few seconds as Demo/watch_*.png, with how smoothly it ran as Demo/speed.txt. */
 void AFLTable::DemoWatch(float Dt)
 {
 	WatchTime += Dt; if (Screen == EFLScreen::Over) { if (Theatre->Ready() && WatchTime > 3) { WatchTime = WatchShot = 0; WatchBattle(); } return; }
 	WatchFrames[(int32)Theatre->View].Add((float)FApp::GetDeltaTime() * 1000); static const TCHAR* Names[] = {TEXT("film"), TEXT("command"), TEXT("free")};
-	const float Every = Theatre->View == EFLView::Film ? 4.f : 3.f; if (WatchTime - WatchShot > Every && !bNoShots) { WatchShot = WatchTime; FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("Demo/watch_%02d_%s.png"), ++WatchShots, Names[(int32)Theatre->View]), true, false); }
-	const float Ends[] = {95, 115, 135, 200}; if (WatchPart < 4 && (WatchTime > Ends[WatchPart] || (Theatre->bOver && WatchPart < 1))) { WatchPart++; if (WatchPart == 1) Theatre->SetView(EFLView::Command); else if (WatchPart == 2) Theatre->SetView(EFLView::Free); else if (WatchPart == 3) Theatre->SetView(EFLView::Film); }
+	const float Every = Theatre->View == EFLView::Film ? 4.f : 3.f; float Since = 0; if (const int32 N = bHits ? Theatre->Losses(Since) : 0; N > 0)
+	{
+		static const float When[] = {.10f, .45f, 1.3f}; static const TCHAR* Part[] = {TEXT("a"), TEXT("b"), TEXT("c")}; if (N > HitSeen) { HitSeen = N; HitPart = Since < .4f ? 0 : 3; }
+		if (HitPart < 3 && Since >= When[HitPart]) { FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("Demo/hit_%02d%s.png"), HitSeen, Part[HitPart]), true, false); HitPart++; }
+	}
+	if (WatchTime - WatchShot > Every && !bNoShots && !bHits) { WatchShot = WatchTime; FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("Demo/watch_%02d_%s.png"), ++WatchShots, Names[(int32)Theatre->View]), true, false); }
+	const float Ends[] = {95, 115, 135, 200}; if (bHits) { if (WatchTime < HitsFor && !Theatre->bOver) return; WatchPart = 4; } if (WatchPart < 4 && (WatchTime > Ends[WatchPart] || (Theatre->bOver && WatchPart < 1))) { WatchPart++; if (WatchPart == 1) Theatre->SetView(EFLView::Command); else if (WatchPart == 2) Theatre->SetView(EFLView::Free); else if (WatchPart == 3) Theatre->SetView(EFLView::Film); }
 	if (WatchPart < 4 && !(WatchPart == 3 && Theatre->bOver)) return;
 	FString Out; for (int32 I = 0; I < 3; I++) { TArray<float>& F = WatchFrames[I]; if (!F.Num()) continue; F.Sort(); float Sum = 0; int32 Slow = 0; for (float V : F) { Sum += V; Slow += V > 46; } Out += FString::Printf(TEXT("%-8s %5d frames, average %.1f a second, slowest 1%% %.0f ms, worst %.0f ms, %d missed the 24 a second\n"), Names[I], F.Num(), 1000 * F.Num() / FMath::Max(1.f, Sum), F[(F.Num() * 99) / 100], F.Last(), Slow); }
 	FFileHelper::SaveStringToFile(Out, *(FPaths::ProjectSavedDir() / TEXT("Demo/speed.txt"))); FPlatformMisc::RequestExit(false);

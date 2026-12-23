@@ -29,10 +29,13 @@ public:
 	bool Sees(const FVector& Eye, const FVector& To) const;
 	/** Among the branches of a tree, or in the woods beyond the field, where a camera would see nothing but leaves? */
 	bool Leafy(const FVector& P) const;
+	bool Flats(const FVector& P) const;
+	/** How many ninths of a picture Angle degrees wide have a trunk, pole or wall standing close in front of the lens. */
+	int32 Barred(const FVector& Eye, const FVector& Way, double Angle) const;   // close to the distant kind of tree, which is only a picture
 private:
 	struct FBox { float X, Y, C, S, Hx, Hy, Top, Crown = 0, Foot = 0; };   // Crown: how far a tree's branches reach, above Foot
 	static constexpr double HalfX = 100000, HalfY = 64000, Cell = 200; static constexpr int32 W = 1000, H = 640;   // the part that is fought over
-	float X0 = 0, Y0 = 0, Step = 0, Low = 0; int32 Gw = 0, Gh = 0; std::vector<uint16_t> High; std::vector<FBox> Boxes; std::vector<std::vector<int32>> Near; std::vector<float> Room; std::vector<uint8_t> Hedge, Joined;   // Joined: a lorry can get there from the middle of the field
+	float X0 = 0, Y0 = 0, Step = 0, Low = 0; int32 Gw = 0, Gh = 0; std::vector<uint16_t> High; std::vector<FBox> Boxes; std::vector<std::vector<int32>> Near; std::vector<float> Room; std::vector<uint8_t> Hedge, Joined;   // Joined: 1: a lorry can get there from the middle of the field, 2: with room to spare
 	mutable std::vector<float> Cost; mutable std::vector<int32> From; mutable std::vector<uint32> Seen; mutable std::vector<uint8_t> Shut; mutable uint32 Pass = 0;
 	static double Gap(const FBox& B, double X, double Y);   // how far a point is from a box, 0 inside
 	bool Line(const FVector& A, const FVector& B, double R) const;

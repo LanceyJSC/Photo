@@ -132,6 +132,13 @@ def wear(names, i):
     for q in names:
         if EA.does_asset_exist(G + 'Meshes/SM_' + q): EA.load_asset(G + 'Meshes/SM_' + q).set_material(0, i)
         else: fails.append(f'model {q} is missing')
+def code(m, name, file, kind, ins, x, y):
+    """A piece of shader code from Import/Shaders, with its named inputs."""
+    e = node(m, u.MaterialExpressionCustom, x, y, code=open(os.path.join(SRC, 'Shaders', file)).read(), output_type=kind, description=name); L = []
+    for k in ins: q = u.CustomInput(); q.set_editor_property('input_name', k); L.append(q)
+    e.set_editor_property('inputs', L)
+    for k, v in ins.items(): ME.connect_material_expressions(v, '', e, k)
+    return e
 def leaf():
     """Leaves and far-off trees: pictures cut out along their edges, which the sun shines through from behind. No two trees are quite the same green.
     Near: closer to the camera than this nothing is drawn, for the lighter trees that take over from the full ones at that distance."""
@@ -140,25 +147,18 @@ def leaf():
     g = mul(m, mul(m, t, 'RGB', kind, '', -450, -300), '', scalar(m, 'Gain', 1., 100), '', -350, -200)
     away = node(m, u.MaterialExpressionDistance, -650, 900); link(node(m, u.MaterialExpressionWorldPosition, -900, 850), '', away, 'A'); link(node(m, u.MaterialExpressionCameraPositionWS, -900, 1000), '', away, 'B'); gap = node(m, u.MaterialExpressionSubtract, -500, 900); link(away, '', gap, 'A'); link(scalar(m, 'Near', 0., 1150), '', gap, 'B'); far = node(m, u.MaterialExpressionSaturate, -250, 900); link(gap, '', far, '')
     ME.connect_material_property(g, '', P.MP_BASE_COLOR); ME.connect_material_property(mul(m, g, '', colour(m, 'Through', (.55, .60, .30, 1), 300), '', -200, 200), '', P.MP_SUBSURFACE_COLOR); ME.connect_material_property(mul(m, t, 'A', far, '', -100, 700), '', P.MP_OPACITY_MASK); ME.connect_material_property(scalar(m, 'Rough', .85, 500), '', P.MP_ROUGHNESS); ME.connect_material_property(scalar(m, 'Shine', .15, 650), '', P.MP_SPECULAR); m = done(m, True)
-    wear([f'Wood_{k}' for k in range(4)], instance('Wood', m, BC='Wood_BC')); wear(['OakLeaf', 'OakLeafMid'], instance('OakLeaf', m, BC='OakLeaf_BC')); wear(['AshLeaf', 'AshLeafMid', 'HedgeLeaf', 'HedgeLeafMid'], instance('AshLeaf', m, BC='AshLeaf_BC'))
+    far = instance('Wood', m, BC='Wood_BC'); ME.set_material_instance_scalar_parameter_value(far, 'Gain', .50); ME.set_material_instance_vector_parameter_value(far, 'Through', u.LinearColor(.26, .30, .12, 1)); ME.update_material_instance(far); wear([f'Wood_{k}' for k in range(4)], far); wear(['OakLeaf', 'OakLeafMid'], instance('OakLeaf', m, BC='OakLeaf_BC')); wear(['AshLeaf', 'AshLeafMid', 'HedgeLeaf', 'HedgeLeafMid'], instance('AshLeaf', m, BC='AshLeaf_BC'))
 leaf()
-def code(m, name, file, kind, ins, x, y):
-    """A piece of shader code from Import/Shaders, with its named inputs."""
-    e = node(m, u.MaterialExpressionCustom, x, y, code=open(os.path.join(SRC, 'Shaders', file)).read(), output_type=kind, description=name); L = []
-    for k in ins: q = u.CustomInput(); q.set_editor_property('input_name', k); L.append(q)
-    e.set_editor_property('inputs', L)
-    for k, v in ins.items(): ME.connect_material_expressions(v, '', e, k)
-    return e
 def country():
     """The life-size battlefield. Painted masks choose between seven scanned surfaces, tiled by where they lie in the world and seen at two sizes so that no pattern repeats. Land.usf mixes the colours (and, fourth, how wet it is), LandNormal.usf the relief."""
     m = material('M_Land'); m.set_editor_property('tangent_space_normal', False); tx = {}; C, N, K = u.CustomMaterialOutputType.CMOT_FLOAT4, u.CustomMaterialOutputType.CMOT_FLOAT3, ST.SAMPLERTYPE_MASKS
     def obj(name, t, kind, y): tx[name] = node(m, u.MaterialExpressionTextureObjectParameter, -1300, y, parameter_name=name, texture=EA.load_asset(G + 'Textures/T_' + t), sampler_type=kind); return tx[name]
     y = 0
-    for n, t, k in [('MaskA', 'LandA_M', K), ('MaskB', 'LandB_M', K), ('Tint', 'Land_Tint', ST.SAMPLERTYPE_LINEAR_COLOR)] + [(q, q + '_BC', ST.SAMPLERTYPE_COLOR) for q in ('Turf', 'Meadow', 'Leaves', 'Plough', 'Soil', 'Rock', 'Gravel')] + [(q + 'N', q + '_N', ST.SAMPLERTYPE_NORMAL) for q in ('Turf', 'Leaves', 'Plough', 'Soil', 'Rock', 'Gravel')]: obj(n, t, k, y); y += 220
+    for n, t, k in [('MaskA', 'LandA_M', K), ('MaskB', 'LandB_M', K), ('Tint', 'Land_Tint', ST.SAMPLERTYPE_LINEAR_COLOR), ('Grain', 'Grain_M', K)] + [(q, q + '_BC', ST.SAMPLERTYPE_COLOR) for q in ('Turf', 'Meadow', 'Leaves', 'Plough', 'Soil', 'Rock', 'Gravel')] + [(q + 'N', q + '_N', ST.SAMPLERTYPE_NORMAL) for q in ('Turf', 'Leaves', 'Plough', 'Soil', 'Rock', 'Gravel')]: obj(n, t, k, y); y += 220
     at, uv, away, up = node(m, u.MaterialExpressionWorldPosition, -1300, -800), node(m, u.MaterialExpressionTextureCoordinate, -1300, -650), node(m, u.MaterialExpressionPixelDepth, -1300, -500), node(m, u.MaterialExpressionVertexNormalWS, -1300, -350); base = dict(At=at, Uv=uv, Away=away)
     c = code(m, 'Land', 'Land.usf', C, {**base, **{k: v for k, v in tx.items() if not (k.endswith('N'))}}, -700, 0); n = code(m, 'LandNormal', 'LandNormal.usf', N, {**base, 'Up': up, 'MaskA': tx['MaskA'], 'MaskB': tx['MaskB'], **{k: v for k, v in tx.items() if k.endswith('N')}}, -700, 1500)
     rgb = node(m, u.MaterialExpressionComponentMask, -400, 0, r=True, g=True, b=True, a=False); wet = node(m, u.MaterialExpressionComponentMask, -400, 200, r=False, g=False, b=False, a=True); [ME.connect_material_expressions(c, '', q, '') for q in (rgb, wet)]; one = lambda v, y: node(m, u.MaterialExpressionConstant, -400, y, r=v)
-    ME.connect_material_property(rgb, '', P.MP_BASE_COLOR); ME.connect_material_property(lerp(m, one(.92, 400), '', one(.24, 500), '', wet, '', -150, 400), '', P.MP_ROUGHNESS); ME.connect_material_property(lerp(m, scalar(m, 'Shine', .15, 700), '', one(.22, 800), '', wet, '', -150, 700), '', P.MP_SPECULAR); ME.connect_material_property(n, '', P.MP_NORMAL); done(m)
+    ME.connect_material_property(rgb, '', P.MP_BASE_COLOR); ME.connect_material_property(lerp(m, one(.92, 400), '', one(.24, 500), '', wet, '', -150, 400), '', P.MP_ROUGHNESS); ME.connect_material_property(lerp(m, scalar(m, 'Shine', .035, 700), '', one(.14, 800), '', wet, '', -150, 700), '', P.MP_SPECULAR); ME.connect_material_property(n, '', P.MP_NORMAL); done(m)
     wear([f'Land_{k:02d}' for k in range(36)], instance('Land', m)); wear(['LandFar'], instance('LandFar', m, MaskA='LandFarA_M', MaskB='LandFarB_M', Tint='LandFar_Tint'))
     m = material('M_River'); m.set_editor_property('tangent_space_normal', False); w = code(m, 'Water', 'Water.usf', N, dict(At=node(m, u.MaterialExpressionWorldPosition, -900, 0), Away=node(m, u.MaterialExpressionPixelDepth, -900, 150), T=node(m, u.MaterialExpressionTime, -900, 300)), -500, 100)
     ME.connect_material_property(colour(m, 'Water', (.018, .026, .022, 1), -300), '', P.MP_BASE_COLOR); ME.connect_material_property(scalar(m, 'Rough', .07, 500), '', P.MP_ROUGHNESS); ME.connect_material_property(w, '', P.MP_NORMAL); wear(['River'], done(m))
@@ -173,11 +173,12 @@ def pyro():
         for i, q in enumerate('AB'): t[k + q] = texp(m, k + q, 'T_Pyro_puff_' + ('A' if k == 'Side' else 'B'), y + i * 280, ST.SAMPLERTYPE_MASKS); link(at[i], '', t[k + q], 'UVs')
     side, heat = lerp(m, t['SideA'], 'RGB', t['SideB'], 'RGB', mix, '', -400, 0), lerp(m, t['HeatA'], 'RGB', t['HeatB'], 'RGB', mix, '', -400, 600)
     def one(ch, y): e = node(m, u.MaterialExpressionComponentMask, -250, y, r=ch == 'r', g=ch == 'g', b=ch == 'b', a=False); link(heat, '', e, ''); return e
-    front, hot, solid_ = one('r', 550), one('g', 650), one('b', 750)
+    front, hot, solid_ = one('r', 550), one('g', 650), one('b', 750); rag = code(m, 'Smoke', 'Smoke.usf', u.CustomMaterialOutputType.CMOT_FLOAT2, dict(Uv=node(m, u.MaterialExpressionTextureCoordinate, -700, 3100), Solid=solid_, Grain=node(m, u.MaterialExpressionTextureObjectParameter, -700, 3250, parameter_name='Grain', texture=EA.load_asset(G + 'Textures/T_Grain_M'), sampler_type=ST.SAMPLERTYPE_MASKS)), -400, 3100)
+    solid_, pale = (node(m, u.MaterialExpressionComponentMask, -200, 3100 + 100 * i, r=not i, g=bool(i), b=False, a=False) for i in range(2)); [link(rag, '', q_, '') for q_ in (solid_, pale)]; hot = both(MUL, hot, '', fixed(m, u.MaterialExpressionAdd, fixed(m, MUL, pale, '', .5, -100, 3300), '', .5, 0, 3300), '', -80, 650)
     dull = fixed(m, u.MaterialExpressionSubtract, hot, '', .17, -180, 650); hot = node(m, u.MaterialExpressionSaturate, -60, 650); link(fixed(m, MUL, dull, '', 1.205, -120, 650), '', hot, '')   # gas that has nearly gone cold no longer glows, or pale smoke turns pink
     def lit(name, light, first, y): f = colour(m, name, first, y); return both(MUL, both(ADD, both(u.MaterialExpressionDotProduct, side, '', f, '', -100, y), '', both(MUL, front, '', f, 'A', -100, y + 80), '', 50, y), '', colour(m, *light, y + 200), '', 200, y)
     light = both(ADD, lit('SunFrom', ('SunLight', (3.3, 2.85, 2.35, 0)), (.3, .3, .3, .3), 1700), '', lit('SkyFrom', ('SkyLight', (.55, .62, .72, 0)), (.2, .2, .4, .2), 2150), '', 350, 1800)
-    body = both(MUL, both(MUL, light, '', colour(m, 'Smoke', (.1, .09, .08, 0), 2600), '', 500, 1800), '', solid_, '', 650, 1500)
+    body = both(MUL, both(MUL, both(MUL, light, '', pale, '', 420, 1800), '', colour(m, 'Smoke', (.1, .09, .08, 0), 2600), '', 500, 1800), '', solid_, '', 650, 1500)
     h2 = both(MUL, hot, '', hot, '', -50, 700); h3 = both(MUL, h2, '', hot, '', 50, 800); h5 = both(MUL, h3, '', h2, '', 150, 900); tint = lambda h, v, y: both(MUL, h, '', node(m, u.MaterialExpressionConstant3Vector, 100, y + 80, constant=u.LinearColor(*v, 0)), '', 300, y)
     flame = both(MUL, both(ADD, both(ADD, tint(h3, (14., 3.6, .25), 700), '', tint(h3, (0, .6, 0), 850), '', 450, 750), '', tint(h5, (0, 7.5, 2.6), 1000), '', 550, 800), '', scalar(m, 'Fire', 1., 1250), '', 650, 800)   # from dull red through orange to nearly white
     cool = node(m, u.MaterialExpressionOneMinus, 700, 1650); hide = node(m, u.MaterialExpressionSaturate, 600, 1650); link(both(MUL, hot, '', node(m, u.MaterialExpressionConstant, 400, 1700, r=7.), '', 500, 1650), '', hide, ''); link(hide, '', cool, ''); body = both(MUL, body, '', cool, '', 750, 1500)   # burning gas glows and is not lit by the sun: pale smoke under red fire looked pink

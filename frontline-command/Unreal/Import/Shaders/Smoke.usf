@@ -1,0 +1,4 @@
+// Fine ragged edges for smoke and fire, which are filmed too small to have them: x how solid the picture is here, y how light.
+float3 G = Texture2DSample(Grain, GetMaterialSharedSampler(GrainSampler, View.MaterialTextureBilinearWrapedSampler), Uv * 1.7 + .13).rgb, H = Texture2DSample(Grain, GetMaterialSharedSampler(GrainSampler, View.MaterialTextureBilinearWrapedSampler), Uv.yx * 4.1 + .37).rgb;
+float T = 1 - (G.r * .62 + H.r * .38), Thin = 1 - Solid;
+return float2(saturate((Solid - Thin * T * .60) * (1 + .30 * Thin)), (.70 + .60 * (1 - T)) * lerp(.45, 1, smoothstep(.05, .75, Solid)));   // thin edges do not shine, or every billow gets a pale rim

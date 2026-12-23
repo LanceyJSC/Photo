@@ -14,6 +14,7 @@ float4 UnpackNormalMap(float4 C) { float2 N = C.xy * 2 - 1; return float4(N, sqr
 	echo "float4 main(float3 A : TEXCOORD0, float3 B : TEXCOORD1, float4 D : TEXCOORD2) : SV_Target { return float4(Custom(${C}$5)$6); }"; } > "$T/$1.frag"
 	glslangValidator -D -S frag -e main -V -o "$T/x.spv" "$T/$1.frag" > "$T/log" || { cat "$T/log"; exit 1; }; echo "$1 OK"
 }
-one Land float4 "MaskA MaskB Tint Turf Meadow Leaves Plough Soil Rock Gravel" "float3 At, float2 Uv, float Away" "A, D.xy, D.z" ""
+one Land float4 "MaskA MaskB Tint Grain Turf Meadow Leaves Plough Soil Rock Gravel" "float3 At, float2 Uv, float Away" "A, D.xy, D.z" ""
 one LandNormal float3 "MaskA MaskB TurfN LeavesN PloughN SoilN RockN GravelN" "float3 At, float2 Uv, float Away, float3 Up" "A, D.xy, D.z, B" ", 1"
+one Smoke float2 "Grain" "float2 Uv, float Solid" "A.xy, D.x" ".xyxy"
 one Water float3 "" "float3 At, float Away, float T" "A, D.x, D.y" ", 1"

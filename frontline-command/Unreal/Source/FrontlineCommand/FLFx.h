@@ -89,7 +89,7 @@ private:
 	FFLPuff& Add(const TCHAR* Sprite, const FVector& Pos, const FVector& Vel, float Life, float S0, float S1, const FLinearColor& C);
 	void Smother(const FVector& Pos, float Size, int32 Count, float Wide, float Late); void Ring(const FVector& Low, float Size, int32 Count, const FLinearColor& C);
 	void Lamp(const FVector& Pos, float Power, float Life);
-	FFLPyro& Pyro(EFLPyro Kind, const FVector& Pos, float Life, float S0, float S1, const FLinearColor& Smoke, float Fire = 0);
+	FFLPyro& Pyro(EFLPyro Kind, const FVector& Pos, float Life, float S0, float S1, const FLinearColor& Smoke, float Fire = 0, bool bSmall = false);   // bSmall: a puff of a streamer, of which there are very many; they never take the place of an explosion
 	void Ask(const FVector& Pos, const FVector& Dir, float Size, bool bJet);
 	void Show(FFLPyro& P, float Film, float Fade, const FVector& Eye, const FVector& Up);
 	void Load(FFLPyro& P, EFLPyro Kind);
@@ -102,5 +102,5 @@ private:
 	UPROPERTY() TArray<FFLChunk> Chunks;
 	UPROPERTY() TArray<FFLChunk> Metal;
 	UPROPERTY() TArray<FFLLamp> Lamps;
-	int32 Next = 0, NextNumber = 0, NextLamp = 0, NextPyro = 0, NextChunk = 0, NextMetal = 0; float Clock = 0; FVector SunWay = FVector(5, -7, -5.6); FLinearColor SunLight = FLinearColor(3.3f, 2.85f, 2.35f), SkyLight = FLinearColor(.55f, .62f, .72f); FRandomStream Rnd{7};
+	int32 Next = 0, NextNumber = 0, NextLamp = 0, NextPyro = 0, NextSmall = 0, Large = 460, NextChunk = 0, NextMetal = 0; float Clock = 0; FVector SunWay = FVector(5, -7, -5.6); FLinearColor SunLight = FLinearColor(3.3f, 2.85f, 2.35f), SkyLight = FLinearColor(.55f, .62f, .72f); FRandomStream Rnd{7};
 };

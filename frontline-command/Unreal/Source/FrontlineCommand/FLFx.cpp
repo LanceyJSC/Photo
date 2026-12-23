@@ -25,7 +25,7 @@ void AFLFx::BeginPlay()
 	Puffs.SetNum(bField ? 320 : 200); for (FFLPuff& P : Puffs) Make(P, TEXT("M_Sprite"));
 	Numbers.SetNum(12); for (FFLPuff& P : Numbers) { Make(P, TEXT("M_Number")); P.bNumber = true; }
 	auto MakeFilm = [this](FFLPyro& P) { P.Comp = Part(this, GetRootComponent(), Mesh(TEXT("Quad")), Mat(TEXT("M_Pyro")), false); P.Mat = P.Comp->CreateDynamicMaterialInstance(0); P.Mat->SetScalarParameterValue(TEXT("Soft"), 30 * Big); P.Comp->SetVisibility(false); P.Kind = EFLPyro::Count; };
-	Pyros.SetNum(bField ? 900 : 460); for (FFLPyro& P : Pyros) MakeFilm(P);
+	Large = bField ? 800 : 340; Pyros.SetNum(bField ? 1500 : 560); for (FFLPyro& P : Pyros) MakeFilm(P);
 	Chunks.SetNum(bField ? 260 : 150); for (int32 I = 0; I < Chunks.Num(); I++) { Chunks[I].Comp = Part(this, GetRootComponent(), Mesh(FString::Printf(TEXT("Stone_%d"), 7 + I % 3)), nullptr, false); Chunks[I].Comp->SetVisibility(false); }
 	Metal.SetNum(bField ? 120 : 48); for (int32 I = 0; I < Metal.Num(); I++) { Metal[I].Comp = Part(this, GetRootComponent(), Mesh(FString::Printf(TEXT("Debris_%d"), I % 6)), nullptr, true); Metal[I].Comp->SetVisibility(false); }
 	auto MakeLight = [this](const FLinearColor& C, float Radius) { UPointLightComponent* L = NewObject<UPointLightComponent>(this); L->SetMobility(EComponentMobility::Movable); L->SetupAttachment(GetRootComponent()); L->RegisterComponent(); L->SetIntensityUnits(ELightUnits::Candelas); L->SetLightColor(C); L->SetAttenuationRadius(Radius); L->SetIntensity(0); L->SetCastShadows(false); return L; };
@@ -48,16 +48,16 @@ void AFLFx::Lamp(const FVector& Pos, float Power, float Life) { FFLLamp& L = Lam
 void AFLFx::Wisp(const FVector& Pos, const FVector& Vel, float S, float& Run, float Dt)
 {
 	const float Speed = Vel.Size(), Every = 9 * S + 3 * Big; Run += Speed * Dt; int32 Most = 5;
-	while (Run > Every && Most--) { Run -= Every; FFLPyro& P = Pyro(EFLPyro::Billow, Pos - Vel.GetSafeNormal() * Run + Rnd.VRand() * 2 * S, 1.7f, 26 * S, 74 * S, Soot); P.Start = .45f; P.Fade = .26f; P.FadeIn = .05f; P.Vel = Vel * .06; }
+	while (Run > Every && Most--) { Run -= Every; FFLPyro& P = Pyro(EFLPyro::Billow, Pos - Vel.GetSafeNormal() * Run + Rnd.VRand() * 2 * S, 1.7f, 26 * S, 74 * S, Soot, 0, true); P.Start = .45f; P.Fade = .26f; P.FadeIn = .05f; P.Vel = Vel * .06; }
 }
 void AFLFx::Load(FFLPyro& P, EFLPyro Kind)
 {
 	if (P.Kind == Kind) return; P.Kind = Kind; const FString N = Films[(int32)Kind].Name; static const TCHAR* Slots[] = {TEXT("SideA"), TEXT("SideB"), TEXT("HeatA"), TEXT("HeatB")};
 	for (int32 I = 0; I < 4; I++) P.Mat->SetTextureParameterValue(Slots[I], Tex(TEXT("Pyro_") + N + (I < 2 ? TEXT("_A") : TEXT("_B"))));
 }
-FFLPyro& AFLFx::Pyro(EFLPyro Kind, const FVector& Pos, float Life, float S0, float S1, const FLinearColor& Smoke, float Fire)
+FFLPyro& AFLFx::Pyro(EFLPyro Kind, const FVector& Pos, float Life, float S0, float S1, const FLinearColor& Smoke, float Fire, bool bSmall)
 {
-	FFLPyro& P = Pyros[NextPyro]; NextPyro = (NextPyro + 1) % Pyros.Num(); Load(P, Kind); const bool bBillow = Kind == EFLPyro::Billow;
+	const int32 Turn0 = bSmall ? Large + NextSmall : NextPyro; if (bSmall) NextSmall = (NextSmall + 1) % (Pyros.Num() - Large); else NextPyro = (NextPyro + 1) % Large; FFLPyro& P = Pyros[Turn0]; Load(P, Kind); const bool bBillow = Kind == EFLPyro::Billow;
 	P.Pos = Pos; P.Vel = FVector::ZeroVector; P.Along = FVector::UpVector; P.Smoke = Smoke; P.Age = 0; P.Life = Life; P.Size0 = S0; P.Size1 = S1; P.Fire = Fire; P.Fade = 1; P.Drag = P.Gravity = P.FadeIn = 0; P.Roll = bBillow ? Rnd.FRandRange(0, 360) : Rnd.FRandRange(-5, 5); P.Spin = bBillow ? Rnd.FRandRange(-9, 9) : 0; P.bFlip = Rnd.RandRange(0, 1) > 0; P.bFlat = false;
 	P.Start = bBillow ? Rnd.FRandRange(.10f, .26f) : 0; P.End = 1; P.Comp->SetVisibility(false); return P;
 }
@@ -72,8 +72,8 @@ void AFLFx::Show(FFLPyro& P, float Film, float Fade, const FVector& Eye, const F
 	const float F = Film * (bLoop ? 64.f : 62.99f); const int32 A = (int32)F % 64, B = (A + 1) % 64;
 	P.Mat->SetVectorParameterValue(TEXT("Cells"), FLinearColor((A % 8) / 8.f, (A / 8) / 8.f, (B % 8) / 8.f, (B / 8) / 8.f)); P.Mat->SetScalarParameterValue(TEXT("Mix"), FMath::Frac(F));
 	const FVector L = -SunWay; const double X = L | Right, Y = L | Top, Z = L | N; const float Through = .22f * FMath::Square(FMath::Min(0., Z)) + .15f * FMath::Square(FMath::Min(0., Y)); float R = FMath::Square(FMath::Max(0., X)) + Through, Q = FMath::Square(FMath::Max(0., -X)) + Through; if (P.bFlip) Swap(R, Q);
-	P.Mat->SetVectorParameterValue(TEXT("SunFrom"), FLinearColor(R, Q, FMath::Square(FMath::Max(0., Y)) + Through, FMath::Square(FMath::Max(0., Z)))); P.Mat->SetVectorParameterValue(TEXT("SunLight"), SunLight); P.Mat->SetVectorParameterValue(TEXT("SkyLight"), SkyLight);
-	const float Rolled = FMath::Clamp((float)(Top | FVector::UpVector), 0.f, 1.f); P.Mat->SetVectorParameterValue(TEXT("SkyFrom"), FLinearColor(.18f + .10f * (1 - Rolled), .18f + .10f * (1 - Rolled), .42f * Rolled + .10f, .22f));
+	P.Mat->SetVectorParameterValue(TEXT("SunFrom"), FLinearColor(R, Q, FMath::Square(FMath::Max(0., Y)) + Through, FMath::Square(FMath::Max(0., Z))) * 1.35f); P.Mat->SetVectorParameterValue(TEXT("SunLight"), SunLight); P.Mat->SetVectorParameterValue(TEXT("SkyLight"), SkyLight);
+	const float Rolled = FMath::Clamp((float)(Top | FVector::UpVector), 0.f, 1.f); P.Mat->SetVectorParameterValue(TEXT("SkyFrom"), FLinearColor(.12f + .07f * (1 - Rolled), .12f + .07f * (1 - Rolled), .36f * Rolled + .07f, .13f));
 	P.Mat->SetVectorParameterValue(TEXT("Smoke"), P.Smoke); P.Mat->SetScalarParameterValue(TEXT("Fire"), P.Fire); P.Mat->SetScalarParameterValue(TEXT("Fade"), Fade);
 }
 void AFLFx::Ask(const FVector& Pos, const FVector& Dir, float S, bool bJet)
@@ -82,14 +82,14 @@ void AFLFx::Ask(const FVector& Pos, const FVector& Dir, float S, bool bJet)
 	for (FFLFire& F : Fires) if (F.bJet == bJet && !F.bKeep && F.Heat > 0 && Clock - F.Asked < 1) { const double D = FVector::DistSquared(bJet && bField ? F.Goal : F.Film.Pos, Pos); if (D < Near) { Near = D; Best = &F; } }
 	if (!Best && bJet && bField)   // a flame on something fast: the one that was just behind here a moment ago
 	{
-		double Side = 250; for (FFLFire& F : Fires) if (F.bJet && !F.bKeep && F.Heat > 0 && F.Asked < Clock && Clock - F.Asked < .15f) { const FVector G = Pos - F.Goal; const double Go = -(G | Dir), Off = (G + Dir * Go).Size(); if (Go > 0 && Go < 3000 && Off < Side + Go * .35) { Side = Off; Best = &F; } }
+		double Side = 250; for (FFLFire& F : Fires) if (F.bJet && !F.bKeep && F.Heat > 0 && Clock - F.Asked < .15f) { const FVector G = Pos - F.Goal; const double Go = -(G | Dir), Off = (G + Dir * Go).Size(); if (Go > 0 && Go < 3000 && Off < Side + Go * .35) { Side = Off; Best = &F; } }
 	}
 	if (!Best)   // light a new one: the coldest that nobody asks for
 	{
 		for (FFLFire& F : Fires) if (!F.bKeep && (!Best || F.Asked < Best->Asked)) Best = &F;
 		if (!Best) return; Best->Heat = .01f; Best->bJet = bJet; Best->Next = Clock; FFLPyro& P = Best->Film; Load(P, bJet ? EFLPyro::Jet : EFLPyro::Burn); P.Age = Rnd.FRandRange(0, 2); P.Life = 1e6f; P.bFlip = Rnd.RandRange(0, 1) > 0; P.Roll = bJet ? 0 : 3; P.Pos = Best->Goal = Pos; Best->Vel = FVector::ZeroVector; Best->Asked = Clock;
 	}
-	if (bJet && bField) { const float Since = Clock - Best->Asked; if (Since > .001f) Best->Vel = (Pos - Best->Goal) / Since; Best->Goal = Pos; Best->Asked = Clock; FFLPyro& P = Best->Film; P.Along = Dir; P.Size0 = P.Size1 = 135.f * S; P.Smoke = Soot; P.Fire = 1.5f; return; }   // drawn a step behind, like everything that moves
+	if (bJet && bField) { const float Since = Clock - Best->Asked; Best->Vel = (Pos - Best->Goal) * (Since > .001f ? 1.f / Since : 24.f); Best->Goal = Pos; Best->Asked = Clock; FFLPyro& P = Best->Film; P.Along = Dir; P.Size0 = P.Size1 = 135.f * S; P.Smoke = Soot; P.Fire = 1.5f; return; }   // drawn a step behind, like everything that moves
 	Best->Asked = Clock; FFLPyro& P = Best->Film; P.Pos = FMath::Lerp(P.Pos, Pos, FVector::DistSquared(P.Pos, Pos) > 900 * Big * Big ? 1. : .2); P.Along = Dir; P.Size0 = P.Size1 = (bJet ? 135.f : 200.f) * S; P.Smoke = bJet ? Soot : Oil; P.Fire = bJet ? 1.5f : 1.15f;
 }
 void AFLFx::Burn(const FVector& Pos, float S)
@@ -128,7 +128,7 @@ void AFLFx::Wreck(const FVector& Pos, float S)
 	S *= Big; Throw(Metal, NextMetal, Pos + FVector(0, 0, 4 * S), S, 14, bField ? .8f : .25f);
 	for (int32 I = 0; I < 9; I++)   // burning pieces trailing smoke, in long arcs
 	{
-		FVector V = Rnd.VRand(); V.Z = FMath::Abs(V.Z) + .8; V *= Rnd.FRandRange(150, 330) * S; FFLPuff& F = Add(TEXT("Fire"), Pos, V, Rnd.FRandRange(1.1f, 2.1f), 9 * S, 3 * S, FLinearColor(9.f, 4.2f, 1.5f, 1)); F.Gravity = 300 * Big; F.FadeIn = 0;
+		FVector V = Rnd.VRand(); V.Z = FMath::Abs(V.Z) + .8; V *= Rnd.FRandRange(150, 330) * S; FFLPuff& F = Add(TEXT("Glow"), Pos, V, Rnd.FRandRange(1.1f, 2.1f), 5.f * S, 1.8f * S, FLinearColor(22.f, 8.f, 1.6f, 1)); F.Gravity = 300 * Big; F.FadeIn = 0;
 		F.Trail = .45f * S;
 	}
 }
@@ -161,7 +161,8 @@ void AFLFx::Smother(const FVector& Pos, float S, int32 Count, float Wide, float 
 /** The shock runs out along the ground and lifts everything loose. */
 void AFLFx::Ring(const FVector& Low, float S, int32 Count, const FLinearColor& C)
 {
-	for (int32 I = 0; I < Count; I++) { const double A = (I + Rnd.FRandRange(-.3f, .3f)) * 2 * PI / Count; const FVector V(FMath::Cos(A), FMath::Sin(A), .06); FFLPyro& P = Pyro(EFLPyro::Billow, Low + (V * Rnd.FRandRange(18, 42) + FVector(0, 0, 8)) * S, Rnd.FRandRange(1.9f, 3.6f), Rnd.FRandRange(46, 74) * S, Rnd.FRandRange(125, 200) * S, C); P.Vel = V * Rnd.FRandRange(230, 520) * S; P.Drag = 3.1f; P.FadeIn = .16f; P.Fade = Rnd.FRandRange(.24f, .44f); P.Start = Rnd.FRandRange(.25f, .55f); }
+	for (int32 I = 0; I < Count / 2; I++) { const double A = Rnd.FRandRange(0.f, 6.28f); const FVector V(FMath::Cos(A), FMath::Sin(A), 0); FFLPyro& P = Pyro(EFLPyro::Shell, Low + V * Rnd.FRandRange(10, 30) * S, Rnd.FRandRange(1.1f, 1.9f), Rnd.FRandRange(60, 120) * S, Rnd.FRandRange(110, 190) * S, I % 2 ? Earth : C, .15f); P.Along = (V * Rnd.FRandRange(.8f, 1.6f) + FVector(0, 0, .7)).GetSafeNormal(); P.Fade = Rnd.FRandRange(.30f, .55f); }   // earth torn out in low jets
+	for (int32 I = 0; I < Count; I++) { const double A = (I + Rnd.FRandRange(-.3f, .3f)) * 2 * PI / Count; const FVector V(FMath::Cos(A), FMath::Sin(A), .06); FFLPyro& P = Pyro(EFLPyro::Billow, Low + (V * Rnd.FRandRange(18, 42) + FVector(0, 0, 8)) * S, Rnd.FRandRange(1.9f, 3.6f), Rnd.FRandRange(46, 74) * S, Rnd.FRandRange(125, 200) * S, C); P.Vel = V * Rnd.FRandRange(230, 520) * S; P.Drag = 3.1f; P.FadeIn = .16f; P.Fade = Rnd.FRandRange(.22f, .46f); P.Start = Rnd.FRandRange(.25f, .55f); }
 }
 void AFLFx::Explosion(const FVector& Pos, float S, float Drop)
 {
@@ -181,15 +182,15 @@ void AFLFx::Explosion(const FVector& Pos, float S, float Drop)
 		const double Turn = Rnd.FRandRange(0.f, 6.28f); const int32 N = K > 1.4f ? 7 : 5;
 		for (int32 I = 0; I < N; I++) { const double A = Turn + I * 2.4, R = I ? 26 + 9 * (I % 3) : 0; const FVector V(FMath::Cos(A) * R, FMath::Sin(A) * R, I ? Rnd.FRandRange(-10, 22) : 8); FFLPyro& P = Pyro(EFLPyro::Fireball, Pos + (V - FVector(0, 0, 14)) * S, Rnd.FRandRange(1.5f, 3.1f), (I ? Rnd.FRandRange(84, 150) : 178) * S, (I ? Rnd.FRandRange(130, 215) : 262) * S, I % 2 ? Oil : Soot, Rnd.FRandRange(1.5f, 2.6f)); P.Start = I ? Rnd.FRandRange(0.f, .10f) : .02f; P.Along = (V.GetSafeNormal() * (I ? .75 : 0) + FVector(0, 0, 1)).GetSafeNormal(); P.Age = -(I ? Rnd.FRandRange(0.f, .16f) : 0.f); P.Vel = V * 1.6 * S; P.Drag = 2.5f; }
 		if (bGround) Ring(Low, S * .9f, 20, Dry); Smother(Pos, S, K > 1.4f ? 12 : 8, 48, 1.5f); Throw(Chunks, NextChunk, Pos, S, 12, .010f * S); if (K > .6f) Throw(Metal, NextMetal, Pos, S * .9f, 5, bField ? .5f : .18f);
-		for (int32 I = 0; I < 5; I++) { FVector V = Rnd.VRand(); V.Z = FMath::Abs(V.Z) + .45; FFLPuff& F = Add(TEXT("Fire"), Pos, V * Rnd.FRandRange(170, 380) * S, Rnd.FRandRange(.7f, 1.4f), 6 * S, 2 * S, FLinearColor(9.f, 4.2f, 1.5f, 1)); F.Gravity = 300 * Big; F.FadeIn = 0; F.Trail = .30f * S; }
+		for (int32 I = 0; I < 5; I++) { FVector V = Rnd.VRand(); V.Z = FMath::Abs(V.Z) + .45; FFLPuff& F = Add(TEXT("Glow"), Pos, V * Rnd.FRandRange(170, 380) * S, Rnd.FRandRange(.7f, 1.4f), 3.6f * S, 1.3f * S, FLinearColor(22.f, 8.f, 1.6f, 1)); F.Gravity = 300 * Big; F.FadeIn = 0; F.Trail = .30f * S; }
 	}
 	if (bGround) { FFLPuff& G = Add(TEXT("Scorch"), Low + FVector(0, 0, 1.5 * Big), FVector::ZeroVector, 9.f, 110 * S, 118 * S, FLinearColor(1, 1, 1, .8f)); G.Drag = -1; }   // lies flat on the ground
 	for (int32 I = 0; I < 22; I++) { FVector V = Rnd.VRand(); V.Z = FMath::Abs(V.Z) + .4; FFLPuff& P = Add(TEXT("Glow"), Pos, V * Rnd.FRandRange(180, 620) * S, Rnd.FRandRange(.35f, 1.2f), 2.2f * S, .7f * S, FLinearColor(12, 3.4f, .25f, 1)); P.Gravity = 420 * Big; }
-	Lamp(Pos + FVector(0, 0, 85 * S), 60 * K * K, .5f); Shake = FMath::Max(Shake, 11.f * K);
+	Lamp(Pos + FVector(0, 0, 85 * S), (bField ? 26 : 60) * K * K, .5f); Shake = FMath::Max(Shake, 11.f * K);
 }
 void AFLFx::Tracer(const FVector& From, const FVector& To, float Time, float S) { S *= Big * (bField ? .5f : 1.f); FFLPuff& P = Add(TEXT("Glow"), From, (To - From) / Time, Time, 8 * S, 8 * S, FLinearColor(16, 7.4f, 2.4f, 1)); P.FadeIn = 0; }
-void AFLFx::Trail(const FVector& Pos, float S) { S *= Big; FFLPyro& P = Pyro(EFLPyro::Billow, Pos + Rnd.VRand() * 2 * S, bField ? 5.5f : 3.4f, (bField ? 86 : 40) * S, (bField ? 190 : 115) * S, S > 1.6f * Big ? Oil : White); P.Vel = (Rnd.VRand() * 5 + FVector(5, 2, 2)) * Big; P.Drag = 1; P.FadeIn = .04f; P.Fade = S > 1.6f * Big ? .6f : bField ? .22f : .32f; P.Start = Rnd.FRandRange(.46f, .70f); }
-void AFLFx::Dust(const FVector& Pos, const FVector& Vel, float S) { S *= Big; FFLPyro& P = Pyro(EFLPyro::Billow, Pos + Rnd.VRand() * 6 * Big, Rnd.FRandRange(1.4f, 2.8f), 18 * S, 112 * S, Dry); P.Vel = Vel + Rnd.VRand() * 12 * Big; P.Drag = 2.f; P.FadeIn = .14f; P.Fade = .42f; }
+void AFLFx::Trail(const FVector& Pos, float S) { S *= Big; FFLPyro& P = Pyro(EFLPyro::Billow, Pos + Rnd.VRand() * 2 * S, bField ? 5.5f : 3.4f, (bField ? 150 : 40) * S, (bField ? 235 : 115) * S, S > 1.6f * Big ? Oil : White, 0, true); P.Vel = (Rnd.VRand() * 5 + FVector(5, 2, 2)) * Big; P.Drag = 1; P.FadeIn = .04f; P.Fade = S > 1.6f * Big ? .6f : bField ? .17f : .32f; P.Start = Rnd.FRandRange(.46f, .70f); }
+void AFLFx::Dust(const FVector& Pos, const FVector& Vel, float S) { S *= Big; FFLPyro& P = Pyro(EFLPyro::Billow, Pos + Rnd.VRand() * 6 * Big, Rnd.FRandRange(1.4f, 2.8f), 18 * S, 112 * S, Dry, 0, true); P.Vel = Vel + Rnd.VRand() * 12 * Big; P.Drag = 2.f; P.FadeIn = .14f; P.Fade = .42f; }
 void AFLFx::Spark(const FVector& Pos, float S)
 {
 	const float K = S; S *= Big; Add(TEXT("Flash"), Pos, FVector::ZeroVector, .05f, 16 * S, 28 * S, FLinearColor(9, 5, 2.4f, 1)); FFLPyro& D = Pyro(EFLPyro::Billow, Pos, 1.1f, 12 * S, 62 * S, Dry); D.Vel = (FVector(0, 0, 40) + Rnd.VRand() * 20) * Big; D.Drag = 2; D.Fade = .7f;
@@ -204,7 +205,8 @@ void AFLFx::Number(const FVector& Pos, int32 Value, const FLinearColor& C)
 
 void AFLFx::Tick(float Dt)
 {
-	Super::Tick(Dt); Clock += Dt; Shake *= FMath::Exp(-6.f * Dt);
+	Super::Tick(Dt); if (bField) Dt = FMath::Min(Dt, .1f * FMath::Max(1.f, CustomTimeDilation)); Clock += Dt;   // after a slow picture the battle does not jump ahead, so neither may its smoke
+	 Shake *= FMath::Exp(-6.f * Dt);
 	if (!bField) for (int32 I = 0; I < (int32)UE_ARRAY_COUNT(FireAt); I++)   // the ruins that burn all through the battle
 	{
 		FFLFire& F = Fires[I]; const float S = I < 2 ? .8f : 1.5f; if (!F.bKeep) { F.bKeep = true; F.Heat = 1; F.Film.Age = I * .7f; F.Film.Life = 1e6f; F.Film.Pos = FireAt[I]; F.Film.Along = FVector(.10, .03, 1).GetSafeNormal(); F.Film.Size0 = F.Film.Size1 = 200 * S; F.Film.Smoke = Oil; F.Film.Fire = 1.1f; Load(F.Film, EFLPyro::Burn); }
@@ -219,7 +221,7 @@ void AFLFx::Tick(float Dt)
 	{
 		const bool bOn = Clock - F.Asked < .3f; F.Heat = FMath::Clamp(F.Heat + Dt * (bOn ? (F.bJet ? 5.f : 1.6f) : (F.bJet ? -4.f : -.5f)), 0.f, 1.f); if (F.Heat <= 0) { F.Film.Comp->SetVisibility(false); F.Light->SetIntensity(0); continue; }
 		FFLPyro& P = F.Film; const float S = P.Size0; P.Age += Dt; if (F.bJet && bField) P.Pos = F.Goal + F.Vel * FMath::Min(0.f, Clock - F.Asked - 1.f / 24); const float Rate = F.bJet ? .62f : .34f; if (Unseen(P.Pos, S)) P.Comp->SetVisibility(false); else Show(P, FMath::Frac(P.Age * Rate), F.Heat * Clear01(P.Pos, S), Eye, Up); F.Light->SetVisibility(FVector::DistSquared(P.Pos, Eye) <= Lit);
-		F.Light->SetWorldLocation(P.Pos + P.Along * .35 * S + FVector(0, 0, 12 * Big)); F.Light->SetIntensity(F.Heat * S * Big * (F.bJet ? .32f : .10f) * (1 + .30f * FMath::PerlinNoise1D(Clock * 5 + S) + .18f * FMath::PerlinNoise1D(Clock * 13 + S)));
+		F.Light->SetWorldLocation(P.Pos + P.Along * .35 * S + FVector(0, 0, 12 * Big)); F.Light->SetIntensity(F.Heat * S * Big * (F.bJet ? .20f : .034f) * (1 + .30f * FMath::PerlinNoise1D(Clock * 5 + S) + .18f * FMath::PerlinNoise1D(Clock * 13 + S)));
 		if (Clock < F.Next || !bOn || (bField && FVector::DistSquared(P.Pos, Eye) > 1.6e9)) continue;   // above the flames the smoke goes on rising, leaning with the wind
 		F.Next = Clock + (F.bKeep ? .75f : bField ? .62f : .32f); FFLPyro& Q = Pyro(EFLPyro::Billow, P.Pos + P.Along * (F.bJet ? 1.5 : 1.32) * S + FVector(Rnd.FRandRange(-.12f, .12f) * S, 0, 0), F.bKeep ? 9.f : 6.5f, .62f * S, 2.1f * S, F.bJet ? Soot : Oil); Q.Vel = FVector(.20, .05, .52) * S; Q.Drag = .10f; Q.FadeIn = .7f; Q.Fade = .85f * F.Heat;
 	}

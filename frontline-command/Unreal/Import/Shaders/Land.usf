@@ -14,9 +14,15 @@ float2 Rows = float2(.5 + .34 * (abs(frac(P.x / 10.) * 2 - 1) * 2 - 1), P.y / 5.
 float3 C = lerp(SCAN(Turf, 3.1, 7.3), SCAN(Meadow, 5.2, 17.), .5), K = SCAN(Leaves, 2.6, 6.1);
 Far *= 1.6; float3 Earth = SCAN(Soil, 2.8, 6.7); Far /= 1.6;   // bare soil is the blotchiest
 C = lerp(C, K, EDGE(A.z, K.g)); K = PIC(Plough, Rows); C = lerp(C, K, EDGE(A.y, K.g)); C = lerp(C, Earth, EDGE(B.x, Earth.g)); K = SCAN(Rock, 14., 31.); C = lerp(C, K, EDGE(B.y, K.g)); K = SCAN(Gravel, 2.4, 5.2); C = lerp(C, K, EDGE(A.x, K.g));
+// from further off, where the scans blur into one colour: clumps of grass, lumps of earth, drier and greener patches
+#define GRAIN(U) Texture2DSample(Grain, GetMaterialSharedSampler(GrainSampler, View.MaterialTextureBilinearWrapedSampler), U).rgb
+float Mid = saturate((Away * .01 - 22) / 90); float3 G1 = GRAIN(P / 31.), G2 = GRAIN(Q / 97.), G3 = GRAIN(P.yx / 263.);
+float Lumps = (G1.g * .55 + G1.r * .45 - .5) * (1 - .55 * saturate((Away * .01 - 350) / 700)), Green = (1 - A.x) * (1 - A.y) * (1 - B.x);
+C *= (1 + Lumps * lerp(.18, .85, Mid)) * (1 + (G2.r - .5) * .38) * (1 + (G3.b - .5) * .42); C *= lerp(1, lerp(float3(1.20, 1.02, .74), float3(.74, .98, .70), saturate(G2.b * .6 + G3.r * .4)), .75 * Green); C *= lerp(1, .84, Mid); C *= lerp(1, float3(.86, 1.04, .84), Green);
+#undef GRAIN
 #undef SCAN
 #undef SOFT
 #undef PIC
 #undef EDGE
-float Wet = saturate((B.z - Earth.g * 1.2 - .30) / .15); C *= Shade;
-return float4(lerp(C, C * float3(.45, .43, .40), Wet), Wet);
+float Wet = saturate((B.z - Earth.g * 1.2 - .40) / .15); C *= Shade;
+return float4(lerp(C, C * float3(.45, .43, .40), Wet), Wet * (1 - .7 * Mid));   // far puddles at a flat angle only mirrored the white of the sky

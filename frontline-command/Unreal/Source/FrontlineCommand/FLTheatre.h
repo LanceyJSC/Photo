@@ -42,7 +42,7 @@ struct FFLTrooper
 	GENERATED_BODY()
 	UPROPERTY() TObjectPtr<UPoseableMeshComponent> Body;
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Weapon;
-	FString Code; int32 Detail = -1; bool bNew = true; FFLBody Was, Is; FVector WasAt = FVector::ZeroVector, At = FVector::ZeroVector; float WasYaw = 0, Yaw = 0; bool bShow = false;
+	FString Code; int32 Detail = -1; bool bNew = true; FFLBody Was, Is; FVector WasAt = FVector::ZeroVector, At = FVector::ZeroVector; float WasYaw = 0, Yaw = 0, Lean = 0; bool bShow = false;   // Lean: how far he lies along the slope, 0 for standing upright
 };
 /** How the bones of a soldier's model belong to the parts that are moved. */
 struct FFLSkeleton { TArray<int32> Part; TArray<int32> Parent; TArray<FQuat> Turn; TArray<FVector> Size; TArray<FTransform> Local; FQuat Face = FQuat::Identity; };
@@ -66,6 +66,8 @@ public:
 	void Open(AFLScene* InScene, ACameraActor* InCamera);        // the battle from the start, with a new film
 	void Close();
 	bool IsOpen() const { return bOpen; }
+	/** How many vehicles and aircraft have been lost so far, and how long ago the last was, in seconds of the battle. For the demo's pictures. */
+	int32 Losses(float& Since) const;
 	void Step(float Dt);                                         // one picture
 
 	void SetView(EFLView V);
@@ -102,5 +104,5 @@ private:
 	TArray<FString> FlyingModel; TArray<int32> EngineOf; TArray<FIntPoint> GrassAt; TArray<uint8> Green; TMap<FString, FFLSkeleton> Skeletons;
 	TArray<FFLPose> Was; std::vector<FFLFilm::FRound> WasRounds; TArray<FTransform> WasChutes; TArray<float> Rolled;
 	struct FLate { float When; FVector At; FString Name; float Volume, Pitch; }; TArray<FLate> Late; TMap<int32, float> Passed;
-	int32 Showing = 0, Loaded = 0, Seed = 1, LoadThing = 0; bool bReady = false, bOpen = false, bMute = false, bCut = false; float Rest = 0, SkipTo = -1, Dark = 0, Clock = 0, SoundNext = 0; FVector GrassEye = FVector(1e9); FVector2D Mouse = FVector2D(-1, -1), DragFrom = FVector2D(-1, -1); double High = 0;
+	int32 Showing = 0, Loaded = 0, Seed = 1, LoadThing = 0; bool bReady = false, bOpen = false, bMute = false, bCut = false; float Rest = 0, SkipTo = -1, Dark = 0, Clock = 0, SoundNext = 0; FVector GrassEye = FVector(1e9), MeadowEye = FVector(1e9); FVector2D Mouse = FVector2D(-1, -1), DragFrom = FVector2D(-1, -1); double High = 0;
 };

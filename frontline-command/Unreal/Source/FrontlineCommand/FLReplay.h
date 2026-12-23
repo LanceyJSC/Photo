@@ -59,6 +59,8 @@ public:
 	std::string State() const;                                    // what is still going on, in words; for the tests
 	std::vector<FFLMover> Movers; std::vector<FFLSoldier> Men; std::vector<FFLGroup> Groups; TArray<FFLFilm::FRound> Rounds; std::vector<FNote> Notes; std::vector<FVector> Drops;   // Drops: crates under parachutes
 	std::vector<FCue> Cues; std::vector<FWay> Book; size_t Page = 0; bool bKnown = false;
+	/** Where every vehicle and aircraft was, four times a second, noted while playing in advance: the director looks up where things are going to be. */
+	struct FSpot { float X, Y, Z; bool bThere; }; static constexpr float Often = .25f; std::vector<std::vector<FSpot>> Track; bool Where(int32 Mover, float When, FVector& At) const;
 	float Clock = 0, Ended = 0; int32 Winner = -1; int32 Nations[2] = {0, 0}, Turn = 0, HQLeft[2] = {20, 20}; int32 Jams = 0, Late = 0;
 private:
 	enum class EFly : uint8 { Tracer, Arc, Missile, Over, Cruise, Bomb, Dive, Mine };
@@ -68,11 +70,11 @@ private:
 	enum class EStep : uint8 { Arrive, Advance, Strike, Heal, Buff, Convoy, Pause };
 	struct FStep { EStep Kind; int32 Group = -1; std::vector<FStrike> Strikes; float Len = 0; int32 Value = 0; };
 	struct FBeat { int32 Moment; std::vector<FStep> Steps; size_t Now = 0; float T = 0, Age = 0; std::vector<int32> Uses; bool bFight = false, bStarted = false; };
-	IFLStage* Stage = nullptr; const FFLLand* Land = nullptr; std::vector<FFLMoment> Story; size_t NextBeat = 0; std::vector<FBeat> Beats; std::vector<FStrike> Strikes; std::vector<FShot> Shots; FRandomStream Rnd{1}; float Gap = 0, Puff = 0, Quiet = 0, Boom = 2, Smoke = 0; int32 Battery[2] = {-1, -1}; int32 Planner = 0; bool bPuff = false;
+	IFLStage* Stage = nullptr; const FFLLand* Land = nullptr; std::vector<FFLMoment> Story; size_t NextBeat = 0; std::vector<FBeat> Beats; std::vector<FStrike> Strikes; std::vector<FShot> Shots; FRandomStream Rnd{1}; float Gap = 0, Puff = 0, Quiet = 0, Boom = 2, Smoke = 0; int32 Battery[2] = {-1, -1}; int32 Planner = 0; bool bPuff = false; int32 Holder = -1; float Calm = 0, LastLoss = -99; bool Holds(int32 Strike, const FPlan& P) const;   // the strike that has the field to itself, and when the next may begin
 	void Cue(ECue Kind, int32 Strike, int32 Mover, int32 Man, const FVector& At, const FVector& Mark, float Size = 1); bool Find(const FVector& A, const FVector& B, double R, const std::vector<FFLLand::FDisc>& O, std::vector<FVector>& Out);
 	int32 GroupOf(int32 Uid) const; int32 MakeGroup(const FL::FUnit& U, int32 Player); int32 AddMover(const FFLFighter& K, int32 Owner, int32 Group, const FVector& P, const FVector& D); int32 AddMan(int32 Owner, int32 Group, const FVector& P);
 	void Arrive(int32 G, bool bPara); void Advance(int32 G); void Sortie(int32 G, const FVector& Mark, bool bShowOff); void Home(int32 G); void SendMover(int32 U, const FVector& To, const FVector& Face); void SendMan(int32 I, const FVector& To, const FVector& Face); void PostMen(int32 G, bool bWalk);
-	bool Settled(int32 G) const; bool Open(FBeat& B); void Run(FBeat& B, float Dt); bool Ready(FStrike& S) const; void Lay(FStrike& S, bool bBothDie); void Launch(FStrike& S, FPlan& P, int32 Id); void Land_(FShot& S); void Apply(FStrike& S); void Foresee(); void Fly(FShot& S, float Dt);
+	bool Settled(int32 G) const; bool Open(FBeat& B); void Run(FBeat& B, float Dt); bool Ready(FStrike& S) const; int32 Losses(const FStrike& S) const; bool Free() const; void Lay(FStrike& S, bool bBothDie); void Launch(FStrike& S, FPlan& P, int32 Id); void Land_(FShot& S); void Apply(FStrike& S); void Foresee(); void Fly(FShot& S, float Dt);
 	void KillMover(int32 U, const FVector& Way); void KillMan(int32 I, const FVector& Way, float Force); void Hurt(int32 U, const FVector& Way); void Bang(const FVector& P, float Size);
 	void DriveMover(FFLMover& U, int32 I, float Dt); void StandMover(FFLMover& U, float Dt); void FlyJet(FFLMover& U, float Dt); void FlyHeli(FFLMover& U, float Dt); void Crash(FFLMover& U, float Dt); void StepMan(FFLSoldier& M, int32 I, float Dt); void Ambient(float Dt);
 	double Press(int32 Self, const FVector& P, const FVector& D, double Soft = 0, FVector* Push = nullptr) const; bool Blocked(int32 Self, const FVector& P, const FVector& D) const; bool ManBlocked(int32 Self, const FVector& P) const; void Discs(std::vector<FFLLand::FDisc>& Out, int32 NotMover, int32 NotMan, bool bGoals) const; static void Hull(const FFLMover& U, const FVector& P, const FVector& D, FFLLand::FDisc Out[3]);

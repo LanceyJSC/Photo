@@ -125,5 +125,5 @@ private:
 	FL::FAction Pending; bool bPending = false;   // a unit has been placed and now needs a target for its effect
 	FVector RayFrom = FVector::ZeroVector, RayDir = FVector::ForwardVector;
 	FVector CamPos, CamLook, CamPosGoal, CamLookGoal; float CamSpeed = 4.f;
-	float Think = 0, DemoTime = 0; float WatchTime = 0, WatchShot = 0; int32 WatchShots = 0, WatchPart = 0; bool bWatch = false; TArray<float> WatchFrames[3]; bool bDemo = false; int32 DemoShots = 0; TSet<FString> DemoModels; int32 DemoFights = 0, DemoShot = -1, DemoNext = 0; bool bShow = false, bNoShots = false; TMap<FString, TArray<float>> DemoFrames; FString DemoName;
+	float Think = 0, DemoTime = 0; float WatchTime = 0, WatchShot = 0; int32 WatchShots = 0, WatchPart = 0; bool bWatch = false, bHits = false; float HitsFor = 240; int32 HitSeen = 0, HitPart = 3; TArray<float> WatchFrames[3]; bool bDemo = false; int32 DemoShots = 0; TSet<FString> DemoModels; int32 DemoFights = 0, DemoShot = -1, DemoNext = 0; bool bShow = false, bNoShots = false; TMap<FString, TArray<float>> DemoFrames; FString DemoName;
 };

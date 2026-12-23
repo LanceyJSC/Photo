@@ -81,7 +81,7 @@ uint32 FFLScout::Run()
 		bPlayed = true; if (!Land.Load(&Things)) { UE_LOG(LogTemp, Error, TEXT("Frontline Command: the battlefield (theatre.bin) could not be read")); bDone = true; return 0; }
 		FQuietStage Quiet(Land); Played.Begin(&Quiet, &Land, Story, Seed); while (!bStop && !Played.Over() && Played.Clock < 1500) { Played.Step(Beat); Share = Played.Progress(); } bOk = true;
 	}
-	if (!bStop && bOk) { Director = FFLDirector(); Director.Plan(Played, &Land, Showing); }
+	if (!bStop && bOk) { Director = FFLDirector(); Director.Plan(Played, &Land, Showing); FQuietStage Quiet(Land); FFLReplay Again; Again.Begin(&Quiet, &Land, Story, Seed, &Played.Book); if (!bStop) Director.Rehearse(Again, Played); }
 	Share = 1; bDone = true; return 0;
 }
 
@@ -140,7 +140,7 @@ void AFLTheatre::Load()
 	}
 	if (Loaded == 2)
 	{
-		for (int32 I = 0; I < 4; I++) { UInstancedStaticMeshComponent* C = NewObject<UInstancedStaticMeshComponent>(this); C->SetMobility(EComponentMobility::Movable); C->SetStaticMesh(Mesh(FString::Printf(TEXT("Tuft_%d"), I))); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetCastShadow(false); C->SetupAttachment(GetRootComponent()); C->RegisterComponent(); Grass.Add(C); }
+		for (int32 I = 0; I < 8; I++) { UInstancedStaticMeshComponent* C = NewObject<UInstancedStaticMeshComponent>(this); C->SetMobility(EComponentMobility::Movable); C->SetStaticMesh(Mesh(FString::Printf(TEXT("Tuft_%d"), I % 4))); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetCastShadow(false); C->SetupAttachment(GetRootComponent()); C->RegisterComponent(); Grass.Add(C); }
 		auto Some = [this](const TCHAR* N) { UInstancedStaticMeshComponent* C = NewObject<UInstancedStaticMeshComponent>(this); C->SetMobility(EComponentMobility::Movable); C->SetStaticMesh(Mesh(N)); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetupAttachment(GetRootComponent()); C->RegisterComponent(); return C; }; Chutes = Some(TEXT("Chute")); Crates = Some(TEXT("Crate"));
 		Fx = GetWorld()->SpawnActorDeferred<AFLFx>(AFLFx::StaticClass(), FTransform::Identity); Fx->Big = 4; Fx->bField = true; UGameplayStatics::FinishSpawningActor(Fx, FTransform::Identity); Fx->SetActorHiddenInGame(true); Fx->SetActorTickEnabled(false);
 		Reach = NewObject<USoundAttenuation>(this); FSoundAttenuationSettings& A = Reach->Attenuation; A.bAttenuate = A.bSpatialize = true; A.DistanceAlgorithm = EAttenuationDistanceModel::NaturalSound; A.dBAttenuationAtMax = -40.f; A.AttenuationShape = EAttenuationShape::Sphere; A.AttenuationShapeExtents = FVector(1800.f); A.FalloffDistance = 160000.f; A.bAttenuateWithLPF = true; A.LPFRadiusMin = 6000.f; A.LPFRadiusMax = 120000.f; A.LPFFrequencyAtMin = 20000.f; A.LPFFrequencyAtMax = 900.f;   // far guns are only a rumble
@@ -163,7 +163,7 @@ void AFLTheatre::Open(AFLScene* InScene, ACameraActor* InCamera)
 {
 	if (!bReady || !Scout->bDone) return; Scene = InScene; Camera = InCamera;
 	Director = Scout->Director; Stage = MakeShared<FFLFieldStage>(*this); Live = MakeShared<FFLReplay>(); Live->Begin(Stage.Get(), &Scout->Land, Scout->Story, Seed, &Scout->Played.Book);
-	bOpen = true; bPaused = bOver = bMute = false; Speed = 1; Rest = 0; SkipTo = -1; Dark = 1; View = EFLView::Film; Idle = 0; Clock = 0; Late.Empty(); Passed.Empty(); Was.Empty(); WasRounds.clear(); WasChutes.Empty(); Rolled.Empty(); GrassEye = FVector(1e9); GrassAt.Empty(); for (FFLTrooper& M : Men) M.bNew = true;
+	bOpen = true; bPaused = bOver = bMute = false; Speed = 1; Rest = 0; SkipTo = -1; Dark = 1; View = EFLView::Film; Idle = 0; Clock = 0; Late.Empty(); Passed.Empty(); Was.Empty(); WasRounds.clear(); WasChutes.Empty(); Rolled.Empty(); GrassEye = MeadowEye = FVector(1e9); GrassAt.Empty(); for (FFLTrooper& M : Men) M.bNew = true;
 	if (Scene) Scene->SetField(true); Hide(false); Fx->Clear(); if (Scene) Fx->SetSun(Scene->SunWay, Scene->SunSeen, Scene->SkySeen); High = 0; Tick24(true); Director.EnterFilm(); Lens = FFLLens(); Director.Film(*Live, 0, Lens); bCut = true; Show(1);
 }
 void AFLTheatre::Close()
@@ -172,7 +172,11 @@ void AFLTheatre::Close()
 	if (APlayerCameraManager* M = UGameplayStatics::GetPlayerCameraManager(this, 0)) M->StopCameraFade();
 	Live.Reset(); if (Scout) { Scout->Showing = Showing = Showing * 7919 + 104729; Scout->Go(); }   // the next showing gets a film of its own
 }
-void AFLTheatre::SetView(EFLView V) { if (V == View) return; View = V; SkipTo = -1; if (V == EFLView::Command) Director.EnterCommand(Lens); else if (V == EFLView::Free) Director.EnterFree(Lens); else Director.EnterFilm(); }
+void AFLTheatre::SetView(EFLView V) { if (V == View) return; View = V; SkipTo = -1; if (V == EFLView::Command) { if (Live) Director.EnterCommand(*Live, Lens); } else if (V == EFLView::Free) Director.EnterFree(Lens); else Director.EnterFilm(); }
+int32 AFLTheatre::Losses(float& Since) const
+{
+	int32 N = 0; Since = 1e9f; if (!Live || SkipTo >= 0) return -1; for (const FFLReplay::FCue& C : Live->Cues) if ((C.Kind == FFLReplay::ECue::Kill && C.Mover >= 0 && Live->Movers[C.Mover].Drive != EFLDrive::Fixed) || C.Kind == FFLReplay::ECue::Down) { N++; Since = Live->Clock - C.When; } return N;
+}
 FString AFLTheatre::Caption() const { if (!Live || Live->Notes.empty()) return FString(); const FFLReplay::FNote& N = Live->Notes.back(); return Live->Clock - N.When < 3.6f ? N.Text : FString(); }
 int32 AFLTheatre::CaptionOwner() const { return Live && !Live->Notes.empty() ? Live->Notes.back().Owner : 0; }
 
@@ -184,7 +188,7 @@ void AFLTheatre::Tick24(bool bLive)
 	for (int32 I = 0; I < Men.Num() && I < (int32)R.Men.size(); I++)
 	{
 		const FFLSoldier& S = R.Men[I]; FFLTrooper& M = Men[I]; if (!S.bShow) { M.bShow = false; M.bNew = true; continue; }
-		if (S.bDead && S.DeadAge > 6 && M.bShow && !M.bNew) { M.Was = M.Is; M.WasAt = M.At; M.WasYaw = M.Yaw; continue; }   // he lies still
+		M.Lean += ((S.bDead || S.Do == EFLDo::Prone || S.Do == EFLDo::ProneFire ? 1.f : 0.f) - M.Lean) * .12f; if (S.bDead && S.DeadAge > 6 && M.bShow && !M.bNew) { M.Was = M.Is; M.WasAt = M.At; M.WasYaw = M.Yaw; continue; }   // he lies still
 		const float Yaw = FMath::RadiansToDegrees(FMath::Atan2(S.D.Y, S.D.X)); if (!M.bNew) { M.Was = M.Is; M.WasAt = M.At; M.WasYaw = M.Yaw; }
 		if (bMoves) Moves.Pose(S, R.Clock, M.Is); M.At = S.At; M.Yaw = Yaw; if (M.bNew) { M.Was = M.Is; M.WasAt = M.At; M.WasYaw = Yaw; M.bNew = false; } M.bShow = true;
 	}
@@ -207,7 +211,7 @@ void AFLTheatre::Step(float Dt)
 	else if (bFilm && !bPaused && !bOver) { const float To = Director.Next(Live->Clock); if (To > Live->Clock + 1.f) SkipTo = To; }
 	if (SkipTo < 0 && Dark > 0) { Dark = FMath::Max(0.f, Dark - Dt * 1.6f); if (Eye) { if (Dark > 0) Eye->SetManualCameraFade(Dark, FLinearColor::Black, false); else Eye->StopCameraFade(); } }
 	Rest += Dt * 24 * Rate; int32 Most = 10; while (Rest >= 1 && Most--) { Rest -= 1; Tick24(true); } if (Rest >= 1) Rest = 0; if (Fx) Fx->CustomTimeDilation = Rate;
-	if (bFilm) Director.Film(*Live, Dt * FMath::Max(Rate, bPaused ? 0.f : .2f), Lens); else if (View == EFLView::Command) Director.Command(*Live, H, Dt, Lens); else Director.Free(*Live, H, Dt, Lens);
+	Director.Behind = bOver ? 0.f : (1 - FMath::Clamp(Rest, 0.f, 1.f)) * Beat; if (bFilm) Director.Film(*Live, Dt * FMath::Max(Rate, bPaused ? 0.f : .2f), Lens); else if (View == EFLView::Command) Director.Command(*Live, H, Dt, Lens); else Director.Free(*Live, H, Dt, Lens);
 	const bool bJump = bCut || Lens.bCut || (Lens.Eye - Before.Eye).SizeSquared() > 9e6 * FMath::Max(1, Speed); bCut = false;
 	if (Camera)
 	{
@@ -264,7 +268,8 @@ void AFLTheatre::ShowMen(float Part)
 		const FVector At = FMath::Lerp(M.WasAt, M.At, Part); const double D = FVector::Dist(At, Lens.Eye) * Wide; const bool bOn = M.bShow && D < 150000 && (((At - Lens.Eye) | Ahead) > -1500); if (M.Body->GetVisibleFlag() != bOn) { M.Body->SetVisibility(bOn); M.Weapon->SetVisibility(bOn); } if (!bOn) continue;
 		const int32 Want = D < 2600 ? 0 : D < 9000 ? 1 : 2;
 		if (Want != M.Detail) { static const TCHAR* Suffix[] = {TEXT(""), TEXT("_L1"), TEXT("_L2")}; if (USkeletalMesh* S = FLAssets::Load<USkeletalMesh>(TEXT("Meshes"), FString(TEXT("SK_Troop_")) + M.Code + Suffix[Want])) M.Body->SetSkinnedAssetAndUpdate(S); M.Detail = Want; }
-		USkeletalMesh* Asset = Cast<USkeletalMesh>(M.Body->GetSkinnedAsset()); if (!Asset) continue; static const TCHAR* Kind[] = {TEXT("a"), TEXT("b"), TEXT("c")}; const FFLSkeleton& S = Bones(M.Code + Kind[Want], Asset); const FTransform Stand(FQuat(FVector(0, 0, 1), FMath::DegreesToRadians(Between(M.WasYaw, M.Yaw, Part))), At);
+		USkeletalMesh* Asset = Cast<USkeletalMesh>(M.Body->GetSkinnedAsset()); if (!Asset) continue; static const TCHAR* Kind[] = {TEXT("a"), TEXT("b"), TEXT("c")}; const FFLSkeleton& S = Bones(M.Code + Kind[Want], Asset); FQuat Slope = FQuat::Identity; if (M.Lean > .02f && Scout) { const FFLLand& G = Scout->Land; const double E = 70, X = (G.Ground(At.X + E, At.Y) - G.Ground(At.X - E, At.Y)) / (2 * E), Y = (G.Ground(At.X, At.Y + E) - G.Ground(At.X, At.Y - E)) / (2 * E); Slope = FQuat::FindBetweenNormals(FVector(0, 0, 1), FVector(-X * M.Lean, -Y * M.Lean, 1).GetSafeNormal()); }   // whoever lies down lies along the slope
+		const FTransform Stand(Slope * FQuat(FVector(0, 0, 1), FMath::DegreesToRadians(Between(M.WasYaw, M.Yaw, Part))), At);
 		FQuat Turn[FFLBody::Num]; FVector P[FFLBody::Num]; for (int32 I = 0; I < FFLBody::Num; I++) { Turn[I] = FQuat::Slerp(M.Was.Turn[I], M.Is.Turn[I], Part); P[I] = FMath::Lerp(M.Was.At[I], M.Is.At[I], Part); }
 		const int32 N = S.Part.Num(); if (M.Body->BoneSpaceTransforms.Num() != N) continue; TArray<FTransform, TInlineAllocator<32>> Whole; int32 First = -1;
 		for (int32 I = 0; I < N; I++)
@@ -279,7 +284,16 @@ void AFLTheatre::ShowMen(float Part)
 /** Grass stands only round the camera, always the same tufts in the same places. */
 void AFLTheatre::Grow(bool bAll)
 {
-	constexpr double Cell = 800; constexpr int32 Far = 8; if (Green.Num() < 1024 * 1024 || Grass.Num() < 4 || !Scout) return; const FVector E = Lens.Eye; const FFLLand& L = Scout->Land;
+	constexpr double Cell = 800; constexpr int32 Far = 8; if (Green.Num() < 1024 * 1024 || Grass.Num() < 8 || !Scout) return; const FVector E = Lens.Eye; const FFLLand& L = Scout->Land;
+	if ((bAll && FVector::DistSquared2D(E, MeadowEye) > 400 * 400) || FVector::DistSquared2D(E, MeadowEye) > 1600 * 1600)   // beyond it, out to 170 metres, larger clumps standing further apart, so that a meadow does not end like a carpet
+	{
+		constexpr double Wide = 1600; constexpr int32 Out = 11; MeadowEye = E; TArray<FTransform> T[4]; const int32 Mx = FMath::FloorToInt(E.X / Wide), My = FMath::FloorToInt(E.Y / Wide); if (E.Z - L.Ground(E.X, E.Y) < 9000) for (int32 X = Mx - Out; X <= Mx + Out; X++) for (int32 Y = My - Out; Y <= My + Out; Y++)
+		{
+			const double Off = FVector2D::Distance(FVector2D((X + .5) * Wide, (Y + .5) * Wide), FVector2D(E.X, E.Y)); if (Off < 5200 || Off > 17500) continue; FRandomStream R(X * 19349663 ^ Y * 83492791); const int32 Some = Off < 10000 ? 40 : 24;
+			for (int32 K = 0; K < Some; K++) { const double Px = (X + R.FRand()) * Wide, Py = (Y + R.FRand()) * Wide; const float Need = R.FRand(), Size = R.FRandRange(.9f, 1.5f), Turn = R.FRandRange(0, 2 * PI); const int32 Kind = R.RandRange(0, 3), Gx = FMath::FloorToInt((Px + 153600) / 300), Gy = FMath::FloorToInt((Py + 153600) / 300); if (Gx < 0 || Gy < 0 || Gx > 1023 || Gy > 1023) continue; const float G = Green[Gy * 1024 + Gx] / 255.f; if (Need >= G) continue; T[Kind].Add(FTransform(FQuat(FVector(0, 0, 1), Turn), FVector(Px, Py, L.Ground(Px, Py) - 5), FVector(Size * 1.5f, Size * 1.5f, Size * .62f))); }
+		}
+		for (int32 K = 0; K < 4; K++) { Grass[K + 4]->ClearInstances(); if (T[K].Num()) Grass[K + 4]->AddInstances(T[K], false, true); }
+	}
 	if (!bAll && FVector::DistSquared2D(E, GrassEye) < 300 * 300) return; const bool bHigh = E.Z - L.Ground(E.X, E.Y) > 6500; GrassEye = E; TArray<FTransform> T[4]; const int32 Cx = FMath::FloorToInt(E.X / Cell), Cy = FMath::FloorToInt(E.Y / Cell);
 	if (!bHigh) for (int32 I = -Far; I <= Far; I++) for (int32 J = -Far; J <= Far; J++)
 	{

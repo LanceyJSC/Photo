@@ -32,8 +32,12 @@ bool FFLLand::Load(TArray<FFLThing>* Things)
 		if (Things) Things->Add(T);
 	}
 	for (int32 J = 0; J < H; J++) for (int32 K = 0; K < W; K++) { const double X = (K + .5) * Cell - HalfX, Y = (J + .5) * Cell - HalfY, Z = Ground(X, Y), Sx = Ground(X + 150, Y) - Ground(X - 150, Y), Sy = Ground(X, Y + 150) - Ground(X, Y - 150); if (Z < River + 40 || std::hypot(Sx, Sy) > 300 * .62) Room[J * W + K] = 0; }
-	Joined.assign(Room.size(), 0); std::vector<int32> Edge; for (int32 R = 0; R < 60 && Edge.empty(); R++) for (int32 K = W / 2 - R; K <= W / 2 + R && Edge.empty(); K++) if (Room[(H / 2) * W + K] > 600) { Edge.push_back((H / 2) * W + K); Joined[Edge[0]] = 1; }
-	while (!Edge.empty()) { const int32 C = Edge.back(); Edge.pop_back(); const int32 X = C % W, Y = C / W; for (const auto& D : {std::pair<int32, int32>{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) { const int32 Nx = X + D.first, Ny = Y + D.second; if (Nx < 0 || Ny < 0 || Nx >= W || Ny >= H) continue; const int32 N = Ny * W + Nx; if (Joined[N] || Room[N] < 340) continue; Joined[N] = 1; Edge.push_back(N); } }
+	Joined.assign(Room.size(), 0); int32 Mid = -1; for (int32 R = 0; R < 60 && Mid < 0; R++) for (int32 K = W / 2 - R; K <= W / 2 + R && Mid < 0; K++) if (Room[(H / 2) * W + K] > 600) Mid = (H / 2) * W + K;
+	for (int32 Level = 1; Level <= 2 && Mid >= 0; Level++)
+	{
+		const float Need = Level == 1 ? 340.f : 560.f; std::vector<int32> Edge{Mid}; Joined[Mid] = (uint8_t)Level;
+		while (!Edge.empty()) { const int32 C = Edge.back(); Edge.pop_back(); const int32 X = C % W, Y = C / W; for (const auto& D : {std::pair<int32, int32>{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) { const int32 Nx = X + D.first, Ny = Y + D.second; if (Nx < 0 || Ny < 0 || Nx >= W || Ny >= H) continue; const int32 N = Ny * W + Nx; if (Joined[N] >= Level || Room[N] < Need) continue; Joined[N] = (uint8_t)Level; Edge.push_back(N); } }
+	}
 	Cost.assign(Room.size(), 0); From.assign(Room.size(), -1); Seen.assign(Room.size(), 0); Shut.assign(Room.size(), 0); return true;
 }
 double FFLLand::Ground(double X, double Y) const
@@ -49,6 +53,18 @@ bool FFLLand::Leafy(const FVector& P) const
 	const double Up = P.Z - Ground(P.X, P.Y); if (Up > 2600) return false; const int32 K = (int32)((P.X + HalfX) / Cell), J = (int32)((P.Y + HalfY) / Cell); if (P.X < -HalfX || P.Y < -HalfY || K >= W || J >= H) return true;
 	for (int32 B : Near[(J / 8) * (W / 8 + 1) + K / 8]) { const FBox& X = Boxes[B]; if (X.Crown > 0 && std::hypot(X.X - P.X, X.Y - P.Y) < X.Crown * 1.25 && Up > 170 && P.Z < X.Foot + X.Crown * 2.2) return true; }
 	return false;
+}
+bool FFLLand::Flats(const FVector& P) const
+{
+	if (P.Z - Ground(P.X, P.Y) > 3000 || P.X < -HalfX || P.Y < -HalfY) return false; const int32 K = (int32)((P.X + HalfX) / Cell) / 8, J = (int32)((P.Y + HalfY) / Cell) / 8;
+	for (int32 A = std::max(0, J - 2); A <= J + 2; A++) for (int32 B = std::max(0, K - 2); B <= K + 2 && B <= W / 8; B++) { const size_t At = (size_t)A * (W / 8 + 1) + B; if (At >= Near.size()) continue; for (int32 I : Near[At]) if (Boxes[I].Hx < -1e6 && std::hypot(Boxes[I].X - P.X, Boxes[I].Y - P.Y) < 2600) return true; }
+	return false;
+}
+int32 FFLLand::Barred(const FVector& Eye, const FVector& Way, double Angle) const
+{
+	const double Mid = std::atan2(Way.Y, Way.X), Half = Angle * .5 * 3.14159265 / 180, Each = Half / 9; int32 N = 0;
+	for (int32 I = -4; I <= 4; I++) { const double A = Mid + I * 2 * Each; for (double T = 200; T < 2600; T += 150) { const double X = Eye.X + std::cos(A) * T, Y = Eye.Y + std::sin(A) * T; if (Eye.Z - Ground(X, Y) < 900 && !Clear(X, Y, T * std::tan(Each))) { N++; break; } } }
+	return N;
 }
 bool FFLLand::Clear(double X, double Y, double R) const
 {
@@ -85,7 +101,7 @@ bool FFLLand::Path(const FVector& A, const FVector& B, double R, const std::vect
 	}
 	Pass++; using FItem = std::pair<float, int32>; std::priority_queue<FItem, std::vector<FItem>, std::greater<FItem>> Open; const int32 Ex = E % W, Ey = E / W; auto Left = [&](int32 C) { const int32 Dx = std::abs(C % W - Ex), Dy = std::abs(C / W - Ey); return 1.4f * (std::max(Dx, Dy) + .414f * std::min(Dx, Dy)); };
 	Cost[S] = 0; From[S] = -1; Seen[S] = Pass; Open.push({Left(S), S}); bool bFound = false; int32 Tries = 0;
-	while (!Open.empty() && Tries++ < 260000)
+	while (!Open.empty() && Tries++ < 4000000)
 	{
 		const FItem Top = Open.top(); const int32 C = Top.second; Open.pop(); if (C == E) { bFound = true; break; } if (Top.first > Cost[C] + Left(C) + .01f) continue;
 		const int32 X = C % W, Y = C / W;
@@ -106,9 +122,9 @@ bool FFLLand::Path(const FVector& A, const FVector& B, double R, const std::vect
 }
 FVector FFLLand::Free(const FVector& P, double R, const std::vector<FDisc>& Others) const
 {
-	for (int32 I = 0; I < 6000; I++)
+	for (int32 Level = R > 400 ? 2 : 1; Level > 0; Level--) for (int32 I = 0; I < 6000; I++)   // a vehicle is given a place with a wide way to it, if there is one near
 	{
-		const double A = I * 2.39996, D = 110 * std::sqrt((double)I); const FVector Q(P.X + std::cos(A) * D, P.Y + std::sin(A) * D, 0); if (std::abs(Q.X) > HalfX - 2000 || std::abs(Q.Y) > HalfY - 2000 || !Joined[(int32)((Q.Y + HalfY) / Cell) * W + (int32)((Q.X + HalfX) / Cell)] || !Clear(Q.X, Q.Y, R)) continue;
+		const double A = I * 2.39996, D = 110 * std::sqrt((double)I); const FVector Q(P.X + std::cos(A) * D, P.Y + std::sin(A) * D, 0); if (std::abs(Q.X) > HalfX - 2000 || std::abs(Q.Y) > HalfY - 2000 || Joined[(int32)((Q.Y + HalfY) / Cell) * W + (int32)((Q.X + HalfX) / Cell)] < Level || !Clear(Q.X, Q.Y, R)) continue;
 		bool bOk = true; for (const FDisc& O : Others) if (std::hypot(O.X - Q.X, O.Y - Q.Y) < O.R + R) { bOk = false; break; }
 		if (bOk) return Q;
 	}
