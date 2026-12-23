@@ -48,7 +48,7 @@ void AFLFx::Lamp(const FVector& Pos, float Power, float Life) { FFLLamp& L = Lam
 void AFLFx::Wisp(const FVector& Pos, const FVector& Vel, float S, float& Run, float Dt)
 {
 	const float Speed = Vel.Size(), Every = 9 * S + 3; Run += Speed * Dt; int32 Most = 5;
-	while (Run > Every && Most--) { Run -= Every; FFLPyro& P = Pyro(EFLPyro::Billow, Pos - Vel.GetSafeNormal() * Run, 1.7f, 9 * S, 58 * S, Soot); P.Start = .40f; P.Fade = .34f; P.Vel = Vel * .06; }
+	while (Run > Every && Most--) { Run -= Every; FFLPyro& P = Pyro(EFLPyro::Billow, Pos - Vel.GetSafeNormal() * Run + Rnd.VRand() * 2 * S, 1.7f, 26 * S, 74 * S, Soot); P.Start = .45f; P.Fade = .26f; P.FadeIn = .05f; P.Vel = Vel * .06; }
 }
 void AFLFx::Load(FFLPyro& P, EFLPyro Kind)
 {

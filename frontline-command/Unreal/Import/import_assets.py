@@ -158,7 +158,7 @@ painted = [stem(f)[3:] for f in fb]; painted += [q for q in (stem(f)[2:-3] for f
 for n in painted:
     mesh = EA.load_asset(G + 'Meshes/SM_' + n) if EA.does_asset_exist(G + 'Meshes/SM_' + n) else None
     if n in TILES or n in ('OakLeaf', 'AshLeaf') or not EA.does_asset_exist(G + f'Textures/T_{n}_BC'): continue   # moving parts such as Tank_Turret are painted below
-    has_n = EA.does_asset_exist(G + f'Textures/T_{n}_N'); parent = flat if not has_n else thin if n.startswith(('HQ_', 'Tuft', 'Crate', 'Soldier')) or EA.does_asset_exist(G + f'Meshes/SM_{n}_Prop') or EA.does_asset_exist(G + f'Meshes/SM_{n}_Rotor') or EA.does_asset_exist(G + f'Meshes/SM_{n}_Doors') else solid; p = G + 'Materials/MI_' + n
+    has_n = EA.does_asset_exist(G + f'Textures/T_{n}_N'); parent = flat if not has_n else thin if n.startswith(('HQ_', 'Tuft', 'Crate', 'Truck', 'Soldier')) or EA.does_asset_exist(G + f'Meshes/SM_{n}_Prop') or EA.does_asset_exist(G + f'Meshes/SM_{n}_Rotor') or EA.does_asset_exist(G + f'Meshes/SM_{n}_Doors') else solid; p = G + 'Materials/MI_' + n
     if EA.does_asset_exist(p): EA.delete_asset(p)
     i = TOOLS.create_asset('MI_' + n, G + 'Materials', u.MaterialInstanceConstant, u.MaterialInstanceConstantFactoryNew()); ME.set_material_instance_parent(i, parent)
     for par, suf in (('BC', 'BC'), ('Masks', 'M')) + ((('Normal', 'N'),) if has_n else ()): ME.set_material_instance_texture_parameter_value(i, par, EA.load_asset(G + f'Textures/T_{n}_{suf}'))
@@ -174,6 +174,21 @@ for f in fb:   # turrets, guns, wheels and track links use the paint of the vehi
         if n.endswith('_Glass'): EA.load_asset(G + 'Meshes/SM_' + n).set_material(0, EA.load_asset(G + 'Materials/M_Canopy')); continue
         if EA.does_asset_exist(G + 'Materials/MI_' + own): EA.load_asset(G + 'Meshes/SM_' + n).set_material(0, EA.load_asset(G + 'Materials/MI_' + own))
         else: fails.append(f'no paint for {n}')
+# Lighter copies of every detailed model for when it is small in the picture; up close the full model is always shown.
+try:
+    LIB = u.get_editor_subsystem(u.StaticMeshEditorSubsystem) if hasattr(u, 'StaticMeshEditorSubsystem') else u.EditorStaticMeshLibrary; one_, all_ = ((u.StaticMeshReductionSettings, u.StaticMeshReductionOptions) if hasattr(u, 'StaticMeshReductionSettings') else (u.EditorScriptingMeshReductionSettings, u.EditorScriptingMeshReductionOptions)); lighter = 0
+    for f in fb:
+        n = stem(f)[3:]; mesh = EA.load_asset(G + 'Meshes/SM_' + n)
+        if not mesh or n.startswith(('Ground', 'Country', 'Sky', 'Card', 'Wire', 'Ruin', 'Grass')) or n.endswith(('Leaf', 'Glass')): continue
+        tris = mesh.get_num_triangles(0)
+        if tris < 700: continue
+        # share of the triangles kept, and how much of the picture's height the model fills when that version takes over
+        steps = ((1., 1.), (.45, .10), (.18, .045)) if n.startswith(('Tuft', 'Sandbag', 'Bark')) else ((1., 1.), (.50, .30), (.20, .12), (.07, .045)) if tris > 8000 else ((1., 1.), (.45, .10), (.15, .04))
+        o = all_(); o.set_editor_property('auto_compute_lod_screen_size', False); L = []
+        for keep, size in steps: q = one_(); q.set_editor_property('percent_triangles', keep); q.set_editor_property('screen_size', size); L.append(q)
+        o.set_editor_property('reduction_settings', L); lighter += LIB.set_lods(mesh, o) > 1
+    note(f'{lighter} models have lighter versions for the distance')
+except Exception as e: u.log_warning(f'FLIMPORT no lighter versions: {e}')   # the game still works without them, only slower
 EA.save_directory(G, only_if_is_dirty=False, recursive=True)
 for x in fails: u.log_error('FLIMPORT FAILED ' + x)
 note('DONE' if not fails else f'FINISHED WITH {len(fails)} PROBLEMS')

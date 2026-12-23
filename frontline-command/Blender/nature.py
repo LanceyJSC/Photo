@@ -171,11 +171,19 @@ def wall(br, pl, a, b, top, holes, plaster, seed, rnd):
         for i in range(nx):
             u0 = (i + .5 * (j % 2)) / nx; z = (j + .5) * BH; q = [k for k in range(5) if solid(u0 + (k + .5) / 5 / nx, z)]
             if q: keep[i, j] = (q[0] / 5, 1 - (q[-1] + 1) / 5)   # how much of the brick has gone at each end
-    seen, todo = set(), [q for q in keep if q[1] == 0]   # whatever nothing holds up has fallen
-    while todo:
-        q = todo.pop()
-        if q in seen: continue
-        seen.add(q); i, j = q; e = j % 2; todo += [w for w in ((i, j + 1), (i - 1 + 2 * e, j + 1), (i - 1, j), (i + 1, j), (i, j - 1), (i - 1 + 2 * e, j - 1)) if w in keep and w not in seen]
+    for j in range(nz):   # nothing thinner than three bricks stands for long
+        run = []
+        for i in range(nx + 1):
+            if (i, j) in keep: run.append((i, j)); continue
+            if len(run) < 3: [keep.pop(q) for q in run]
+            run = []
+    seen, todo = {}, [(0, q) for q in keep if q[1] == 0]   # whatever nothing holds up has fallen: a brick may lean out at most four from the one that carries it
+    for reach in range(5):
+        todo, now = [], [q for r, q in todo if r == reach]
+        while now:
+            q = now.pop()
+            if q in seen: continue
+            seen[q] = reach; i, j = q; e = j % 2; now += [w for w in ((i, j + 1), (i - 1 + 2 * e, j + 1)) if w in keep and w not in seen]; todo += [(reach + 1, w) for w in ((i - 1, j), (i + 1, j)) if w in keep]
     keep = {q: v for q, v in keep.items() if q in seen}
     G = lambda i, j, s: a + d * ((i + .5 * (j % 2)) * BW) + out * s + Vector((0, 0, j * BH)); z = lambda q: Vector((0, 0, q))
     for i, j in keep:
