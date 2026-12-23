@@ -184,7 +184,7 @@ void AFLFx::Explosion(const FVector& Pos, float S, float Drop)
 		for (int32 I = 0; I < 5; I++) { FVector V = Rnd.VRand(); V.Z = FMath::Abs(V.Z) + .45; FFLPuff& F = Add(TEXT("Fire"), Pos, V * Rnd.FRandRange(170, 380) * S, Rnd.FRandRange(.7f, 1.4f), 6 * S, 2 * S, FLinearColor(9.f, 4.2f, 1.5f, 1)); F.Gravity = 300 * Big; F.FadeIn = 0; F.Trail = .30f * S; }
 	}
 	if (bGround) { FFLPuff& G = Add(TEXT("Scorch"), Low + FVector(0, 0, 1.5 * Big), FVector::ZeroVector, 9.f, 110 * S, 118 * S, FLinearColor(1, 1, 1, .8f)); G.Drag = -1; }   // lies flat on the ground
-	for (int32 I = 0; I < 22; I++) { FVector V = Rnd.VRand(); V.Z = FMath::Abs(V.Z) + .4; FFLPuff& P = Add(TEXT("Glow"), Pos, V * Rnd.FRandRange(180, 620) * S, Rnd.FRandRange(.35f, 1.2f), 2.2f * S, .7f * S, FLinearColor(12, 4.4f, .7f, 1)); P.Gravity = 420 * Big; }
+	for (int32 I = 0; I < 22; I++) { FVector V = Rnd.VRand(); V.Z = FMath::Abs(V.Z) + .4; FFLPuff& P = Add(TEXT("Glow"), Pos, V * Rnd.FRandRange(180, 620) * S, Rnd.FRandRange(.35f, 1.2f), 2.2f * S, .7f * S, FLinearColor(12, 3.4f, .25f, 1)); P.Gravity = 420 * Big; }
 	Lamp(Pos + FVector(0, 0, 85 * S), 60 * K * K, .5f); Shake = FMath::Max(Shake, 11.f * K);
 }
 void AFLFx::Tracer(const FVector& From, const FVector& To, float Time, float S) { S *= Big * (bField ? .5f : 1.f); FFLPuff& P = Add(TEXT("Glow"), From, (To - From) / Time, Time, 8 * S, 8 * S, FLinearColor(16, 7.4f, 2.4f, 1)); P.FadeIn = 0; }
@@ -193,7 +193,7 @@ void AFLFx::Dust(const FVector& Pos, const FVector& Vel, float S) { S *= Big; FF
 void AFLFx::Spark(const FVector& Pos, float S)
 {
 	const float K = S; S *= Big; Add(TEXT("Flash"), Pos, FVector::ZeroVector, .05f, 16 * S, 28 * S, FLinearColor(9, 5, 2.4f, 1)); FFLPyro& D = Pyro(EFLPyro::Billow, Pos, 1.1f, 12 * S, 62 * S, Dry); D.Vel = (FVector(0, 0, 40) + Rnd.VRand() * 20) * Big; D.Drag = 2; D.Fade = .7f;
-	for (int32 I = 0; I < 6; I++) { FVector V = Rnd.VRand(); V.Z = FMath::Abs(V.Z) + .3; FFLPuff& P = Add(TEXT("Glow"), Pos, V * Rnd.FRandRange(130, 320) * Big, Rnd.FRandRange(.15f, .4f), 3.2f * S, 1.f * S, FLinearColor(24, 12, 4, 1)); P.Gravity = 420 * Big; }
+	for (int32 I = 0; I < 6; I++) { FVector V = Rnd.VRand(); V.Z = FMath::Abs(V.Z) + .3; FFLPuff& P = Add(TEXT("Glow"), Pos, V * Rnd.FRandRange(130, 320) * Big, Rnd.FRandRange(.15f, .4f), 3.2f * S, 1.f * S, FLinearColor(24, 8.5f, 1.4f, 1)); P.Gravity = 420 * Big; }
 	Shake = FMath::Max(Shake, 1.6f * K);
 }
 void AFLFx::Number(const FVector& Pos, int32 Value, const FLinearColor& C)

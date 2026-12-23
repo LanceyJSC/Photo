@@ -19,8 +19,8 @@ def ru():
     p = 8; I = np.zeros((N, N, 3)) + hexc('6B7053'); f = lambda s, sx, sy: pix(rough(field(sx, sy, s), .55, 7, s + 9), p)
     lay(I, f(41, 24, 34) > .60, '414D36'); lay(I, f(42, 18, 26) > .74, '8C8560'); lay(I, f(43, 16, 24) > .80, '262B1F'); lay(I, f(44, 9, 9) > .93, '515E45'); return I
 def cn():
-    p = 4; f = lambda s, sx, sy: pix(rough(field(sx, sy, s), .75, 6, s + 9), p); a = pix(field(30, 22, 60), p)[..., None]; I = hexc('8F8D74') * (a > .45) + hexc('7B7C64') * (a <= .45)
-    lay(I, f(61, 30, 20) > .64, '465A3C'); lay(I, f(62, 20, 13) > .84, '6E4C33'); lay(I, f(63, 16, 11) > .86, '2C2F22'); lay(I, f(64, 8, 7) > .94, 'A9A78F'); s = pix(np.random.default_rng(65).random((N, N)), p); lay(I, s > np.quantile(s, .985), 'B3B19A'); return I
+    p = 4; f = lambda s, sx, sy: pix(rough(field(sx, sy, s), .75, 6, s + 9), p); a = pix(field(30, 22, 60), p)[..., None]; I = hexc('7E7C66') * (a > .45) + hexc('6D6F5A') * (a <= .45)
+    lay(I, f(61, 30, 20) > .64, '4A583F'); lay(I, f(62, 20, 13) > .84, '5E4B39'); lay(I, f(63, 16, 11) > .86, '2C2F22'); lay(I, f(64, 8, 7) > .94, '8F8D78'); s = pix(np.random.default_rng(65).random((N, N)), p); lay(I, s > np.quantile(s, .985), '918F7C'); return I
 def flags():
     W, H = 300, 190
     def new(c): im = Image.new('RGB', (W, H), c); return im, ImageDraw.Draw(im)
