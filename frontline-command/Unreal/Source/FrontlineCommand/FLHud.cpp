@@ -1,5 +1,6 @@
 #include "FLHud.h"
 #include "FLTable.h"
+#include "FLTheatre.h"
 #include "HAL/PlatformMisc.h"
 #include "Misc/Paths.h"
 #include "Styling/CoreStyle.h"
@@ -45,6 +46,8 @@ void SFLHud::Construct(const FArguments& Args)
 	Table = Args._Table; const TWeakObjectPtr<AFLTable> T = Table; SetVisibility(EVisibility::SelfHitTestInvisible);
 	auto On = [T](EFLScreen S) { return TAttribute<EVisibility>::CreateLambda([T, S]() { return T.IsValid() && T->Screen == S && T->Bars < .3f ? EVisibility::SelfHitTestInvisible : EVisibility::Collapsed; }); };
 	auto Text = [T](TFunction<FString(const AFLTable&)> F) { return TAttribute<FText>::CreateLambda([T, F]() { return T.IsValid() ? FText::FromString(F(*T)) : FText::GetEmpty(); }); };
+	auto Watching = [T](bool bControls) { return TAttribute<EVisibility>::CreateLambda([T, bControls]() { return T.IsValid() && T->Screen == EFLScreen::Watch && T->Battle() && (!bControls || T->Battle()->Idle < 3.f || T->Battle()->bPaused) ? (bControls ? EVisibility::SelfHitTestInvisible : EVisibility::HitTestInvisible) : EVisibility::Collapsed; }); };
+	auto View = [T](const TCHAR* Name, EFLView V) { return Button(FText::FromString(Name), 18, TAttribute<FSlateColor>::CreateLambda([T, V]() { return FSlateColor(T.IsValid() && T->Battle() && T->Battle()->View == V ? Orange : Steel); }), [T, V]() { if (T.IsValid() && T->Battle()) T->Battle()->SetView(V); }); };
 	const TAttribute<FSlateColor> Black = FSlateColor(FLinearColor(0, 0, 0, .62f));
 	ChildSlot
 	[
@@ -69,7 +72,6 @@ void SFLHud::Construct(const FArguments& Args)
 					SNew(SHorizontalBox)
 					+ SHorizontalBox::Slot().AutoWidth().Padding(6)[ Button(Text([](const AFLTable& A) { return FString::Printf(TEXT("GRAPHICS: %s"), A.Quality == 1 ? TEXT("LOW") : A.Quality == 2 ? TEXT("MEDIUM") : TEXT("HIGH")); }), 18, FSlateColor(Steel), [T]() { if (T.IsValid()) T->CycleQuality(); }) ]
 					+ SHorizontalBox::Slot().AutoWidth().Padding(6)[ Button(Text([](const AFLTable& A) { return FString(A.bMusic ? TEXT("MUSIC: ON") : TEXT("MUSIC: OFF")); }), 18, FSlateColor(Steel), [T]() { if (T.IsValid()) T->ToggleMusic(); }) ]
-					+ SHorizontalBox::Slot().AutoWidth().Padding(6)[ Button(Text([](const AFLTable& A) { return FString::Printf(TEXT("FIGHT SCENES: %s"), A.FightStyle == 0 ? TEXT("FULL") : A.FightStyle == 1 ? TEXT("SHORT") : TEXT("OFF")); }), 18, FSlateColor(Steel), [T]() { if (T.IsValid()) T->CycleFights(); }) ]
 					+ SHorizontalBox::Slot().AutoWidth().Padding(6)[ Button(FText::FromString(TEXT("QUIT")), 18, FSlateColor(Steel), []() { FPlatformMisc::RequestExit(false); }) ]
 				]
 			]
@@ -109,6 +111,36 @@ void SFLHud::Construct(const FArguments& Args)
 			SNew(SBox).Visibility(On(EFLScreen::Play))
 			[ Button(Text([](const AFLTable& A) { return FString(A.CanEndTurn() ? TEXT("END TURN") : A.Shown.Active == 1 ? TEXT("ENEMY TURN") : TEXT("...")); }), 30, TAttribute<FSlateColor>::CreateLambda([T]() { return FSlateColor(T.IsValid() && T->CanEndTurn() ? Orange : Steel); }), [T]() { if (T.IsValid()) T->EndTurn(); }) ]
 		]
+		// the battle film: what is going on, and the controls, which stay out of the way until the mouse moves
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 0, 0, 96)
+		[ SNew(SBox).Visibility(Watching(false))[ Words(Text([](const AFLTable& A) { return A.Battle() ? A.Battle()->Caption().ToUpper() : FString(); }), 26, TAttribute<FSlateColor>::CreateLambda([T]() { return FSlateColor(T.IsValid() && T->Battle() && T->Battle()->CaptionOwner() == 1 ? FLinearColor(.95f, .42f, .22f) : Ivory); })) ] ]
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 0, 0, 24)
+		[
+			SNew(SBorder).Visibility(Watching(true)).BorderImage(White()).BorderBackgroundColor(Black).Padding(FMargin(12, 6))
+			[
+				SNew(SVerticalBox)
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
+				[
+					SNew(SHorizontalBox)
+					+ SHorizontalBox::Slot().AutoWidth().Padding(4)[ View(TEXT("FILM  1"), EFLView::Film) ]
+					+ SHorizontalBox::Slot().AutoWidth().Padding(4)[ View(TEXT("COMMAND  2"), EFLView::Command) ]
+					+ SHorizontalBox::Slot().AutoWidth().Padding(4)[ View(TEXT("FREE  3"), EFLView::Free) ]
+					+ SHorizontalBox::Slot().AutoWidth().Padding(FMargin(28, 4, 4, 4))[ Button(Text([](const AFLTable& A) { return FString(A.Battle() && A.Battle()->bPaused ? TEXT("PLAY") : TEXT("PAUSE")); }), 18, FSlateColor(Steel), [T]() { if (T.IsValid() && T->Battle()) T->Battle()->bPaused = !T->Battle()->bPaused; }) ]
+					+ SHorizontalBox::Slot().AutoWidth().Padding(4)[ Button(Text([](const AFLTable& A) { return FString::Printf(TEXT("SPEED %dx"), A.Battle() ? A.Battle()->Speed : 1); }), 18, FSlateColor(Steel), [T]() { if (T.IsValid() && T->Battle()) { int32& S = T->Battle()->Speed; S = S >= 4 ? 1 : S * 2; } }) ]
+					+ SHorizontalBox::Slot().AutoWidth().Padding(FMargin(28, 4, 4, 4))[ Button(FText::FromString(TEXT("LEAVE")), 18, FSlateColor(Steel), [T]() { if (T.IsValid()) T->StopWatching(); }) ]
+				]
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 2)[ Words(Text([](const AFLTable& A)
+				{
+					const AFLTheatre* B = A.Battle(); if (!B) return FString();
+					return FString(B->View == EFLView::Film ? TEXT("The film chooses its own shots and is different every time. Move with W A S D to take the camera yourself") : B->View == EFLView::Command ? TEXT("W A S D, the screen edges or dragging: move     Wheel: height     Q E or right button: turn") : TEXT("W A S D: fly     Q E: down, up     Drag: look round     Wheel: zoom     Shift: faster     F: follow what is in the middle"));
+				}), 15, FSlateColor(Ivory), false) ]
+			]
+		]
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
+		[
+			SNew(SBox).Visibility(TAttribute<EVisibility>::CreateLambda([T]() { return T.IsValid() && T->Screen == EFLScreen::Watch && T->Battle() && T->Battle()->bOver ? EVisibility::SelfHitTestInvisible : EVisibility::Collapsed; }))
+			[ Button(FText::FromString(TEXT("BACK TO THE RESULT")), 30, FSlateColor(Orange), [T]() { if (T.IsValid()) T->StopWatching(); }) ]
+		]
 		// big messages and small hints
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center).Padding(0, 0, 0, 160)
 		[ SNew(SBox).Visibility(EVisibility::HitTestInvisible)[ Words(Text([](const AFLTable& A) { return A.Banner; }), 60, TAttribute<FSlateColor>::CreateLambda([T]() { return FSlateColor(Ivory.CopyWithNewOpacity(T.IsValid() ? FMath::Min(1.f, T->BannerTime * 2.5f) : 0)); }), true, TAttribute<FLinearColor>::CreateLambda([T]() { return FLinearColor(0, 0, 0, T.IsValid() ? FMath::Min(.8f, T->BannerTime * 2) : 0); })) ] ]
@@ -123,8 +155,13 @@ void SFLHud::Construct(const FArguments& Args)
 				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[ Words(Text([](const AFLTable& A) { return FString(A.Shown.Winner == 0 ? TEXT("VICTORY") : TEXT("DEFEAT")); }), 90) ]
 				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 20, 0, 0)
 				[
+					Button(Text([](const AFLTable& A) { const AFLTheatre* B = A.Battle(); return !B || B->Ready() ? FString(TEXT("WATCH THE BATTLE")) : FString::Printf(TEXT("SETTING UP THE BATTLE  %d%%"), FMath::RoundToInt(B->Loading() * 100)); }), 36, TAttribute<FSlateColor>::CreateLambda([T]() { return FSlateColor(T.IsValid() && T->Battle() && T->Battle()->Ready() ? Orange : Steel); }), [T]() { if (T.IsValid()) T->WatchBattle(); })
+				]
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 4, 0, 0)[ Words(FText::FromString(TEXT("Everything that happened in this match, as a film")), 18, FSlateColor(Dull), false) ]
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 20, 0, 0)
+				[
 					SNew(SHorizontalBox)
-					+ SHorizontalBox::Slot().AutoWidth().Padding(8)[ Button(FText::FromString(TEXT("FIGHT AGAIN")), 28, FSlateColor(Orange), [T]() { if (T.IsValid()) T->StartMatch(); }) ]
+					+ SHorizontalBox::Slot().AutoWidth().Padding(8)[ Button(FText::FromString(TEXT("FIGHT AGAIN")), 28, FSlateColor(Steel), [T]() { if (T.IsValid()) T->StartMatch(); }) ]
 					+ SHorizontalBox::Slot().AutoWidth().Padding(8)[ Button(FText::FromString(TEXT("MENU")), 28, FSlateColor(Steel), [T]() { if (T.IsValid()) T->ToMenu(); }) ]
 				]
 			]

@@ -48,12 +48,25 @@ void AFLScene::SetFightLight(bool bFight)
 	S.bOverride_MotionBlurAmount = S.bOverride_MotionBlurMax = S.bOverride_MotionBlurTargetFPS = true; S.MotionBlurAmount = bFight ? .22f : 0.f; S.MotionBlurMax = 2.f; S.MotionBlurTargetFPS = 24;   // the half-open shutter of a film camera
 }
 
+void AFLScene::SetShadowReach(float Reach) { if (Sun) Sun->SetDynamicShadowDistanceMovableLight(Reach); }
+void AFLScene::SetField(bool bField)
+{
+	for (UStaticMeshComponent* C : Table) if (C) C->SetVisibility(!bField);
+	SetFightLight(bField); if (Dome) Dome->SetRelativeScale3D(FVector(bField ? 22.0 : 1.5)); if (!Sun || !Fog || !Fill || !Post) return;
+	Sun->FarShadowCascadeCount = bField ? 1 : 0; Sun->FarShadowDistance = bField ? 160000.f : 0.f; Sun->ContactShadowLength = .02f; Sun->SetLightColor(bField ? FLinearColor(1.f, .89f, .76f) : FLinearColor(1.f, .88f, .74f)); Fog->SetFogCutoffDistance(bField ? 1250000.f : 70000.f); Fog->SetFogHeightFalloff(bField ? .001f : .02f);
+	if (!bField) { Fog->SetFogInscatteringColor(FLinearColor(.335f, .345f, .350f)); Post->Settings.AmbientOcclusionRadius = 40.f; Sun->MarkRenderStateDirty(); return; }
+	// the same afternoon as Blender/film_battle.py: the sun's way there is (.62, .56, -.40) with y to the north, and the haze hides two thirds of what lies five kilometres off
+	SunWay = FVector(.62, -.56, -.40); const FRotator Way = SunWay.Rotation(); Sun->SetRelativeRotation(Way); Sun->SetIntensity(9.5f); Sun->SetCascadeDistributionExponent(3.4f); Sun->MarkRenderStateDirty(); if (Dome) Dome->SetRelativeRotation(FRotator(0, Way.Yaw + 27.7, 0));
+	Fog->SetFogDensity(.00192f); Fog->SetStartDistance(6000.f); Fog->SetFogInscatteringColor(FLinearColor(.37f, .405f, .45f)); Fill->SetIntensity(1.25f); SunSeen = FLinearColor(1.f, .88f, .74f) * 3.7f; SkySeen = FLinearColor(.36f, .40f, .47f) * 1.3f;
+	FPostProcessSettings& S = Post->Settings; S.MotionBlurAmount = .5f; S.MotionBlurMax = 3.f; S.AmbientOcclusionRadius = 120.f; S.VignetteIntensity = .40f; S.FilmGrainIntensity = .16f; S.SceneFringeIntensity = .12f; S.ColorSaturation = FVector4(.92, .92, .92, 1.0);   // half of each picture's time with the shutter open, as in every film
+}
+
 void AFLScene::BeginPlay()
 {
 	Super::BeginPlay();
-	for (const TCHAR* N : {TEXT("GroundNear"), TEXT("GroundFar"), TEXT("Country"), TEXT("RuinBrick"), TEXT("RuinPlaster"), TEXT("RuinTimber"), TEXT("Wire")}) Part(this, GetRootComponent(), Mesh(N));
+	for (const TCHAR* N : {TEXT("GroundNear"), TEXT("GroundFar"), TEXT("Country"), TEXT("RuinBrick"), TEXT("RuinPlaster"), TEXT("RuinTimber"), TEXT("Wire")}) Table.Add(Part(this, GetRootComponent(), Mesh(N)));
 	// plain ground out to the horizon, hidden by the fog
-	UStaticMeshComponent* Far = Part(this, GetRootComponent(), Mesh(TEXT("Quad")), Mat(TEXT("M_Horizon")), false); Far->SetRelativeLocation(FVector(0, -2000, -45)); Far->SetRelativeScale3D(FVector(1300, 1300, 1));
+	UStaticMeshComponent* Far = Part(this, GetRootComponent(), Mesh(TEXT("Quad")), Mat(TEXT("M_Horizon")), false); Far->SetRelativeLocation(FVector(0, -2000, -45)); Far->SetRelativeScale3D(FVector(1300, 1300, 1)); Table.Add(Far);
 	Dome = Part(this, GetRootComponent(), Mesh(TEXT("Sky")), Mat(TEXT("M_Sky")), false); Dome->SetRelativeLocation(FVector(0, 0, -10)); Dome->SetRelativeScale3D(FVector(1.5)); SetFightLight(false);   // its lowest ring lies just under the plain
 	Scatter(TEXT("scatter"), false); Scatter(TEXT("country"), true);
 }
@@ -81,7 +94,7 @@ void AFLScene::Scatter(const TCHAR* File, bool bFar)
 		C->SetMobility(EComponentMobility::Movable); C->SetStaticMesh(Mesh(N)); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetCastShadow(!bGrass && !bPebble); if (bGrass) C->SetCullDistances(2400, 3200);
 		if (N.StartsWith(TEXT("Wood")) || N == TEXT("Pylon")) { C->SetCastShadow(false); C->bAffectDistanceFieldLighting = false; C->bAffectDynamicIndirectLighting = false; }   // far-off trees are two crossed pictures
 		 C->SetupAttachment(GetRootComponent()); C->RegisterComponent();
-		C->AddInstances(Places, false, false);
+		C->AddInstances(Places, false, false); Table.Add(C);
 	}
 	if (!bOk) UE_LOG(LogTemp, Error, TEXT("Frontline Command: %s.bin is damaged"), File);
 }

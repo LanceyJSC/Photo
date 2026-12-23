@@ -283,7 +283,7 @@ bool FFLReplay::Ready(FStrike& S) const
 	if (T.bAir)
 	{
 		double Near = 1e9; for (int32 I : T.Members) if (!Movers[I].bDead && !Movers[I].bOut) Near = std::min(Near, FVector::Dist(Movers[I].At, S.bBattery || S.From < 0 ? FVector(Movers[I].Goal) : Centre(S.From)));
-		return Near < (S.bBattery ? 2700 * M : S.From >= 0 && Groups[S.From].bAir ? 1900 * M : 950 * M) || S.Wait > 45;
+		return Near < (S.bBattery ? 1700 * M : S.From >= 0 && Groups[S.From].bAir ? 1900 * M : 950 * M) || S.Wait > 45;
 	}
 	if (S.From < 0) return true; const FFLGroup& A = Groups[S.From];
 	if (!A.bAir) { if (!Settled(S.From) || !Settled(S.To)) return S.Wait > 75; if (S.Wait < 1.2f) return false; if (A.bFoot) return true; for (int32 I : A.Members) if (!Movers[I].bDead && std::abs(Wrap(Movers[I].Turret - Movers[I].Pose.Turret)) > 2.f && Movers[I].Rig->bTurret) return S.Wait > 9; return true; }
@@ -337,7 +337,7 @@ FVector FFLReplay::Muzzle(const FFLMover& U, int32 N) const
 {
 	const FFLRigData& R = *U.Rig; const FFLPose& P = U.Pose; if (!R.bRigged) return Middle(U) + U.D * 200; const FVector Q = R.Tubes.Num() ? R.Tubes[N % R.Tubes.Num()] : R.Muzzle, C(0, 0, 90); return FTransform(P.Rot, P.Pos, FVector(P.Scale)).TransformPosition(C + P.Body * (R.Pivot + Turned(0, 0, 1, P.Turret) * (Q - R.Pivot) - C));
 }
-FVector FFLReplay::Tip(int32 I) const { const FFLSoldier& S = Men[I]; const bool bLow = S.Do == EFLDo::Prone || S.Do == EFLDo::ProneFire, bKnee = S.Do == EFLDo::Kneel || S.Do == EFLDo::KneelFire || S.Do == EFLDo::Duck; return S.At + S.D * (bLow ? 95 : 78) + FVector(-S.D.Y, S.D.X, 0) * 12 + FVector(0, 0, bLow ? 28 : bKnee ? 100 : 146); }
+FVector FFLReplay::Tip(int32 I) const { const FFLSoldier& S = Men[I]; const bool bLow = S.Do == EFLDo::Prone || S.Do == EFLDo::ProneFire, bKnee = S.Do == EFLDo::Kneel || S.Do == EFLDo::KneelFire || S.Do == EFLDo::Duck; const FVector P = S.bLauncher ? (bLow ? FVector(60, 5, 42) : bKnee ? FVector(66, 6, 105) : FVector(100, 4, 133)) : bLow ? FVector(80, 12, 36) : bKnee ? FVector(78, 14, 99) : FVector(112, 12, 127); return S.At + S.D * P.X + FVector(-S.D.Y, S.D.X, 0) * P.Y + FVector(0, 0, P.Z); }
 void FFLReplay::Launch(FStrike& S, FPlan& P, int32 Id)
 {
 	FShot X; X.Kind = P.Kind; X.Strike = Id; X.Unit = P.Unit; X.Man = P.Man; X.bKill = P.bKill; X.bHit = P.bKill || P.bHurt; X.Mark = P.Mark; X.Size = P.Size; const FVector To = AimAt(X.Unit, X.Man, X.Mark); S.Flying++; const bool bFoot = S.From >= 0 && Groups[S.From].bFoot;
@@ -428,7 +428,7 @@ void FFLReplay::Land_(FShot& S)
 void FFLReplay::Hurt(int32 I, const FVector& D) { FFLMover& U = Movers[I]; U.HitAge = 0; U.Hurt = std::min(1.f, U.Hurt + .4f); U.PitchV += 14 * FVector::DotProduct(D, U.D); U.RollV += 12; if (U.Drive == EFLDrive::Jet || U.Drive == EFLDrive::Heli) Stage->Explosion(U.At + U.Pose.Rot * FVector(-300, 60, 0), .8f); }
 void FFLReplay::KillMan(int32 I, const FVector& D, float Force)
 {
-	FFLSoldier& S = Men[I]; if (S.bDead) return; S.bDead = true; S.DeadAge = 0; S.bGoing = false; S.Do = EFLDo::Fall; S.Since = 0; S.Blast = D.GetSafeNormal2D() * 90 * Force + FVector(0, 0, Force > 1 ? 330 : 0); if (!S.bShow) { S.bShow = true; S.At = S.Post; }   // was still on the lorry
+	FFLSoldier& S = Men[I]; if (S.bDead) return; S.bDead = true; S.DeadAge = 0; S.bGoing = false; S.Old = S.Do; S.OldSince = S.Since; S.Do = EFLDo::Fall; S.Since = 0; S.Blast = D.GetSafeNormal2D() * 90 * Force; if (!S.bShow) { S.bShow = true; S.At = S.Post; }   // was still on the lorry
 }
 void FFLReplay::KillMover(int32 I, const FVector& D)
 {
@@ -437,13 +437,17 @@ void FFLReplay::KillMover(int32 I, const FVector& D)
 	if (U.Drive == EFLDrive::Fixed) { Bang(Middle(U), 2.4f); Stage->Wreck(Middle(U), 2.f); return; }
 	if (U.bOut) { const FFLGroup& A = Groups[U.Group]; const double F = Forward(U.Owner); U.bOut = false; U.At = Land->Spot(-F * 500 * M, A.Post.Y, 220 * M); U.D = FVector(F, 0, 0); U.Vel = U.D * U.Top; }
 	Cue(ECue::Crash, -1, I, -1, U.At, U.At, 2);
-	// falls to a piece of ground where nobody stands
-	Stage->Explosion(U.At, U.Drive == EFLDrive::Heli ? 1.3f : 1.7f); Stage->Wreck(U.At, 1.2f); Stage->SoundAt(U.At, TEXT("explosion"), 1.f, .8f); U.Spin = Rnd.RandRange(0, 1) ? 1.f : -1.f; const double H = std::max(2000., U.At.Z - Land->Ground(U.At.X, U.At.Y)); double Best = -1e9; const bool bHeli = U.Drive == EFLDrive::Heli; const double T = bHeli ? 2 * H / 1700 : std::sqrt(2 * H / (G * .75)), Slow = bHeli ? .30 : .78;
-	for (int32 N = 0; N < 30; N++)
+	// it comes down on open ground where nobody stands and the camera can see it, along a curve that starts out just as it was flying
+	const bool bHeli = U.Drive == EFLDrive::Heli; Stage->Explosion(U.At, bHeli ? 1.3f : 1.7f); Stage->Wreck(U.At, 1.2f); Stage->SoundAt(U.At, TEXT("explosion"), 1.f, .8f); U.Spin = Rnd.RandRange(0, 1) ? 1.f : -1.f;
+	const double High = std::max(1500., U.At.Z - Land->Ground(U.At.X, U.At.Y)), Sp = bHeli ? std::min(2600., U.Vel.Size()) : std::max(12000., U.Vel.Size()), On = YawOf(U.Vel.Size2D() > 100 ? U.Vel : U.D); double Best = -1e9; FVector To = Land->Spot(U.At.X, U.At.Y);
+	for (int32 N = 0; N < 140; N++)
 	{
-		const FVector Aside = FVector(Rnd.FRandRange(-1, 1), Rnd.FRandRange(-1, 1), 0) * (bHeli ? 700 : 900); const FVector P = U.At + (U.Vel * Slow + Aside * T * .5) * T; double Room = 60 * M; if (std::abs(P.X) > 1480 * M || std::abs(P.Y) > 1480 * M) Room = 0; for (const FFLMover& O : Movers) if (&O != &U && !O.bOut && (O.Drive == EFLDrive::Ground || O.Drive == EFLDrive::Fixed || O.bDown)) Room = std::min(Room, Flat(O.At, P)); for (const FFLSoldier& O : Men) if (O.bShow) Room = std::min(Room, Flat(O.At, P)); if (!Land->Clear(P.X, P.Y, 700)) Room = std::min(Room, 14 * M); Room -= Aside.Size() * .2;
-		if (Room > Best) { Best = Room; U.Side = Aside; }
+		const double Off = Rnd.FRandRange(-1, 1) * (bHeli ? 120 : N < 70 ? 45 : 110), L = bHeli ? High * Rnd.FRandRange(.25f, 1.1f) + 1500 : std::clamp(High * Rnd.FRandRange(1.7f, 4.5f), 30000., N < 90 ? 110000. : 190000.); const FVector D = Way(On + Off), P = U.At + D * L;
+		if (std::abs(P.X) > 95000 || std::abs(P.Y) > 60000) continue; double Room = 70 * M; for (const FFLMover& O : Movers) if (&O != &U && !O.bOut && (O.Drive == EFLDrive::Ground || O.Drive == EFLDrive::Fixed || O.bDown)) Room = std::min(Room, Flat(O.At, P)); for (const FFLSoldier& O : Men) if (O.bShow) Room = std::min(Room, Flat(O.At, P));
+		for (int32 K = 0; K < (bHeli ? 2 : 5); K++) if (const FVector Q = P - D * K * 1500; !Land->Clear(Q.X, Q.Y, bHeli ? 900 : 1300)) Room -= 1600; Room -= std::abs(Off) * (bHeli ? 5 : 22); if (Room > Best) { Best = Room; To = P; }
 	}
+	U.FallAt = U.At; U.HitAt = Land->Spot(To.X, To.Y, 60); const FVector Go = (U.HitAt - U.At).GetSafeNormal2D(); const double Far = Flat(U.HitAt, U.At); U.FallV = U.Vel;
+	if (bHeli) { U.FallT = std::clamp(High / 1000 + 1.6, 3.2, 7.5); U.HitV = Go * 700 - FVector(0, 0, 2100); } else { U.FallT = std::hypot(Far, High) * 1.05 / (Sp * .92); const double Dive = std::clamp(std::atan2(High, Far) * 1.5, .24, .70); U.HitV = (Go * std::cos(Dive) - FVector(0, 0, std::sin(Dive))) * Sp * .95; }
 	for (int32 N = 0; N < 7; N++) { FFLDoom::FLoose L; L.Model = FString::Printf(TEXT("Debris_%d"), N % 6); L.Pos = U.At + Rnd.VRand() * 150; L.Vel = U.Vel * Rnd.FRandRange(.6f, 1.f) + Rnd.VRand() * 1500; L.Axis = Rnd.VRand(); L.Spin = Rnd.FRandRange(200, 700); L.Low = 15; U.Bits.push_back(L); }
 }
 void FFLReplay::Apply(FStrike& S)
@@ -570,18 +574,19 @@ void FFLReplay::Crash(FFLMover& U, float Dt)
 	for (FFLDoom::FLoose& L : U.Bits) { if (L.bRest) continue; L.Vel.Z -= G * Dt; L.Vel *= 1 - .18 * Dt; L.Pos += L.Vel * Dt; L.Turn += L.Spin * Dt; const double Z = Land->Ground(L.Pos.X, L.Pos.Y) + L.Low; if (L.Pos.Z < Z && L.Vel.Z < 0) { L.Pos.Z = Z; if (L.Vel.Z > -260 && L.Vel.Size() < 500) L.bRest = true; L.Vel = FVector(L.Vel.X * .55, L.Vel.Y * .55, L.Vel.Z * -.3); L.Spin *= .55f; } }
 	for (const FFLDoom::FLoose& L : U.Bits) { FFLFilm::FRound R; R.Model = L.Model; R.Pos = L.Pos; R.Scale = 1; R.Turn = FQuat(L.Axis, FMath::DegreesToRadians(L.Turn)); R.bTurn = true; R.Char = 1; Rounds.Add(R); }
 	if (U.bDown) { if (bPuff && U.DeadAge < 120) { Stage->Burn(U.At + FVector(0, 0, 60), bHeli ? 1.3f : 1.7f); if (U.Bits.size() > 9) for (int32 I = 9; I < 12; I++) if (U.Bits[I].bRest && U.DeadAge < 45) Stage->Burn(U.Bits[I].Pos, .6f); } return; }
-	U.Pose.Char = std::min(.85f, U.Pose.Char + Dt * .35f); const float T = U.DeadAge; U.Pose.Rotor += (bHeli ? 1750 * std::max(.25f, 1 - T * .12f) : 200) * Dt;
+	U.Pose.Char = std::min(.34f, U.Pose.Char + Dt * .12f); const float T = U.DeadAge; const double F = std::min(1., T / U.FallT), F2 = F * F, F3 = F2 * F, L = U.FallT;   // sooted, not burnt out: it has only been alight for seconds
+	U.At = U.FallAt * (2 * F3 - 3 * F2 + 1) + U.FallV * L * (F3 - 2 * F2 + F) + U.HitAt * (3 * F2 - 2 * F3) + U.HitV * L * (F3 - F2); U.Vel = (U.FallAt - U.HitAt) * ((6 * F2 - 6 * F) / L) + U.FallV * (3 * F2 - 4 * F + 1) + U.HitV * (3 * F2 - 2 * F); U.Pose.Rotor += (bHeli ? 1750 * std::max(.25f, 1 - T * .12f) : 200) * Dt;
 	if (bHeli)
 	{
-		U.Vel += (U.Side - FVector(U.Vel.X, U.Vel.Y, 0)) * .35 * Dt; U.Vel.Z = std::max(-2600., U.Vel.Z - (T < .6f ? 250 : 520) * Dt); U.At += U.Vel * Dt; const double Yaw = YawOf(U.D) + U.Spin * std::min(260.f, 70 + 95 * T) * Dt; U.D = Way(Yaw); const double Tip = std::min(1., T * .4); U.Up = (FVector(0, 0, 1) + Way(Yaw * .5 + 40) * .55 * Tip).GetSafeNormal(); U.Pose.Rot = FRotationMatrix::MakeFromXZ(U.D - U.Up * FVector::DotProduct(U.D, U.Up), U.Up).ToQuat();
+		const double Yaw = YawOf(U.D) + U.Spin * std::min(260.f, 70 + 95 * T) * Dt; U.D = Way(Yaw); const double Tip = std::min(1., T * .4); U.Up = (FVector(0, 0, 1) + Way(Yaw * .5 + 40) * .55 * Tip).GetSafeNormal(); U.Pose.Rot = FRotationMatrix::MakeFromXZ(U.D - U.Up * FVector::DotProduct(U.D, U.Up), U.Up).ToQuat();
 	}
 	else
 	{
-		U.Vel += (U.Side * .5 - FVector(0, 0, G * .75) - U.Vel * .05) * Dt; U.At += U.Vel * Dt; U.D = FMath::Lerp(U.D, U.Vel.GetSafeNormal(), std::min(1.f, 1.6f * Dt)).GetSafeNormal(); const double A = U.Spin * std::min(300.f, 40 + 150 * T) * Dt; U.Up = FQuat(U.D, FMath::DegreesToRadians(A)) * U.Up; U.Pose.Rot = FRotationMatrix::MakeFromXZ(U.D, U.Up).ToQuat();
+		U.D = FMath::Lerp(U.D, U.Vel.GetSafeNormal(), std::min(1.f, 2.4f * Dt)).GetSafeNormal(); const double A = U.Spin * std::min(170.f, 14 + 34 * T) * Dt;   // rolls over slowly at first, then faster and faster U.Up = FQuat(U.D, FMath::DegreesToRadians(A)) * U.Up; U.Pose.Rot = FRotationMatrix::MakeFromXZ(U.D, U.Up).ToQuat();
 	}
-	U.Pose.Pos = U.At; U.Pose.bShow = true; const FVector Back = U.Pose.Rot * FVector(bHeli ? -120 : -480, 0, bHeli ? 210 : 40), Dir = -U.Vel.GetSafeNormal(); Stage->Jet(U.At + Back, (Dir + FVector(0, 0, .15)).GetSafeNormal(), bHeli ? 1.2f : 1.8f); U.Puff += (float)U.Vel.Size() * Dt; const float Every = 330; int32 Most = 10; while (U.Puff > Every && Most--) { U.Puff -= Every; Stage->Trail(U.At + Back + Dir * U.Puff, bHeli ? 2.4f : 2.8f); }
+	U.Pose.Pos = U.At; U.Pose.bShow = true; const FVector Back = U.Pose.Rot * FVector(bHeli ? -120 : -480, 0, bHeli ? 210 : 40), Dir = -U.Vel.GetSafeNormal(); Stage->Jet(U.At + Back, (Dir + FVector(0, 0, .15)).GetSafeNormal(), bHeli ? 1.5f : 2.7f); U.Puff += (float)U.Vel.Size() * Dt; const float Every = 330; int32 Most = 10; while (U.Puff > Every && Most--) { U.Puff -= Every; Stage->Trail(U.At + Back + Dir * U.Puff, bHeli ? 2.4f : 2.8f); }
 	if (Was < 1.1f && U.DeadAge >= 1.1f) { Stage->Explosion(U.At + Back, 1.1f); Stage->SoundAt(U.At, TEXT("explosion"), .8f, 1.1f); }
-	const double Z = Land->Ground(U.At.X, U.At.Y); if (U.At.Z > Z + (bHeli ? 120 : 60)) return;
+	const double Z = Land->Ground(U.At.X, U.At.Y); if (F < 1 && U.At.Z > Z + 60) return;
 	const int32 Self = (int32)(&U - &Movers[0]); { std::vector<FFLLand::FDisc> O; Discs(O, Self, -1, true); const FVector Q = Land->Free(U.At, 640, O); if (Flat(Q, U.At) < 30 * M) U.At = FVector(Q.X, Q.Y, Z); }   // never on top of anybody
 	U.bDown = true; U.At.Z = Land->Ground(U.At.X, U.At.Y); U.HalfL = bHeli ? 520 : 480; U.HalfW = 250; Cue(ECue::Down, -1, Self, -1, U.At, U.At, 3); const FVector Go = U.Vel.GetSafeNormal2D(); Bang(U.At + FVector(0, 0, 80), bHeli ? 2.6f : 3.4f); Stage->Wreck(U.At + FVector(0, 0, 80), 2.4f); if (!bHeli) for (int32 I = 1; I < 4; I++) Stage->Explosion(Land->Spot(U.At.X + Go.X * I * 900, U.At.Y + Go.Y * I * 900, 60), 1.9f - .35f * I);   // a fast jet spreads its fire along the ground
 	U.D = Go.IsNearlyZero() ? U.D : Go; if (bHeli) { U.Pose.Pos = U.At + FVector(0, 0, 60); U.Pose.Rot = FRotationMatrix::MakeFromXZ(U.D, (FVector(0, 0, .45) + FVector(-U.D.Y, U.D.X, 0) * U.Spin).GetSafeNormal()).ToQuat(); U.Pose.Char = 1; } else U.Pose.bShow = false;
@@ -592,7 +597,7 @@ void FFLReplay::StepMan(FFLSoldier& S, int32 I, float Dt)
 	S.FireAge += Dt; S.Duck = std::max(0.f, S.Duck - Dt); const EFLDo Was = S.Do;
 	if (S.bDead) { const float A = S.DeadAge; S.DeadAge += Dt; if (S.Blast.Size() > 1 && A < 1.f) { const FVector P = S.At + FVector(S.Blast.X, S.Blast.Y, 0) * Dt * (1 - A); if (!ManBlocked(I, P)) { S.At.X = P.X; S.At.Y = P.Y; } } S.At.Z = Land->Ground(S.At.X, S.At.Y) + std::max(0., S.Blast.Z * S.DeadAge - .5 * G * S.DeadAge * S.DeadAge); S.Since += Dt; return; }
 	if (!S.bShow) return;
-	if (S.Do == EFLDo::Chute) { S.At.Z -= 610 * Dt; S.At.X += std::sin(S.Since * .8 + S.Seed) * 12 * Dt; S.Since += Dt; if (S.At.Z <= Land->Ground(S.At.X, S.At.Y)) { S.At = Land->Spot(S.At.X, S.At.Y); S.Do = EFLDo::Kneel; S.Since = 0; S.bGoing = false; const int32 A = S.Group; const double F = Forward(S.Owner); const int32 N = I % 10; SendMan(I, FVector(Groups[A].Post.X + F * 11 * M, Groups[A].Post.Y + ((N % 3 - 1) * 17 + (N / 3 - 1) * 2.1) * M, 0), FVector(F, 0, 0)); } return; }
+	if (S.Do == EFLDo::Chute) { S.At.Z -= 610 * Dt; S.At.X += std::sin(S.Since * .8 + S.Seed) * 12 * Dt; S.Since += Dt; if (S.At.Z <= Land->Ground(S.At.X, S.At.Y)) { S.At = Land->Spot(S.At.X, S.At.Y); S.Old = EFLDo::Chute; S.OldSince = S.Since; S.Do = EFLDo::Kneel; S.Since = 0; S.bGoing = false; const int32 A = S.Group; const double F = Forward(S.Owner); const int32 N = I % 10; SendMan(I, FVector(Groups[A].Post.X + F * 11 * M, Groups[A].Post.Y + ((N % 3 - 1) * 17 + (N / 3 - 1) * 2.1) * M, 0), FVector(F, 0, 0)); } return; }
 	double Speed = 0;
 	for (const FFLMover& U : Movers) { if (U.bOut || U.bDead || U.Speed < 60 || U.Drive != EFLDrive::Ground || Flat(U.At, S.At) > U.HalfL + 500) continue; const FVector R = S.At - U.At; const double Fore = R.X * U.D.X + R.Y * U.D.Y, Side = -R.X * U.D.Y + R.Y * U.D.X; if (Fore < -U.HalfL || Fore > U.HalfL + 450 || std::abs(Side) > U.HalfW + 90) continue; const FVector D = FVector(-U.D.Y, U.D.X, 0) * (Side < 0 ? -1 : 1), P = S.At + D * 330 * Dt; if (!ManBlocked(I, P)) { S.At = Land->Spot(P.X, P.Y); S.D = D; Speed = 330; } break; }   // out of the way of a vehicle
 	if (S.bGoing && S.bPlan && Planner > 0) { Planner--; S.bPlan = false; std::vector<FFLLand::FDisc> O; Discs(O, -1, I, false); if (!Find(S.At, S.Post, 62, O, S.Way) && !Find(S.At, S.Post, 45, {}, S.Way)) { S.bGoing = false; Late++; } S.Next = 0; }
@@ -602,7 +607,7 @@ void FFLReplay::StepMan(FFLSoldier& S, int32 I, float Dt)
 		if (S.Next >= S.Way.size() || Flat(S.At, S.Post) < 45) S.bGoing = false;
 		else
 		{
-			const double Want = (530 + S.Seed % 90) * (S.Duck > 0 ? .8 : 1), Yaw = YawOf(S.Way[S.Next] - S.At); bool bMoved = false;
+			const double Want = (455 + S.Seed % 80) * (S.Duck > 0 ? .8 : 1), Yaw = YawOf(S.Way[S.Next] - S.At); bool bMoved = false;
 			for (const double T : {0., 28., -28., 60., -60., 95., -95.}) { const FVector D = Way(Yaw + T), P = S.At + D * Want * Dt; if (ManBlocked(I, P)) continue; S.At = Land->Spot(P.X, P.Y); const double Off = Wrap(YawOf(D) - YawOf(S.D)); S.D = Way(YawOf(S.D) + std::clamp(Off, -420. * Dt, 420. * Dt)); Speed = Want; bMoved = true; break; }
 (void)bMoved; double Left = Flat(S.At, S.Way[S.Next]); for (size_t J = S.Next + 1; J < S.Way.size(); J++) Left += Flat(S.Way[J - 1], S.Way[J]); if (Left < S.Best - 60) { S.Best = Left; S.Stuck = 0; } else S.Stuck += Dt; if (S.Stuck > 1.6f) { S.Stuck = 0; S.Best = 1e9; if (++S.Tries > 4 || Flat(S.At, S.Post) < 600) S.bGoing = false; else S.bPlan = true; }
 		}
@@ -611,7 +616,7 @@ void FFLReplay::StepMan(FFLSoldier& S, int32 I, float Dt)
 	if (Speed > 0) S.Do = EFLDo::Run; else if (S.Group < 0) S.Do = S.Duck > 0 ? EFLDo::Duck : EFLDo::Stand;
 	else { bool bFight = false; for (const FStrike& K : Strikes) if (!K.bDone && K.bOn && (K.From == S.Group || K.To == S.Group)) { bFight = true; if (K.From == S.Group && K.To >= 0 && S.FireAge > .5f) S.Mark = Centre(K.To); else if (K.To == S.Group && K.From >= 0) S.Mark = Centre(K.From); }
 		const bool bFired = S.FireAge < .35f; const double Yaw = bFight ? YawOf(S.Mark - S.At) : YawOf(S.PostD) + 14 * std::sin(Clock * .25 + S.Seed), Off = Wrap(Yaw - YawOf(S.D)); S.D = Way(YawOf(S.D) + std::clamp(Off, -200. * Dt, 200. * Dt)); if (S.bLauncher) S.Do = S.Duck > 0 ? EFLDo::Duck : bFired ? EFLDo::KneelFire : EFLDo::Kneel; else if (bPin) S.Do = EFLDo::Prone; else if (S.Duck > 0 && !bFired) S.Do = EFLDo::Duck; else S.Do = Kind == 0 ? (bFired ? EFLDo::ProneFire : EFLDo::Prone) : Kind == 1 ? (bFired ? EFLDo::KneelFire : EFLDo::Kneel) : bFight ? (bFired ? EFLDo::Fire : EFLDo::Aim) : EFLDo::Kneel; }
-	S.Since = S.Do == Was ? S.Since + Dt : 0;
+	if (S.Do == Was) S.Since += Dt; else { S.Old = Was; S.OldSince = S.Since; S.Since = 0; }
 }
 /** The rest of the war: guns far away, tracers that hit nobody. */
 void FFLReplay::Ambient(float Dt)
@@ -633,7 +638,7 @@ void FFLReplay::Step(float Dt)
 		const FFLMoment& W = Story[NextBeat]; const FL::EAction K = W.Action.Type; std::vector<int32> Need; for (const FL::FEvent& E : W.Events) for (int32 U : {E.Unit, E.Target}) if (U) { const int32 A = GroupOf(U); if (A >= 0) Need.push_back(A); }
 		bool bWait = false, bFight = K == FL::EAction::Attack; for (const FL::FEvent& E : W.Events) bFight |= E.Type == FL::EEvent::Damage || E.Type == FL::EEvent::Pin; const bool bFront = K == FL::EAction::Move || (K == FL::EAction::Deploy && W.Action.Pos == FL::FrontPos), bOver = W.After.Phase == FL::EPhase::Over;
 		for (const FBeat& B : Beats) if (B.Now < B.Steps.size()) { if ((bFront && B.bFight) || bOver) bWait = true; for (int32 A : B.Uses) if (std::find(Need.begin(), Need.end(), A) != Need.end()) bWait = true; }
-		if (bWait || (bFight && Fights >= 4)) break;
+		if (bWait || (bFight && Fights >= 3)) break;
 		FBeat B; B.Moment = (int32)NextBeat; NextBeat++; Open(B); if (B.Steps.empty()) { for (const std::vector<FL::FUnit>* L : {&W.After.Players[0].Support, &W.After.Players[1].Support, &W.After.Front}) for (const FL::FUnit& U : *L) { const int32 A = GroupOf(U.Uid); if (A >= 0) Groups[A].bPinned = U.Pinned > 0; } continue; }
 		Beats.push_back(B); Gap = bFight ? 2.4f : 1.f; Fights += bFight; bLast = false; break;
 	}

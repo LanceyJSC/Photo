@@ -1,0 +1,5 @@
+#!/bin/bash
+# Reads the table and the battle film with a compiler against stand-in declarations. Finds slips of the pen, not wrong uses of the engine.
+set -e; cd "$(dirname "$0")"; HERE="$PWD"; S="$HERE/../../Unreal/Source/FrontlineCommand"; T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT; mkdir -p "$T/Rules"; cp "$S"/*.h "$S"/*.cpp "$T"; cp "$S"/Rules/* "$T/Rules"; cp ../fights/unreal_standin.h engine.h "$T"; python3 patch.py "$T/unreal_standin.h"
+for f in "$T"/FL*; do sed -E -e '/#include "(FL|Rules)/!{/#include ["<]/{/<atomic>|<vector>/!d;};}' -e '/generated\.h/d' -e 's/GENERATED_BODY\(\)/typedef AActor Super;/' "$f" > "$T/x"; { [[ $f == *.h ]] && echo '#pragma once'; echo '#include "engine.h"'; cat "$T/x"; } > "$f"; done
+printf '#pragma once\nstruct AFLTable;struct SFLHud{SFLHud\x26Table(AFLTable*);};\n' > "$T/FLHud.h"; cd "$T"; printf '%s\n' ${@:-FLTheatre FLTable} | xargs -P3 -I{} ${CXX:-clang++} -std=c++20 -fsyntax-only -ferror-limit=60 -Wno-everything -Wshadow -DCONTENT="L\"\"" -DCONTENT_A="\"\"" -I"$T" {}.cpp && echo "OK"

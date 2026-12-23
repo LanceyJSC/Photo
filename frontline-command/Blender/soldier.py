@@ -45,9 +45,9 @@ def cap(k, at, r, h, wide, mat, rough=.012):
         t = j / m * 2 - 1; w = R(wide) * (1 - .35 * abs(t) ** 3); q = r * (1 - .16 * t * t) + (rough if abs(t) < .55 else 0)
         for i in range(n + 1): a = w * (i / n * 2 - 1); e = q - (.006 if i in (0, n) or j in (0, m) else 0); v.append((e * math.cos(a), e * math.sin(a), h * t * (1 - .12 * (i / n * 2 - 1) ** 2)))
     f = [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(m) for i in range(n)]; o = k.mesh(v, f, mat, loc=at, bevel=0); s = o.modifiers.new('s', 'SOLIDIFY'); s.thickness = .007; s.offset = -1; return o
-def molle(name, c):
+def molle(name, c, m=None):
     """Heavy nylon covered in rows of stitched webbing, with frayed, paler edges."""
-    m = simple(name, c, .9, noise=.35, nscale=45, bump=.25); nt = m.node_tree; b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); X = nt.nodes.new; L = nt.links.new
+    m = m or simple(name, c, .9, noise=.35, nscale=45, bump=.25); nt = m.node_tree; b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); X = nt.nodes.new; L = nt.links.new
     def ma(op, *a):
         q = X('ShaderNodeMath'); q.operation = op
         for i, v in enumerate(a): L(v, q.inputs[i]) if hasattr(v, 'is_linked') else setattr(q.inputs[i], 'default_value', v)
@@ -58,10 +58,10 @@ def molle(name, c):
     L(bp.outputs[0], b.inputs['Normal']); src = b.inputs['Base Color']; col = X('ShaderNodeMixRGB'); col.blend_type = 'MULTIPLY'; col.inputs[0].default_value = 1.
     if src.is_linked: L(src.links[0].from_socket, col.inputs[1])
     else: col.inputs[1].default_value = src.default_value
-    g = X('ShaderNodeCombineColor'); v = ma('ADD', .72, ma('MULTIPLY', h, .38)); [L(v, g.inputs[i]) for i in range(3)]; L(g.outputs[0], col.inputs[2]); L(col.outputs[0], src); return m
+    g = X('ShaderNodeCombineColor'); v = ma('ADD', .88 if m.name.startswith('Webbing') else .72, ma('MULTIPLY', h, .14 if m.name.startswith('Webbing') else .38)); [L(v, g.inputs[i]) for i in range(3)]; L(g.outputs[0], col.inputs[2]); L(col.outputs[0], src); return m
 def guns(k, nation, o, black, tan, sling, lens, mag):
     """M4A1, SA80 A3, AK-12 and QBZ-191 from their side outlines: (x, z) points in metres from the pistol grip, muzzle forward."""
-    metal = simple('GunMetal', (.030, .031, .034), .42, .75, noise=.35, nscale=60, bump=.08); worn = simple('GunWorn', (.13, .13, .13), .38, .9, noise=.4, nscale=90); poly = simple('GunPoly', (.022, .022, .021), .62, noise=.3, nscale=110, bump=.15); furn = simple('GunFurniture', (.135, .110, .072), .66, noise=.25, nscale=80, bump=.15); X, Y, Z = o
+    metal = simple('GunMetal', (.030, .031, .034), .42, .75, noise=.35, nscale=60, bump=.08); worn = simple('GunWorn', (.13, .13, .13), .38, .9, noise=.4, nscale=90); poly = simple('GunPoly', (.022, .022, .021), .62, noise=.3, nscale=110, bump=.15); furn = simple('GunFurniture', (.026, .026, .025) if nation == 'cn' else (.135, .110, .072), .66, noise=.25, nscale=80, bump=.15); X, Y, Z = o
     P = lambda pts, w, mat, y=0, bv=.0022: k.prism([(X + a, Z + b) for a, b in pts], Y + y - w / 2, Y + y + w / 2, mat, bevel=bv)
     D = lambda a, b, r, mat, **q: k.rod((X + a[0], Y + a[1], Z + a[2]), (X + b[0], Y + b[1], Z + b[2]), r, mat, **q); B = lambda size, at, mat, **q: k.box(size, (X + at[0], Y + at[1], Z + at[2]), mat, **q)
     def rail(a, b, z, y=0, side=0):    # Picatinny teeth

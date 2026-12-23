@@ -45,6 +45,7 @@ struct FFLFire
 	GENERATED_BODY()
 	UPROPERTY() FFLPyro Film;
 	UPROPERTY() TObjectPtr<UPointLightComponent> Light;
+	FVector Goal = FVector::ZeroVector, Vel = FVector::ZeroVector;   // of a flame on something fast
 	float Asked = -99, Heat = 0, Next = 0; bool bJet = false, bKeep = false;
 };
 
@@ -82,15 +83,18 @@ public:
 	void SetSun(const FVector& Way, const FLinearColor& Direct, const FLinearColor& Sky);   // the light the smoke is seen by
 	void Clear();                                                     // a new film starts: takes away what the last one left in the air
 	float Shake = 0;   // the camera reads this
+	float Big = 1;     // 1 on the card table, 4 on the life-size battlefield; set before play begins
+	bool bField = false;   // the battlefield has its own fires
 private:
 	FFLPuff& Add(const TCHAR* Sprite, const FVector& Pos, const FVector& Vel, float Life, float S0, float S1, const FLinearColor& C);
+	void Smother(const FVector& Pos, float Size, int32 Count, float Wide, float Late); void Ring(const FVector& Low, float Size, int32 Count, const FLinearColor& C);
 	void Lamp(const FVector& Pos, float Power, float Life);
 	FFLPyro& Pyro(EFLPyro Kind, const FVector& Pos, float Life, float S0, float S1, const FLinearColor& Smoke, float Fire = 0);
 	void Ask(const FVector& Pos, const FVector& Dir, float Size, bool bJet);
 	void Show(FFLPyro& P, float Film, float Fade, const FVector& Eye, const FVector& Up);
 	void Load(FFLPyro& P, EFLPyro Kind);
 	void Wisp(const FVector& Pos, const FVector& Vel, float Size, float& Run, float Dt);
-	void Throw(TArray<FFLChunk>& From, int32& Turn, const FVector& Pos, float Size, int32 Count, float Big);
+	void Throw(TArray<FFLChunk>& From, int32& Turn, const FVector& Pos, float Size, int32 Count, float Lump);
 	UPROPERTY() TArray<FFLPuff> Puffs;
 	UPROPERTY() TArray<FFLPuff> Numbers;
 	UPROPERTY() TArray<FFLPyro> Pyros;

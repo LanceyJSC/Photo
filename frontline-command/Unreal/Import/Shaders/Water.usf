@@ -1,0 +1,4 @@
+// Small waves running down the river, flatter the further away they are.
+float2 P = At.xy * .01, S = 0; float Len = 4.2, Turn = .4, High = .020;
+for (int I = 0; I < 9; I++) { float2 D = float2(cos(Turn), sin(Turn)); float K = 6.2832 / Len; S += D * cos(dot(P, D) * K + T * sqrt(9.81 * K) * .55 + I * 1.7) * High; Turn += 2.4; Len *= .74; High *= .97; }
+return normalize(float3(-S * (1 - saturate((Away * .01 - 30) / 400) * .8), 1));

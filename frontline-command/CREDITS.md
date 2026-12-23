@@ -8,7 +8,9 @@ Every vehicle, aircraft, weapon and headquarters is modelled for this game in `B
 
 **Scratches, worn plate and dried mud on the vehicles**: Green Metal Rust, Metal Plate 02 and Brown Mud Dry from Poly Haven, CC0.
 
-**Soldiers**: the bodies come from the [MakeHuman](http://www.makehumancommunity.org) base mesh, CC0. Uniforms, kit, helmets and weapons are made for this game.
+**Soldiers**: the bodies come from the [MakeHuman](http://www.makehumancommunity.org) base mesh, CC0. Faces, eyes and teeth come from its CC0 assets. Uniforms, kit, helmets and weapons are made for this game.
+
+**Soldiers' movement**: recorded human movement from the [CMU Graphics Lab Motion Capture Database](http://mocap.cs.cmu.edu), free to use, created with funding from NSF EIA-0196217; BVH conversion by B. Hahne (cgspeed.com).
 
 **Trees and bushes**: Island Tree 02, Tree Small 02, Fir Sapling Medium and Shrub 04 from Poly Haven, CC0. **Burnt metal and ploughed fields**: Rust Coarse 01, Burned Ground 01 and Farm Furrows from Poly Haven, CC0.
 

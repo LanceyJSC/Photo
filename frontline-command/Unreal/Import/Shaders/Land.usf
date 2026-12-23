@@ -1,0 +1,17 @@
+// Colour of the battlefield, and in w how wet it is. The surfaces are tiled by metres in the world, each at two sizes, and every edge follows the light and dark of the surface it uncovers.
+float2 P = At.xy * .01;
+float3 A = Texture2DSample(MaskA, GetMaterialSharedSampler(MaskASampler, View.MaterialTextureBilinearWrapedSampler), Uv).rgb, B = Texture2DSample(MaskB, GetMaterialSharedSampler(MaskBSampler, View.MaterialTextureBilinearWrapedSampler), Uv).rgb;
+float3 Shade = Texture2DSample(Tint, GetMaterialSharedSampler(TintSampler, View.MaterialTextureBilinearWrapedSampler), Uv).rgb * 2;
+float2 W = P * .13 + 2.1 * sin(P.yx * float2(.057, .049) + float2(1., 4.)) + .8 * sin(P.yx * float2(.21, .17));
+float Blot = saturate(.5 + 1.1 * (sin(W.x) * sin(W.y * .83 + 1.3) + .45 * sin(W.x * 2.3 + W.y * 1.7)));   // where one size gives way to the other: wandering patches some 30 m across
+float2 Q = float2(P.x * .6216 - P.y * .7833, P.x * .7833 + P.y * .6216);
+#define PIC(T, U) Texture2DSample(T, GetMaterialSharedSampler(T##Sampler, View.MaterialTextureBilinearWrapedSampler), U).rgb
+#define SCAN(T, S1, S2) lerp(PIC(T, P / S1), PIC(T, Q / S2), Blot)
+#define EDGE(W, H) (saturate(((W) + ((H) - .08) * 1.6 - .38) / .24) * saturate(((W) - .02) / .08))
+float3 C = lerp(SCAN(Turf, 3.1, 7.3), SCAN(Meadow, 5.2, 17.), .5), K = SCAN(Leaves, 2.6, 6.1), Earth = SCAN(Soil, 2.8, 6.7);
+C = lerp(C, K, EDGE(A.z, K.g)); K = SCAN(Plough, 5.4, 8.7); C = lerp(C, K, EDGE(A.y, K.g)); C = lerp(C, Earth, EDGE(B.x, Earth.g)); K = SCAN(Rock, 14., 31.); C = lerp(C, K, EDGE(B.y, K.g)); K = SCAN(Gravel, 2.4, 5.2); C = lerp(C, K, EDGE(A.x, K.g));
+#undef SCAN
+#undef PIC
+#undef EDGE
+float Wet = saturate((B.z - Earth.g * 1.2 - .30) / .15); C *= Shade;
+return float4(lerp(C, C * float3(.45, .43, .40), Wet), Wet);

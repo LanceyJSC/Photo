@@ -27,8 +27,10 @@ public:
 	FVector Free(const FVector& P, double R, const std::vector<FDisc>& Others) const;
 	/** Can Eye see To, over the ground and between the buildings? */
 	bool Sees(const FVector& Eye, const FVector& To) const;
+	/** Among the branches of a tree, or in the woods beyond the field, where a camera would see nothing but leaves? */
+	bool Leafy(const FVector& P) const;
 private:
-	struct FBox { float X, Y, C, S, Hx, Hy, Top; };
+	struct FBox { float X, Y, C, S, Hx, Hy, Top, Crown = 0, Foot = 0; };   // Crown: how far a tree's branches reach, above Foot
 	static constexpr double HalfX = 100000, HalfY = 64000, Cell = 200; static constexpr int32 W = 1000, H = 640;   // the part that is fought over
 	float X0 = 0, Y0 = 0, Step = 0, Low = 0; int32 Gw = 0, Gh = 0; std::vector<uint16_t> High; std::vector<FBox> Boxes; std::vector<std::vector<int32>> Near; std::vector<float> Room; std::vector<uint8_t> Hedge, Joined;   // Joined: a lorry can get there from the middle of the field
 	mutable std::vector<float> Cost; mutable std::vector<int32> From; mutable std::vector<uint32> Seen; mutable std::vector<uint8_t> Shut; mutable uint32 Pass = 0;

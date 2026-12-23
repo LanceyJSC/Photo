@@ -23,9 +23,10 @@ bool FFLLand::Load(TArray<FFLThing>* Things)
 			float V[8]; FMemory::Memcpy(V, Q + At, 32); const FQuat R(V[3], V[4], V[5], V[6]); if (Things) T.At.Add(FTransform(R, FVector(V[0], V[1], V[2]), FVector(V[7])));
 			if (std::abs(V[0]) > HalfX + 1500 || std::abs(V[1]) > HalfY + 1500) continue;
 			if (bHedge) { const int32 Cx = (int32)((V[0] + HalfX) / Cell), Cy = (int32)((V[1] + HalfY) / Cell); if (Cx >= 0 && Cy >= 0 && Cx < W && Cy < H) Hedge[Cy * W + Cx] = 1; continue; }
-			if (Hx <= 0) continue;
-			const FVector X = R * FVector(1, 0, 0); const double L = std::max(1e-6, std::hypot(X.X, X.Y)); const FBox B{V[0], V[1], (float)(X.X / L), (float)(X.Y / L), Hx * V[7], Hy * V[7], V[2] + (bHouse ? 900.f : Hx < 60 ? 700.f : 150.f)}; const int32 Id = (int32)Boxes.size(); Boxes.push_back(B);
+			const bool bWood = std::string(Name).rfind("Wood", 0) == 0; if (Hx <= 0 && !bWood) continue; if (bWood) Hx = Hy = 0;   // the woods only hide things from the camera: no route leads through them (Tests/battle, tracks)
+			const FVector X = R * FVector(1, 0, 0); const double L = std::max(1e-6, std::hypot(X.X, X.Y)); FBox B{V[0], V[1], (float)(X.X / L), (float)(X.Y / L), Hx * V[7], Hy * V[7], V[2] + (bHouse ? 900.f : Hx < 60 ? 700.f : 150.f)}; const int32 Id = (int32)Boxes.size(); Boxes.push_back(B); if (bWood || std::abs(Hx - 55) < 1) { Boxes.back().Crown = (bWood ? 110 : 150) * V[7]; Boxes.back().Foot = V[2]; }
 			const double Reach = std::hypot(B.Hx, B.Hy) + 700; const double Sz = Cell * 8; for (int32 J = std::max(0, (int32)((B.Y - Reach + HalfY) / Sz)); J <= std::min(H / 8, (int32)((B.Y + Reach + HalfY) / Sz)); J++) for (int32 K = std::max(0, (int32)((B.X - Reach + HalfX) / Sz)); K <= std::min(W / 8, (int32)((B.X + Reach + HalfX) / Sz)); K++) Near[J * (W / 8 + 1) + K].push_back(Id);
+			if (bWood) { Boxes[Id].Hx = Boxes[Id].Hy = -1e7f; continue; }
 			for (int32 J = std::max(0, (int32)((B.Y - Reach + HalfY) / Cell)); J < std::min(H, (int32)((B.Y + Reach + HalfY) / Cell) + 1); J++) for (int32 K = std::max(0, (int32)((B.X - Reach + HalfX) / Cell)); K < std::min(W, (int32)((B.X + Reach + HalfX) / Cell) + 1); K++) { float& D = Room[J * W + K]; D = std::min(D, (float)Gap(B, (K + .5) * Cell - HalfX, (J + .5) * Cell - HalfY)); }
 		}
 		if (Things) Things->Add(T);
@@ -43,6 +44,12 @@ double FFLLand::Ground(double X, double Y) const
 }
 FVector FFLLand::Normal(double X, double Y, double R) const { return FVector(Ground(X - R, Y) - Ground(X + R, Y), Ground(X, Y - R) - Ground(X, Y + R), 2 * R).GetSafeNormal(); }
 double FFLLand::Gap(const FBox& B, double X, double Y) { const double Dx = X - B.X, Dy = Y - B.Y, A = std::abs(Dx * B.C + Dy * B.S) - B.Hx, C = std::abs(-Dx * B.S + Dy * B.C) - B.Hy; return std::hypot(std::max(A, 0.), std::max(C, 0.)); }
+bool FFLLand::Leafy(const FVector& P) const
+{
+	const double Up = P.Z - Ground(P.X, P.Y); if (Up > 2600) return false; const int32 K = (int32)((P.X + HalfX) / Cell), J = (int32)((P.Y + HalfY) / Cell); if (P.X < -HalfX || P.Y < -HalfY || K >= W || J >= H) return true;
+	for (int32 B : Near[(J / 8) * (W / 8 + 1) + K / 8]) { const FBox& X = Boxes[B]; if (X.Crown > 0 && std::hypot(X.X - P.X, X.Y - P.Y) < X.Crown * 1.25 && Up > 170 && P.Z < X.Foot + X.Crown * 2.2) return true; }
+	return false;
+}
 bool FFLLand::Clear(double X, double Y, double R) const
 {
 	const int32 K = (int32)((X + HalfX) / Cell), J = (int32)((Y + HalfY) / Cell); if (X < -HalfX || Y < -HalfY || K >= W || J >= H) return true;
@@ -114,7 +121,7 @@ bool FFLLand::Sees(const FVector& Eye, const FVector& To) const
 	{
 		const FVector P = Eye + (To - Eye) * ((double)I / N); if (P.Z < Ground(P.X, P.Y) + 15) return false;
 		const int32 K = (int32)((P.X + HalfX) / Cell), J = (int32)((P.Y + HalfY) / Cell); if (P.X < -HalfX || P.Y < -HalfY || K >= W || J >= H || Room[J * W + K] > 250) continue;
-		for (int32 B : Near[(J / 8) * (W / 8 + 1) + K / 8]) if (P.Z < Boxes[B].Top && Gap(Boxes[B], P.X, P.Y) < 40) return false;
+		for (int32 B : Near[(J / 8) * (W / 8 + 1) + K / 8]) { const FBox& X = Boxes[B]; if (X.Crown > 0) { const double D = std::hypot(X.X - P.X, X.Y - P.Y); if (D < 90 || (P.Z > X.Foot + 330 && P.Z < X.Foot + X.Crown * 2 && D < X.Crown * .75)) return false; } else if (P.Z < X.Top && Gap(X, P.X, P.Y) < 40) return false; }
 	}
 	return true;
 }

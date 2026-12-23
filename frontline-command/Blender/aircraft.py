@@ -39,7 +39,18 @@ class Air(Fit):
         pick = X('ShaderNodeTexNoise'); pick.inputs['Scale'].default_value = .9 / size; L(P, pick.inputs['Vector']); some = ma('GREATER_THAN', pick.outputs[0], .56); cov = X('ShaderNodeMix'); cov.data_type = 'RGBA'; L(some, cov.inputs[0]); cov.inputs[6].default_value = (1, 1, 1, 1); L(small.outputs[0], cov.inputs[7])
         dot = lambda v: ma('ABSOLUTE', ma('SUBTRACT', ma('FRACT', ma('DIVIDE', v, .055)), .5)); riv = ma('MULTIPLY', seam.outputs['Fac'], ma('LESS_THAN', ma('ADD', ma('POWER', dot(sp.outputs[0]), 2.), ma('POWER', dot(across), 2.)), .030)); rc = X('ShaderNodeCombineColor'); rv = ma('SUBTRACT', 1., ma('MULTIPLY', riv, .20)); [L(rv, rc.inputs[i]) for i in range(3)]
         mp = X('ShaderNodeMapping'); mp.inputs[3].default_value = (.22, 1.5, 1.5); L(P, mp.inputs[0]); n = X('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 1.7; n.inputs['Detail'].default_value = 7; L(mp.outputs[0], n.inputs['Vector'])
-        col = mul_(mul_(mul_(mul_(src, big.outputs[0]), cov.outputs[2]), rc.outputs[0]), _r(nt, n.outputs[0]), .55); L(col, b.inputs['Base Color'])
+        def tone(v, *stops):   # shades of grey laid over a value from 0 to 1
+            q = X('ShaderNodeValToRGB'); e = q.color_ramp.elements
+            for i, (at, c) in enumerate(stops): p = e[i] if i < 2 else e.new(at); p.position = at; p.color = (*(c if isinstance(c, tuple) else (c,) * 3), 1)
+            L(v, q.inputs[0]); return q.outputs[0]
+        def noise(sc, det, stretch=(1, 1, 1), at=(0, 0, 0)): mp = X('ShaderNodeMapping'); mp.inputs[1].default_value = at; mp.inputs[3].default_value = stretch; L(P, mp.inputs[0]); q = X('ShaderNodeTexNoise'); q.inputs['Scale'].default_value = sc; q.inputs['Detail'].default_value = det; L(mp.outputs[0], q.inputs['Vector']); return q.outputs[0]
+        # years of weather: whole areas bleached by the sun, dirt gathered along the seams, fresh paint over repairs, oil and hydraulic streaks drawn back by the wind
+        dirt = bricks(size * 2.4, size * .86, .085, (1, 1, 1), 1, .37, (0, 0, 0)); dirt.inputs['Mortar Smooth'].default_value = 1.; seams = tone(ma('MULTIPLY', dirt.outputs['Fac'], noise(1.1, 5, at=(3, 1, 0))), (.15, 1.), (.62, .60))
+        fresh = bricks(size * .80, size * .43, .0, (.60, .63, .67), 1, .5, (.13, .41, 0)); patch = X('ShaderNodeMix'); patch.data_type = 'RGBA'; L(ma('GREATER_THAN', noise(1.5 / size, 1, at=(7, 2, 5)), .60), patch.inputs[0]); patch.inputs[6].default_value = (1, 1, 1, 1); L(fresh.outputs[0], patch.inputs[7])
+        fade = tone(noise(.42, 6, at=(1, 9, 4)), (.30, (.74, .75, .78)), (.50, .98), (.70, (1.20, 1.19, 1.15))); oil = tone(noise(2.6, 6, (.09, 1.7, 1.7)), (.36, .52), (.50, 1.)); spots = tone(noise(16., 3), (.27, .55), (.36, 1.))
+        col = mul_(mul_(mul_(src, big.outputs[0]), cov.outputs[2]), rc.outputs[0])
+        for q, f in ((_r(nt, n.outputs[0]), .55), (fade, 1.), (seams, .9), (patch.outputs[2], .75), (oil, .65), (spots, .5)): col = mul_(col, q, f)
+        L(col, b.inputs['Base Color']); ro = ma('ADD', .50, ma('MULTIPLY', noise(3.1, 6, (.5, 1, 1)), .30)); L(ro, b.inputs['Roughness'])   # matt, dull paint with greasy places
         h = ma('ADD', big.outputs['Fac'], ma('MULTIPLY', ma('MULTIPLY', small.outputs['Fac'], some), .6)); bp = X('ShaderNodeBump'); bp.invert = True; bp.inputs['Strength'].default_value = .45; bp.inputs['Distance'].default_value = .008; L(h, bp.inputs['Height']); b.inputs['Normal'].is_linked and L(b.inputs['Normal'].links[0].from_socket, bp.inputs['Normal']); L(bp.outputs[0], b.inputs['Normal'])
     def body(s, secs, m=None, n=48, at=(0, 0, 0), both=False):
         """Smooth body: the given sections with rounded steps put in between."""

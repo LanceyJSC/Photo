@@ -19,6 +19,17 @@ A modern-day military card game, being rebuilt as a downloadable game in C++ and
 - Sounds are real recordings matched to the unit: a tank gun for a tank, rotor and cannon for an attack helicopter, and so on. The game has its own music.
 - New cards and factions are added as data, not code.
 
+## The battle film
+
+Every match is written down as it is played (`FLReplay.h`: each card, move, hit and loss). During play a fight is only a quick hit on the cards. When the match is over the player can watch the battle that really happened, fought again on one life-size battlefield three kilometres across:
+
+- `FLReplay` turns the record into a battle, step by step at 24 steps a second: vehicles find their way round houses, trees, wrecks and each other, soldiers run, kneel, fire, duck and fall, aircraft fly in and are shot down where the match says so. The same match and number always give the same battle.
+- `FLTheatre` first plays the whole battle through unseen on a thread of its own, which takes a second or two. `FLDirector` then knows every hit in advance and plans the camera shots, with a new number for every showing, so no two showings are filmed alike. Nothing is rendered or stored: the film is played live.
+- Three views, at any moment: Film (the director's shots), Command (from above, as in a strategy game) and Free (fly, turn and zoom anywhere).
+- `FLLand` knows the ground, `FLMen` moves the soldiers' bones (`Content/Data/moves.bin`, made by `Blender/motion.py` from recorded human movement), `FLFx` draws fire and smoke.
+- `Tests/battle/run.sh` fights battles without Unreal and looks for anything overlapping, stuck or out of the picture. `Blender/film_battle.py` pictures moments from one.
+- `./build_mac.command demo -FLWatch` plays a match, then films its battle in all three views (`Unreal/Saved/Demo/watch_*.png`).
+
 ## Unreal project
 
 `Unreal/FrontlineCommand.uproject` targets Unreal Engine 5.8. On a Mac with Unreal and Xcode installed:
@@ -49,6 +60,9 @@ cd frontline-command/Unreal
 - `Blender/country.py <cache> land cards trees farm places` builds the 2.5 km of countryside round the battlefield: fields, woods, villages, pylons (`Content/Data/country.bin`).
 - Vehicles: `abrams.py`, `t90.py`, `armour.py` (other tanks and guns), `carriers.py`, `launchers.py` (rocket and missile launchers, supply truck), `jets.py`, `helicopters.py`. `airparts.py` holds the cockpits, intakes and rotor heads aircraft share. Canopies are clear: they are exported as `SM_<name>_Glass` and drawn with `M_Canopy`.
 - `Blender/parts.py` holds the hatches, sights, wheels, tools and stowage that the vehicle models share.
+- `Blender/theatre.py`, `village.py` and `country.py` build the life-size battlefield: 36 pieces of land, river, village, woods and the hills beyond.
+- `Blender/troops.py <MakeHuman data> make <us|uk|ru|cn><0|1>` makes each nation's soldiers with their skeletons, `arm <nation>` their weapons; `camo.py` draws the four camouflage patterns. `light.py` makes the lighter soldiers and trees for the distance, and the parachute.
+- `Tests/import/check.py` runs the import script without Unreal to see that every model gets its paint, `Tests/import/shaders.sh` compiles the ground and water shaders, and `Tests/compile/run.sh` reads the table and film code with a compiler.
 - `Tools/build_cards.py` paints the card faces from the card table and `Art/photos`.
 
 ## Sounds

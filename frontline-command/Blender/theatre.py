@@ -213,7 +213,7 @@ def places():
     for fx, fy, hurt in ((-560, 395, 0), (640, 330, 1), (-330, -455, 1), (420, -470, 0), (-1150, 300, 0), (1180, -330, 0)): house('V4', hurt, fx, fy, .3); house('V0', hurt, fx + 25, fy - 12, 1.8); house('V3', 0, fx + 2, fy - 29, .25)
     built = lambda x, y, r: np.min([np.hypot(x - a, y - b) - c for a, b, c in B], 0) > r
     # --- trees: whole models round the fighting, pictures of the same trees in the depths of the woods
-    x, y = jit(HALF, 7.4); w = wooded(x, y); ok = (R.random(len(x)) < soft(.30, .62, w)) & (lane(x, y) > 3.5) & (river(x, y) > 19) & (hq(x, y) > 78) & (spot(x, y) > 34); x, y, w = x[ok], y[ok], w[ok]; ok = built(x, y, 3); x, y, w = x[ok], y[ok], w[ok]; close = (np.abs(x) < 1010) & (y < 720) & (y > -700) & ((w < .97) | (R.random(len(x)) < .22))
+    x, y = jit(HALF, 7.4); w = wooded(x, y); ok = (R.random(len(x)) < soft(.30, .62, w)) & (lane(x, y) > 7.5) & (river(x, y) > 19) & (hq(x, y) > 78) & (spot(x, y) > 34); x, y, w = x[ok], y[ok], w[ok]; ok = built(x, y, 3); x, y, w = x[ok], y[ok], w[ok]; close = (np.abs(x) < 1010) & (y < 720) & (y > -700) & ((w < .97) | (R.random(len(x)) < .22))
     def tree(k, x, y, s): a = R.uniform(0, 6.283, len(x)); [put(k + p, x, y, s, a, .15, 0, None, (.55, .55) if p == 'Trunk' else None) for p in ('Trunk', 'Branch', 'Leaf')]
     def wood(x, y, big=1.):
         k = np.floor(vn(x, y, 140, 71, 2) * 1.6 + R.uniform(0, 1.4, len(x)) + 1.).astype(int).clip(0, 2)

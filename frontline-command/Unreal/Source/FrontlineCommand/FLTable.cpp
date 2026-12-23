@@ -7,6 +7,7 @@
 #include "FLHud.h"
 #include "FLRig.h"
 #include "FLScene.h"
+#include "FLTheatre.h"
 #include "FLUnits.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
@@ -69,14 +70,14 @@ AFLTable::AFLTable() { PrimaryActorTick.bCanEverTick = true; USceneComponent* R 
 void AFLTable::BeginPlay()
 {
 	Super::BeginPlay();
-	Fx = GetWorld()->SpawnActor<AFLFx>(); Camera = GetWorld()->SpawnActor<ACameraActor>();
+	Fx = GetWorld()->SpawnActor<AFLFx>(); Theatre = GetWorld()->SpawnActor<AFLTheatre>(); Camera = GetWorld()->SpawnActor<ACameraActor>();
 	Camera->GetCameraComponent()->SetConstraintAspectRatio(false); Camera->GetCameraComponent()->SetFieldOfView(Fov);
 	CamPos = CamPosGoal = HomePos + FVector(0, 260, 120); CamLook = CamLookGoal = HomeLook;
 	for (int32 I = 0; I < 16; I++) { UStaticMeshComponent* D = Part(this, GetRootComponent(), Mesh(TEXT("Quad")), Mat(TEXT("M_Sprite")), false); if (UMaterialInstanceDynamic* M = D->CreateDynamicMaterialInstance(0)) M->SetVectorParameterValue(TEXT("Color"), FLinearColor(5, 1.6f, .3f, 1)); D->SetVisibility(false); Dots.Add(D); }
 	SAssignNew(Hud, SFLHud).Table(this);
 	if (GEngine && GEngine->GameViewport) GEngine->GameViewport->AddViewportWidgetContent(Hud.ToSharedRef(), 10);
 	Quality = 0; CycleQuality(); LoadGround();
-	bDemo = FParse::Param(FCommandLine::Get(), TEXT("FLDemo")); bShow = bDemo && FParse::Param(FCommandLine::Get(), TEXT("FLShow")); bNoShots = FParse::Param(FCommandLine::Get(), TEXT("FLNoShots")); FParse::Value(FCommandLine::Get(), TEXT("FLMine="), Mine); FParse::Value(FCommandLine::Get(), TEXT("FLTheirs="), Theirs); Mine = FMath::Clamp(Mine, 0, 3); Theirs = FMath::Clamp(Theirs, 0, 3); if (bDemo) StartMatch();
+	bDemo = FParse::Param(FCommandLine::Get(), TEXT("FLDemo")); bShow = bDemo && FParse::Param(FCommandLine::Get(), TEXT("FLShow")); bWatch = bDemo && FParse::Param(FCommandLine::Get(), TEXT("FLWatch")); if (bShow) FightStyle = 0; bNoShots = FParse::Param(FCommandLine::Get(), TEXT("FLNoShots")); FParse::Value(FCommandLine::Get(), TEXT("FLMine="), Mine); FParse::Value(FCommandLine::Get(), TEXT("FLTheirs="), Theirs); Mine = FMath::Clamp(Mine, 0, 3); Theirs = FMath::Clamp(Theirs, 0, 3); if (bDemo) StartMatch(); if (bWatch) { std::vector<FL::FEvent> WatchEvents; Record([] { FL::FAction A; A.Type = FL::EAction::Mulligan; A.Player = 0; return A; }(), WatchEvents); while (Real.Phase == FL::EPhase::Play && (int32)Story.size() < 900) if (!Record(FL::PickAction(Real, Real.Active, (uint32)FMath::Rand()), WatchEvents)) break; Sync(Real, false); Screen = EFLScreen::Over; Theatre->Prepare(Story, FMath::Rand()); }   // -FLWatch: a whole match in the blink of an eye, then its film in all three views
 }
 void AFLTable::EndPlay(const EEndPlayReason::Type Reason)
 {
@@ -88,7 +89,7 @@ void AFLTable::CycleQuality() { Quality = Quality % 3 + 1; Sharpness(); }
 /** The table needs few pixels and a quick answer; a film gets the best picture the machine can draw. -FLBest turns everything up for still pictures, however slowly it runs. */
 void AFLTable::Sharpness()
 {
-	static const bool bBest = FParse::Param(FCommandLine::Get(), TEXT("FLBest")); const bool bFilm = bFilming; const int32 Q = Quality - 1; auto Pick = [Q](float A, float B, float C) { return Q <= 0 ? A : Q == 1 ? B : C; };
+	static const bool bBest = FParse::Param(FCommandLine::Get(), TEXT("FLBest")); const bool bFilm = bFilming || Screen == EFLScreen::Watch; const int32 Q = Quality - 1; auto Pick = [Q](float A, float B, float C) { return Q <= 0 ? A : Q == 1 ? B : C; };
 	auto Set = [](const TCHAR* N, float V) { if (IConsoleVariable* C = IConsoleManager::Get().FindConsoleVariable(N)) C->Set(V, ECVF_SetByGameSetting); };
 	Set(TEXT("r.ScreenPercentage"), bBest ? (bFilm ? 150.f : 100.f) : bFilm ? Pick(58, 72, 100) : Pick(50, 62, 80)); Set(TEXT("r.Lumen.DiffuseIndirect.Allow"), Quality > 1 || bBest); Set(TEXT("r.Lumen.Reflections.Allow"), Quality > 2 || bBest);
 	Set(TEXT("r.Shadow.MaxResolution"), Pick(1024, 2048, 2048)); Set(TEXT("r.Shadow.MaxCSMResolution"), (bBest || (bFilm && Quality > 1)) ? 4096.f : 2048.f); Set(TEXT("r.Shadow.CSM.MaxCascades"), bFilm ? Pick(3, 4, 4) : 4); Set(TEXT("r.Shadow.FilterMethod"), bBest ? 1.f : 0.f); Set(TEXT("r.VolumetricFog"), Quality > 2 || bBest);
@@ -116,14 +117,14 @@ void AFLTable::ClearTable()
 	Units.Empty(); Hand.Empty(); Backs.Empty(); Swap.Empty(); Preview = nullptr; BigCard = nullptr; PreviewCard = -1; Options.clear(); DragHand = DragUnit = HoverHand = 0; Gap = -1; bGapFront = bPending = false;
 	CamPosGoal = HomePos; CamLookGoal = HomeLook; CamSpeed = 2.5f; ShowArrow(nullptr, FVector::ZeroVector);
 }
-void AFLTable::ToMenu() { ClearTable(); Shown = Real = FL::FState(); Screen = EFLScreen::Menu; CamPosGoal = HomePos + FVector(0, 260, 120); }
+void AFLTable::ToMenu() { if (Screen == EFLScreen::Watch) StopWatching(); if (Theatre) Theatre->Forget(); Story.clear(); ClearTable(); Shown = Real = FL::FState(); Screen = EFLScreen::Menu; CamPosGoal = HomePos + FVector(0, 260, 120); }
 void AFLTable::StartMatch()
 {
 	Kept.Empty(); ToLoad.Empty(); auto Want = [&](const FString& N) { if (!N.IsEmpty() && !ToLoad.Contains(N)) ToLoad.Add(N); };
 	for (const FL::FCard& C : FL::Cards()) if ((int32)C.Nation == Mine || (int32)C.Nation == Theirs) { const FFLFighter K = FighterFor(C); Want(K.Model); Want(K.Weapon); }
 	static const TCHAR* Light[] = {TEXT("Bradley"), TEXT("Warrior"), TEXT("BMP3"), TEXT("ZBD04")}; Want(Light[Mine]); Want(Light[Theirs]);
-	ClearTable(); Real = FL::NewGame((FL::ENation)Mine, (FL::ENation)Theirs, FMath::RandRange(0, 1), FMath::Rand());
-	std::vector<FL::FEvent> Ev; FL::FAction A; A.Type = FL::EAction::Mulligan; A.Player = 1; A.Replace = FL::PickMulligan(Real, 1); FL::Apply(Real, A, Ev);
+	if (Theatre) Theatre->Forget(); Story.clear(); ClearTable(); Real = FL::NewGame((FL::ENation)Mine, (FL::ENation)Theirs, FMath::RandRange(0, 1), FMath::Rand());
+	std::vector<FL::FEvent> Ev; FL::FAction A; A.Type = FL::EAction::Mulligan; A.Player = 1; A.Replace = FL::PickMulligan(Real, 1); Record(A, Ev);
 	Screen = EFLScreen::Mulligan; Sync(Real, false);
 }
 void AFLTable::ConfirmMulligan()
@@ -135,9 +136,30 @@ void AFLTable::ConfirmMulligan()
 bool AFLTable::CanEndTurn() const { return Screen == EFLScreen::Play && !Busy() && Real.Phase == FL::EPhase::Play && Real.Active == 0 && !bPending; }
 void AFLTable::EndTurn() { if (!CanEndTurn()) return; FL::FAction A; A.Type = FL::EAction::EndTurn; A.Player = 0; Do(A); }
 
+bool AFLTable::Record(const FL::FAction& A, std::vector<FL::FEvent>& Ev)
+{
+	FFLMoment M; M.Before = Real; if (!FL::Apply(Real, A, Ev)) return false;
+	M.After = Real; M.Action = A; M.Events = Ev; Story.push_back(MoveTemp(M)); return true;
+}
+/** Everything about the battle film that the machine has to know: twenty-four pictures a second, like the cinema, and the best picture it can draw. */
+void AFLTable::Film24(bool bOn)
+{
+	auto Set = [](const TCHAR* N, float V) { if (IConsoleVariable* C = IConsoleManager::Get().FindConsoleVariable(N)) C->Set(V, ECVF_SetByGameSetting); }; Set(TEXT("t.MaxFPS"), bOn ? 24.f : 0.f); Sharpness();
+}
+void AFLTable::WatchBattle()
+{
+	if (!Theatre || !Theatre->Ready() || Screen != EFLScreen::Over) return; Screen = EFLScreen::Watch; if (!Field) for (TActorIterator<AFLScene> It(GetWorld()); It; ++It) Field = *It;
+	HideCards(true); if (Fx) { Fx->Clear(); Fx->SetActorHiddenInGame(true); Fx->SetActorTickEnabled(false); } Film24(true); Theatre->Open(Field, Camera);
+}
+void AFLTable::StopWatching()
+{
+	if (Screen != EFLScreen::Watch) return; Screen = EFLScreen::Over; Theatre->Close(); Film24(false); HideCards(false); if (Fx) { Fx->SetActorHiddenInGame(false); Fx->SetActorTickEnabled(true); } UCameraComponent* Lens = Camera->GetCameraComponent(); Lens->SetFieldOfView(Fov); Lens->PostProcessSettings.bOverride_DepthOfFieldFocalDistance = Lens->PostProcessSettings.bOverride_DepthOfFieldFstop = false;
+	CamPos = CamPosGoal = HomePos; CamLook = CamLookGoal = HomeLook; if (APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0)) PC->bShowMouseCursor = true;
+}
+
 void AFLTable::Do(const FL::FAction& A)
 {
-	std::vector<FL::FEvent> Ev; if (!FL::Apply(Real, A, Ev)) { Tip(TEXT("You can't do that right now.")); return; }
+	std::vector<FL::FEvent> Ev; if (!Record(A, Ev)) { Tip(TEXT("You can't do that right now.")); return; }
 	Options.clear(); QueueEvents(Ev, Real);
 }
 
@@ -209,7 +231,7 @@ void AFLTable::QueueEvents(const std::vector<FL::FEvent>& Ev, const FL::FState& 
 		case EEvent::Turn: Queue([this, E, S](float T, float) { if (T == 0) { Sync(S, false); Say(E.Player ? TEXT("ENEMY TURN") : TEXT("YOUR TURN"), 1.3f); Think = .6f; } return T > .7f; }); break;
 		}
 	}
-	Queue([this, S](float, float) { Sync(S, false); if (S.Phase == FL::EPhase::Over) { Screen = EFLScreen::Over; } return true; });
+	Queue([this, S](float, float) { Sync(S, false); if (S.Phase == FL::EPhase::Over) { Screen = EFLScreen::Over; if (Theatre) Theatre->Prepare(Story, FMath::Rand()); } return true; });
 }
 
 // ---------- the fight ----------
@@ -246,10 +268,31 @@ FFLFight::FSide SideFor(int32 Uid, int32 Damage, const FL::FState& Before, const
 	return S;
 }
 }
+/** During a turn nothing takes the player away from the table: the card lunges, its weapon fires and the hit lands, all within a second. */
+void AFLTable::Quick(int32 From, int32 To, int32 Card, TFunction<void()> Results, bool bAnswer)
+{
+	const TSharedRef<int32> Fired = MakeShared<int32>(0);
+	Queue([this, From, To, Card, Results, bAnswer, Fired](float T, float) -> bool
+	{
+		TObjectPtr<AFLCard>* A = Units.Find(From); TObjectPtr<AFLCard>* B = Units.Find(To); const FVector P = UnitPos(From) + FVector(0, 0, 26), Q = UnitPos(To) + FVector(0, 0, 22), D = (Q - P).GetSafeNormal(); const FFLFighter K = Card >= 0 ? FighterFor(Def(Card)) : FFLFighter{TEXT(""), TEXT("mortar_fire"), TEXT(""), EFLMove::Ground, 1, 0.f, 1.f};
+		const int32 Shots = FMath::Clamp(K.Shots, 1, 6); const float Gap2 = Shots > 1 ? .07f : 0.f, Flight = K.Round == EFLRound::Bullet || K.Round == EFLRound::Shell ? .10f : .24f;
+		if (T == 0 && A && *A) { (*A)->Kick(D * 46); Play(FString(K.Fire).IsEmpty() ? FString(TEXT("rpg_fire")) : FString(K.Fire), .85f); }
+		while (*Fired < Shots && T >= .06f + *Fired * Gap2)
+		{
+			++*Fired; const FVector Side(-D.Y, D.X, 0), O = Shots > 1 ? Side * FMath::FRandRange(-22.f, 22.f) : FVector::ZeroVector; Fx->Muzzle(P + D * 70 + O, D, Shots > 1 ? .5f : 1.1f); Fx->Tracer(P + D * 74 + O, Q + O, Flight, K.Round == EFLRound::Missile ? 2.2f : 1.1f); if (A && *A && Shots == 1) (*A)->Kick(D * -34);
+		}
+		const float Lands = .06f + (Shots - 1) * Gap2 + Flight; if (*Fired < 100 && *Fired >= Shots && T >= Lands) { *Fired = 100; Results(); if (B && *B) (*B)->Kick(D * 30); if (bAnswer && B && *B) { Fx->Muzzle(Q - D * 60, D * -1, .7f); Fx->Tracer(Q - D * 64, P, .10f, 1.f); } }
+		return T > Lands + .42f;
+	});
+}
 void AFLTable::QueueFight(const FClash& C, const FL::FState& Before, const FL::FState& After)
 {
 	const FL::FUnit* A = FL::FindUnit(Before, C.From); if (!A) A = FL::FindUnit(After, C.From); if (!A || !FL::FindUnit(Before, C.To)) return;
 	const FFLFight::FSide Attacker = SideFor(C.From, C.FromDamage, Before, After), Defender = SideFor(C.To, C.ToDamage, Before, After); const bool bLeft = A->Owner == 0, bReturn = C.FromDamage > C.DefenceDamage && !C.bStopped;
+	if (FightStyle == 2)
+	{
+		Quick(C.From, C.To, A->Card, [this, C]() { for (const int32 Side : {0, 1}) { FL::FEvent E; E.Type = FL::EEvent::Damage; E.Unit = Side ? C.From : C.To; E.Value = Side ? C.FromDamage : C.ToDamage; if (E.Value > 0) Show(E); } }, bReturn); return;
+	}
 	QueueFilm(Attacker.Model, [this, C, Attacker, Defender, bLeft, bReturn]() -> TSharedPtr<FFLFilm>
 	{
 		TSharedPtr<FFLFight> F = MakeShared<FFLFight>(); F->Begin(Stage.Get(), Attacker, Defender, bLeft, C.bAirDefence, C.bStopped, bReturn, C.bPins, FightStyle == 1, UnitPos(C.From), UnitPos(C.To), HomePos, HomeLook, Fov, FMath::Rand()); return F;
@@ -259,6 +302,11 @@ void AFLTable::QueueScene(int32 Card, int32 Player, const std::vector<int32>& Ca
 {
 	const EFLScene Kind = SceneFor(Def(Card)); TArray<FFLFight::FSide> Sides;
 	for (int32 Uid : Cast) { int32 Damage = 0; for (const FL::FEvent& E : Outcome) if (E.Type == FL::EEvent::Damage && E.Unit == Uid) Damage += E.Value; Sides.Add(SideFor(Uid, Damage, Before, After)); if (Sides.Last().Model.IsEmpty()) return; }
+	if (FightStyle == 2)
+	{
+		bool bHurts = false; for (const FL::FEvent& E : Outcome) bHurts |= E.Type == FL::EEvent::Damage;
+		Queue([this, Outcome, bHurts, Player](float T, float) { if (T == 0 && bHurts) for (const FL::FEvent& E : Outcome) { const FVector Q = UnitPos(E.Unit); Fx->Tracer(Q + FVector(FMath::FRandRange(-90.f, 90.f), Player ? -420 : 420, 520), Q + FVector(0, 0, 20), .20f, 2.4f); } const bool bNow = T >= (bHurts ? .2f : 0.f); if (bNow && T < 50) { for (const FL::FEvent& E : Outcome) Show(E); StepTime = 100; } return T > 100.5f; }); return;
+	}
 	const int32 Marker = Cast.empty() ? FL::HQId(Player) : Cast.back();
 	const FString MyCode = NationCode(Before.Players[Player].Nation), TheirCode = NationCode(Before.Players[1 - Player].Nation);
 	QueueFilm(Str(Def(Card).Art), [this, Kind, Sides, Player, Marker, MyCode, TheirCode]() -> TSharedPtr<FFLFilm>
@@ -543,24 +591,37 @@ void AFLTable::Demo(float Dt)
 		FFileHelper::SaveStringToFile(Out, *(FPaths::ProjectSavedDir() / TEXT("Demo/speed.txt"))); FPlatformMisc::RequestExit(false);
 	}
 }
+/** -FLDemo -FLWatch: films a battle in every view and saves a picture every few seconds as Demo/watch_*.png, with how smoothly it ran as Demo/speed.txt. */
+void AFLTable::DemoWatch(float Dt)
+{
+	WatchTime += Dt; if (Screen == EFLScreen::Over) { if (Theatre->Ready() && WatchTime > 3) { WatchTime = WatchShot = 0; WatchBattle(); } return; }
+	WatchFrames[(int32)Theatre->View].Add((float)FApp::GetDeltaTime() * 1000); static const TCHAR* Names[] = {TEXT("film"), TEXT("command"), TEXT("free")};
+	const float Every = Theatre->View == EFLView::Film ? 4.f : 3.f; if (WatchTime - WatchShot > Every && !bNoShots) { WatchShot = WatchTime; FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("Demo/watch_%02d_%s.png"), ++WatchShots, Names[(int32)Theatre->View]), true, false); }
+	const float Ends[] = {95, 115, 135, 200}; if (WatchPart < 4 && (WatchTime > Ends[WatchPart] || (Theatre->bOver && WatchPart < 1))) { WatchPart++; if (WatchPart == 1) Theatre->SetView(EFLView::Command); else if (WatchPart == 2) Theatre->SetView(EFLView::Free); else if (WatchPart == 3) Theatre->SetView(EFLView::Film); }
+	if (WatchPart < 4 && !(WatchPart == 3 && Theatre->bOver)) return;
+	FString Out; for (int32 I = 0; I < 3; I++) { TArray<float>& F = WatchFrames[I]; if (!F.Num()) continue; F.Sort(); float Sum = 0; int32 Slow = 0; for (float V : F) { Sum += V; Slow += V > 46; } Out += FString::Printf(TEXT("%-8s %5d frames, average %.1f a second, slowest 1%% %.0f ms, worst %.0f ms, %d missed the 24 a second\n"), Names[I], F.Num(), 1000 * F.Num() / FMath::Max(1.f, Sum), F[(F.Num() * 99) / 100], F.Last(), Slow); }
+	FFileHelper::SaveStringToFile(Out, *(FPaths::ProjectSavedDir() / TEXT("Demo/speed.txt"))); FPlatformMisc::RequestExit(false);
+}
 /** One track for the menus and a random one of two for each battle, turned down while a fight is on screen. */
 void AFLTable::Music()
 {
-	const bool bBattle = Screen == EFLScreen::Mulligan || Screen == EFLScreen::Play, bOn = ScoreName.StartsWith(bBattle ? TEXT("music_battle") : TEXT("music_menu"));
+	const bool bBattle = Screen == EFLScreen::Mulligan || Screen == EFLScreen::Play || Screen == EFLScreen::Watch, bOn = ScoreName.StartsWith(bBattle ? TEXT("music_battle") : TEXT("music_menu"));
 	if (!bOn)
 	{
 		if (Score) Score->FadeOut(1.5f, 0);
 		ScoreName = bBattle ? FString::Printf(TEXT("music_battle_%d"), FMath::RandRange(1, 2)) : FString(TEXT("music_menu")); ScoreLevel = -1; USoundBase* B = Snd(ScoreName); Score = B ? UGameplayStatics::SpawnSound2D(this, B, 1.f, 1.f, 0.f, nullptr, true) : nullptr;
 	}
-	const float Level = !bMusic ? 0.f : Film && !Film->bTable ? .16f : bBattle ? .34f : .50f; if (!Score || Level == ScoreLevel) return;
+	const float Level = !bMusic ? 0.f : (Film && !Film->bTable) || Screen == EFLScreen::Watch ? .20f : bBattle ? .34f : .50f; if (!Score || Level == ScoreLevel) return;
 	Score->AdjustVolume(ScoreLevel < 0 ? 0.f : .6f, Level); ScoreLevel = Level; UE_LOG(LogTemp, Display, TEXT("Music: %s, volume %.2f, %s"), *ScoreName, Level, Score->IsPlaying() ? TEXT("playing") : TEXT("NOT PLAYING"));
 }
 void AFLTable::Tick(float Dt)
 {
 	Super::Tick(Dt);
 	if (ToLoad.Num()) { const FString N = ToLoad.Last(); ToLoad.Pop(); if (AFLRig* R = GetWorld()->SpawnActor<AFLRig>()) { R->Setup(N); R->Meshes(Kept); R->Destroy(); } }
+	if (Theatre && Theatre->Wanted()) Theatre->Load();
+	if (Screen == EFLScreen::Watch) { Music(); if (bWatch) DemoWatch(Dt); if (Theatre->IsOpen()) { Theatre->Step(Dt); if (APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0)) { PC->bShowMouseCursor = Theatre->View == EFLView::Command || Theatre->Idle < 2.5f || Theatre->bOver; if (PC->WasInputKeyJustPressed(EKeys::Escape)) StopWatching(); } } return; }
 	BannerTime = FMath::Max(0.f, BannerTime - Dt); HintTime = FMath::Max(0.f, HintTime - Dt);
-	Music(); Input(Dt); if (bDemo) Demo(Dt);
+	Music(); Input(Dt); if (bWatch) DemoWatch(Dt); else if (bDemo) Demo(Dt);
 	if (Steps.Num())
 	{
 		const TSharedPtr<FStep> Now = Steps[0]; const bool bDone = Now->Run(StepTime, Dt); StepTime += Dt;

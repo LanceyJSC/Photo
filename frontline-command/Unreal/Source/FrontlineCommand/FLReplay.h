@@ -17,6 +17,7 @@ struct FFLMover
 	FVector At = FVector::ZeroVector, D = FVector::ForwardVector, Goal = FVector::ZeroVector, GoalD = FVector::ZeroVector, Vel = FVector::ZeroVector, Up = FVector::UpVector; FVector Born = FVector::ZeroVector;      // where it set out from
 	double Speed = 0, Top = 1600, Push = 0, Best = 1e9;
 	std::vector<FVector> Way; size_t Next = 0; bool bGoing = false, bLeave = false, bPlan = false, bDead = false, bDown = false, bOut = false; float Stuck = 0, Idle = 0, Back = 0, DeadAge = 0, HitAge = 99, FireAge = 99, Turret = 0, Pitch = 0, PitchV = 0, Roll = 0, RollV = 0, Hurt = 0, Spin = 0, Flares = 0, Puff = 0; int32 Tries = 0, Fired = 0;
+	FVector FallAt = FVector::ZeroVector, FallV = FVector::ZeroVector, HitAt = FVector::ZeroVector, HitV = FVector::ZeroVector; double FallT = 5;   // shot down: the curve it falls along, from where and how fast it flew to where it strikes the ground
 	FVector Side = FVector::ZeroVector; std::vector<FFLDoom::FLoose> Bits;    // what an aircraft breaks into
 	std::vector<int32> Load;                                                     // the soldiers a lorry carries
 };
@@ -24,7 +25,7 @@ struct FFLMover
 enum class EFLDo : uint8 { Stand, Run, Aim, Fire, Kneel, KneelFire, Prone, ProneFire, Duck, Fall, Chute };
 struct FFLSoldier
 {
-	int32 Group = -1, Owner = 0, Nation = 0, Seed = 0; bool bLauncher = false, bShow = false, bDead = false, bGoing = false; EFLDo Do = EFLDo::Stand; float Since = 0, FireAge = 99, DeadAge = 0, Duck = 0, Stuck = 0, Stride = 0; int32 Tries = 0; double Best = 1e9;
+	int32 Group = -1, Owner = 0, Nation = 0, Seed = 0; bool bLauncher = false, bShow = false, bDead = false, bGoing = false; EFLDo Do = EFLDo::Stand, Old = EFLDo::Stand; float Since = 0, OldSince = 0, FireAge = 99, DeadAge = 0, Duck = 0, Stuck = 0, Stride = 0; int32 Tries = 0; double Best = 1e9;
 	FVector At = FVector::ZeroVector, D = FVector::ForwardVector, Post = FVector::ZeroVector, PostD = FVector::ForwardVector, Vel = FVector::ZeroVector, Blast = FVector::ZeroVector, Mark = FVector::ZeroVector; std::vector<FVector> Way; size_t Next = 0; bool bPlan = false;
 };
 /** The vehicles or soldiers one card stands for. They are lost in step with the card's defence. */

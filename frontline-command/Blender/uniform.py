@@ -29,7 +29,7 @@ def main(frames=36):
     # the cloth: loose all over, tighter where it is tucked in
     top = lambda f: min(V[i][2] for i in f); faces = [f for f in F['helper-tights'] if top(f) > ank + .035 and max(W[i][hands].sum() for i in f) < .75]; ids = sorted({i for f in faces for i in f}); a = {v: n for n, v in enumerate(ids)}
     me = bpy.data.meshes.new('cloth'); me.from_pydata([tuple(V[i]) for i in ids], [], [[a[i] for i in f] for f in faces]); me.update(); N = np.array([v.normal for v in me.vertices]); w = W[ids]; P = V[ids]; bm = bmesh.new(); bm.from_mesh(me); edge = np.array([v.is_boundary for v in bm.verts]); bm.free()
-    waist = np.exp(-((P[:, 2] - J['pelvis'][2] - .115) / .035) ** 2) * (np.abs(P[:, 1]) < .24); push = .010 + .020 * w[:, legs].sum(1) + .011 * w[:, arms].sum(1); me.vertices.foreach_set('co', (P + N * (push * (1 - .55 * waist) * np.where(edge, .4, 1))[:, None]).ravel()); o = bpy.data.objects.new('cloth', me); bpy.context.collection.objects.link(o)
+    waist = np.exp(-((P[:, 2] - J['pelvis'][2] - .115) / .035) ** 2) * (np.abs(P[:, 1]) < .24); push = .011 + .023 * w[:, legs].sum(1) + .013 * w[:, arms].sum(1); me.vertices.foreach_set('co', (P + N * (push * (1 - .55 * waist) * np.where(edge, .4, 1))[:, None]).ravel()); o = bpy.data.objects.new('cloth', me); bpy.context.collection.objects.link(o)
     for s in S.SEG: o.vertex_groups.new(name=s)
     pin = o.vertex_groups.new(name='pin'); near = lambda p, c, r: max(0., 1 - abs(p - c) / r)
     for n in range(len(ids)):
@@ -47,7 +47,7 @@ def main(frames=36):
     for k in range(1, K + 1):
         q = h.shape_key_add(name=f'k{k}'); q.data.foreach_set('co', warp(C0, WW, at(k / K)).ravel()); f = lambda j: 1 + move * j / K; q.value = 0; q.keyframe_insert('value', frame=f(k - 1)); q.value = 1; q.keyframe_insert('value', frame=f(k))
         if k < K: q.value = 0; q.keyframe_insert('value', frame=f(k + 1))
-    c = h.modifiers.new('cloth', 'CLOTH'); s = c.settings; s.quality = 7; s.mass = .22; s.tension_stiffness = s.compression_stiffness = 22; s.shear_stiffness = 8; s.bending_stiffness = .10; s.tension_damping = s.compression_damping = 6; s.air_damping = 1.2; s.vertex_group_mass = 'pin'; s.pin_stiffness = 1.; s.shrink_min = -.075; s.shrink_max = -.075; c.collision_settings.collision_quality = 3; c.collision_settings.distance_min = .003; c.point_cache.frame_start = 1; c.point_cache.frame_end = frames + 2
+    c = h.modifiers.new('cloth', 'CLOTH'); s = c.settings; s.quality = 7; s.mass = .22; s.tension_stiffness = s.compression_stiffness = 22; s.shear_stiffness = 8; s.bending_stiffness = .06; s.tension_damping = s.compression_damping = 6; s.air_damping = 1.2; s.vertex_group_mass = 'pin'; s.pin_stiffness = 1.; s.shrink_min = -.10; s.shrink_max = -.10; c.collision_settings.collision_quality = 3; c.collision_settings.distance_min = .003; c.point_cache.frame_start = 1; c.point_cache.frame_end = frames + 2
     t0 = time.time()
     for f in range(1, frames + 1):
         sc.frame_set(f)

@@ -1,0 +1,32 @@
+"""Adds to the test stand-in the members only the table and the battle film use."""
+import sys, re
+p = sys.argv[1]; s = open(p).read()
+def add(struct, body):
+    global s; m = re.search(r'struct ' + struct + r'(:[\w,: ]+)?\{', s); assert m, struct; d = 1; e = m.end()
+    while d: d += {'{': 1, '}': -1}.get(s[e], 0); e += 1
+    here = s[m.end():e]; have = lambda q: any(re.search(r'\b' + re.escape(n) + r'\(', here) for n in re.findall(r'(\w+)\(', q)[:1]) and not q.startswith('+'); s = s[:m.end()] + ''.join(q.lstrip('+') + ';' for q in body.split(';') if q and not have(q)) + s[m.end():]
+s = s.replace('using UHierarchicalInstancedStaticMeshComponent=UInstancedStaticMeshComponent;', 'struct UHierarchicalInstancedStaticMeshComponent:UInstancedStaticMeshComponent{void SetCullDistances(int,int);};'); s = re.sub(r'using UHierarchicalIns\w*=\w+;', 'struct UHierarchicalInstancedStaticMeshComponent:UInstancedStaticMeshComponent{void SetCullDistances(int,int);};', s)
+add('USceneComponent', 'void DestroyComponent();bool GetVisibleFlag()const;bool bCastFarShadow,bAffectDistanceFieldLighting,bAffectDynamicIndirectLighting;void MarkRenderStateDirty();void SetRelativeRotation(FRotator);')
+add('UInstancedStaticMeshComponent', 'int32 GetInstanceCount()const;void ClearInstances();')
+add('FString', 'bool EndsWith(const TCHAR*)const;template<class U>void ParseIntoArray(U&,const TCHAR*,bool=true)const{}FString&operator+=(const FString&);FString&operator+=(const TCHAR*);TCHAR operator[](int i)const{return s[i];}static bool IsNum();static FString FromInt(int);')
+add('AActor', 'float CustomTimeDilation;void SetActorTickEnabled(bool);static int StaticClass();void SetActorLocationAndRotation(FVector,FRotator);')
+add('FTransform', 'static const FTransform Identity;FTransform Inverse()const;FTransform GetRelativeTransform(const FTransform&)const;')
+add('UWorld', 'template<class T>T*SpawnActorDeferred(int,const FTransform&);')
+add('UGameplayStatics', 'static void FinishSpawningActor(AActor*,const FTransform&);static void PlaySoundAtLocation(const UObject*,USoundBase*,FVector,float,float,float,struct USoundAttenuation*);static struct UAudioComponent*SpawnSoundAtLocation(const UObject*,USoundBase*,FVector,FRotator,float,float,float,struct USoundAttenuation*);')
+add('UAudioComponent', 'void Stop();bool IsPlaying()const;void SetPaused(bool);void SetPitchMultiplier(float);void AdjustVolume(float,float);void SetWorldLocation(FVector);')
+add('APlayerCameraManager', 'void SetGameCameraCutThisFrame();')
+add('APlayerController', 'float GetInputAnalogKeyState(FKey);void GetViewportSize(int32&,int32&);bool GetMousePosition(float&,float&);')
+add('FTransform', 'FTransform operator*(const FTransform&)const;')
+add('FMath', 'static double Tan(double);static float Max(float,float);')
+add('FVector2D', 'double X,Y;FVector2D operator-(FVector2D)const;FVector2D operator/(double)const;double SizeSquared()const;static double Distance(FVector2D,FVector2D);')
+add('FRandomStream', 'float FRand();'); add('FRotator', 'double Roll,Yaw,Pitch;'); add('FQuat', 'static FQuat Slerp(const FQuat&,const FQuat&,double);FQuat Inverse()const;')
+add('FMath', 'static int32 FloorToInt(double);static int32 RoundToInt(double);')
+add('FVector', 'static double DistSquared2D(const FVector&,const FVector&);double SizeSquared()const;')
+s = s.replace('template<class T>struct TArray{', 'struct FAny{};template<class T,class A=FAny>struct TArray{bool Contains(const T&)const;bool IsEmpty()const;int Find(const T&)const;void Init(const T&,int);void RemoveAtSwap(int);template<class F>void Sort(F f){std::sort(v.begin(),v.end(),f);}void SetNumZeroed(int);', 1)
+s = s.replace('template<class T>struct TSharedPtr:std::shared_ptr<T>{', 'template<class T>struct TSharedPtr:std::shared_ptr<T>{template<class U,class=std::enable_if_t<std::is_convertible_v<U*,T*>>>TSharedPtr(const std::shared_ptr<U>&p):std::shared_ptr<T>(p){}', 1)
+s = re.sub(r'(extern FKey )', r'extern FKey One,Two,Three,P,Tab,F,W,A,S,D,E,Q,C,Up,Down,Left,Right,LeftShift,RightShift,MouseScrollUp,MouseScrollDown,MouseWheelAxis,MiddleMouseButton;\1', s, count=1)
+s = s.replace('template<class K,class V>struct TMap{', 'template<class K,class V>struct TMap{V&FindOrAdd(const K&,const V&);', 1)
+s = s.replace('struct FFileHelper{', 'struct FFileHelper{static bool SaveStringToFile(const FString&,const TCHAR*);', 1).replace('struct FParse{', 'struct FParse{static bool Value(const TCHAR*,const TCHAR*,FString&);', 1)
+s = s.replace('struct UGameplayStatics{', 'struct UGameplayStatics{static struct UAudioComponent*SpawnSound2D(const UObject*,USoundBase*,float,float,float,struct USoundConcurrency*,bool,bool=true);', 1)
+s = s.replace('#define SAssignNew(v,T) v=MakeShared<T>(), *v', '#define SAssignNew(v,T) v=MakeShared<T>(), (*v)')
+open(p, 'w').write(s)

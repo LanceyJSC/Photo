@@ -36,7 +36,7 @@ def land(name, a, b, tint, detail=1.):
     def scan(n, s1, s2): return N.mix(blot, N.tex(TX + n + '_BC.jpg', 1, at(s1)).outputs[0], N.tex(TX + n + '_BC.jpg', 1, at(s2, .9)).outputs[0])
     turf = N.mix(.5, scan('Turf', 3.1, 7.3), scan('Meadow', 5.2, 17.)); col = turf; nor = N.tex(TX + 'Turf_N.jpg', 0, at(3.1)).outputs[0]
     soil = scan('Soil', 2.8, 6.7); hs = N.sep(soil)[1]
-    for w, c, nn in ((A[2], scan('Leaves', 2.6, 6.1), 'Leaves'), (A[1], scan('Plough', 5.4, 5.4), 'Plough'), (B[0], soil, 'Soil'), (B[1], scan('Rock', 14., 31.), 'Rock'), (A[0], scan('Gravel', 2.4, 5.2), 'Gravel')):   # each edge follows the light and dark of the surface it uncovers
+    for w, c, nn in ((A[2], scan('Leaves', 2.6, 6.1), 'Leaves'), (A[1], scan('Plough', 5.4, 8.7), 'Plough'), (B[0], soil, 'Soil'), (B[1], scan('Rock', 14., 31.), 'Rock'), (A[0], scan('Gravel', 2.4, 5.2), 'Gravel')):   # each edge follows the light and dark of the surface it uncovers
         e = N.n('MapRange', N.ma('ADD', w, N.ma('MULTIPLY', N.ma('SUBTRACT', N.sep(c)[1], .08), 1.6)), .38, .62, 0., 1.); e = N.ma('MULTIPLY', e, N.n('MapRange', w, .02, .10, 0., 1.)); col = N.mix(e, col, c); nor = N.mix(e, nor, N.tex(TX + nn + '_N.jpg', 0, at(dict(Leaves=2.6, Plough=5.4, Soil=2.8, Rock=14., Gravel=2.4)[nn])).outputs[0])
     col = N.mix(1., col, N.n('VectorMath', T, None, None, 2., operation='SCALE'), 'MULTIPLY'); wet = N.n('MapRange', N.ma('SUBTRACT', B[2], N.ma('MULTIPLY', hs, 1.2)), .30, .45, 0., 1.); col = N.mix(wet, col, N.mix(1., col, (.45, .43, .40, 1), 'MULTIPLY')); N.to(col, 'Base Color'); N.to(N.mix(wet, (.92,) * 3 + (1,), (.10,) * 3 + (1,)), 'Roughness'); N.to(N.normal(N.mix(N.ma('MAXIMUM', far, wet), nor, (.5, .5, 1, 1)), 1.), 'Normal'); N.b.inputs['Specular IOR Level'].default_value = .2; return N.m
 GAIN = [(q.split()[0], float(q.split()[1])) for q in open(I + '/gain.txt') if q.strip() and q[0] != '#']
@@ -46,7 +46,7 @@ def paint(n, char=0.):
     key = (n, round(char, 1))
     if key in MATS: return MATS[key]
     N = new(f'{n}_{char:.1f}'); MATS[key] = N.m; b = N.b
-    if n == 'Canopy': b.inputs['Base Color'].default_value = (.03, .028, .02, 1); b.inputs['Roughness'].default_value = .04; N.nt.links.new(N.n('MixShader', N.ma('ADD', N.ma('MULTIPLY', N.n('LayerWeight', .22, out=1), .75), .13), N.n('BsdfTransparent'), b.outputs[0]), next(q for q in N.nt.nodes if q.type == 'OUTPUT_MATERIAL').inputs[0]); return N.m
+    if n == 'Canopy': b.inputs['Base Color'].default_value = (.012, .013, .011, 1); b.inputs['Roughness'].default_value = .03; b.inputs['Specular IOR Level'].default_value = .9; N.nt.links.new(N.n('MixShader', N.ma('ADD', N.ma('MULTIPLY', N.n('LayerWeight', .30, out=1), .50), .46), N.n('BsdfTransparent'), b.outputs[0]), next(q for q in N.nt.nodes if q.type == 'OUTPUT_MATERIAL').inputs[0]); return N.m
     if n == 'River': b.inputs['Base Color'].default_value = (.018, .026, .022, 1); b.inputs['Roughness'].default_value = .06; k = N.n('Bump', .12, None, None, N.n('TexNoise', N.n('NewGeometry', out=None).outputs['Position'], None, .9, 5., out=None).outputs[0]); N.to(k, 'Normal'); return N.m
     if n.startswith('Wood') or n.endswith('Leaf'):
         t = N.tex(TX + ('Wood' if n[:4] == 'Wood' else 'AshLeaf' if n == 'HedgeLeaf' else n) + '_BC.png', 1); r = N.n('ObjectInfo', out=None).outputs['Random']; hue = N.mix(1., t.outputs[0], N.mix(r, (.72, .82, .60, 1), (1.22, 1.08, .72, 1)), 'MULTIPLY'); N.to(hue, 'Base Color'); b.inputs['Roughness'].default_value = .85; b.inputs['Specular IOR Level'].default_value = .15
@@ -57,7 +57,8 @@ def paint(n, char=0.):
     if char > 0: uv = N.n('Mapping', N.n('TexCoord', out=None).outputs['UV'], None, None, (3, 3, 1)); col = N.mix(min(1., char), col, N.tex(TX + 'Burnt_BC.jpg', 1, uv).outputs[0]); rough = N.mix(min(1., char), rough, (.94,) * 3 + (1,)); metal = N.ma('MULTIPLY', metal, 1 - min(1., char))
     N.to(col, 'Base Color'); N.to(rough, 'Roughness'); N.to(metal, 'Metallic')
     if os.path.exists(f + 'N.jpg'): N.to(N.normal(N.tex(f + 'N.jpg', 0).outputs[0]), 'Normal')
-    if n.startswith(('Stone', 'V', 'Soldier', 'Tuft', 'Man')): b.inputs['Specular IOR Level'].default_value = .15
+    if n.startswith(('Stone', 'V', 'Soldier', 'Tuft', 'Man', 'Troop')): b.inputs['Specular IOR Level'].default_value = .15
+    if n.startswith(('F16', 'F35', 'Typhoon', 'Su35', 'Su57', 'J10', 'J20', 'B1B', 'H6K', 'Reaper', 'WingLoong', 'Lancet')): b.inputs['Specular IOR Level'].default_value = .22
     return N.m
 MESH = {}
 def mesh(n):
@@ -102,7 +103,7 @@ def sheet(n):
 def film(q):
     """One picture of simulated fire or smoke, lit exactly as M_Pyro does it."""
     name, cells, sun, sky, smoke, (mix, fire, fade) = q[0], q[13:17], q[17:21], q[21:25], q[25:29], q[29:32]; C = lambda s, u, v: sheet(name[:-1] + s)[int(v * 8 + .5) * SH:int(v * 8 + .5) * SH + SH, int(u * 8 + .5) * SH:int(u * 8 + .5) * SH + SH]
-    A, H = [C(s, *cells[:2]) * (1 - mix) + C(s, *cells[2:]) * mix for s in 'AB']; L = lambda f: (A @ np.array(f[:3], 'f') + H[..., 0] * f[3])[..., None]; x = H[..., 1:2]; o = H[..., 2:3] * fade; cool = 1 - np.clip(4 * x, 0, 1); return np.concatenate([(L(sun) * np.array((3.3, 2.85, 2.35), 'f') + L(sky) * np.array((.55, .62, .72), 'f')) * np.array(smoke[:3], 'f') * o * cool + np.concatenate([x ** 2 * 9, x ** 2 * 1.9 + x ** 3 * 5.5, x ** 2 * .15 + x ** 5 * 2.2], -1) * fire * fade, o], -1)
+    A, H = [C(s, *cells[:2]) * (1 - mix) + C(s, *cells[2:]) * mix for s in 'AB']; L = lambda f: (A @ np.array(f[:3], 'f') + H[..., 0] * f[3])[..., None]; x = np.clip((H[..., 1:2] - .17) * 1.205, 0, 1); o = H[..., 2:3] * fade; cool = 1 - np.clip(7 * x, 0, 1); return np.concatenate([(L(sun) * np.array((3.3, 2.85, 2.35), 'f') + L(sky) * np.array((.55, .62, .72), 'f')) * np.array(smoke[:3], 'f') * o * cool + np.concatenate([x ** 3 * 14, x ** 3 * 4.2 + x ** 5 * 7.5, x ** 3 * .25 + x ** 5 * 2.6], -1) * fire * fade, o], -1)
 def spot(q):
     from PIL import Image; n = q[0]; c = q[13:17]
     if n not in SHEETS: SHEETS[n] = np.asarray(Image.open(f'{I}/Textures/{n}.png').convert('RGBA').resize((128, 128)), 'f') / 255
@@ -110,6 +111,15 @@ def spot(q):
 def quad(a, m, k, cam):
     h, w = a.shape[:2]; im = bpy.data.images.new(f'sp{k}', w, h, alpha=True, float_buffer=True); im.alpha_mode = 'CHANNEL_PACKED'; im.colorspace_settings.name = 'Non-Color'; im.pixels.foreach_set(a[::-1].astype('f').ravel()); N = new(f'sp{k}'); N.nt.nodes.clear(); t = N.n('TexImage', out=None); t.image = im; t.extension = 'EXTEND'; N.n('OutputMaterial', N.n('AddShader', N.n('Emission', t.outputs[0]), N.n('BsdfTransparent', N.ma('SUBTRACT', 1., t.outputs[1]))), out=None)
     me = bpy.data.meshes.new('q'); me.from_pydata([(-.5, -.5, 0), (.5, -.5, 0), (.5, .5, 0), (-.5, .5, 0)], [], [(0, 1, 2, 3)]); u = me.uv_layers.new(); [setattr(u.data[j], 'uv', c) for j, c in enumerate(((0, 0), (1, 0), (1, 1), (0, 1)))]; me.materials.append(N.m); o = bpy.data.objects.new('q', me); bpy.context.scene.collection.objects.link(o); o.matrix_world = place(m); o.location += (cam - o.location).normalized() * .01 * (k % 50); o.visible_shadow = o.visible_diffuse = o.visible_glossy = False; return o
+TROOPS = {}
+def man(q):
+    """A soldier exactly as FLMen.cpp poses him: q is [doing, nation, x, y, z, yaw, since, stride, seed, launcher, 19 parts of 7 numbers]."""
+    code = ('us', 'uk', 'ru', 'cn')[q[1]] + str(q[8] // 3 % 2)
+    if code not in TROOPS:
+        d = np.load(f'{WORK}/../mo/troop_{code}.npz'); TROOPS[code] = {k: d[k] for k in d}; me = bpy.data.meshes.new('M_' + code); f = d['f']; me.from_pydata(d['co'].tolist(), [], f.tolist()); u = me.uv_layers.new(name='UVMap'); u.data.foreach_set('uv', d['uv']); me.materials.append(paint('Troop_' + code)); me.shade_smooth(); TROOPS[code]['me'] = me
+    d = TROOPS[code]; B_ = np.array(q[10], float).reshape(19, 7); Q = B_[:, :4] * [-1, 1, -1, 1]; P = B_[:, 4:] * [.01, -.01, .01]; co, w = d['co'].astype(float), d['w'].astype(float); out = np.zeros_like(co); at = Matrix.Translation((q[2] / 100, -q[3] / 100, q[4] / 100)) @ Matrix.Rotation(math.radians(-q[5]), 4, 'Z'); L = []
+    for i in range(18): M = np.array(Quaternion((Q[i][3], *Q[i][:3])).to_matrix()); out += w[:, i:i + 1] * ((co - d['joints'][i]) @ M.T + P[i])
+    me = d['me'].copy(); me.vertices.foreach_set('co', out.astype('f').ravel()); me.update(); o = bpy.data.objects.new('man', me); bpy.context.scene.collection.objects.link(o); o.matrix_world = at; g = bpy.data.objects.new('gun', mesh(('Launcher_' if q[9] else 'Rifle_') + code[:2])); bpy.context.scene.collection.objects.link(g); g.matrix_world = at @ Matrix.Translation(P[18]) @ Quaternion((Q[18][3], *Q[18][:3])).to_matrix().to_4x4(); return [o, g]
 def shots(src, out):
     bpy.ops.wm.open_mainfile(filepath=WORK + '/theatre.blend'); sc = bpy.context.scene; cam = sc.camera; cd = cam.data; r = sc.render; r.engine = 'CYCLES'; sc.cycles.samples = int(os.environ.get('SPP', 12)); sc.cycles.use_denoising = True; sc.cycles.max_bounces = 3; sc.cycles.transparent_max_bounces = 220; r.resolution_x, r.resolution_y = [int(q) for q in os.environ.get('RES', '1200x502').split('x')]; r.threads_mode = 'FIXED'; r.threads = int(os.environ.get('THREADS', 4)); r.use_persistent_data = True
     sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = float(os.environ.get('EXP', '.45'))
@@ -118,6 +128,7 @@ def shots(src, out):
         for p in fr.get('parts', ()):
             n, char = p[0][3:], p[1]; o = bpy.data.objects.new(n, mesh(n)); sc.collection.objects.link(o); o.matrix_world = place(p[2:]); tmp.append(o)
             if char > .05: o.material_slots[0].link = 'OBJECT'; o.material_slots[0].material = paint(owner(n), char)
+        for q in fr.get('men', ()): tmp += man(q)
         tmp += [quad(film(q), q[1:13], k, cam.location) for k, q in enumerate(fr.get('films', ()))] + [quad(spot(q), q[1:13], 1000 + k, cam.location) for k, q in enumerate(fr.get('sprites', ())) if q[0] != 'T_Scorch']
         for m in list(bpy.data.materials):
             if m.name[:2] != 'sp' and m.use_nodes and not m.get('air'): m['air'] = 1; Nodes(m).air()

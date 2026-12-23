@@ -1,6 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "FLReplay.h"
 #include "Rules/FLRules.h"
 #include "FLTable.generated.h"
 
@@ -8,6 +9,7 @@ class ACameraActor;
 class AFLCard;
 class AFLRig;
 class AFLScene;
+class AFLTheatre;
 class FFLFilm;
 struct FFLStage;
 class AFLFx;
@@ -16,7 +18,7 @@ class UStaticMeshComponent;
 class UMaterialInstanceDynamic;
 class SFLHud;
 
-enum class EFLScreen : uint8 { Menu, Mulligan, Play, Over };
+enum class EFLScreen : uint8 { Menu, Mulligan, Play, Over, Watch };
 
 /** Runs a match: input, the computer opponent, card layout, camera and fight scenes. The rules live in Rules/FLRules. */
 /** A missile, shell or bomb kept ready to be shown again. */
@@ -45,12 +47,14 @@ public:
 	void ToMenu();
 	void CycleQuality(); void Sharpness();
 	void ToggleMusic() { bMusic = !bMusic; }
-	void CycleFights() { FightStyle = (FightStyle + 1) % 3; }
+	void WatchBattle();                  // the battle that was just played, as a film
+	void StopWatching();
+	AFLTheatre* Battle() const { return Theatre; }
 	bool CanEndTurn() const;
 	EFLScreen Screen = EFLScreen::Menu;
 	int32 Mine = 0, Theirs = 2, Quality = 1;
 	bool bMusic = true;
-	int32 FightStyle = 0;                // 0 full scenes, 1 short, 2 none
+	int32 FightStyle = 2;                // 2: a quick hit between the cards. 0 and 1 are the old cut-away scenes, now only for checking models with -FLShow
 	float Bars = 0;                      // film bars at the top and bottom of a fight
 	FL::FState Shown;                    // what is on the table right now; the real state may be a fight ahead
 	FString Banner, Hint; float BannerTime = 0, HintTime = 0;
@@ -79,7 +83,10 @@ private:
 	void Release();
 	void MoveCamera(float Dt);
 	void Music();
-	void Demo(float Dt);
+	void Demo(float Dt); void DemoWatch(float Dt);
+	void Film24(bool bOn);
+	bool Record(const FL::FAction& A, std::vector<FL::FEvent>& Ev);   // makes a move and writes it down
+	void Quick(int32 From, int32 To, int32 Card, TFunction<void()> Results, bool bAnswer);
 	void ClearTable();
 	void ShowArrow(const FVector* From, const FVector& To);
 	FTransform HandSpot(double X, double Up, double Depth, double Scale, double Roll) const;
@@ -107,6 +114,8 @@ private:
 	UPROPERTY() TObjectPtr<UAudioComponent> Score;
 	FString ScoreName; float ScoreLevel = -1;
 	UPROPERTY() TObjectPtr<AFLScene> Field;
+	UPROPERTY() TObjectPtr<AFLTheatre> Theatre;
+	std::vector<FFLMoment> Story;        // every move of this match as it was really played
 	bool bFilming = false;
 	TSharedPtr<FFLFilm> Film; TSharedPtr<FFLStage> Stage;
 	TArray<int16> Heights; float GridX = 0, GridY = 0, GridStep = 0; int32 GridW = 0, GridH = 0;
@@ -116,5 +125,5 @@ private:
 	FL::FAction Pending; bool bPending = false;   // a unit has been placed and now needs a target for its effect
 	FVector RayFrom = FVector::ZeroVector, RayDir = FVector::ForwardVector;
 	FVector CamPos, CamLook, CamPosGoal, CamLookGoal; float CamSpeed = 4.f;
-	float Think = 0, DemoTime = 0; bool bDemo = false; int32 DemoShots = 0; TSet<FString> DemoModels; int32 DemoFights = 0, DemoShot = -1, DemoNext = 0; bool bShow = false, bNoShots = false; TMap<FString, TArray<float>> DemoFrames; FString DemoName;
+	float Think = 0, DemoTime = 0; float WatchTime = 0, WatchShot = 0; int32 WatchShots = 0, WatchPart = 0; bool bWatch = false; TArray<float> WatchFrames[3]; bool bDemo = false; int32 DemoShots = 0; TSet<FString> DemoModels; int32 DemoFights = 0, DemoShot = -1, DemoNext = 0; bool bShow = false, bNoShots = false; TMap<FString, TArray<float>> DemoFrames; FString DemoName;
 };

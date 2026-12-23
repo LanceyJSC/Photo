@@ -130,7 +130,7 @@ def launcher(kind, name):
     with open(os.path.join(DATA, f'rig_{name}.txt'), 'a') as F: F.writelines(f'tube {x * 100:.2f} {-y * 100:.2f} {z * 100:.2f}\n' for x, y, z in T_)
 def aircraft(kind, name, res=2048):
     """An aircraft with its weapons, open bay doors and propeller saved apart. rig_<name>.txt says where each weapon hangs, so what is fired really leaves the aircraft."""
-    a = {**AIR, **HELI}[kind](); names = list(kit.PARTS); o = a.k.join(); names = list(kit.PARTS) or names; unwrap(o); spread(o, None, name, .4); bake(o, name, res, samples=4); cm = lambda x, y, z: f'{x * 100:.2f} {-y * 100:.2f} {z * 100:.2f}'; first = (a.stores or a.bays or [(0, 0, 0)])[0]; L = [f'muzzle {cm(*getattr(a, "gun", first))}']
+    a = {**AIR, **HELI}[kind](); names = list(kit.PARTS); o = a.k.join(); names = list(kit.PARTS) or names; unwrap(o); spread(o, None, name, .4); bake(o, name, res, samples=4, q=88, big=True); cm = lambda x, y, z: f'{x * 100:.2f} {-y * 100:.2f} {z * 100:.2f}'; first = (a.stores or a.bays or [(0, 0, 0)])[0]; L = [f'muzzle {cm(*getattr(a, "gun", first))}']
     def part(suffix, want, at):
         d = o.data; bm = bmesh.new(); bm.from_mesh(d); lay = bm.faces.layers.int['part']; bmesh.ops.delete(bm, geom=[f for f in bm.faces if not want(names[f[lay]])], context='FACES'); b = bpy.data.meshes.new('part'); bm.to_mesh(b); bm.free(); [b.materials.append(m) for m in d.materials]; p = bpy.data.objects.new('part', b); bpy.context.collection.objects.link(p); p.data.transform(Matrix.Translation(-Vector(at))); fbx(p, 'SM_' + name + suffix)
     for i, at in enumerate(a.stores):

@@ -3,11 +3,13 @@
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+#include "Misc/ScopeLock.h"
 
 using namespace FLAssets;
 
 const FFLRigData& FFLRigData::For(const FString& Model)
 {
+	static FCriticalSection Door; FScopeLock Lock(&Door);   // the battle film is prepared on a thread of its own
 	static TMap<FString, TSharedPtr<FFLRigData>> Known; if (const TSharedPtr<FFLRigData>* K = Known.Find(Model)) return **K;   // shared pointers, because the map moves its contents as it grows
 	TSharedPtr<FFLRigData> Fresh = MakeShared<FFLRigData>(); Known.Add(Model, Fresh); FFLRigData& D = *Fresh; TArray<FString> Lines; FFileHelper::LoadFileToStringArray(Lines, *(FPaths::ProjectContentDir() / TEXT("Data") / (TEXT("rig_") + Model + TEXT(".txt"))));
 	for (const FString& Line : Lines)
