@@ -100,7 +100,7 @@ double FFLReplay::Clash(FString* Who) const
 	double Worst = 0; FFLLand::FDisc A[3], B[3]; auto Say = [&](double D, const FString& X, const FString& Y) { if (D > Worst) { Worst = D; if (Who) *Who = X + TEXT(" in ") + Y; } };
 	for (size_t I = 0; I < Movers.size(); I++)
 	{
-		const FFLMover& U = Movers[I]; if (U.bOut || (U.Drive != EFLDrive::Ground && U.Drive != EFLDrive::Fixed)) continue; Hull(U, U.At, U.D, A); if (U.Drive == EFLDrive::Ground) for (const FFLLand::FDisc& O : A) for (double R = O.R; R > 0; R -= 20) if (!Land->Clear(O.X, O.Y, R)) Say(O.R - R + 10, U.Model, TEXT("scenery")); else break;
+		const FFLMover& U = Movers[I]; if (U.bOut || (U.Drive != EFLDrive::Ground && U.Drive != EFLDrive::Fixed)) continue; Hull(U, U.At, U.D, A); if (U.Drive == EFLDrive::Ground) for (const FFLLand::FDisc& O : A) for (double R = O.R; R > 0; R -= 20) { if (Land->Clear(O.X, O.Y, R)) break; Say(O.R - R + 10, U.Model, TEXT("scenery")); }
 		for (size_t J = I + 1; J < Movers.size(); J++) { const FFLMover& V = Movers[J]; if (V.bOut || (V.Drive != EFLDrive::Ground && V.Drive != EFLDrive::Fixed && !V.bDown) || Flat(U.At, V.At) > 1600) continue; Hull(V, V.At, V.D, B); for (const FFLLand::FDisc& O : A) for (const FFLLand::FDisc& Q : B) Say(O.R + Q.R - std::hypot(O.X - Q.X, O.Y - Q.Y), U.Model, V.Model); }
 		for (const FFLSoldier& S : Men) if (S.bShow && S.Do != EFLDo::Chute) for (const FFLLand::FDisc& O : A) Say(O.R + 25 - std::hypot(O.X - S.At.X, O.Y - S.At.Y), S.bDead ? TEXT("fallen soldier") : TEXT("soldier"), U.Model);
 	}
@@ -442,9 +442,9 @@ void FFLReplay::KillMover(int32 I, const FVector& D)
 	const double High = std::max(1500., U.At.Z - Land->Ground(U.At.X, U.At.Y)), Sp = bHeli ? std::min(2600., U.Vel.Size()) : std::max(12000., U.Vel.Size()), On = YawOf(U.Vel.Size2D() > 100 ? U.Vel : U.D); double Best = -1e9; FVector To = Land->Spot(U.At.X, U.At.Y);
 	for (int32 N = 0; N < 140; N++)
 	{
-		const double Off = Rnd.FRandRange(-1, 1) * (bHeli ? 120 : N < 70 ? 45 : 110), L = bHeli ? High * Rnd.FRandRange(.25f, 1.1f) + 1500 : std::clamp(High * Rnd.FRandRange(1.7f, 4.5f), 30000., N < 90 ? 110000. : 190000.); const FVector D = Way(On + Off), P = U.At + D * L;
+		const double Off = Rnd.FRandRange(-1, 1) * (bHeli ? 120 : N < 70 ? 45 : 110), L = bHeli ? High * Rnd.FRandRange(.25f, 1.1f) + 1500 : std::clamp(High * Rnd.FRandRange(1.7f, 4.5f), 30000., N < 90 ? 110000. : 190000.); const FVector Dir = Way(On + Off), P = U.At + Dir * L;
 		if (std::abs(P.X) > 95000 || std::abs(P.Y) > 60000) continue; double Room = 70 * M; for (const FFLMover& O : Movers) if (&O != &U && !O.bOut && (O.Drive == EFLDrive::Ground || O.Drive == EFLDrive::Fixed || O.bDown)) Room = std::min(Room, Flat(O.At, P)); for (const FFLSoldier& O : Men) if (O.bShow) Room = std::min(Room, Flat(O.At, P));
-		for (int32 K = 0; K < (bHeli ? 2 : 5); K++) if (const FVector Q = P - D * K * 1500; !Land->Clear(Q.X, Q.Y, bHeli ? 900 : 1300)) Room -= 1600; Room -= std::abs(Off) * (bHeli ? 5 : 22); if (Room > Best) { Best = Room; To = P; }
+		for (int32 K = 0; K < (bHeli ? 2 : 5); K++) if (const FVector Q = P - Dir * K * 1500; !Land->Clear(Q.X, Q.Y, bHeli ? 900 : 1300)) Room -= 1600; Room -= std::abs(Off) * (bHeli ? 5 : 22); if (Room > Best) { Best = Room; To = P; }
 	}
 	U.FallAt = U.At; U.HitAt = Land->Spot(To.X, To.Y, 60); const FVector Go = (U.HitAt - U.At).GetSafeNormal2D(); const double Far = Flat(U.HitAt, U.At); U.FallV = U.Vel;
 	if (bHeli) { U.FallT = std::clamp(High / 1000 + 1.6, 3.2, 7.5); U.HitV = Go * 700 - FVector(0, 0, 2100); } else { U.FallT = std::hypot(Far, High) * 1.05 / (Sp * .92); const double Dive = std::clamp(std::atan2(High, Far) * 1.5, .24, .70); U.HitV = (Go * std::cos(Dive) - FVector(0, 0, std::sin(Dive))) * Sp * .95; }
@@ -590,7 +590,7 @@ void FFLReplay::Crash(FFLMover& U, float Dt)
 	const int32 Self = (int32)(&U - &Movers[0]); { std::vector<FFLLand::FDisc> O; Discs(O, Self, -1, true); const FVector Q = Land->Free(U.At, 640, O); if (Flat(Q, U.At) < 30 * M) U.At = FVector(Q.X, Q.Y, Z); }   // never on top of anybody
 	U.bDown = true; U.At.Z = Land->Ground(U.At.X, U.At.Y); U.HalfL = bHeli ? 520 : 480; U.HalfW = 250; Cue(ECue::Down, -1, Self, -1, U.At, U.At, 3); const FVector Go = U.Vel.GetSafeNormal2D(); Bang(U.At + FVector(0, 0, 80), bHeli ? 2.6f : 3.4f); Stage->Wreck(U.At + FVector(0, 0, 80), 2.4f); if (!bHeli) for (int32 I = 1; I < 4; I++) Stage->Explosion(Land->Spot(U.At.X + Go.X * I * 900, U.At.Y + Go.Y * I * 900, 60), 1.9f - .35f * I);   // a fast jet spreads its fire along the ground
 	U.D = Go.IsNearlyZero() ? U.D : Go; if (bHeli) { U.Pose.Pos = U.At + FVector(0, 0, 60); U.Pose.Rot = FRotationMatrix::MakeFromXZ(U.D, (FVector(0, 0, .45) + FVector(-U.D.Y, U.D.X, 0) * U.Spin).GetSafeNormal()).ToQuat(); U.Pose.Char = 1; } else U.Pose.bShow = false;
-	for (int32 I = 0; I < (bHeli ? 8 : 16); I++) { FFLDoom::FLoose L; L.Model = FString::Printf(TEXT("Debris_%d"), I % 6); L.Pos = U.At + FVector(0, 0, 80); L.Vel = Go * Rnd.FRandRange(300, bHeli ? 900 : 3800) + FVector(Rnd.FRandRange(-900, 900), Rnd.FRandRange(-900, 900), Rnd.FRandRange(500, 1500)); L.Axis = Rnd.VRand(); L.Spin = Rnd.FRandRange(200, 800); L.Low = 15; U.Bits.push_back(L); }
+	for (int32 I = 0; I < (bHeli ? 8 : 16); I++) { FFLDoom::FLoose Bit; Bit.Model = FString::Printf(TEXT("Debris_%d"), I % 6); Bit.Pos = U.At + FVector(0, 0, 80); Bit.Vel = Go * Rnd.FRandRange(300, bHeli ? 900 : 3800) + FVector(Rnd.FRandRange(-900, 900), Rnd.FRandRange(-900, 900), Rnd.FRandRange(500, 1500)); Bit.Axis = Rnd.VRand(); Bit.Spin = Rnd.FRandRange(200, 800); Bit.Low = 15; U.Bits.push_back(Bit); }
 }
 void FFLReplay::StepMan(FFLSoldier& S, int32 I, float Dt)
 {

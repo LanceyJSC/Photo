@@ -15,7 +15,7 @@ public:
 	bool Load();
 	void Pose(const FFLSoldier& S, double Clock, FFLBody& Out) const;
 	static const TCHAR* Bone(int32 Part);
-	const FVector& RestAt(int32 Part) const { return Rest[Part]; }   // where a joint is when the man stands at rest
+	FVector RestAt(int32 Part) const { return FVector(Rest[Part].X, -Rest[Part].Y, Rest[Part].Z) * 100; }   // where a joint is when the man stands at rest, in centimetres and Unreal's axes like FFLBody
 private:
 	struct FClip { int32 Frames = 0; float Rate = 30, Length = 0; std::vector<FQuat> Q; std::vector<FVector> H; };
 	struct FHold { FVector At; FQuat Turn; float Arms = 1; };     // the weapon, and how firmly the arms follow it rather than the recording

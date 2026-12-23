@@ -5,12 +5,17 @@ float3 Shade = Texture2DSample(Tint, GetMaterialSharedSampler(TintSampler, View.
 float2 W = P * .13 + 2.1 * sin(P.yx * float2(.057, .049) + float2(1., 4.)) + .8 * sin(P.yx * float2(.21, .17));
 float Blot = saturate(.5 + 1.1 * (sin(W.x) * sin(W.y * .83 + 1.3) + .45 * sin(W.x * 2.3 + W.y * 1.7)));   // where one size gives way to the other: wandering patches some 30 m across
 float2 Q = float2(P.x * .6216 - P.y * .7833, P.x * .7833 + P.y * .6216);
+float Far = 3 * saturate((Away * .01 - 60) / 200);   // from far off a surface is smoothed to its own colour, or the blotches in the picture show up as a grid
+float2 Rows = float2(.5 + .34 * (abs(frac(P.x / 10.) * 2 - 1) * 2 - 1), P.y / 5.4);   // only the furrows of the picture, without the path along its edge, to and fro so that they run on
 #define PIC(T, U) Texture2DSample(T, GetMaterialSharedSampler(T##Sampler, View.MaterialTextureBilinearWrapedSampler), U).rgb
-#define SCAN(T, S1, S2) lerp(PIC(T, P / S1), PIC(T, Q / S2), Blot)
+#define SOFT(T, U) Texture2DSampleBias(T, GetMaterialSharedSampler(T##Sampler, View.MaterialTextureBilinearWrapedSampler), U, Far).rgb
+#define SCAN(T, S1, S2) lerp(SOFT(T, P / S1), SOFT(T, Q / S2), Blot)
 #define EDGE(W, H) (saturate(((W) + ((H) - .08) * 1.6 - .38) / .24) * saturate(((W) - .02) / .08))
-float3 C = lerp(SCAN(Turf, 3.1, 7.3), SCAN(Meadow, 5.2, 17.), .5), K = SCAN(Leaves, 2.6, 6.1), Earth = SCAN(Soil, 2.8, 6.7);
-C = lerp(C, K, EDGE(A.z, K.g)); K = SCAN(Plough, 5.4, 8.7); C = lerp(C, K, EDGE(A.y, K.g)); C = lerp(C, Earth, EDGE(B.x, Earth.g)); K = SCAN(Rock, 14., 31.); C = lerp(C, K, EDGE(B.y, K.g)); K = SCAN(Gravel, 2.4, 5.2); C = lerp(C, K, EDGE(A.x, K.g));
+float3 C = lerp(SCAN(Turf, 3.1, 7.3), SCAN(Meadow, 5.2, 17.), .5), K = SCAN(Leaves, 2.6, 6.1);
+Far *= 1.6; float3 Earth = SCAN(Soil, 2.8, 6.7); Far /= 1.6;   // bare soil is the blotchiest
+C = lerp(C, K, EDGE(A.z, K.g)); K = PIC(Plough, Rows); C = lerp(C, K, EDGE(A.y, K.g)); C = lerp(C, Earth, EDGE(B.x, Earth.g)); K = SCAN(Rock, 14., 31.); C = lerp(C, K, EDGE(B.y, K.g)); K = SCAN(Gravel, 2.4, 5.2); C = lerp(C, K, EDGE(A.x, K.g));
 #undef SCAN
+#undef SOFT
 #undef PIC
 #undef EDGE
 float Wet = saturate((B.z - Earth.g * 1.2 - .30) / .15); C *= Shade;

@@ -117,7 +117,7 @@ void AFLTheatre::Load()
 	if (Loaded == 0)   // the ground, in tiles of 512 metres
 	{
 		SetActorHiddenInGame(true);
-		for (int32 K = 0; K < 36; K++) { UStaticMeshComponent* C = Part(this, GetRootComponent(), Mesh(FString::Printf(TEXT("Land_%02d"), K))); C->SetRelativeLocation(FVector((-1536 + 512 * (K % 6 + .5)) * Metre, -(-1536 + 512 * (K / 6 + .5)) * Metre, 0)); C->bCastFarShadow = true; }
+		for (int32 K = 0; K < 36; K++) { UStaticMeshComponent* C = Part(this, GetRootComponent(), Mesh(FString::Printf(TEXT("Land_%02d"), K))); C->SetRelativeLocation(FVector((-1536 + 512 * (K % 6 + .5)) * Metre, -(-1536 + 512 * (K / 6 + .5)) * Metre, 0)); C->SetCastShadow(false); }   // under a low sun its broad triangles only threw speckled patches of shadow on themselves; its slopes are shaded all the same
 		Part(this, GetRootComponent(), Mesh(TEXT("LandFar")), nullptr, false); Part(this, GetRootComponent(), Mesh(TEXT("River")), nullptr, false);
 		FFileHelper::LoadFileToArray(Green, *(FPaths::ProjectContentDir() / TEXT("Data/theatre_grass.bin"))); Loaded = 1; LoadThing = 0; return;
 	}
@@ -179,7 +179,7 @@ int32 AFLTheatre::CaptionOwner() const { return Live && !Live->Notes.empty() ? L
 // ---------- time ----------
 void AFLTheatre::Tick24(bool bLive)
 {
-	FFLReplay& R = *Live; Was.SetNum((int32)R.Movers.size()); for (int32 I = 0; I < Was.Num(); I++) Was[I] = R.Movers[I].Pose; WasRounds.assign(R.Rounds.begin(), R.Rounds.end()); bMute = !bLive; R.Step(Beat); bMute = false; Was.SetNum((int32)R.Movers.size()); Clock += Beat;
+	FFLReplay& R = *Live; Was.SetNum((int32)R.Movers.size()); for (int32 I = 0; I < Was.Num(); I++) Was[I] = R.Movers[I].Pose; WasRounds.assign(R.Rounds.GetData(), R.Rounds.GetData() + R.Rounds.Num()); bMute = !bLive; R.Step(Beat); bMute = false; Was.SetNum((int32)R.Movers.size()); Clock += Beat;
 	if (!bLive) return;
 	for (int32 I = 0; I < Men.Num() && I < (int32)R.Men.size(); I++)
 	{

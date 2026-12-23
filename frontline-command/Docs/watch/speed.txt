@@ -1,0 +1,3 @@
+film      3711 frames, average 23.1 a second, slowest 1% 158 ms, worst 1141 ms, 45 missed the 24 a second
+command    457 frames, average 22.8 a second, slowest 1% 176 ms, worst 184 ms, 8 missed the 24 a second
+free       455 frames, average 22.8 a second, slowest 1% 177 ms, worst 184 ms, 8 missed the 24 a second

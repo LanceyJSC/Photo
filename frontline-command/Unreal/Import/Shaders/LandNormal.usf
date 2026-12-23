@@ -1,10 +1,11 @@
 // Relief of the battlefield's surfaces, laid over the slope of the land. It fades out with distance, where it would only shimmer, and still water has none.
 float2 P = At.xy * .01, N; float Near = 1 - saturate((Away * .01 - 25) / 145);
+float2 Rows = float2(.5 + .34 * (abs(frac(P.x / 10.) * 2 - 1) * 2 - 1), P.y / 5.4);   // only the furrows of the picture, without the path along its edge, to and fro so that they run on
 #define PIC(T, U) Texture2DSample(T, GetMaterialSharedSampler(T##Sampler, View.MaterialTextureBilinearWrapedSampler), U)
 #define TILT(T, S) UnpackNormalMap(PIC(T, P / S)).xy
 #define EDGE(W) saturate(((W) - .30) / .25)
 float3 A = PIC(MaskA, Uv).rgb, B = PIC(MaskB, Uv).rgb;
-N = TILT(TurfN, 3.1); N = lerp(N, TILT(LeavesN, 2.6), EDGE(A.z)); N = lerp(N, TILT(PloughN, 5.4), EDGE(A.y)); N = lerp(N, TILT(SoilN, 2.8), EDGE(B.x)); N = lerp(N, TILT(RockN, 14.), EDGE(B.y)); N = lerp(N, TILT(GravelN, 2.4), EDGE(A.x));
+N = TILT(TurfN, 3.1); N = lerp(N, TILT(LeavesN, 2.6), EDGE(A.z)); N = lerp(N, UnpackNormalMap(PIC(PloughN, Rows)).xy * float2(frac(P.x / 10.) < .5 ? -1 : 1, 1), EDGE(A.y)); N = lerp(N, TILT(SoilN, 2.8), EDGE(B.x)); N = lerp(N, TILT(RockN, 14.), EDGE(B.y)); N = lerp(N, TILT(GravelN, 2.4), EDGE(A.x));
 #undef PIC
 #undef TILT
 #undef EDGE
