@@ -57,6 +57,7 @@ struct FFLStage : IFLStage
 	virtual void Trail(const FVector& P, float S) override { T.Fx->Trail(P, S); }
 	virtual void Dust(const FVector& P, const FVector& V, float S) override { T.Fx->Dust(P, V, S); }
 	virtual void Burn(const FVector& P, float S) override { T.Fx->Burn(P, S); }
+	virtual void Jet(const FVector& P, const FVector& D, float S) override { T.Fx->Jet(P, D, S); }
 	virtual void Flame(const FVector& P, const FVector& D, float S) override { T.Fx->Flame(P, D, S); }
 	virtual void Wreck(const FVector& P, float S) override { T.Fx->Wreck(P, S); }
 	virtual void Far(const FVector& P, float S) override { T.Fx->Far(P, S); }
@@ -83,12 +84,16 @@ void AFLTable::EndPlay(const EEndPlayReason::Type Reason)
 	Hud.Reset(); Super::EndPlay(Reason);
 }
 
-void AFLTable::CycleQuality()
+void AFLTable::CycleQuality() { Quality = Quality % 3 + 1; Sharpness(); }
+/** The table needs few pixels and a quick answer; a film gets the best picture the machine can draw. -FLBest turns everything up for still pictures, however slowly it runs. */
+void AFLTable::Sharpness()
 {
-	Quality = Quality % 3 + 1;
+	static const bool bBest = FParse::Param(FCommandLine::Get(), TEXT("FLBest")); const bool bFilm = bFilming; const int32 Q = Quality - 1; auto Pick = [Q](float A, float B, float C) { return Q <= 0 ? A : Q == 1 ? B : C; };
 	auto Set = [](const TCHAR* N, float V) { if (IConsoleVariable* C = IConsoleManager::Get().FindConsoleVariable(N)) C->Set(V, ECVF_SetByGameSetting); };
-	Set(TEXT("r.ScreenPercentage"), Quality == 1 ? 50.f : Quality == 2 ? 62.f : 80.f); Set(TEXT("r.Lumen.DiffuseIndirect.Allow"), Quality > 1); Set(TEXT("r.Lumen.Reflections.Allow"), Quality > 2);
-	Set(TEXT("r.Shadow.MaxResolution"), Quality == 1 ? 1024.f : 2048.f); Set(TEXT("r.VolumetricFog"), Quality > 2);
+	Set(TEXT("r.ScreenPercentage"), bBest ? (bFilm ? 150.f : 100.f) : bFilm ? Pick(58, 72, 100) : Pick(50, 62, 80)); Set(TEXT("r.Lumen.DiffuseIndirect.Allow"), Quality > 1 || bBest); Set(TEXT("r.Lumen.Reflections.Allow"), Quality > 2 || bBest);
+	Set(TEXT("r.Shadow.MaxResolution"), Pick(1024, 2048, 2048)); Set(TEXT("r.Shadow.MaxCSMResolution"), (bBest || (bFilm && Quality > 1)) ? 4096.f : 2048.f); Set(TEXT("r.Shadow.CSM.MaxCascades"), bFilm ? Pick(3, 4, 4) : 4); Set(TEXT("r.Shadow.FilterMethod"), bBest ? 1.f : 0.f); Set(TEXT("r.VolumetricFog"), Quality > 2 || bBest);
+	Set(TEXT("r.MotionBlurQuality"), bFilm ? Pick(2, 3, 4) : 0); Set(TEXT("r.DepthOfFieldQuality"), bFilm ? Pick(1, 2, 4) : 0); Set(TEXT("r.BloomQuality"), 5); Set(TEXT("r.MaxAnisotropy"), Pick(4, 8, 16)); Set(TEXT("r.Streaming.PoolSize"), 3000);
+	Set(TEXT("r.AmbientOcclusionLevels"), -1); Set(TEXT("r.ContactShadows"), 1);
 }
 void AFLTable::Play(const FString& S, float V, float P) { if (S.IsEmpty()) return; if (USoundBase* B = Snd(PickTake(S))) UGameplayStatics::PlaySound2D(this, B, V, P * FMath::FRandRange(.96f, 1.04f)); }
 
@@ -103,7 +108,7 @@ void AFLTable::ClearTable()
 	for (AFLRig* R : Rigs) if (R) R->Destroy();
 	for (FFLFlying& F : Flying) if (F.Rig) F.Rig->Destroy();
 	Rigs.Empty(); Flying.Empty(); Film.Reset(); Bars = 0; if (Field && bFilming) Field->SetFightLight(false);
-	bFilming = false; UGameplayStatics::SetGlobalTimeDilation(this, 1.f);
+	bFilming = false; Sharpness(); UGameplayStatics::SetGlobalTimeDilation(this, 1.f);
 	if (APlayerCameraManager* M = UGameplayStatics::GetPlayerCameraManager(this, 0)) M->StopCameraFade();
 	if (Camera) Camera->GetCameraComponent()->SetFieldOfView(Fov);
 	if (Preview) Preview->Destroy();
@@ -281,15 +286,15 @@ void AFLTable::QueueFilm(const FString& Label, TFunction<TSharedPtr<FFLFilm>()> 
 		{
 			FFLFlying* Free = nullptr; for (FFLFlying& F : Flying) if (!F.bUsed && F.Model == R.Model) { Free = &F; break; }
 			if (!Free) { FFLFlying N; N.Model = R.Model; N.Rig = GetWorld()->SpawnActor<AFLRig>(); N.Rig->Setup(R.Model); Flying.Add(N); Free = &Flying.Last(); }
-			FFLPose P; P.bShow = true; P.Pos = R.Pos; P.Rot = FRotationMatrix::MakeFromXZ(R.Dir, FVector(0, .1, 1)).ToQuat(); P.Scale = R.Scale; P.Rotor = T0 * 620; Free->bUsed = true; Free->Rig->Pose(P);
+			FFLPose P; P.bShow = true; P.Pos = R.Pos; P.Rot = R.bTurn ? R.Turn : FRotationMatrix::MakeFromXZ(R.Dir, FVector(0, .1, 1)).ToQuat(); P.Char = R.Char; P.Scale = R.Scale; P.Rotor = T0 * 620; Free->bUsed = true; Free->Rig->Pose(P);
 		}
 		for (FFLFlying& F : Flying) if (!F.bUsed) F.Rig->SetActorHiddenInGame(true);
 		if (!Field) for (TActorIterator<AFLScene> It(GetWorld()); It; ++It) Field = *It;
-		if (Field && bFilming == Film->bTable) { bFilming = !Film->bTable; Field->SetFightLight(bFilming); if (bFilming && Fx) Fx->Clear(); }
+		if (Field && bFilming == Film->bTable) { bFilming = !Film->bTable; Field->SetFightLight(bFilming); if (Fx) { Fx->SetSun(Field->SunWay, Field->SunSeen, Field->SkySeen); if (bFilming) Fx->Clear(); } Sharpness(); }
 		HideCards(!Film->bTable); Bars = Film->Bars; UGameplayStatics::SetGlobalTimeDilation(this, Film->Slow);
 		APlayerCameraManager* M = UGameplayStatics::GetPlayerCameraManager(this, 0); if (M) M->SetManualCameraFade(Film->Fade, FLinearColor::Black, false);
 		CamPos = CamPosGoal = Film->Cam; CamLook = CamLookGoal = Film->Look; UCameraComponent* Lens = Camera->GetCameraComponent(); Lens->SetFieldOfView(Film->Fov);
-		const bool bBlur = Quality > 1 && !Film->bTable; Lens->PostProcessSettings.bOverride_DepthOfFieldFocalDistance = bBlur; Lens->PostProcessSettings.DepthOfFieldFocalDistance = FVector::Dist(Film->Cam, Film->Look); Lens->PostProcessSettings.bOverride_DepthOfFieldFstop = bBlur; Lens->PostProcessSettings.DepthOfFieldFstop = 2.2f;
+		const bool bBlur = !Film->bTable; Lens->PostProcessSettings.bOverride_DepthOfFieldFocalDistance = bBlur; Lens->PostProcessSettings.DepthOfFieldFocalDistance = FVector::Dist(Film->Cam, Film->Look); Lens->PostProcessSettings.bOverride_DepthOfFieldFstop = bBlur; Lens->PostProcessSettings.DepthOfFieldFstop = 11.f;   // the battlefield is a quarter of life size, so this blurs like f/2.8 on a real one; anything wider makes tanks look like toys
 		if (bDemo && !bNoShots && DemoFights <= 40)   // one picture at the best moment of every camera shot, and one later on, when there may be a wreck
 		{
 			const bool bLate = !Film->bTable && Film->T > FMath::Max(1.6f, Film->Still + .8f); const int32 Id = Film->Shot * 2 + bLate;

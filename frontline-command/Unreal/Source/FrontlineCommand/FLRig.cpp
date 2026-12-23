@@ -84,7 +84,7 @@ void AFLRig::Pose(const FFLPose& P)
 	for (int32 I = 0; I < Hung.Num(); I++) Hung[I]->SetVisibility(!(P.Gone & (1u << I)));
 	if (Doors) Doors->SetVisibility(P.bDoors);
 	if (P.Char != Burnt) { Burnt = P.Char; for (UMaterialInstanceDynamic* M : Mats) if (M) M->SetScalarParameterValue(TEXT("Char"), P.Char); }
-	if (Ring) { Ring->SetRelativeLocation(Data->Pivot + P.Pop); Ring->SetRelativeRotation(FQuat(FVector(.4, .9, .1).GetSafeNormal(), FMath::DegreesToRadians(P.Tumble)) * FQuat(FVector(0, 0, 1), FMath::DegreesToRadians(P.Turret))); }
+	if (Ring) { Ring->SetRelativeLocation(Data->Pivot + P.Pop); Ring->SetRelativeRotation(FLRingTurn(P)); }
 	if (Gun) Gun->SetRelativeLocation(Data->Gun * -P.Recoil);
 	if (P.Travel == Travelled) return;
 	Travelled = P.Travel; const double Run = P.Travel / FMath::Max(.01f, P.Scale);   // distance in the model's own size

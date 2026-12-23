@@ -3,6 +3,7 @@
 #include "FLRig.h"
 #include "FLUnits.h"
 #include "FLBattle.h"
+#include "FLDoom.h"
 
 /** What a fight asks of the game while it plays: smoke, sound and the shape of the ground. */
 struct IFLStage
@@ -18,6 +19,7 @@ struct IFLStage
 	virtual void Trail(const FVector& Pos, float Size) = 0;
 	virtual void Dust(const FVector& Pos, const FVector& Vel, float Size) = 0;
 	virtual void Burn(const FVector& Pos, float Size) = 0;
+	virtual void Jet(const FVector& Pos, const FVector& Dir, float Size) = 0;     // ammunition burning out of a hatch or turret ring, asked for every frame
 	virtual void Flame(const FVector& Pos, const FVector& Dir, float Size) = 0;   // a rocket motor burning, asked for every frame
 	virtual void Wreck(const FVector& Pos, float Size) = 0;        // a vehicle blowing up: torn metal, burning fragments
 	virtual void Far(const FVector& Pos, float Size) = 0;          // a shell landing in the distance
@@ -31,13 +33,14 @@ void FLStand(const IFLStage& Stage, const FVector& At, const FVector& D, double 
 class FFLFilm
 {
 public:
-	struct FRound { FString Model; FVector Pos = FVector::ZeroVector, Dir = FVector::ForwardVector; float Scale = .25f; };   // Model is the missile, shell or bomb itself
+	struct FRound { FString Model; FVector Pos = FVector::ZeroVector, Dir = FVector::ForwardVector; float Scale = .25f; FQuat Turn = FQuat::Identity; bool bTurn = false; float Char = 0; };   // Model is the missile, shell or bomb itself, or a part torn off a vehicle, which tumbles (bTurn)
 	virtual ~FFLFilm() = default;
 	virtual bool Step(float Dt) = 0;   // true once it is over
 	virtual void Skip() = 0;           // jump to the result
 	virtual const FFLPose& PoseOf(int32 Model) const = 0;
 	TArray<FString> Models;            // one for each pose
 	TArray<FRound> Rounds;
+	void Debris(const FFLDoom& X, float Scale) { for (const FFLDoom::FLoose& L : X.Loose) { FRound R; R.Model = L.Model; R.Pos = L.Pos; R.Scale = Scale; R.Turn = FQuat(L.Axis, FMath::DegreesToRadians(L.Turn)); R.bTurn = true; R.Char = 1; Rounds.Add(R); } }
 	FVector Cam = FVector::ZeroVector, Look = FVector::ZeroVector; float Fov = 60, Fade = 0, Slow = 1, Bars = 0; bool bTable = true;
 	int32 Shot = 0; float T = 0;       // which camera shot is running, and for how long
 	float Still = .7f;                 // the best moment of this shot for a picture
@@ -63,7 +66,7 @@ public:
 	int32 Who() const { return Shots[Index].Who; }
 private:
 	struct FShot { EShot Kind; int32 Who; float Len; bool bBattery = false, bFinal = true; };   // bFinal: no later shot hits the same side
-	struct FState { FFLFighter K; FFLRigData Rig; bool bHQ = false, bDies = false, bDead = false, bCrashed = false, bLit = false; int32 Damage = 0, Fired = 0, Hits = 0; uint32 Gone = 0; float FireAge = 99, HitAge = 99, DeadAge = 0, Swing = 24; FVector Base = FVector::ZeroVector, Dir = FVector::ForwardVector, Fall = FVector::ZeroVector; };
+	struct FState { FFLFighter K; FFLRigData Rig; FFLDoom Doom; bool bHQ = false, bDies = false, bDead = false, bCrashed = false, bLit = false; int32 Damage = 0, Fired = 0, Hits = 0; uint32 Gone = 0; float FireAge = 99, HitAge = 99, DeadAge = 0, Swing = 24; FVector Base = FVector::ZeroVector, Dir = FVector::ForwardVector, Fall = FVector::ZeroVector; };
 	/** A round in the air. Incoming ones run From -> To in Time; outgoing ones (bOut) fly by themselves: they keep the speed of what carried them, fall until their motor lights at Light, then speed up and turn towards Goal. */
 	struct FFlying { FString Model; float Scale = .25f, Age = 0, Time = 0; bool bHit = false, bOut = false; int32 Victim = 0; FVector From = FVector::ZeroVector, To = FVector::ZeroVector, Pos = FVector::ZeroVector, Vel = FVector::ZeroVector, Dir = FVector::ForwardVector, Goal = FVector::ForwardVector; float Light = 0, Push = 2400, Steer = 0, Smoke = 1, Run = 0; bool bLit = false; };
 	void Enter(); void Move(float Dt); void Shoot(int32 I, int32 N); void Strike(int32 Victim, int32 N, int32 Total); void Film(float Dt); void Fly(FFlying& F, float Dt); FFlying Release(int32 I, int32 N);

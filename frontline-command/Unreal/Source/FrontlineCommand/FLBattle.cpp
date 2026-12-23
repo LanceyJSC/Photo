@@ -55,7 +55,7 @@ void FFLBattle::Step(float Dt, bool bShow)
 		{
 			float Slope, Lean; FLStand(*Stage, U.At, FVector(U.D.X < 0 ? -1 : 1, 0, 0), 70, 36, 1.2, P.Pos, Slope, Lean); P.Rot = FRotationMatrix::MakeFromXZ(U.D, FVector::UpVector).ToQuat() * FQuat(FVector(0, 1, 0), FMath::DegreesToRadians(Slope)) * FQuat(FVector(1, 0, 0), FMath::DegreesToRadians(-Lean));
 			P.Body = FQuat(FVector(0, 1, 0), FMath::DegreesToRadians(.5f * FMath::Sin(Clock * 9 + I) * V / 60 - 3 * FMath::Exp(-4 * U.Fired) * FMath::Sin(11 * U.Fired))); if (U.At.Y > -600) P.Travel += V * Dt; P.Recoil = U.Fired < 2 ? 20 * FMath::Exp(-5.5f * U.Fired) : 0;
-			if (U.bWreck) { P.Char = 1; P.Turret = 34; P.Pop = FVector(-30, 26, 18); P.Tumble = 9; if (bSmoke) Stage->Burn(P.Pos + FVector(0, 0, 40), 1.25f); continue; }
+			if (U.bWreck) { FFLDoom::Cold(P, U.Rig, FFLDoom::Tosses(U.Model)); if (bSmoke) Stage->Burn(P.Pos + FVector(0, 0, 26), 1.25f); continue; }
 			if (bSmoke && V > 20) Stage->Dust(P.Pos - U.D * 80 + FVector(0, 0, 8), -U.D * 30 + FVector(0, 0, 18), 1.1f);
 		}
 		if (V > 25 && !bSquad || bSquad && Left > 0 || Clock < U.Next) continue;

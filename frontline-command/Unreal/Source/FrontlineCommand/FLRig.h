@@ -24,6 +24,8 @@ struct FFLPose
 	uint32 Gone = 0; bool bDoors = false;                           // which weapons have left the wings, one bit each; and whether the weapon bay is open
 	TArray<FFLMan> Men;
 };
+/** How a turret is turned and, once blown off, tumbled. */
+inline FQuat FLRingTurn(const FFLPose& P) { return FQuat(FVector(.4, .9, .1).GetSafeNormal(), FMath::DegreesToRadians(P.Tumble)) * FQuat(FVector(0, 0, 1), FMath::DegreesToRadians(P.Turret)); }
 /** The moving parts of one model, as written by Blender/export.py. Models without a rig file are one solid piece. */
 struct FFLRigData
 {

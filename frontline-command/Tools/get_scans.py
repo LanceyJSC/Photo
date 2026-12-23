@@ -3,8 +3,8 @@ python get_scans.py <cache dir>"""
 import json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 CURL = ['curl', '-sfL', '-m', '60', '--retry', '2', '-A', 'GameAssetFetch/1.0']
-SURFACES = ['brown_mud_03', 'forrest_ground_01', 'brown_mud_rocks_01', 'brick_wall_006', 'cracked_concrete_wall', 'bark_brown_02']
-MODELS = ['rock_moss_set_02', 'grass_medium_01', 'dead_tree_trunk', 'dead_tree_trunk_02', 'tree_stump_02', 'dry_branches_medium_01']
+SURFACES = ['brown_mud_03', 'forrest_ground_01', 'brown_mud_rocks_01', 'brick_wall_006', 'cracked_concrete_wall', 'bark_brown_02', 'rust_coarse_01', 'burned_ground_01', 'farm_furrows']
+MODELS = ['rock_moss_set_02', 'grass_medium_01', 'dead_tree_trunk', 'dead_tree_trunk_02', 'tree_stump_02', 'dry_branches_medium_01', 'shrub_03', 'shrub_04', 'fir_sapling_medium', 'island_tree_02', 'tree_small_02']
 def fetch(url, path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     if not os.path.exists(path): subprocess.run(CURL + [url, '-o', path], check=True)

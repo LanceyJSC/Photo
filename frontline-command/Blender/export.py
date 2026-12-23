@@ -15,7 +15,7 @@ def fbx(o, name):
     o.name = o.data.name = name; o.location = (0, 0, 0); o.rotation_euler = (0, 0, 0); o.scale = (1, 1, 1); select(o); m = bpy.data.materials.new('M_' + name); keep = list(o.data.materials); o.data.materials.clear(); o.data.materials.append(m)
     o.data.polygons.foreach_set('material_index', [0] * len(o.data.polygons)); bpy.ops.export_scene.fbx(filepath=os.path.join(OUT, 'Meshes', name + '.fbx'), use_selection=True, object_types={'MESH'}, mesh_smooth_type='FACE', use_mesh_modifiers=True, bake_anim=False, add_leaf_bones=False)
     print('INFO', name, len(o.data.polygons), 'faces')
-def bake(o, name, res, samples=6, normal=True, q=92):
+def bake(o, name, res, samples=6, normal=True, q=92, big=False):
     """Bakes every material on o into one texture set."""
     sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.samples = samples; sc.cycles.use_denoising = False; sc.render.threads_mode = 'FIXED'; sc.render.threads = int(os.environ.get('THREADS', 4)); sc.render.bake.margin = max(4, res // 256); sc.render.bake.normal_g = 'NEG_Y'; sc.view_settings.view_transform = 'Standard'; select(o); mats = []
     for m in {m.name: m for m in o.data.materials}.values():
@@ -29,13 +29,13 @@ def bake(o, name, res, samples=6, normal=True, q=92):
         if col is None: rgb = nt.nodes.new('ShaderNodeRGB'); rgb.outputs[0].default_value = c.default_value; col = rgb.outputs[0]
         mats.append((nt, b, out, im, em, mk, col))
     for suf in ('BC', 'M', 'N') if normal else ('BC', 'M'):
-        img = bpy.data.images.new(f'{name}_{suf}', res, res, alpha=False); img.colorspace_settings.name = 'sRGB' if suf == 'BC' else 'Non-Color'
+        size = res * (2 if big and suf == 'BC' else 1); img = bpy.data.images.new(f'{name}_{suf}', size, size, alpha=False); img.colorspace_settings.name = 'sRGB' if suf == 'BC' else 'Non-Color'
         for nt, b, out, im, em, mk, col in mats:
             im.image = img; nt.links.new((b if suf == 'N' else em).outputs[0], out.inputs[0])
             if suf != 'N': nt.links.new(col if suf == 'BC' else mk.outputs[0], em.inputs[0])
             else: [nt.links.remove(l) for q in ('Base Color', 'Roughness', 'Metallic', 'Emission Color') for l in list(b.inputs[q].links)]; sc.cycles.samples = min(samples, 3)   # only the relief is wanted now, and the paint is slow to work out
         bpy.ops.object.bake(type='NORMAL' if suf == 'N' else 'EMIT'); s = sc.render.image_settings; s.file_format = 'JPEG'; s.quality = q; img.file_format = 'JPEG'; img.filepath_raw = os.path.join(OUT, 'Textures', f'T_{name}_{suf}.jpg'); img.save(quality=q)
-def spread(o, drop=None, name=None, much=1.):
+def spread(o, drop=None, name=None, much=.45):
     """Gives the whole picture to the faces the game keeps: spare wheels and track links shrink to nothing. Notes how often the fine detail layer repeats, so scratches are life size."""
     me = o.data
     if drop:
@@ -95,7 +95,9 @@ def rigged(o, name, res=2048):
     if tr:
         i = next(i for i, t in enumerate(tr) if t['y'] > 0); seen = set(); used = {f'wheel{i}_{j}' for j, w in enumerate(tr[i]['wheels']) if not (round(w[2], 3) in seen or seen.add(round(w[2], 3)))}; mid = np.mean([w[0] for w in tr[i]['wheels']]); used.add(f'track{i}')
     def drop(f): n = tag[f]; return n.startswith(('wheel', 'track')) and (n not in used or n.startswith('track') and (abs(o.data.polygons[f].center.x - mid) > 1.2 or o.data.polygons[f].center.z > .14))
-    spread(o, drop, name); bake(o, name, res); L = []; cm = lambda *p: ' '.join(f'{c * 100:.2f}' for c in p); piv, gd, mz = GUNS[name]
+    spread(o, drop, name); bake(o, name, res, samples=4, q=88, big=True); L = []; cm = lambda *p: ' '.join(f'{c * 100:.2f}' for c in p); piv, gd, mz = GUNS[name]
+    if 'gun' in names:   # flashes come from the true end of the barrel, wherever the model has it
+        g = names.index('gun'); P_ = np.array([o.data.vertices[v].co for f in o.data.polygons if lay[f.index].value == g for v in f.vertices]); far = P_ @ np.array((gd[0], 0, gd[1])); tip = P_[far > far.max() - .06]; was, mz = mz, tuple((tip.min(0) + tip.max(0)) / 2); max(abs(p - q) for p, q in zip(was, mz)) > .1 and print('INFO', name, 'muzzle was', was, 'is', [round(float(c), 2) for c in mz])
     def take(pred):
         a = o.data
         bm = bmesh.new(); bm.from_mesh(a); lay = bm.faces.layers.int['part']; bmesh.ops.delete(bm, geom=[f for f in bm.faces if not pred(f, names[f[lay]])], context='FACES'); b = bpy.data.meshes.new('part'); bm.to_mesh(b); bm.free(); [b.materials.append(m) for m in a.materials]; p = bpy.data.objects.new('part', b); bpy.context.collection.objects.link(p); return p

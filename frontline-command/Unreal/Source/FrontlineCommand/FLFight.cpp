@@ -31,7 +31,7 @@ void FFLFight::Begin(IFLStage* InStage, const FSide& A, const FSide& B, bool bLe
 		const bool bOnLeft = (I == 0) == bLeft; X.Dir = FVector(bOnLeft ? 1 : -1, 0, 0); X.Base = Middle - X.Dir * Half; X.Swing = Rnd.RandRange(0, 1) ? 34.f : -26.f;
 	}
 	auto FireTime = [this](int32 I) { return Pre(I) + (S[I].K.Shots - 1) * S[I].K.Gap + .38f + After(I); };
-	auto HitTime = [this](int32 Victim, bool bBattery = false, bool bFinal = true) { const FState& V = S[Victim]; const FFLFighter& G = bBattery ? Battery : S[1 - Victim].K; if (bPin && !bBattery) return 2.5f; return FlightTime(G.Round) + .1f + (G.Shots - 1) * G.Gap * .8f + (!bFinal ? .95f : V.bHQ && V.bDies ? 3.2f : V.bDies ? (V.K.Move == EFLMove::Pass || V.K.Move == EFLMove::Hover ? 2.5f : 2.0f) : 1.05f); };
+	auto HitTime = [this](int32 Victim, bool bBattery = false, bool bFinal = true) { const FState& V = S[Victim]; const FFLFighter& G = bBattery ? Battery : S[1 - Victim].K; if (bPin && !bBattery) return 2.5f; return FlightTime(G.Round) + .1f + (G.Shots - 1) * G.Gap * .8f + (!bFinal ? .95f : V.bHQ && V.bDies ? 3.2f : V.bDies ? (V.K.Move == EFLMove::Pass || V.K.Move == EFLMove::Hover ? 2.5f : V.K.Move == EFLMove::Foot ? 2.0f : FFLDoom::Tosses(V.K.Model) ? 5.2f : 4.2f) : 1.05f); };
 	Shots.Add({EShot::Dive, 0, bQuick ? .35f : .50f});
 	if (!bQuick) Shots.Add({EShot::Advance, 0, S[0].K.Move == EFLMove::Foot ? 1.9f : S[0].K.Move == EFLMove::Pass ? 1.4f : 1.75f});
 	if (!bQuick && S[0].K.Move != EFLMove::Pass && (S[1].bHQ || S[1].K.Move != EFLMove::Pass)) Shots.Add({EShot::Wide, 0, 1.5f});
@@ -114,9 +114,8 @@ void FFLFight::Move(float Dt)
 			const bool bAiming = Sh.Kind == EShot::Fire && bMine, bAimed = X.Fired > 0; P.Turret = bAimed ? 0 : X.Swing * (X.K.bArc ? .4f : 1.f) * (bAiming ? 1 - Soft(T / (Pre(I) * .85f)) : 1.f);
 			if (X.bDead)
 			{
-				P.Char = FMath::Clamp(Dead * 3, 0.f, 1.f); P.Body = Turn(0, 1, 0, 1.5f * Soft(Dead)) * Turn(1, 0, 0, 3.5f * Soft(Dead * .8f));   // settles on broken springs
-				if (X.Rig.bTurret && X.K.Round == EFLRound::Shell && !X.K.bArc) { const float Land = 1.02f, G = FMath::Min(Dead, Land); P.Pop = FVector(-95 * G, 60 * G, FMath::Max(0.f, 560 * G - 520 * G * G)); P.Tumble = 34 * G * (1 + .6f * FMath::Sin(G * 3)); P.Turret = 70 * G; }
-				else { P.Recoil = -14 * Soft(Dead * 3); P.Turret = 22 * Soft(Dead * 2); }
+				if (!X.Doom.bOn) X.Doom.Begin(X.K.Model, X.Rig, Rnd.RandRange(1, 9999));
+				X.Doom.Step(*Stage, *Stage, P, X.Rig, Dt, Puff > .05f);
 			}
 			if (Speed > 30 && Puff > .05f) for (int32 E = -1; E <= 1; E += 2) Stage->Dust(From(P.Pos, D, -84, E * 37, 5), -D * 46 + FVector(0, 0, 20), 1.1f * Speed / V);
 			if (!X.bDead && Puff > .05f && (I ? 1 : 0) == Rnd.RandRange(0, 2)) Stage->Dust(From(P.Pos, D, -86, 18, 46), D * -26 + FVector(0, 0, 30), Speed > 1 ? .42f : .17f);   // exhaust
@@ -146,7 +145,7 @@ void FFLFight::Move(float Dt)
 			P.bShow = bSee; P.Pos = X.Base + D * Along + FVector(0, bMine || Sh.Kind == EShot::Fire ? 0 : -60, Alt); P.Rot = Face * Turn(1, 0, 0, Bank) * Turn(0, 1, 0, 2 * FMath::Exp(-4.f * Hit) * FMath::Sin(17 * Hit));
 			if (X.bDead) { P.Pos.Z -= 85 * Dead * Dead; P.Rot = P.Rot * Turn(0, 1, 0, 11 * Dead) * Turn(1, 0, 0, 75 * Dead * Dead); P.Char = FMath::Clamp(Dead, 0.f, .9f); if (Dead > 1.75f && !X.bCrashed) { X.bCrashed = true; Stage->Wreck(P.Pos, 2.0f); Stage->Explosion(P.Pos, 2.2f); Stage->Sound(TEXT("explosion"), 1.f, .8f); } if (X.bCrashed) P.bShow = false; }
 		}
-		if (P.bShow && X.bDead && Puff > .05f && !X.bCrashed && X.K.Move != EFLMove::Foot) Stage->Burn(P.Pos + FVector(0, 0, Flies(X.K.Move) ? 0 : 34), Flies(X.K.Move) ? 1.f : 1.25f);
+		if (P.bShow && X.bDead && Puff > .05f && !X.bCrashed && Flies(X.K.Move)) Stage->Burn(P.Pos, 1.f);
 		else if (P.bShow && X.bCrashed && X.K.Move == EFLMove::Hover && Puff > .05f) Stage->Burn(P.Pos, 1.f);
 	}
 	if (Sh.Kind == EShot::Launch)   // the battery stands well behind the defender
@@ -280,6 +279,16 @@ void FFLFight::Film(float Dt)
 		else { Cam = From(X.Base + D * (-140 + T * 420 * X.K.Speed) + FVector(0, 0, High), D, 150 * Z, 350 * Z, 46); Look = FMath::Lerp(X.Base + D * (-140 + T * 420 * X.K.Speed) + FVector(0, 0, High), P.Pos, .8); Fov = 52; }
 		break;
 	}
+	if (Sh.Kind == EShot::Impact && X.Doom.bOn && !bTable)   // pull back as it burns, and follow the turret up and down again
+	{
+		const float Q = Soft(X.Doom.Age / X.Doom.Blow), After = X.Doom.Age - X.Doom.Blow; const FVector Eye = From(Ground, D, (560 - 14 * T) * Z, 430 * Z, 34); FVector At = From(P.Pos, D, -10, 0, 74);
+		if (X.Doom.bToss && After > 0) { const FVector R = X.Doom.Turret(P, X.Rig); Follow = FMath::Lerp(Follow, FMath::Lerp(At, R, .62), FMath::Min(1.f, 7 * Dt)); At = Follow; } else Follow = At;
+		Cam = FMath::Lerp(Cam, Eye, Q); Look = FMath::Lerp(Look, At, Q); Fov = FMath::Lerp(Fov, 38.f, Q);
+	}
+	else if (!bTable && !Flies(M) && Sh.Kind != EShot::Launch)   // a longer lens from further off: the country behind looms large and nothing looks like a model on a table
+	{
+		constexpr double Longer = 1.4; const double Up = Cam.Z; Cam = Look + (Cam - Look) * Longer; Cam.Z = FMath::Lerp(Up, Cam.Z, .35); Fov = FMath::RadiansToDegrees(2 * FMath::Atan2(FMath::Sin(FMath::DegreesToRadians(Fov * .5f)) / FMath::Cos(FMath::DegreesToRadians(Fov * .5f)), (float)Longer));
+	}
 	if (bTable) { Fade = Sh.Kind == EShot::Dive ? FMath::Clamp((T - Len + .13f) / .12f, 0.f, 1.f) : FMath::Clamp(1 - T / .16f, 0.f, 1.f); return; }
 	Cam.Z = FMath::Max(Cam.Z, (double)Stage->Ground(Cam.X, Cam.Y) + (X.bHQ && (Sh.Kind == EShot::Fire || Sh.Kind == EShot::Impact) ? 78 : 13));   // above the tall grass when a headquarters is in view
 	Cam += FVector(FMath::PerlinNoise1D(Clock * .9f), FMath::PerlinNoise1D(Clock * 1.1f + 7), FMath::PerlinNoise1D(Clock * 1.3f + 3)) * 3;   // hand held
@@ -308,10 +317,11 @@ bool FFLFight::Step(float Dt)
 	}
 	if (Sh.Kind == EShot::Impact && W.bDies && Sh.bFinal && W.Hits >= Air.Num() && Air.Num())   // the killing blow: a beat later it goes up
 	{
-		if (!W.bDead && W.HitAge > .22f) { W.bDead = true; W.DeadAge = 0; if (W.bHQ || W.K.Move != EFLMove::Foot) Stage->Wreck(Aim(Sh.Who), W.bHQ ? 1.8f : 1.3f); Stage->Explosion(Aim(Sh.Who), W.K.Move == EFLMove::Foot && !W.bHQ ? .75f : 1.9f); Stage->Sound(TEXT("explosion"), 1.f, .8f); }
+		if (!W.bDead && W.HitAge > .22f) { W.bDead = true; W.DeadAge = 0; if (W.bHQ || W.K.Move != EFLMove::Ground) { if (W.bHQ || W.K.Move != EFLMove::Foot) Stage->Wreck(Aim(Sh.Who), W.bHQ ? 1.8f : 1.3f); Stage->Explosion(Aim(Sh.Who), W.K.Move == EFLMove::Foot && !W.bHQ ? .75f : 1.9f); Stage->Sound(TEXT("explosion"), 1.f, .8f); } }
 		if (W.bHQ && W.bDead) { const int32 N = FMath::Min(4, (int32)(W.DeadAge / .42f)); if (N > W.Fired) { W.Fired = N; Stage->Explosion(Aim(Sh.Who) + FVector(Rnd.FRandRange(-75, 75), Rnd.FRandRange(-20, 50), Rnd.FRandRange(-40, 40)), 1.7f); Stage->Sound(TEXT("explosion"), 1.f, .75f); } }
 	}
-	Slow = Sh.Kind == EShot::Impact && W.bDead && W.DeadAge < .42f ? .38f : 1.f;   // a moment of slow motion as it blows
+	for (int32 I = 0; I < 2; I++) if (S[I].Doom.bOn && !bTable) Debris(S[I].Doom, S[I].K.Scale);
+	Slow = Sh.Kind != EShot::Impact || !W.bDead ? 1.f : W.Doom.bOn ? W.Doom.Slow() : W.DeadAge < .42f ? .38f : 1.f;   // a moment of slow motion as it blows
 	if (Puff > .05f) Puff = 0;
 	Field.Step(Dt, !bTable); Film(Dt); return false;
 }

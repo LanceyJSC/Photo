@@ -10,7 +10,9 @@ Every vehicle, aircraft, weapon and headquarters is modelled for this game in `B
 
 **Soldiers**: the bodies come from the [MakeHuman](http://www.makehumancommunity.org) base mesh, CC0. Uniforms, kit, helmets and weapons are made for this game.
 
-**Filmed explosion** (`T_Blast`): explosion animation by johndekale, from [OpenGameArt](https://opengameart.org), CC0.
+**Trees and bushes**: Island Tree 02, Tree Small 02, Fir Sapling Medium and Shrub 04 from Poly Haven, CC0. **Burnt metal and ploughed fields**: Rust Coarse 01, Burned Ground 01 and Farm Furrows from Poly Haven, CC0.
+
+Fire, smoke and explosions are simulated for this game by `Tools/make_pyro.py`.
 
 **Music**, from OpenGameArt, CC0, levelled for the game:
 

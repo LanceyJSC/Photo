@@ -17,10 +17,12 @@ public:
 	AFLScene();
 	virtual void BeginPlay() override;
 	void SetFightLight(bool bFight);
+	FVector SunWay = FVector(9, 6.5, -5.2); FLinearColor SunSeen, SkySeen;   // the light as smoke should be lit by it
 private:
 	UPROPERTY() TObjectPtr<UDirectionalLightComponent> Sun;
 	UPROPERTY() TObjectPtr<UExponentialHeightFogComponent> Fog;
 	UPROPERTY() TObjectPtr<USkyLightComponent> Fill;
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Dome;
-	void Scatter();
+	UPROPERTY() TObjectPtr<UPostProcessComponent> Post;
+	void Scatter(const TCHAR* File, bool bFar);
 };

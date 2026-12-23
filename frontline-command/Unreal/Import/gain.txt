@@ -1,0 +1,36 @@
+# How much lighter or darker each model's paint is shown, so that everything reflects about as much light as the real thing.
+# The first line whose name starts the model's name counts. Camouflage reflects 7 to 10 %, sandbags and concrete 12 to 18 %, pale aircraft grey 20 to 25 %.
+Soldier 2.6
+Sandbag .60
+HQ_us .75
+HQ_uk .75
+HQ_cn .85
+HQPlate 1
+RuinPlaster .72
+H6K .48
+Lancet .45
+WingLoong .75
+Reaper .70
+Su35 .80
+Typhoon .80
+AS90 1.7
+Ajax 1.7
+Apache 1.7
+BMP3 1.7
+Challenger 1.7
+HQ9 1.7
+Ka52 1.6
+M270 1.5
+Msta 1.7
+PLZ05 1.7
+Patriot 1.7
+S400 1.7
+SkySabre 1.7
+T14 1.7
+T90 1.4
+Tos 1.6
+Truck 1.8
+Type99 1.4
+Warrior 1.7
+Z10 1.7
+ZBD04 1.5

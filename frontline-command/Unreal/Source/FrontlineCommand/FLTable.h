@@ -43,7 +43,7 @@ public:
 	void ConfirmMulligan();
 	void EndTurn();
 	void ToMenu();
-	void CycleQuality();
+	void CycleQuality(); void Sharpness();
 	void ToggleMusic() { bMusic = !bMusic; }
 	void CycleFights() { FightStyle = (FightStyle + 1) % 3; }
 	bool CanEndTurn() const;

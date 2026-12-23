@@ -34,7 +34,7 @@ cd frontline-command/Unreal
 - `Import/import_assets.py` runs inside Unreal and makes everything under `Content/FL`, which is not stored in git. It checks the scale and direction of the models and ends with `FLIMPORT DONE` when all is well.
 - The game starts in Unreal's empty map; the code builds the battlefield. `FLScene` is the landscape and light, `FLTable` runs the match, camera and fights, `FLCard` is a card, `FLFx` the smoke and explosions, `FLHud` the menus, and `Rules/` the rules.
 - `FLUnits.h` says which model and sounds each unit uses in a fight.
-- `FLFight` directs each fight: the camera shots, driving, aiming, firing and wrecks. `FLOrder` films cards that are not fights: supplies, fortifying, missile strikes, barrages, mines. `FLRig` moves a vehicle's turret, gun, wheels and tracks, using the `rig_*.txt` files that `Blender/export.py` writes.
+- `FLFight` directs each fight: the camera shots, driving, aiming, firing and wrecks. `FLOrder` films cards that are not fights: supplies, fortifying, missile strikes, barrages, mines. `FLDoom` destroys vehicles: ammunition burning out, the blast, thrown turrets and parts. `FLFx` draws fire and smoke. `FLRig` moves a vehicle's turret, gun, wheels and tracks, using the `rig_*.txt` files that `Blender/export.py` writes.
 - `Tests/fights/run.sh` plays hundreds of match-ups without Unreal. `Blender/film_fight.py` renders moments from one.
 
 ### Rebuilding the game files
@@ -45,7 +45,9 @@ cd frontline-command/Unreal
 - `Blender/rounds.py all Sky poles` makes shells, missiles, wreckage, the sky dome and the roadside poles. Run `poles` again after `nature.py scatter`.
 - `Blender/command.py <us|uk|ru|cn>` builds each nation's field headquarters.
 - `Blender/gamelook.py` pictures any exported model in daylight exactly as the game receives it. Use it to compare with photographs.
-- `Tools/make_blast.py` simulates a shell burst (fire, smoke, earth) and films it for every explosion and cannon blast.
+- `Tools/make_pyro.py` simulates every fire, explosion, muzzle blast and smoke cloud in 3D and films them (`T_Pyro_*`), with separate light from each side so the game can light them by its own sun.
+- `Blender/country.py <cache> land cards trees farm places` builds the 2.5 km of countryside round the battlefield: fields, woods, villages, pylons (`Content/Data/country.bin`).
+- `Blender/parts.py` holds the hatches, sights, wheels, tools and stowage that the vehicle models share.
 - `Tools/build_cards.py` paints the card faces from the card table and `Art/photos`.
 
 ## Sounds

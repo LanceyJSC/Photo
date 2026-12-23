@@ -44,7 +44,7 @@ public:
 	virtual void Skip() override;
 	virtual const FFLPose& PoseOf(int32 I) const override { return I < Poses.Num() ? Poses[I] : Field.PoseOf(I - Poses.Num()); }
 private:
-	struct FActor { FFLFighter K; FFLRigData Rig; bool bHQ = false, bDies = false, bDead = false; float DeadAge = 0, HitAge = 99; FVector At = FVector::ZeroVector, D = FVector::ForwardVector; };
+	struct FActor { FFLFighter K; FFLRigData Rig; FFLDoom Doom; bool bHQ = false, bDies = false, bDead = false; float DeadAge = 0, HitAge = 99; FVector At = FVector::ZeroVector, D = FVector::ForwardVector; };
 	enum class EPart : uint8 { Dive, First, Second, Third, Home };
 	struct FPart { EPart Kind; float Len; };
 	int32 Add(const FString& Model, float Scale = .25f); int32 Add(const FFLFight::FSide& S);
@@ -52,6 +52,7 @@ private:
 	void Enter(); void Play();
 	void PlayLorries(); void PlayAirDrop(); void PlayRecon(); void PlayFortify(); void PlaySupport(); void PlayMissile(); void PlayBarrage(); void PlayMine();
 	void Drive(int32 I, const FVector& Mark, double Back, float Speed, float Rock = 0);    // a vehicle Back short of its mark
+	void Die(int32 I);                                                  // one more moment of a vehicle being destroyed
 	void Stand(int32 I); void Hurt(int32 I, float Size);
 	void Fly(const FVector& Pos, const FVector& Dir, float Smoke, float Burn = 0);   // one frame of a missile; Burn: its motor is still alight
 	void Tube(int32 I, int32 N, FVector& Mouth, FVector& Out) const;    // the mouth of a launch tube and the way it points

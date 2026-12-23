@@ -27,7 +27,7 @@ void FFLOrder::Begin(IFLStage* InStage, EFLScene InKind, const TArray<FFLFight::
 	*this = FFLOrder(); Stage = InStage; Kind = InKind; Rnd = FRandomStream(Seed); D = FVector(bLeft ? 1 : -1, 0, 0); CardPos = CardAt; HomePos = Home; HomeLook = HomeAt; HomeFov = InHomeFov;
 	for (const FFLFight::FSide& S : Cast) Add(S);
 	First = Cast.Num(); float A = 0, B = 0, C = 0;   // lengths of the shots
-	const bool bBig = Cast.Num() && Cast[0].bDies; const float Hit = bBig ? (Cast[0].bHQ ? 3.9f : 2.9f) : 2.0f;
+	const bool bBig = Cast.Num() && Cast[0].bDies; const float Hit = bBig ? (Cast[0].bHQ ? 3.9f : 4.9f) : 2.0f;
 	switch (Kind)
 	{
 	case EFLScene::Convoy: for (int32 I = 0; I < 3; I++) Add(TEXT("Truck")); A = 2.1f; B = 2.0f; break;
@@ -39,8 +39,8 @@ void FFLOrder::Begin(IFLStage* InStage, EFLScene InKind, const TArray<FFLFight::
 	case EFLScene::Cruise: Weapon = TEXT("Tomahawk"); Add(TEXT("Patriot")); A = 1.7f; B = 1.7f; C = Hit; break;
 	case EFLScene::AirLaunch: Weapon = TEXT("StormShadow"); Add(TEXT("Typhoon")); A = 1.7f; B = 1.7f; C = Hit; break;
 	case EFLScene::Ballistic: Weapon = Nation == TEXT("ru") ? TEXT("Iskander") : TEXT("PHL370"); Add(Nation == TEXT("ru") ? TEXT("S400") : TEXT("PHL16")); A = 1.8f; B = 1.0f; C = Hit; break;
-	case EFLScene::Barrage: Weapon = Nation == TEXT("ru") ? TEXT("Tos220") : TEXT("Gmlrs"); Add(Nation == TEXT("ru") ? TEXT("Tos") : Nation == TEXT("cn") ? TEXT("PHL16") : Nation == TEXT("uk") ? TEXT("M270") : TEXT("Himars")); A = 1.9f; B = 3.6f; break;
-	case EFLScene::Mine: A = 1.55f; B = bBig ? 1.9f : 1.0f; break;
+	case EFLScene::Barrage: Weapon = Nation == TEXT("ru") ? TEXT("Tos220") : TEXT("Gmlrs"); Add(Nation == TEXT("ru") ? TEXT("Tos") : Nation == TEXT("cn") ? TEXT("PHL16") : Nation == TEXT("uk") ? TEXT("M270") : TEXT("Himars")); A = 1.9f; B = 4.6f; break;
+	case EFLScene::Mine: A = 1.55f; B = bBig ? 4.6f : 1.0f; break;
 	}
 	Parts.Add({EPart::Dive, bQuick ? .35f : .5f}); const bool bCut = bQuick && B > 0 && Kind != EFLScene::Mine;   // short scenes go straight to the point
 	if (!bCut) Parts.Add({EPart::First, A});
@@ -97,11 +97,18 @@ void FFLOrder::Stand(int32 I)
 		return;
 	}
 	Drive(I, X.At, 0, 0); P.Turret = X.K.Move == EFLMove::Foot ? 0.f : 16.f; if (!X.bDead) return;
-	P.Char = FMath::Clamp(X.DeadAge * 3, 0.f, 1.f); if (bPuff && X.K.Move != EFLMove::Foot) Stage->Burn(P.Pos + FVector(0, 0, 34), 1.2f);
+	Die(I);
+}
+void FFLOrder::Die(int32 I)
+{
+	FActor& X = Actors[I]; FFLPose& P = Poses[I]; if (X.K.Move == EFLMove::Foot) return;
+	if (X.K.Move != EFLMove::Ground) { P.Char = FMath::Clamp(X.DeadAge * 3, 0.f, 1.f); if (bPuff) Stage->Burn(P.Pos + FVector(0, 0, 14), 1.2f); return; }
+	if (!X.Doom.bOn) X.Doom.Begin(X.K.Model, X.Rig, Rnd.RandRange(1, 9999));
+	X.Doom.Step(*Stage, *Stage, P, X.Rig, Delta, bPuff); Debris(X.Doom, X.K.Scale); Slow = FMath::Min(Slow, X.Doom.Slow());
 }
 void FFLOrder::Hurt(int32 I, float Size)
 {
-	FActor& X = Actors[I]; X.HitAge = 0; const FVector P = Poses[I].Pos + FVector(0, 0, X.bHQ ? 70 : 24); Stage->Explosion(P, Size); Stage->Sound(TEXT("explosion"), 1.f, .85f); if (X.bDies) { X.bDead = true; X.DeadAge = 0; if (X.bHQ || X.K.Move != EFLMove::Foot) Stage->Wreck(P, X.bHQ ? 1.8f : 1.3f); }
+	FActor& X = Actors[I]; X.HitAge = 0; const FVector P = Poses[I].Pos + FVector(0, 0, X.bHQ ? 70 : 24); Stage->Explosion(P, Size); Stage->Sound(TEXT("explosion"), 1.f, .85f); if (X.bDies) { X.bDead = true; X.DeadAge = 0; if (X.bHQ || X.K.Move == EFLMove::Hover || X.K.Move == EFLMove::Pass) Stage->Wreck(P, X.bHQ ? 1.8f : 1.3f); }
 }
 void FFLOrder::Fly(const FVector& Pos, const FVector& Dir, float Smoke, float Burn)
 {
@@ -239,8 +246,7 @@ void FFLOrder::PlayMine()
 	}
 	if (At(.02f)) { const FVector P = P3(-46, bFoot ? 34 : 0, 8); Stage->Explosion(P, 1.6f); Stage->Sound(TEXT("explosion"), 1.f, .7f); for (int32 Q = 0; Q < 12; Q++) { const double R = Q * PI / 6; Stage->Dust(P, FVector(FMath::Cos(R), FMath::Sin(R), 1.1) * 110, 1.6f); } X.HitAge = 0; if (X.bDies) { X.bDead = true; X.DeadAge = 0; } }
 	Drive(0, Mark, 0, 0, bFoot ? 0 : -9 * FMath::Exp(-3.5f * T) * FMath::Cos(9 * T)); Poses[0].Pos.Z += bFoot ? 0 : FMath::Max(0.f, 90 * T - 240 * T * T);
-	if (X.bDead) { Poses[0].Char = FMath::Clamp(X.DeadAge * 3, 0.f, 1.f); if (bPuff && !bFoot) Stage->Burn(Poses[0].Pos + FVector(0, 0, 34), 1.2f); }
-	Slow = T < .35f ? .4f : 1.f; Cam = P3(-170, 235 - 12 * U, 52 + 8 * U); Look = P3(10, 0, 34); Fov = 50;
+	Slow = T < .35f ? .4f : 1.f; if (X.bDead) Die(0); Cam = P3(-170, 235 - 12 * U, 52 + 8 * U); Look = P3(10, 0, 34); Fov = 50;
 }
 
 bool FFLOrder::Step(float Dt)

@@ -23,7 +23,7 @@ for f in tex:
     if n.endswith('_N'): t.set_editor_property('srgb', False); t.set_editor_property('compression_settings', u.TextureCompressionSettings.TC_NORMALMAP)
     elif n.endswith('_M'): t.set_editor_property('srgb', False); t.set_editor_property('compression_settings', u.TextureCompressionSettings.TC_MASKS)
     elif n.endswith('_Tint'): t.set_editor_property('srgb', False)
-    if n == 'T_Blast': t.set_editor_property('mip_gen_settings', u.TextureMipGenSettings.TMGS_NO_MIPMAPS)
+    if n.startswith('T_Pyro_'): t.set_editor_property('srgb', False); t.set_editor_property('compression_settings', u.TextureCompressionSettings.TC_MASKS); t.set_editor_property('address_x', u.TextureAddress.TA_CLAMP); t.set_editor_property('address_y', u.TextureAddress.TA_CLAMP)
     if f.endswith('.png'): t.set_editor_property('address_x', u.TextureAddress.TA_CLAMP); t.set_editor_property('address_y', u.TextureAddress.TA_CLAMP)
 def fbx(t):
     o = u.FbxImportUI(); o.set_editor_property('import_mesh', True); o.set_editor_property('import_as_skeletal', False); o.set_editor_property('import_materials', False); o.set_editor_property('import_textures', False); o.set_editor_property('automated_import_should_detect_type', False); o.set_editor_property('mesh_type_to_import', u.FBXImportType.FBXIT_STATIC_MESH)
@@ -64,16 +64,18 @@ def lerp(m, a, ao, b, bo, f, fo, x, y): e = node(m, u.MaterialExpressionLinearIn
 def fixed(m, cls, a, ao, v, x, y): e = node(m, cls, x, y, const_b=v); ME.connect_material_expressions(a, ao, e, 'A'); return e   # a, with a plain number as the other side
 def baked(name, two):
     m = material(name, two=two); bc = texp(m, 'BC', 'T_Plate_BC', -400); mk = texp(m, 'Masks', 'T_Plate_M', 0, ST.SAMPLERTYPE_MASKS); n = texp(m, 'Normal', 'T_Plate_N', 400, ST.SAMPLERTYPE_NORMAL)
-    soot = node(m, u.MaterialExpressionLinearInterpolate, -350, -400); ME.connect_material_expressions(bc, 'RGB', soot, 'A'); ME.connect_material_expressions(mul(m, bc, 'RGB', scalar(m, 'Soot', .15, 950), '', -500, -600), '', soot, 'B'); ME.connect_material_expressions(scalar(m, 'Char', 0., 1100), '', soot, 'Alpha')   # Char 1 = burnt out
+    burnt = texp(m, 'Burnt', 'T_Burnt_BC', -900); ME.connect_material_expressions(mul(m, node(m, u.MaterialExpressionTextureCoordinate, -1200, -900), '', scalar(m, 'BurntTile', 3., -1100), '', -1000, -900), '', burnt, 'UVs'); char = scalar(m, 'Char', 0., 1100)
+    soot = lerp(m, bc, 'RGB', burnt, 'RGB', char, '', -350, -400)   # Char 1 = burnt out: soot, bare rust and ash where the paint was
     # life-size scratches and wear over the baked paint, so close-ups stay sharp. DetailTile is how often they repeat across the model's picture, Detail how strong they are
     uv = node(m, u.MaterialExpressionTextureCoordinate, -1200, 1300); at = mul(m, uv, '', scalar(m, 'DetailTile', 8., 1300), '', -1000, 1300); dm = texp(m, 'DetailMask', 'T_Detail_M', 1450, ST.SAMPLERTYPE_MASKS); dn = texp(m, 'DetailNormal', 'T_Detail_N', 1750, ST.SAMPLERTYPE_NORMAL); [ME.connect_material_expressions(at, '', q, 'UVs') for q in (dm, dn)]; amt = scalar(m, 'Detail', 0., 2050)
     add = lambda a, ao, b, bo, x, y: (lambda e: (ME.connect_material_expressions(a, ao, e, 'A'), ME.connect_material_expressions(b, bo, e, 'B'), e)[2])(node(m, u.MaterialExpressionAdd, x, y)); times = lambda a, ao, v, x, y: fixed(m, u.MaterialExpressionMultiply, a, ao, v, x, y); plus = lambda a, ao, v, x, y: fixed(m, u.MaterialExpressionAdd, a, ao, v, x, y)
     f = plus(mul(m, plus(add(times(dm, 'R', .9, -450, 1400), '', times(dm, 'G', .45, -450, 1500), '', -300, 1450), '', -.675, -200, 1450), '', amt, '', -100, 1450), '', 1., 0, 1450); rough = add(mk, 'G', mul(m, plus(times(dm, 'G', -.22, -300, 1600), '', .11, -200, 1600), '', amt, '', -100, 1600), '', 0, 1600)
     bend = mul(m, mul(m, dn, 'RGB', node(m, u.MaterialExpressionConstant3Vector, -450, 1900, constant=u.LinearColor(.6, .6, 0, 0)), '', -300, 1800), '', amt, '', -150, 1800)
-    ME.connect_material_property(mul(m, soot, '', f, '', 100, -400), '', P.MP_BASE_COLOR); ME.connect_material_property(rough, '', P.MP_ROUGHNESS); ME.connect_material_property(mk, 'B', P.MP_METALLIC); ME.connect_material_property(add(n, 'RGB', bend, '', 50, 400), '', P.MP_NORMAL)
+    ME.connect_material_property(mul(m, mul(m, soot, '', f, '', 100, -400), '', scalar(m, 'Gain', 1., 2350), '', 250, -400), '', P.MP_BASE_COLOR); ME.connect_material_property(lerp(m, rough, '', node(m, u.MaterialExpressionConstant, 60, 1750, r=.94), '', char, '', 200, 1600), '', P.MP_ROUGHNESS); ME.connect_material_property(lerp(m, mk, 'B', node(m, u.MaterialExpressionConstant, 60, 1200, r=0.), '', char, '', 200, 1200), '', P.MP_METALLIC); ME.connect_material_property(add(n, 'RGB', bend, '', 50, 400), '', P.MP_NORMAL)
     ME.connect_material_property(scalar(m, 'Shine', .5, 2200), '', P.MP_SPECULAR); ME.connect_material_property(mul(m, mul(m, bc, 'RGB', mk, 'R', -350, -200), '', scalar(m, 'Glow', 12., 700), '', -150, -200), '', P.MP_EMISSIVE_COLOR); return done(m, True)
 def baked_flat(name):   # no normal map, for grass and wire
     m = material(name, two=True); bc = texp(m, 'BC', 'T_Plate_BC', -400); mk = texp(m, 'Masks', 'T_Plate_M', 0, ST.SAMPLERTYPE_MASKS); ME.connect_material_property(bc, 'RGB', P.MP_BASE_COLOR); ME.connect_material_property(mk, 'G', P.MP_ROUGHNESS); ME.connect_material_property(mk, 'B', P.MP_METALLIC); ME.connect_material_property(scalar(m, 'Shine', .15, 700), '', P.MP_SPECULAR); return done(m, True)
+GAIN = [(q.split()[0], float(q.split()[1])) for q in open(os.path.join(SRC, 'gain.txt')) if q.strip() and not q.startswith('#')]
 solid, thin, flat = baked('M_Baked', False), baked('M_BakedTwoSided', True), baked_flat('M_BakedFlat')
 m = material('M_Face'); t = texp(m, 'Face', 'T_CardBack', -200); d = colour(m, 'Tint', (1, 1, 1, 1), 200); b = mul(m, t, 'RGB', d, '', -350, 0); ME.connect_material_property(b, '', P.MP_BASE_COLOR); ME.connect_material_property(mul(m, b, '', scalar(m, 'Lift', .16, 500), '', -150, 200), '', P.MP_EMISSIVE_COLOR); ME.connect_material_property(scalar(m, 'Rough', .9, 650), '', P.MP_ROUGHNESS); ME.connect_material_property(scalar(m, 'Shine', 0., 800), '', P.MP_SPECULAR); done(m)   # no shine, or the low sun washes the photos out
 # the photographed sky, lit by itself. Marked as sky, so the light from above follows it too
@@ -111,31 +113,51 @@ def ground():
     flat_n = node(m, u.MaterialExpressionConstant3Vector, 560, 900, constant=u.LinearColor(0, 0, 1, 0)); ME.connect_material_property(lerp(m, three('N', 700), '', flat_n, '', mask, 'G', 880, 700), '', P.MP_NORMAL)
     ME.connect_material_property(lerp(m, scalar(m, 'Shine', .10, 2100), '', node(m, u.MaterialExpressionConstant, 700, 1100, r=.5), '', mask, 'G', 880, 1100), '', P.MP_SPECULAR); return done(m)   # dry earth hardly shines; with the usual shine it looked like snow against the sun
 gm = ground()
-def blast():
-    """The filmed explosion: 64 frames in a square sheet. Cells holds the corners of two frames and Mix blends them."""
-    m = material('M_Blast', u.BlendMode.BLEND_TRANSLUCENT, True, True); uv = node(m, u.MaterialExpressionTextureCoordinate, -1300, 0, u_tiling=.125, v_tiling=.125); c = colour(m, 'Cells', (0, 0, .125, 0), 700); t = []
-    for i, chan in enumerate((('R', 'G'), ('B', 'A'))):
-        ap = node(m, u.MaterialExpressionAppendVector, -1100, 200 + i * 300); ME.connect_material_expressions(c, chan[0], ap, 'A'); ME.connect_material_expressions(c, chan[1], ap, 'B'); ad = node(m, u.MaterialExpressionAdd, -950, i * 300); ME.connect_material_expressions(uv, '', ad, 'A'); ME.connect_material_expressions(ap, '', ad, 'B'); s = texp(m, f'Film{i}', 'T_Blast', i * 300); ME.connect_material_expressions(ad, '', s, 'UVs'); t.append(s)
-    mix = scalar(m, 'Mix', 0., 900); col = lerp(m, t[0], 'RGB', t[1], 'RGB', mix, '', -400, 0); al = lerp(m, t[0], 'A', t[1], 'A', mix, '', -400, 300); pw = node(m, u.MaterialExpressionPower, -250, 0, const_exponent=1.3); ME.connect_material_expressions(col, '', pw, 'Base')
-    hot = node(m, u.MaterialExpressionSaturate, -120, 1050); red = node(m, u.MaterialExpressionComponentMask, -200, 950, r=True, g=False, b=False, a=False); ME.connect_material_expressions(pw, '', red, '')
-    ME.connect_material_expressions(fixed(m, u.MaterialExpressionSubtract, fixed(m, u.MaterialExpressionMultiply, red, '', 1.6, -180, 1000), '', .3, -150, 1000), '', hot, '')   # the brightest parts of the film are cream: only they are turned to orange fire, the smoke keeps its grey
-    ME.connect_material_property(mul(m, pw, '', lerp(m, colour(m, 'Smoke', (2.15, 1.7, 1.3, 0), 1050), '', colour(m, 'Heat', (2.4, 1.2, .45, 0), 1250), '', hot, '', -110, 1100), '', -100, 0), '', P.MP_EMISSIVE_COLOR); fade = node(m, u.MaterialExpressionDepthFade, -250, 500, fade_distance_default=24.); ME.connect_material_property(mul(m, mul(m, al, '', scalar(m, 'Fade', 1., 1200), '', -250, 300), '', fade, '', -100, 300), '', P.MP_OPACITY); return done(m)
-blast()
-TILES = {'GroundNear': (24.286, 15.), 'GroundFar': (100., 79.286), 'GroundEdge': (100., 79.286)}   # repeats of the 2.8 m surfaces across each ground model
+def leaf():
+    """Leaves and far-off trees: pictures cut out along their edges, which the sun shines through from behind."""
+    m = material('M_Leaf', u.BlendMode.BLEND_MASKED, two=True); m.set_editor_property('shading_model', u.MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE); m.set_editor_property('opacity_mask_clip_value', .36); t = texp(m, 'BC', 'T_Wood_BC', -300); g = mul(m, t, 'RGB', scalar(m, 'Gain', 1., 100), '', -350, -200)
+    ME.connect_material_property(g, '', P.MP_BASE_COLOR); ME.connect_material_property(mul(m, g, '', colour(m, 'Through', (.55, .60, .30, 1), 300), '', -200, 200), '', P.MP_SUBSURFACE_COLOR); ME.connect_material_property(t, 'A', P.MP_OPACITY_MASK); ME.connect_material_property(scalar(m, 'Rough', .85, 500), '', P.MP_ROUGHNESS); ME.connect_material_property(scalar(m, 'Shine', .15, 650), '', P.MP_SPECULAR); m = done(m, True)
+    for n in ('Wood', 'OakLeaf', 'AshLeaf'):
+        p = G + 'Materials/MI_' + n
+        if EA.does_asset_exist(p): EA.delete_asset(p)
+        i = TOOLS.create_asset('MI_' + n, G + 'Materials', u.MaterialInstanceConstant, u.MaterialInstanceConstantFactoryNew()); ME.set_material_instance_parent(i, m); ME.set_material_instance_texture_parameter_value(i, 'BC', EA.load_asset(G + f'Textures/T_{n}_BC')); ME.update_material_instance(i)
+        for q in ([n] if n != 'Wood' else [f'Wood_{k}' for k in range(4)]): EA.load_asset(G + 'Meshes/SM_' + q).set_material(0, i)
+leaf()
+def pyro():
+    """Simulated fire and smoke (Tools/make_pyro.py). SideA and SideB are two neighbouring pictures of the _A sheet: light from the right (R), left (G) and above (B). HeatA and HeatB are the _B sheet: light from the camera's side (R), heat (G), solidity (B).
+    Cells holds the corners of the two pictures and Mix blends them. SunFrom and SkyFrom say how much light comes from each of the four sides. Smoke covers what is behind it and fire adds to it, so the blend is alpha composite."""
+    m = material('M_Pyro', u.BlendMode.BLEND_ALPHA_COMPOSITE, True, True); link = ME.connect_material_expressions; MUL, ADD = u.MaterialExpressionMultiply, u.MaterialExpressionAdd
+    def both(cls, a, ao, b, bo, x, y): e = node(m, cls, x, y); link(a, ao, e, 'A'); link(b, bo, e, 'B'); return e
+    uv = node(m, u.MaterialExpressionTextureCoordinate, -1700, 0, u_tiling=.125, v_tiling=.125); c = colour(m, 'Cells', (0, 0, .125, 0), 1400); mix = scalar(m, 'Mix', 0., 1550); at = [both(ADD, uv, '', both(u.MaterialExpressionAppendVector, c, q[0], c, q[1], -1500, 200 + i * 300), '', -1300, i * 300) for i, q in enumerate(('RG', 'BA'))]; t = {}
+    for k, y in (('Side', 0), ('Heat', 600)):
+        for i, q in enumerate('AB'): t[k + q] = texp(m, k + q, 'T_Pyro_puff_' + ('A' if k == 'Side' else 'B'), y + i * 280, ST.SAMPLERTYPE_MASKS); link(at[i], '', t[k + q], 'UVs')
+    side, heat = lerp(m, t['SideA'], 'RGB', t['SideB'], 'RGB', mix, '', -400, 0), lerp(m, t['HeatA'], 'RGB', t['HeatB'], 'RGB', mix, '', -400, 600)
+    def one(ch, y): e = node(m, u.MaterialExpressionComponentMask, -250, y, r=ch == 'r', g=ch == 'g', b=ch == 'b', a=False); link(heat, '', e, ''); return e
+    front, hot, solid_ = one('r', 550), one('g', 650), one('b', 750)
+    def lit(name, light, first, y): f = colour(m, name, first, y); return both(MUL, both(ADD, both(u.MaterialExpressionDotProduct, side, '', f, '', -100, y), '', both(MUL, front, '', f, 'A', -100, y + 80), '', 50, y), '', colour(m, *light, y + 200), '', 200, y)
+    light = both(ADD, lit('SunFrom', ('SunLight', (3.3, 2.85, 2.35, 0)), (.3, .3, .3, .3), 1700), '', lit('SkyFrom', ('SkyLight', (.55, .62, .72, 0)), (.2, .2, .4, .2), 2150), '', 350, 1800)
+    body = both(MUL, both(MUL, light, '', colour(m, 'Smoke', (.1, .09, .08, 0), 2600), '', 500, 1800), '', solid_, '', 650, 1500)
+    h2 = both(MUL, hot, '', hot, '', -50, 700); h3 = both(MUL, h2, '', hot, '', 50, 800); h5 = both(MUL, h3, '', h2, '', 150, 900); tint = lambda h, v, y: both(MUL, h, '', node(m, u.MaterialExpressionConstant3Vector, 100, y + 80, constant=u.LinearColor(*v, 0)), '', 300, y)
+    flame = both(MUL, both(ADD, both(ADD, tint(h2, (9., 0, 0), 700), '', tint(h3, (0, 5.5, 0), 850), '', 450, 750), '', tint(h5, (0, 0, 3.2), 1000), '', 550, 800), '', scalar(m, 'Fire', 1., 1250), '', 650, 800)   # from dull red through orange to nearly white
+    near = both(MUL, node(m, u.MaterialExpressionDepthFade, 400, 1300, fade_distance_default=30.), '', scalar(m, 'Fade', 1., 2750), '', 600, 1300)   # softens where smoke meets the ground or a vehicle
+    ME.connect_material_property(both(MUL, both(ADD, body, '', flame, '', 800, 1000), '', near, '', 950, 1000), '', P.MP_EMISSIVE_COLOR); ME.connect_material_property(both(MUL, solid_, '', near, '', 950, 1300), '', P.MP_OPACITY); return done(m)
+pyro()
+TILES = {'GroundNear': (24.286, 15.), 'GroundFar': (100., 79.286)}   # repeats of the 2.8 m surfaces across each ground model
 for n, (a, b) in TILES.items():
-    own = 'GroundFar' if n == 'GroundEdge' else n
+    own = n
     p = G + 'Materials/MI_' + n
     if EA.does_asset_exist(p): EA.delete_asset(p)
     i = TOOLS.create_asset('MI_' + n, G + 'Materials', u.MaterialInstanceConstant, u.MaterialInstanceConstantFactoryNew()); ME.set_material_instance_parent(i, gm); ME.set_material_instance_texture_parameter_value(i, 'Mask', EA.load_asset(G + f'Textures/T_{own}_M')); ME.set_material_instance_texture_parameter_value(i, 'Tint', EA.load_asset(G + f'Textures/T_{own}_Tint')); ME.set_material_instance_vector_parameter_value(i, 'Tiles', u.LinearColor(a, b, 0, 0)); ME.update_material_instance(i); EA.load_asset(G + 'Meshes/SM_' + n).set_material(0, i)
 painted = [stem(f)[3:] for f in fb]; painted += [q for q in (stem(f)[2:-3] for f in tex if f.endswith('_BC.jpg')) if q not in painted and q not in ('Soil', 'Turf', 'Stones')]   # some textures are shared by several models, such as Stone by Stone_0 to Stone_9
 for n in painted:
     mesh = EA.load_asset(G + 'Meshes/SM_' + n) if EA.does_asset_exist(G + 'Meshes/SM_' + n) else None
-    if n in TILES or not EA.does_asset_exist(G + f'Textures/T_{n}_BC'): continue   # moving parts such as Tank_Turret are painted below
+    if n in TILES or n in ('OakLeaf', 'AshLeaf') or not EA.does_asset_exist(G + f'Textures/T_{n}_BC'): continue   # moving parts such as Tank_Turret are painted below
     has_n = EA.does_asset_exist(G + f'Textures/T_{n}_N'); parent = flat if not has_n else thin if n.startswith(('HQ_', 'Tuft', 'Crate', 'Soldier')) or EA.does_asset_exist(G + f'Meshes/SM_{n}_Prop') or EA.does_asset_exist(G + f'Meshes/SM_{n}_Rotor') or EA.does_asset_exist(G + f'Meshes/SM_{n}_Doors') else solid; p = G + 'Materials/MI_' + n
     if EA.does_asset_exist(p): EA.delete_asset(p)
     i = TOOLS.create_asset('MI_' + n, G + 'Materials', u.MaterialInstanceConstant, u.MaterialInstanceConstantFactoryNew()); ME.set_material_instance_parent(i, parent)
     for par, suf in (('BC', 'BC'), ('Masks', 'M')) + ((('Normal', 'N'),) if has_n else ()): ME.set_material_instance_texture_parameter_value(i, par, EA.load_asset(G + f'Textures/T_{n}_{suf}'))
     if has_n and n.startswith(('Stone', 'Ruin', 'Soldier', 'Tuft')): ME.set_material_instance_scalar_parameter_value(i, 'Shine', .15)
+    if has_n: ME.set_material_instance_scalar_parameter_value(i, 'Gain', next((g for q, g in GAIN if n.startswith(q)), 1.))
     if n == 'Debris': ME.set_material_instance_scalar_parameter_value(i, 'Char', .7)   # sooty, or torn metal shines like new in the flash
     tile = os.path.join(SRC, 'Detail', n + '.txt')
     if has_n and os.path.exists(tile): rep, much = [float(v) for v in open(tile).read().split()]; ME.set_material_instance_scalar_parameter_value(i, 'DetailTile', rep); ME.set_material_instance_scalar_parameter_value(i, 'Detail', much)
