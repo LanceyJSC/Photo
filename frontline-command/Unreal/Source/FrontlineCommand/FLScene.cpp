@@ -40,12 +40,12 @@ void AFLScene::SetFightLight(bool bFight)
 	if (Dome) Dome->SetRelativeRotation(FRotator(0, Way.Yaw + 27.7, 0));   // the photographed sun stays where the light comes from
 	if (!Post) return;
 	// graded like film: cool shadows, warm light, colours held back, bright edges that glow a little, and grain
-	FPostProcessSettings& S = Post->Settings; S.AutoExposureBias = bFight ? .05f : .6f;
+	FPostProcessSettings& S = Post->Settings; S.AutoExposureBias = bFight ? .25f : .6f;
 	S.ColorContrast = bFight ? FVector4(1.10, 1.10, 1.10, 1.0) : FVector4(1.06, 1.06, 1.06, 1.0); S.ColorSaturation = bFight ? FVector4(.86, .86, .86, 1.0) : FVector4(.94, .94, .94, 1.0);
 	S.bOverride_ColorGainShadows = S.bOverride_ColorGainHighlights = bFight; S.ColorGainShadows = FVector4(.94, .99, 1.07, 1.0); S.ColorGainHighlights = FVector4(1.04, 1.0, .94, 1.0);
 	S.BloomIntensity = bFight ? .75f : .55f; S.VignetteIntensity = bFight ? .55f : .45f; S.FilmGrainIntensity = bFight ? .22f : .12f; S.bOverride_SceneFringeIntensity = bFight; S.SceneFringeIntensity = .22f;
 	S.bOverride_LocalExposureHighlightContrastScale = S.bOverride_LocalExposureShadowContrastScale = bFight; S.LocalExposureHighlightContrastScale = .75f; S.LocalExposureShadowContrastScale = .80f;   // holds detail in fire and in deep shade at once, as a good film camera does
-	S.bOverride_MotionBlurAmount = S.bOverride_MotionBlurMax = S.bOverride_MotionBlurTargetFPS = true; S.MotionBlurAmount = bFight ? .5f : 0.f; S.MotionBlurMax = 4.f; S.MotionBlurTargetFPS = 24;   // the half-open shutter of a film camera
+	S.bOverride_MotionBlurAmount = S.bOverride_MotionBlurMax = S.bOverride_MotionBlurTargetFPS = true; S.MotionBlurAmount = bFight ? .22f : 0.f; S.MotionBlurMax = 2.f; S.MotionBlurTargetFPS = 24;   // the half-open shutter of a film camera
 }
 
 void AFLScene::BeginPlay()

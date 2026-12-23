@@ -115,9 +115,9 @@ def ground():
     g, r = edge('R', diff, 2.4, '', .75, 2.5, -1200), edge('B', green['Stones'], 2.2, '', .96, 3., -900)
     def three(s, y, out='RGB'): return lerp(m, lerp(m, T['Soil', s], out, T['Turf', s], out, g, '', 200, y), '', T['Stones', s], out, r, '', 380, y)
     col = mul(m, lerp(m, lerp(m, full['Soil'], '', full['Turf'], '', g, '', 200, -600), '', full['Stones'], '', r, '', 380, -600), '', fixed(m, MUL, tint, 'RGB', 2., 200, -1150), '', 560, -600); wet = colour(m, 'Wet', (.38, .36, .34, 1), 1700)
-    ME.connect_material_property(lerp(m, col, '', mul(m, col, '', wet, '', 700, -400), '', mask, 'G', 880, -600), '', P.MP_BASE_COLOR); ME.connect_material_property(lerp(m, three('M', 200, 'G'), '', scalar(m, 'WetRough', .07, 1900), '', mask, 'G', 880, 200), '', P.MP_ROUGHNESS)
+    ME.connect_material_property(lerp(m, col, '', mul(m, col, '', wet, '', 700, -400), '', mask, 'G', 880, -600), '', P.MP_BASE_COLOR); ME.connect_material_property(lerp(m, three('M', 200, 'G'), '', scalar(m, 'WetRough', .22, 1900), '', mask, 'G', 880, 200), '', P.MP_ROUGHNESS)
     flat_n = node(m, u.MaterialExpressionConstant3Vector, 560, 900, constant=u.LinearColor(0, 0, 1, 0)); ME.connect_material_property(lerp(m, three('N', 700), '', flat_n, '', mask, 'G', 880, 700), '', P.MP_NORMAL)
-    ME.connect_material_property(lerp(m, scalar(m, 'Shine', .10, 2100), '', node(m, u.MaterialExpressionConstant, 700, 1100, r=.5), '', mask, 'G', 880, 1100), '', P.MP_SPECULAR); return done(m)   # dry earth hardly shines; with the usual shine it looked like snow against the sun
+    ME.connect_material_property(lerp(m, scalar(m, 'Shine', .10, 2100), '', node(m, u.MaterialExpressionConstant, 700, 1100, r=.22), '', mask, 'G', 880, 1100), '', P.MP_SPECULAR); return done(m)   # dry earth hardly shines; with the usual shine it looked like snow against the sun
 gm = ground()
 def leaf():
     """Leaves and far-off trees: pictures cut out along their edges, which the sun shines through from behind."""
@@ -144,7 +144,8 @@ def pyro():
     light = both(ADD, lit('SunFrom', ('SunLight', (3.3, 2.85, 2.35, 0)), (.3, .3, .3, .3), 1700), '', lit('SkyFrom', ('SkyLight', (.55, .62, .72, 0)), (.2, .2, .4, .2), 2150), '', 350, 1800)
     body = both(MUL, both(MUL, light, '', colour(m, 'Smoke', (.1, .09, .08, 0), 2600), '', 500, 1800), '', solid_, '', 650, 1500)
     h2 = both(MUL, hot, '', hot, '', -50, 700); h3 = both(MUL, h2, '', hot, '', 50, 800); h5 = both(MUL, h3, '', h2, '', 150, 900); tint = lambda h, v, y: both(MUL, h, '', node(m, u.MaterialExpressionConstant3Vector, 100, y + 80, constant=u.LinearColor(*v, 0)), '', 300, y)
-    flame = both(MUL, both(ADD, both(ADD, tint(h2, (9., 0, 0), 700), '', tint(h3, (0, 7.4, 0), 850), '', 450, 750), '', tint(h5, (0, 0, 2.2), 1000), '', 550, 800), '', scalar(m, 'Fire', 1., 1250), '', 650, 800)   # from dull red through orange to nearly white
+    flame = both(MUL, both(ADD, both(ADD, tint(h2, (9., 1.9, .15), 700), '', tint(h3, (0, 5.5, 0), 850), '', 450, 750), '', tint(h5, (0, 0, 2.2), 1000), '', 550, 800), '', scalar(m, 'Fire', 1., 1250), '', 650, 800)   # from dull red through orange to nearly white
+    cool = node(m, u.MaterialExpressionOneMinus, 700, 1650); hide = node(m, u.MaterialExpressionSaturate, 600, 1650); link(both(MUL, hot, '', node(m, u.MaterialExpressionConstant, 400, 1700, r=4.), '', 500, 1650), '', hide, ''); link(hide, '', cool, ''); body = both(MUL, body, '', cool, '', 750, 1500)   # burning gas glows and is not lit by the sun: pale smoke under red fire looked pink
     near = both(MUL, node(m, u.MaterialExpressionDepthFade, 400, 1300, fade_distance_default=30.), '', scalar(m, 'Fade', 1., 2750), '', 600, 1300)   # softens where smoke meets the ground or a vehicle
     ME.connect_material_property(both(MUL, both(ADD, body, '', flame, '', 800, 1000), '', near, '', 950, 1000), '', P.MP_EMISSIVE_COLOR); ME.connect_material_property(both(MUL, solid_, '', near, '', 950, 1300), '', P.MP_OPACITY); return done(m)
 pyro()
@@ -154,7 +155,7 @@ for n, (a, b) in TILES.items():
     p = G + 'Materials/MI_' + n
     if EA.does_asset_exist(p): EA.delete_asset(p)
     i = TOOLS.create_asset('MI_' + n, G + 'Materials', u.MaterialInstanceConstant, u.MaterialInstanceConstantFactoryNew()); ME.set_material_instance_parent(i, gm); ME.set_material_instance_texture_parameter_value(i, 'Mask', EA.load_asset(G + f'Textures/T_{own}_M')); ME.set_material_instance_texture_parameter_value(i, 'Tint', EA.load_asset(G + f'Textures/T_{own}_Tint')); ME.set_material_instance_vector_parameter_value(i, 'Tiles', u.LinearColor(a, b, 0, 0)); ME.update_material_instance(i); EA.load_asset(G + 'Meshes/SM_' + n).set_material(0, i)
-painted = [stem(f)[3:] for f in fb]; painted += [q for q in (stem(f)[2:-3] for f in tex if f.endswith('_BC.jpg')) if q not in painted and q not in ('Soil', 'Turf', 'Stones')]   # some textures are shared by several models, such as Stone by Stone_0 to Stone_9
+painted = [stem(f)[3:] for f in fb]; painted += [q for q in (stem(f)[2:-3] for f in tex if f.endswith('_BC.jpg')) if q not in painted and q not in ('Soil', 'Turf', 'Stones', 'Burnt')]   # some textures are shared by several models, such as Stone by Stone_0 to Stone_9
 for n in painted:
     mesh = EA.load_asset(G + 'Meshes/SM_' + n) if EA.does_asset_exist(G + 'Meshes/SM_' + n) else None
     if n in TILES or n in ('OakLeaf', 'AshLeaf') or not EA.does_asset_exist(G + f'Textures/T_{n}_BC'): continue   # moving parts such as Tank_Turret are painted below

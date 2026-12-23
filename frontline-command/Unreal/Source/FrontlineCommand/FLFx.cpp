@@ -129,7 +129,7 @@ void AFLFx::Far(const FVector& Pos, float S)
 void AFLFx::Muzzle(const FVector& Pos, const FVector& Dir, float S)
 {
 	Add(TEXT("Flash"), Pos + Dir * 12 * S, Dir * 60, .07f, 50 * S, 90 * S, FLinearColor(9, 5.4f, 2.4f, 1)); Add(TEXT("Glow"), Pos + Dir * 10 * S, FVector::ZeroVector, .10f, 85 * S, 110 * S, FLinearColor(1.7f, .75f, .24f, .45f));
-	if (S >= .3f) { FFLPyro& B = Pyro(EFLPyro::Muzzle, Pos - Dir * 8 * S, 1.5f, 205 * S, 240 * S, Powder, 1.3f); B.Along = Dir; B.Vel = FVector(10, 3, 8); }   // burning gas driven out along the barrel, then its smoke
+	if (S >= .3f) { FFLPyro& B = Pyro(EFLPyro::Muzzle, Pos - Dir * 8 * S, 1.5f, 205 * S, 240 * S, Powder, 3.6f); B.Along = Dir; B.Vel = FVector(10, 3, 8); }   // burning gas driven out along the barrel, then its smoke
 	else Add(TEXT("Fire"), Pos + Dir * 12 * S, Dir * 190 * S, .05f, 26 * S, 40 * S, FLinearColor(6.f, 3.6f, 1.8f, .9f));
 	if (S >= .3f) for (int32 I = 0; I < 4; I++) { FFLPyro& P = Pyro(EFLPyro::Billow, Pos + Dir * (20 + I * 22) * S, Rnd.FRandRange(1.8f, 3.2f), 34 * S, 150 * S, Powder); P.Vel = Dir * Rnd.FRandRange(60, 190) * S + FVector(12, 4, 10); P.Drag = 2.4f; P.FadeIn = .12f; P.Fade = .42f; }
 	Lamp(Pos + Dir * 34 * S + FVector(0, 0, 14), 60 * S, .14f); Shake = FMath::Max(Shake, 5.f * S);
@@ -138,7 +138,7 @@ void AFLFx::Explosion(const FVector& Pos, float S, float Drop)
 {
 	const FVector Low = Pos - FVector(0, 0, Drop > 0 ? Drop : 12 * S); const bool bGround = Drop > 0;
 	Add(TEXT("Flash"), Pos + FVector(0, 0, 14 * S), FVector::ZeroVector, .06f, 80 * S, 150 * S, FLinearColor(9, 5.4f, 2.4f, 1)); Add(TEXT("Glow"), Pos + FVector(0, 0, 20 * S), FVector::ZeroVector, .18f, 190 * S, 240 * S, FLinearColor(1.4f, .6f, .18f, .5f));
-	Pyro(EFLPyro::Fireball, Low, 3.2f, 235 * S, 275 * S, Soot, 1.5f);
+	Pyro(EFLPyro::Fireball, Low, 3.2f, 235 * S, 275 * S, Soot, 2.2f);
 	if (bGround)
 	{
 		FFLPyro& E = Pyro(EFLPyro::Shell, Low, 2.8f, 290 * S, 330 * S, Earth, .6f); E.Along = FVector(Rnd.FRandRange(-.15f, .15f), 0, 1).GetSafeNormal();
@@ -151,7 +151,7 @@ void AFLFx::Explosion(const FVector& Pos, float S, float Drop)
 	Lamp(Pos + FVector(0, 0, 85 * S), 60 * S * S, .5f); Shake = FMath::Max(Shake, 11.f * S);
 }
 void AFLFx::Tracer(const FVector& From, const FVector& To, float Time, float S) { FFLPuff& P = Add(TEXT("Glow"), From, (To - From) / Time, Time, 8 * S, 8 * S, FLinearColor(16, 7.4f, 2.4f, 1)); P.FadeIn = 0; }
-void AFLFx::Trail(const FVector& Pos, float S) { FFLPyro& P = Pyro(EFLPyro::Billow, Pos + Rnd.VRand() * 2 * S, 3.4f, 34 * S, 92 * S, White); P.Vel = Rnd.VRand() * 5 + FVector(5, 2, 2); P.Drag = 1; P.FadeIn = .04f; P.Fade = .5f; P.Start = Rnd.FRandRange(.40f, .52f); }
+void AFLFx::Trail(const FVector& Pos, float S) { FFLPyro& P = Pyro(EFLPyro::Billow, Pos + Rnd.VRand() * 2 * S, 3.4f, 40 * S, 105 * S, White); P.Vel = Rnd.VRand() * 5 + FVector(5, 2, 2); P.Drag = 1; P.FadeIn = .04f; P.Fade = .32f; P.Start = Rnd.FRandRange(.46f, .70f); }
 void AFLFx::Dust(const FVector& Pos, const FVector& Vel, float S) { FFLPyro& P = Pyro(EFLPyro::Billow, Pos + Rnd.VRand() * 6, Rnd.FRandRange(1.4f, 2.8f), 18 * S, 112 * S, Dry); P.Vel = Vel + Rnd.VRand() * 12; P.Drag = 2.f; P.FadeIn = .14f; P.Fade = .42f; }
 void AFLFx::Spark(const FVector& Pos, float S)
 {

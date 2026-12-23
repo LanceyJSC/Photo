@@ -6,6 +6,7 @@
 /** The open battlefield: ground, trenches, ruins, woods, sky, light and fog. */
 class UDirectionalLightComponent;
 class UExponentialHeightFogComponent;
+class UPostProcessComponent;
 class USkyLightComponent;
 class UStaticMeshComponent;
 
