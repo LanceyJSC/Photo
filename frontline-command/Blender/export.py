@@ -2,7 +2,7 @@
 python export.py <asset ...>   assets: see JOBS at the bottom. Output: Unreal/Import and Unreal/Content/Data.
 Textures: _BC base colour, _N normal (DirectX), _M masks (R emissive, G roughness, B metallic)."""
 import sys, os, struct, numpy as np; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import kit; from kit import *; import battlefield as T, vehicles as V; from abrams import abrams; from t90 import t90; from ifv import IFV, GUN; from aircraft import AIR; from armour import ARMOUR, GUN2; from launchers import LAUNCH; from helicopters import HELI
+import kit; from kit import *; import battlefield as T, vehicles as V; from abrams import abrams; from t90 import t90; from carriers import IFV, GUN; from jets import AIR; from armour import ARMOUR, GUN2; from launchers import LAUNCH; from helicopters import HELI
 OUT = os.path.join(HERE, '..', 'Unreal', 'Import'); DATA = os.path.join(HERE, '..', 'Unreal', 'Content', 'Data')
 def select(o):
     bpy.context.view_layer.update(); [q.select_set(False) for q in bpy.context.view_layer.objects if q]
@@ -97,7 +97,7 @@ def rigged(o, name, res=2048):
     def drop(f): n = tag[f]; return n.startswith(('wheel', 'track')) and (n not in used or n.startswith('track') and (abs(o.data.polygons[f].center.x - mid) > 1.2 or o.data.polygons[f].center.z > .14))
     spread(o, drop, name); bake(o, name, res, samples=4, q=88, big=True); L = []; cm = lambda *p: ' '.join(f'{c * 100:.2f}' for c in p); piv, gd, mz = GUNS[name]
     if 'gun' in names:   # flashes come from the true end of the barrel, wherever the model has it
-        g = names.index('gun'); P_ = np.array([o.data.vertices[v].co for f in o.data.polygons if lay[f.index].value == g for v in f.vertices]); far = P_ @ np.array((gd[0], 0, gd[1])); tip = P_[far > far.max() - .06]; was, mz = mz, tuple((tip.min(0) + tip.max(0)) / 2); max(abs(p - q) for p, q in zip(was, mz)) > .1 and print('INFO', name, 'muzzle was', was, 'is', [round(float(c), 2) for c in mz])
+        P_ = np.array([o.data.vertices[v].co for f in o.data.polygons if tag[f.index] == 'gun' for v in f.vertices]); far = P_ @ np.array((gd[0], 0, gd[1])); tip = P_[far > far.max() - .06]; was, mz = mz, tuple((tip.min(0) + tip.max(0)) / 2); max(abs(p - q) for p, q in zip(was, mz)) > .1 and print('INFO', name, 'muzzle was', was, 'is', [round(float(c), 2) for c in mz])
     def take(pred):
         a = o.data
         bm = bmesh.new(); bm.from_mesh(a); lay = bm.faces.layers.int['part']; bmesh.ops.delete(bm, geom=[f for f in bm.faces if not pred(f, names[f[lay]])], context='FACES'); b = bpy.data.meshes.new('part'); bm.to_mesh(b); bm.free(); [b.materials.append(m) for m in a.materials]; p = bpy.data.objects.new('part', b); bpy.context.collection.objects.link(p); return p
@@ -137,10 +137,11 @@ def aircraft(kind, name, res=2048):
         L.append(f'store {i // 2} {cm(*at)}')
         if i % 2 == 0: part(f'_Store{i // 2}', lambda n, i=i: n == f'store{i}', at)
     L += [f'bay 0 {cm(*at)}' for at in a.bays]
+    if 'glass' in names: L.append('glass 1'); part('_Glass', lambda n: n == 'glass', (0, 0, 0))
     if a.bays: L.append('doors 1'); part('_Doors', lambda n: n == 'doors', (0, 0, 0))
     spins = [('Prop', 'x', (a.prop[0], 0, a.prop[1]), 6.)] if a.prop else getattr(a, 'spins', [])   # part, axis it turns about, where, and how fast
     for q, ax, at, sp in spins: L.append(f'spin {q} {ax} {cm(*at)} {sp}'); part('_' + q, lambda n, q=q: n == q.lower(), at)
-    part('', lambda n: not n.startswith(('store', 'doors', 'prop', 'rotor', 'tail')), (0, 0, 0)); open(os.path.join(DATA, f'rig_{name}.txt'), 'w').write('\n'.join(L) + '\n')
+    part('', lambda n: not n.startswith(('store', 'doors', 'prop', 'rotor', 'tail', 'glass')), (0, 0, 0)); open(os.path.join(DATA, f'rig_{name}.txt'), 'w').write('\n'.join(L) + '\n')
 PLANES = dict(f16='F16', f35='F35', f35b='F35B', typhoon='Typhoon', su35='Su35', su57='Su57', j10='J10', j20='J20', b1b='B1B', h6k='H6K', reaper='Reaper', lancet='Lancet', wingloong='WingLoong', apache='Apache', apacheuk='ApacheUK', ka52='Ka52', z10='Z10')
 def heights():
     """Ground heights on a grid, so vehicles follow the terrain: x0 y0 step columns rows, then tenths of a centimetre."""

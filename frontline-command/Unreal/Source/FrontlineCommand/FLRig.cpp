@@ -22,6 +22,7 @@ const FFLRigData& FFLRigData::For(const FString& Model)
 		else if (W[0] == TEXT("bay")) D.Bays.Add(FVector(N(2), N(3), N(4)));
 		else if (W[0] == TEXT("tube")) D.Tubes.Add(FVector(N(1), N(2), N(3)));
 		else if (W[0] == TEXT("doors")) D.bDoors = true;
+		else if (W[0] == TEXT("glass")) D.bGlass = true;
 		else if (W[0] == TEXT("spin") && W.Num() > 6) D.Spins.Add({W[1], W[2] == TEXT("x") ? FVector(1, 0, 0) : W[2] == TEXT("y") ? FVector(0, 1, 0) : FVector(0, 0, 1), FVector(N(3), N(4), N(5)), N(6)});
 		else if (W[0] == TEXT("wheel")) D.Wheels.Add({(int32)N(1), FVector(N(2), N(3), N(4)), FMath::Max(1.f, N(5)), N(6) < 0});
 		else if (W[0] == TEXT("track"))
@@ -53,6 +54,7 @@ void AFLRig::Setup(const FString& Model)
 	if (!Data->bRigged) return;
 	for (const FFLRigData::FStore& K : Data->Stores) { UStaticMeshComponent* C = Paint(Part(this, Hull, Mesh(FString::Printf(TEXT("%s_Store%d"), *Model, K.Kind)))); C->SetRelativeLocation(K.At); Hung.Add(C); }
 	for (const FFLRigData::FSpin& K : Data->Spins) { UStaticMeshComponent* C = Paint(Part(this, Hull, Mesh(Model + TEXT("_") + K.Part))); C->SetRelativeLocation(K.At); Spinning.Add(C); }
+	if (Data->bGlass) Part(this, Hull, Mesh(Model + TEXT("_Glass")), Mat(TEXT("M_Canopy")), false);   // clear, so the crew can be seen
 	if (Data->bDoors) Doors = Paint(Part(this, Hull, Mesh(Model + TEXT("_Doors"))));
 	Ring = NewObject<USceneComponent>(this); Ring->SetMobility(EComponentMobility::Movable); Ring->SetupAttachment(Hull); Ring->RegisterComponent(); Ring->SetRelativeLocation(Data->Pivot);
 	if (Data->bTurret) Paint(Part(this, Ring, Mesh(Model + TEXT("_Turret"))));

@@ -11,7 +11,7 @@ void FLSquad(const IFLStage& Stage, FFLPose& P, bool bTeam, const FVector& Centr
 /** Where the weapon of soldier Man ends, in the game world. */
 FVector FLSquadTip(const FFLPose& P, const FString& Model, int32 Man);
 
-/** The rest of the battle, seen behind whoever is in the film: both nations' armour and infantry moving and firing, a burning wreck, shells landing far off and an aircraft overhead. */
+/** The rest of the battle, seen behind whoever is in the film: a tank platoon, carriers and infantry of both nations moving and firing, artillery and supplies behind them, a gunship, burning wrecks and salvoes landing far off. */
 class FFLBattle
 {
 public:
@@ -25,4 +25,5 @@ private:
 	void Add(TArray<FString>& Models, const FFLFighter& K, const FVector& At, const FVector& D, float Speed, float Stop, bool bWreck = false);
 	FVector Land(double X, double Y) const;
 	IFLStage* Stage = nullptr; TArray<FUnit> Units; TArray<FBurst> Bursts; float Clock = 0, Boom = .3f, Fight = .2f, Smoke = 0; FRandomStream Rnd{1};
+	int32 Salvo = 0; FVector Walk = FVector::ZeroVector, Way = FVector::ZeroVector; float Heavy = 1;   // the shells falling on the far side of the field
 };

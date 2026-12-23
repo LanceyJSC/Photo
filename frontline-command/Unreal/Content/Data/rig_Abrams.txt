@@ -1,6 +1,6 @@
 turret 35.00 0.00 0.00
 gun 1.0000 0.0000
-muzzle 585.00 0.00 198.00
+muzzle 582.40 0.00 194.95
 part turret
 part gun
 wheel 0 242.00 144.00 35.30 31.80 -1

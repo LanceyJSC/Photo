@@ -90,6 +90,12 @@ add = node(m, u.MaterialExpressionAdd, -900, 0); ME.connect_material_expressions
 ME.connect_material_property(c, '', P.MP_BASE_COLOR); ME.connect_material_property(mul(m, c, '', scalar(m, 'Lift', .45, 500), '', -300, 300), '', P.MP_EMISSIVE_COLOR); ME.connect_material_property(t, 'A', P.MP_OPACITY_MASK); done(m)
 m = material('M_Sprite', u.BlendMode.BLEND_TRANSLUCENT, True, True); t = texp(m, 'Sprite', 'T_Glow', 0); c = colour(m, 'Color', (1, 1, 1, 1), 300); ME.connect_material_property(mul(m, t, 'RGB', c, '', -350, 0), '', P.MP_EMISSIVE_COLOR); fade = node(m, u.MaterialExpressionDepthFade, -350, 500, fade_distance_default=18.); ME.connect_material_property(mul(m, mul(m, t, 'A', c, 'A', -350, 300), '', fade, '', -150, 300), '', P.MP_OPACITY); done(m)
 m = material('M_Flat', u.BlendMode.BLEND_TRANSLUCENT, True, True); c = colour(m, 'Color', (1, 1, 1, .5), 0); ME.connect_material_property(c, '', P.MP_EMISSIVE_COLOR); ME.connect_material_property(c, 'A', P.MP_OPACITY); done(m)
+def canopy():
+    """Cockpit glass: clear when looked through, mirror-like at a glancing angle."""
+    m = material('M_Canopy', u.BlendMode.BLEND_TRANSLUCENT, False, True); m.set_editor_property('translucency_lighting_mode', u.TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING)
+    ME.connect_material_property(colour(m, 'Tint', (.030, .028, .020, 1), 0), '', P.MP_BASE_COLOR); ME.connect_material_property(scalar(m, 'Rough', .04, 200), '', P.MP_ROUGHNESS); ME.connect_material_property(scalar(m, 'Spec', .9, 300), '', P.MP_SPECULAR)
+    ME.connect_material_property(node(m, u.MaterialExpressionFresnel, -350, 450, exponent=3., base_reflect_fraction=.20), '', P.MP_OPACITY); return done(m)
+canopy()
 def ground():
     """Three scanned surfaces tiled over the ground. The mask says where turf (R), puddles (G) and stones (B) go, and the surfaces' own light and dark decide the exact edge."""
     m = material('M_Ground'); mask = texp(m, 'Mask', 'T_GroundNear_M', -1400, ST.SAMPLERTYPE_MASKS); tint = texp(m, 'Tint', 'T_GroundNear_Tint', -1150, ST.SAMPLERTYPE_LINEAR_COLOR); tile = colour(m, 'Tiles', (24, 15, 0, 0), -1650)
@@ -165,6 +171,7 @@ for n in painted:
 for f in fb:   # turrets, guns, wheels and track links use the paint of the vehicle they belong to
     n = stem(f)[3:]; own = n.rsplit('_', 1)[0]
     if '_' in n and not EA.does_asset_exist(G + f'Textures/T_{n}_BC'):
+        if n.endswith('_Glass'): EA.load_asset(G + 'Meshes/SM_' + n).set_material(0, EA.load_asset(G + 'Materials/M_Canopy')); continue
         if EA.does_asset_exist(G + 'Materials/MI_' + own): EA.load_asset(G + 'Meshes/SM_' + n).set_material(0, EA.load_asset(G + 'Materials/MI_' + own))
         else: fails.append(f'no paint for {n}')
 EA.save_directory(G, only_if_is_dirty=False, recursive=True)

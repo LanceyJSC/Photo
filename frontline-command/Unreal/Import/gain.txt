@@ -1,7 +1,7 @@
 # How much lighter or darker each model's paint is shown, so that everything reflects about as much light as the real thing.
 # The first line whose name starts the model's name counts. Camouflage reflects 7 to 10 %, sandbags and concrete 12 to 18 %, pale aircraft grey 20 to 25 %.
 Soldier 2.6
-Sandbag .60
+Sandbag 1
 HQ_us .75
 HQ_uk .75
 HQ_cn .85

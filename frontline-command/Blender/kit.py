@@ -46,7 +46,7 @@ def paint(name, base, camo=None, scale=1.1, rough=.62, metal=0., wear=1., dust=(
             mp = N('ShaderNodeMapping'); mp.inputs[1].default_value = (i * 7.3, i * 3.1, i * 5.7); L(P, mp.inputs[0]); src = mp.outputs[0]
             if pixel: sn = N('ShaderNodeVectorMath', operation='SNAP'); sn.inputs[1].default_value = (pixel,) * 3; L(src, sn.inputs[0]); src = sn.outputs[0]   # square digital camouflage
             L(src, n.inputs['Vector'])
-            f = _ramp(nt, n.outputs[0], [(.50, (0, 0, 0)), (.515, (1, 1, 1))]); col = _mix(nt, f, col, c)
+            cut = c[3] if len(c) > 3 else .50; f = _ramp(nt, n.outputs[0], [(cut, (0, 0, 0)), (cut + .015, (1, 1, 1))]); col = _mix(nt, f, col, c[:3])   # a fourth number makes that colour rarer
     # scans of real scratched paint, worn plate and dried mud (Poly Haven, CC0), one in each channel, laid on from all sides
     gm = N('ShaderNodeMapping'); gm.inputs[3].default_value = (.62, .62, .62); L(P, gm.inputs[0]); gi = N('ShaderNodeTexImage'); gi.image = bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'grunge.jpg'), check_existing=True); gi.image.colorspace_settings.name = 'Non-Color'; gi.projection = 'BOX'; gi.projection_blend = .25; L(gm.outputs[0], gi.inputs[0]); gs = N('ShaderNodeSeparateColor'); L(gi.outputs[0], gs.inputs[0]); scr, worn, mud = gs.outputs[0], gs.outputs[1], gs.outputs[2]
     var = N('ShaderNodeTexNoise', i_Scale=2.2, i_Detail=10., i_Roughness=.72); L(P, var.inputs['Vector']); amt = min(1., .35 + .65 * wear)
@@ -104,6 +104,12 @@ def glass():
     m, nt, b, N = _nodes('Glass')
     if nt:
         b.inputs['Base Color'].default_value = (.012, .02, .024, 1); b.inputs['Roughness'].default_value = .06; b.inputs['Coat Weight'].default_value = 1.
+    return m
+def clear(tint=(.30, .30, .28)):
+    """Cockpit glass you can see the crew through. Saved apart (part 'glass') and given a see-through material in the game."""
+    m, nt, b, N = _nodes('Clear%d%d' % (tint[0] * 99, tint[2] * 99))
+    if nt:
+        b.inputs['Base Color'].default_value = (*tint, 1); b.inputs['Roughness'].default_value = .03; b.inputs['Alpha'].default_value = .16; b.inputs['Coat Weight'].default_value = 1.; b.inputs['Coat Roughness'].default_value = .02
     return m
 RUBBER = lambda: simple('Rubber', (.040, .036, .030), .92, noise=.45, bump=.3)
 STEEL = lambda: simple('Steel', (.13, .125, .115), .42, .9, noise=.45, nscale=14, bump=.12)

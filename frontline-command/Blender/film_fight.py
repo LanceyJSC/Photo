@@ -31,6 +31,9 @@ def mat(n,char=0):
     k=f'{n}_{round(char,1)}'
     if k in bpy.data.materials: return bpy.data.materials[k]
     if n.startswith('Ground'): return ground(n)
+    if n=='Canopy':
+        from kit import clear
+        return clear()
     m=bpy.data.materials.new(k); m.use_nodes=True; nt=m.node_tree; b=next(q for q in nt.nodes if q.type=='BSDF_PRINCIPLED'); T=f'{I}/Textures/T_{n}_'
     if n.startswith('Wood') or n.endswith('Leaf'):
         t=tex(nt,I+f'/Textures/T_{"Wood" if n[:4]=="Wood" else n}_BC.png',1); b.inputs['Roughness'].default_value=.85; b.inputs['Specular IOR Level'].default_value=.15; nt.links.new(t.outputs[0],b.inputs['Base Color']); gt=nt.nodes.new('ShaderNodeMath'); gt.operation='GREATER_THAN'; gt.inputs[1].default_value=.36; nt.links.new(t.outputs[1],gt.inputs[0]); tr=nt.nodes.new('ShaderNodeBsdfTranslucent'); nt.links.new(t.outputs[0],tr.inputs[0]); a=nt.nodes.new('ShaderNodeMixShader'); a.inputs[0].default_value=.3; nt.links.new(b.outputs[0],a.inputs[1]); nt.links.new(tr.outputs[0],a.inputs[2]); c=nt.nodes.new('ShaderNodeMixShader'); c.name='cut'; v=nt.nodes.new('ShaderNodeBsdfTransparent'); nt.links.new(gt.outputs[0],c.inputs[0]); nt.links.new(v.outputs[0],c.inputs[1]); nt.links.new(a.outputs[0],c.inputs[2]); o=next(q for q in nt.nodes if q.type=='OUTPUT_MATERIAL'); nt.links.new(c.outputs[0],o.inputs[0]); return m
@@ -43,7 +46,7 @@ def mat(n,char=0):
 M={}
 def mesh(n):   # n without SM_
     if n in M: return M[n]
-    old=set(bpy.data.objects); bpy.ops.import_scene.fbx(filepath=f'{I}/Meshes/SM_{n}.fbx'); o=(set(bpy.data.objects)-old).pop(); bpy.context.view_layer.update(); me=o.data; me.transform(o.matrix_world); bpy.data.objects.remove(o); own=n if os.path.exists(f'{I}/Textures/T_{n}_BC.jpg') else n.rsplit('_',1)[0]; me.materials.clear(); me.materials.append(mat(own)); M[n]=(me,own); return M[n]
+    old=set(bpy.data.objects); bpy.ops.import_scene.fbx(filepath=f'{I}/Meshes/SM_{n}.fbx'); o=(set(bpy.data.objects)-old).pop(); bpy.context.view_layer.update(); me=o.data; me.transform(o.matrix_world); bpy.data.objects.remove(o); own='Canopy' if n.endswith('_Glass') else n if os.path.exists(f'{I}/Textures/T_{n}_BC.jpg') else n.rsplit('_',1)[0]; me.materials.clear(); me.materials.append(mat(own)); M[n]=(me,own); return M[n]
 def put(n,m=None): o=bpy.data.objects.new(n,mesh(n)[0]); C.objects.link(o); o.matrix_world=m or Matrix(); return o
 for n in ('GroundNear','GroundFar','Country','RuinBrick','RuinPlaster','RuinTimber','Wire'): put(n)
 FS=[open(R0+f'Content/Data/{q}.bin','rb') for q in ('scatter','country')]

@@ -34,7 +34,7 @@ struct FFLRigData
 	struct FSpin { FString Part; FVector Axis, At; float Speed; };  // propellers and rotors
 	struct FTrack { float Y; int32 Links; TArray<FVector> Path; TArray<float> Along; };
 	bool bRigged = false, bTurret = false, bGun = false; FVector Pivot = FVector::ZeroVector, Gun = FVector(1, 0, 0), Muzzle = FVector::ZeroVector;
-	bool bDoors = false; TArray<FWheel> Wheels; TArray<FTrack> Tracks; TArray<FStore> Stores; TArray<FSpin> Spins; TArray<FVector> Bays, Tubes;
+	bool bDoors = false, bGlass = false; TArray<FWheel> Wheels; TArray<FTrack> Tracks; TArray<FStore> Stores; TArray<FSpin> Spins; TArray<FVector> Bays, Tubes;
 	static bool IsSquad(const FString& Model) { return Model.StartsWith(TEXT("Squad_")) || Model.StartsWith(TEXT("Team_")); }   // Squad_us: six riflemen; Team_us: anti-tank weapon and three riflemen
 	static const FFLRigData& For(const FString& Model);
 };

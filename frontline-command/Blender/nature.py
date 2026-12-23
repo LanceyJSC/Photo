@@ -87,15 +87,69 @@ def scans():
     for i, me in enumerate(rocks[:7]): solo([(slim(me, 1300), I)], f'Stone_{i}', .22, 1.)
     for i, me in enumerate(rocks[:3]): solo([(slim(me, 160), I)], f'Stone_{7 + i}', .2, 1.)
     for n, m, k in (('dead_tree_trunk', 'LogA', 1500), ('dead_tree_trunk_02', 'LogB', 1800), ('tree_stump_02', 'Stump', 1300)): surface('', m, 1024, tint=(.8, .77, .72), files=[next(os.path.join(f'{CACHE}/mdl/{n}/textures', q) for q in os.listdir(f'{CACHE}/mdl/{n}/textures') if s in q) for s in ('diff', 'nor_gl', 'rough' if any('rough' in q for q in os.listdir(f'{CACHE}/mdl/{n}/textures')) else 'arm')]); solo([(slim(next(iter(load(n).values())), k), I)], m, .12)
-    surface('', 'Tuft', 1024, files=f('grass_medium_01', 'diff', 'nor_gl', 'arm')); green, dry, cut = picture(f('grass_medium_01', 'diff')[0]), picture(f'{CACHE}/surfaces/grass_medium_01_dry_diff.jpg', 1024), picture(f'{CACHE}/surfaces/grass_medium_01_Alpha.jpg', 1024)
-    store(spread(green * .5 + dry * .5, cut[..., 0] > .5) * np.array((1.15, 1.08, .80), 'f'), 'Tuft_BC'); g = load('grass_medium_01'); rnd = random.Random(8); parts = {k: slim(v, 170) for k, v in g.items() if any(q in k for q in ('mid_', 'small_', 'large_'))}; names = sorted(parts)
-    for i in range(4):   # each model is a small patch of several plants
-        L = []
-        for j in range(7): r = .55 * math.sqrt(rnd.random()); a = rnd.uniform(0, 6.28); L.append((parts[rnd.choice(names)], Matrix.Translation((r * math.cos(a), r * math.sin(a), 0)) @ Matrix.Rotation(rnd.uniform(0, 6.28), 4, 'Z') @ Matrix.Diagonal((*(2 * [rnd.uniform(1.5, 2.1)]), rnd.uniform(1.7, 2.9), 1))))
-        solo(L, f'Tuft_{i}', .06)
+
+# ---------- grass, blade by blade ----------
+def relief(h, name, k):
+    """Writes a height picture as the normal map the game expects."""
+    gx, gy = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * k, (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * k; n = np.stack([-gx, gy, np.ones_like(h)], 2); store(n / np.linalg.norm(n, axis=2, keepdims=True) * .5 + .5, name, 92)
+def grass():
+    """Four patches of meadow grass about a metre across: narrow curved blades in clumps, straw among the green, seed heads and flattened dead stems. The texture is 32 blades side by side."""
+    r = np.random.default_rng(5); N, C = 1024, 32; w = N // C; y = np.linspace(0, 1, N)[:, None]; bc = np.zeros((N, N, 3), 'f'); h = np.zeros((N, N), 'f'); low = np.repeat(np.repeat(r.random((32, C)), 32, 0), 1, 1)
+    low = (low + np.roll(low, 11, 0) + np.roll(low, 23, 0)) / 3
+    for c in range(C):
+        x = np.linspace(-1, 1, w)[None]; dry = c >= 21; a = np.array((.40, .345, .215) if dry else (.215, .265, .105)) * r.uniform(.80, 1.18) * (1 + r.uniform(-.07, .07, 3)); tip = np.array((.47, .40, .26)); foot = np.array((.27, .245, .15)); t = np.clip((y - r.uniform(.62, .92)) / .22, 0, 1); f = np.clip(1 - y / .22, 0, 1); v = 1 + .10 * np.sin(x * 21 + c) + .07 * r.standard_normal((1, w)); q = (a * (1 - t[..., None]) + tip * t[..., None]) * (1 - f[..., None]) + foot * f[..., None]
+        bc[:, c * w:(c + 1) * w] = q * (v * (.80 + .40 * low[:, c:c + 1]) * (1 + .20 * np.exp(-(x / .12) ** 2)))[..., None] * (.62 + .38 * np.clip(y / .35, 0, 1))[..., None]; h[:, c * w:(c + 1) * w] = np.abs(x) * 5 + .5 * np.sin(x * 21 + c)
+    store(bc, 'Tuft_BC', 92); relief(h, 'Tuft_N', .5); store(np.stack([np.zeros((N, N)), np.full((N, N), .62), np.zeros((N, N))], 2), 'Tuft_M'); rnd = random.Random(12)
+    for q in range(4):
+        v, f, uv, nn = [], [], [], []
+        def blade(bx, by, a, l, wd, lean, c, seg=3, droop=1., z0=-.02):
+            k = len(v); dx, dy = math.cos(a), math.sin(a); tw = a + math.pi / 2 + rnd.uniform(-.6, .6); sx, sy = math.cos(tw), math.sin(tw)
+            for i in range(seg + 1):
+                t = i / seg; out = l * lean * t ** 1.8; z = z0 + l * (t - .5 * lean * droop * t ** 2.6); ww = wd / 2 * (1 - t ** 2.2 * .97); x, y = bx + dx * out, by + dy * out
+                for e in (-1, 1): v.append((x + sx * ww * e, y + sy * ww * e, max(z, .004 if i else z0))); uv.append(((c + .5 + .44 * e) / C, .01 + .98 * t)); nn.append(Vector((dx * .45 + sx * e * .25, dy * .45 + sy * e * .25, 1)).normalized())
+            f.extend((k + 2 * i, k + 2 * i + 1, k + 2 * i + 3, k + 2 * i + 2) for i in range(seg))
+        dryness = (.25, .40, .60, .33)[q]; col = lambda: rnd.randrange(21, C) if rnd.random() < dryness else rnd.randrange(21)
+        for m in range(9):
+            r_, a_ = .50 * math.sqrt(rnd.random()), rnd.uniform(0, 6.28); cx, cy = r_ * math.cos(a_), r_ * math.sin(a_); tall = rnd.uniform(.24, .62)
+            for i in range(19): a = rnd.uniform(0, 6.28); d = abs(rnd.gauss(0, .045)); blade(cx + d * math.cos(a), cy + d * math.sin(a), a + rnd.uniform(-.5, .5), tall * rnd.uniform(.45, 1.15), rnd.uniform(.007, .012), rnd.uniform(.15, .85), col())
+            if rnd.random() < .55:   # a stalk with its seed head
+                a = rnd.uniform(0, 6.28); l = tall * rnd.uniform(1.25, 1.6); lean = rnd.uniform(.12, .3); blade(cx, cy, a, l, .0045, lean, rnd.randrange(25, C)); tx, ty, tz = cx + math.cos(a) * l * lean * .86, cy + math.sin(a) * l * lean * .86, l * (.92 - .5 * lean * .8)
+                for e in range(5): blade(tx + rnd.uniform(-.006, .006), ty + rnd.uniform(-.006, .006), rnd.uniform(0, 6.28), .085 * rnd.uniform(.7, 1.1), .011, .30, rnd.randrange(26, C), 1, 0, tz - .015 + e * .013)
+        for i in range(60): r_, a_ = .62 * math.sqrt(rnd.random()), rnd.uniform(0, 6.28); blade(r_ * math.cos(a_), r_ * math.sin(a_), rnd.uniform(0, 6.28), rnd.uniform(.08, .22), rnd.uniform(.006, .010), rnd.uniform(.3, 1.0), col(), 2)
+        for i in range(34): r_, a_ = .60 * math.sqrt(rnd.random()), rnd.uniform(0, 6.28); blade(r_ * math.cos(a_), r_ * math.sin(a_), rnd.uniform(0, 6.28), rnd.uniform(.15, .38), .008, 1.25, rnd.randrange(21, C), 2, 1.45)   # last year's, lying flat
+        me = bpy.data.meshes.new(f'Tuft_{q}'); me.from_pydata(v, [], f); me.uv_layers.new(name='UVMap').data.foreach_set('uv', [k for l in me.loops for k in uv[l.vertex_index]]); me.shade_smooth(); me.normals_split_custom_set_from_vertices(nn); o = bpy.data.objects.new(f'Tuft_{q}', me); bpy.context.collection.objects.link(o); print('INFO tuft', len(f)); fbx(o, f'SM_Tuft_{q}')
+
+# ---------- sandbags ----------
+def bags():
+    """Three filled hessian bags, 60 by 36 cm: pillow corners, creases gathered at the ends, a sewn seam, a woven texture with soil worked into it."""
+    r = np.random.default_rng(9); N = 1024; yy, xx = np.mgrid[0:N, 0:N] / N; f = np.fft.fftfreq(N) * N; fr = np.hypot(f[:, None], f[None]); fr[0, 0] = 1
+    def cloud(p, lo=1): q = np.real(np.fft.ifft2(np.fft.fft2(r.standard_normal((N, N))) * np.where(fr < lo, 0, fr ** -p))); return (q - q.mean()) / q.std()
+    big, mid, fine = cloud(1.7), cloud(1.2, 6), cloud(.4, 60); warp = .0009 * mid; a, b = np.sin((xx + warp) * 2 * np.pi * 128), np.sin((yy + warp) * 2 * np.pi * 96); over = np.sign(np.sin(xx * np.pi * 128) * np.sin(yy * np.pi * 96)); th = np.where(over > 0, np.abs(np.cos(xx * np.pi * 128)), np.abs(np.cos(yy * np.pi * 96))) ** .6
+    seam = np.exp(-((yy - .5) / .006) ** 2) + np.exp(-(np.minimum(yy, 1 - yy) / .006) ** 2); stain = np.clip(.5 + .33 * big + .16 * mid, 0, 1)[..., None]; c = np.array((.545, .475, .355)) * (1 - stain) + np.array((.375, .315, .225)) * stain; c = c * (.70 + .34 * th + .05 * fine + .05 * mid)[..., None] * (1 - .25 * seam)[..., None]; store(c, 'Sandbag_BC', 90); relief(th * 1.5 + .35 * fine + 2.2 * cloud(1.6, 3) + 3 * seam, 'Sandbag_N', .45); store(np.stack([np.zeros_like(th), .93 - .05 * th, np.zeros_like(th)], 2), 'Sandbag_M')
+    for q in range(3):
+        nu, nt = 26, 20; v, uv, F = [], [], []; L, W, H = .0750, .0450, .0215; sd = q * 9.1
+        for i in range(nu + 1):
+            u = -1 + 2 * i / nu; u = math.copysign(abs(u) ** .8, u); au = abs(u); wu = W * (1 - .30 * au ** 7) * (1 + .05 * noise.noise((u * 2, sd, 1))); hu = max(.0012, H * (1 - au ** 3.4) ** .55)
+            for j in range(nt + 1):
+                t = 2 * math.pi * j / nt; c, n = math.cos(t), math.sin(t); y, z = wu * math.copysign(abs(c) ** .72, c), hu * math.copysign(abs(n) ** .75, n); pinch = au ** 5; crease = pinch * .0032 * math.sin(7 * c * (1 + .2 * math.sin(sd)) + sd + u) * abs(n); lump = .0036 * noise.fractal((u * 1.6 + sd, c * 1.3, n * 1.3 + sd), 1., 2., 3) * (1 - pinch)
+                x = L * u * (1 + .055 * abs(c) ** 5 * pinch - .03 * (1 - abs(c)) * pinch); k = 1 + lump / .03; z = z * k + crease; z = max(z, -H * .80) ; sag = -.006 * (u * .8) ** 2 * (1 if q != 1 else -.4); v.append((x, y * k, z + sag)); uv.append(((u + 1) / 2, j / nt))
+        for i in range(nu):
+            for j in range(nt): F.append((i * (nt + 1) + j, i * (nt + 1) + j + 1, (i + 1) * (nt + 1) + j + 1, (i + 1) * (nt + 1) + j))
+        me = bpy.data.meshes.new(f'Sandbag_{q}'); me.from_pydata(v, [], F); me.uv_layers.new(name='UVMap').data.foreach_set('uv', [k for l in me.loops for k in uv[l.vertex_index]]); me.shade_smooth(); print('INFO bag volume', sum(p.center.dot(p.normal) * p.area for p in me.polygons) > 0); o = bpy.data.objects.new(f'Sandbag_{q}', me); bpy.context.collection.objects.link(o); fbx(o, f'SM_Sandbag_{q}')
+def parapets(old, put, rnd):
+    """Breastworks where the old bags stood, laid in five sagging courses with headers between the stretchers and a few bags fallen off."""
+    done = {(1 if -v[1] > 0 else -1, math.floor((v[0] / 100 + 6.3) / 1.42)) for k, L in old.items() if k.startswith('Sandbag') for v in L}
+    for sg, sec in sorted(done):
+        x0 = -6.2 + sec * 1.42; line = lambda x: sg * (T.LANE / 2 - .23) + .10 * math.sin(x * 1.3 + sg * T.LANE / 2) + .05 * math.sin(x * 3.7); slump = rnd.uniform(.2, .8)
+        for row, n in enumerate((9, 8, 8, 7, 5)):
+            x = x0 - .02 + row * .07 + rnd.uniform(-.02, .02); end = x0 + n * .135
+            while x < end:
+                head = rnd.random() < .22; w = .092 if head else .142; m = x + w / 2; dip = .012 * math.exp(-((m - x0) / 1.1 - slump) ** 2 * 18) * row; y = line(m) + rnd.uniform(-.008, .008) + sg * -.004 * row
+                put(f'Sandbag_{rnd.randrange(3)}', m, y, rnd.uniform(.96, 1.05), tilt=.07, sink=-(.012 + row * .0345 - dip), turn=(math.pi / 2 if head else 0) + math.atan2(line(m + .05) - line(m - .05), .1) + rnd.uniform(-.10, .10) + rnd.choice((0, math.pi))); x += w
+        for i in range(rnd.randrange(1, 5)): m = x0 + rnd.uniform(-.1, 1.25); put(f'Sandbag_{rnd.randrange(3)}', m, line(m) + rnd.choice((-1, 1)) * rnd.uniform(.09, .20), 1., .25, -.010)
 
 # ---------- ruined buildings, brick by brick ----------
-BW, BH, TH = .0575, .0385, .11   # one brick long, two courses high, wall thickness, in game units (4 m)
+BW, BH, TH = .0575, .01925, .11   # one brick long, one course high, wall thickness, in game units (4 m)
 class Shell:
     def __init__(s): s.v, s.f, s.uv = [], [], []
     def quad(s, p, uv): k = len(s.v); s.v += p; s.f.append((k, k + 1, k + 2, k + 3)); s.uv += uv
@@ -107,24 +161,29 @@ class Shell:
         me = bpy.data.meshes.new(name); me.from_pydata([tuple(p) for p in s.v], [], s.f); uv = me.uv_layers.new(name='UVMap'); uv.data.foreach_set('uv', [c for q in s.uv for c in q]); o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o); fbx(o, 'SM_' + name)
 def wall(br, pl, a, b, top, holes, plaster, seed, rnd):
     """A broken wall from a to b (ground points). top(t) is its height; bricks are missing along the break and round the holes; plaster has fallen off in patches."""
-    d = b - a; L = d.length; d.normalize(); out = Vector((d.y, -d.x, 0)); nx = max(3, round(L / BW)); nz = 96; keep = set()
+    d = b - a; L = d.length; d.normalize(); out = Vector((d.y, -d.x, 0)); nx = max(3, round(L / BW)); nz = 192; keep = set()
     for j in range(nz):
         for i in range(nx):
             u, z = (i + .5 * (j % 2)) / nx, j * BH
-            if z + BH > top(u) + rnd.uniform(-.03, .035): continue
-            if any(abs(u - hu) * L < hw / 2 + rnd.uniform(-.012, .03) and z0 - .01 < z < z1 + rnd.uniform(-.01, .04) for hu, hw, z0, z1 in holes): continue
+            if z + BH > top(u) + .05 * noise.fractal((u * L * 9 + seed, z * 7, 3), 1., 2., 3) + rnd.uniform(-.012, .012): continue
+            if noise.fractal((u * L * 3.1 + seed, z * 3.4, 9), 1., 2., 3) > .62 - .55 * z: continue   # shell holes
+            if any(abs(u - hu) * L < hw / 2 + max(0., .055 * noise.fractal((z * 8 + seed, hu * 9, 1), 1., 2., 3)) + rnd.uniform(-.006, .012) and z0 - .01 < z < z1 + max(0., .10 * noise.fractal((u * L * 7, seed, 2), 1., 2., 3)) for hu, hw, z0, z1 in holes): continue
             keep.add((i, j))
     G = lambda i, j, s: a + d * ((i + .5 * (j % 2)) * BW) + out * s + Vector((0, 0, j * BH)); z = lambda q: Vector((0, 0, q))
     for i, j in keep:
-        bare = not plaster or noise.fractal((i * .11 + seed, j * .10, 4), 1., 2., 3) > .30 or any((i + e, j + f) not in keep for e in (-1, 0, 1) for f in (0, 1, 2)); m = br if bare else pl; o = TH / 2 - (.006 if bare and plaster else 0) + rnd.uniform(-.002, .002); tile = .575 if bare else .80
-        for s in (1, -1):
-            p0, p1 = G(i, j, s * o), G(i + 1, j, s * o); u0, u1, v0, v1 = (i + .5 * (j % 2)) * BW / tile, (i + 1 + .5 * (j % 2)) * BW / tile, j * BH / tile, (j + 1) * BH / tile
-            q, t = [p0, p1, p1 + z(BH), p0 + z(BH)], [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]; m.quad(q if s > 0 else q[::-1], t if s > 0 else t[::-1])
-        up = [k for k in ((i, j + 1), (i - 1 + 2 * (j % 2), j + 1)) if k in keep]
-        if len(up) < 2: q = [G(i, j, o) + z(BH), G(i + 1, j, o) + z(BH), G(i + 1, j, -o) + z(BH), G(i, j, -o) + z(BH)]; br.quad(q, [(0, .1), (.1, .1), (.1, .29), (0, .29)])
-        if (i, j - 1) not in keep and j: q = [G(i, j, -o), G(i + 1, j, -o), G(i + 1, j, o), G(i, j, o)]; br.quad(q, [(0, .1), (.1, .1), (.1, .29), (0, .29)])
-        if (i - 1, j) not in keep: q = [G(i, j, -o), G(i, j, o), G(i, j, o) + z(BH), G(i, j, -o) + z(BH)]; br.quad(q, [(.3, .1), (.49, .1), (.49, .167), (.3, .167)])
-        if (i + 1, j) not in keep: q = [G(i + 1, j, o), G(i + 1, j, -o), G(i + 1, j, -o) + z(BH), G(i + 1, j, o) + z(BH)]; br.quad(q, [(.3, .1), (.49, .1), (.49, .167), (.3, .167)])
+        bare = not plaster or noise.fractal((i * .11 + seed, j * .05, 4), 1., 2., 3) > .30 or any((i + e, j + f) not in keep for e in (-1, 0, 1) for f in (0, 1, 2, 3)); m = br if bare else pl; o = TH / 2 - (.006 if bare and plaster else 0) + rnd.uniform(-.002, .002); tile = .575 if bare else .80
+        lo, hi, jag = (i - 1, j) not in keep, (i + 1, j) not in keep, rnd.random() < .72   # bricks along a break are snapped off raggedly
+        snap = lambda e: (rnd.uniform(0, .62) if jag else 0) * BW if e else 0.
+        c0, c1 = {1: snap(lo), -1: snap(lo)}, {1: snap(hi), -1: snap(hi)}
+        if lo and hi: c0 = {1: 0., -1: 0.}
+        up = [k for k in ((i, j + 1), (i - 1 + 2 * (j % 2), j + 1)) if k in keep]; h = {e: BH * (1 - (rnd.uniform(0, .55) if len(up) == 0 and jag else 0)) for e in (0, 1, 2, 3)}
+        A, B, C_, D_ = G(i, j, o) + d * c0[1], G(i + 1, j, o) - d * c1[1], G(i + 1, j, -o) - d * c1[-1], G(i, j, -o) + d * c0[-1]
+        for s, p0, p1, h0, h1 in ((1, A, B, h[0], h[1]), (-1, D_, C_, h[3], h[2])):
+            u0, u1, v0, v1 = (i + .5 * (j % 2)) * BW / tile, (i + 1 + .5 * (j % 2)) * BW / tile, j * BH / tile, (j + 1) * BH / tile; q, t = [p0, p1, p1 + z(h1), p0 + z(h0)], [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]; m.quad(q if s > 0 else q[::-1], t if s > 0 else t[::-1])
+        if len(up) < 2: br.quad([A + z(h[0]), B + z(h[1]), C_ + z(h[2]), D_ + z(h[3])], [(0, .1), (.1, .1), (.1, .29), (0, .29)])
+        if (i, j - 1) not in keep and j: br.quad([D_, C_, B, A], [(0, .1), (.1, .1), (.1, .29), (0, .29)])
+        if lo: br.quad([D_, A, A + z(h[0]), D_ + z(h[3])], [(.3, .1), (.49, .1), (.49, .1335), (.3, .1335)])
+        if hi: br.quad([B, C_, C_ + z(h[2]), B + z(h[1])], [(.3, .1), (.49, .1), (.49, .1335), (.3, .1335)])
 def ruins():
     br, pl = Shell(), Shell(); rnd = random.Random(21); beams = Kit('RuinTimber'); wood = simple('OldWood', (.075, .052, .034), .92, noise=.5, nscale=8, bump=.6)
     for n, (cx, cy, rot, brick, sc) in enumerate(RUINS):
@@ -142,20 +201,20 @@ def ruins():
 
 # ---------- where everything stands ----------
 def scatter():
-    """Rewrites scatter.bin: new rocks, dead wood and grass; the sandbags and trees stay where they were."""
+    """Rewrites scatter.bin: new rocks, dead wood and grass; the sandbag walls and trees stay where they were."""
     p = os.path.join(DATA, 'scatter.bin'); f = open(p, 'rb'); old = {}
     for _ in range(struct.unpack('<i', f.read(4))[0]): n, c = struct.unpack('<16si', f.read(20)); old[n.split(b'\0')[0].decode()] = [struct.unpack('<8f', f.read(32)) for _ in range(c)]
-    G = {k: v for k, v in old.items() if k.startswith(('Sandbag', 'Bark_'))}; open_ = lambda v: abs(v[0]) < 1750 and 90 < v[1] < 620   # no trees between the camera and a fight
+    G = {k: v for k, v in old.items() if k.startswith('Bark_')}; open_ = lambda v: abs(v[0]) < 1750 and 90 < v[1] < 620   # no trees between the camera and a fight
     G.update({k.replace('Tree', 'Bark_'): v for k, v in old.items() if k.startswith('Tree')}); rnd = random.Random(31)
     for k in G: G[k] = [v for v in G[k] if not (k.startswith('Bark') and open_(v))]
-    def put(name, x, y, sc, tilt=0., sink=0.):
-        q = Euler((rnd.uniform(-tilt, tilt), rnd.uniform(-tilt, tilt), rnd.uniform(0, 6.283))).to_quaternion(); G.setdefault(name, []).append((x * 100, -y * 100, (T.height(x, y) - sink) * 100, -q.x, q.y, -q.z, q.w, sc))
+    def put(name, x, y, sc, tilt=0., sink=0., turn=None):
+        q = Euler((rnd.uniform(-tilt, tilt), rnd.uniform(-tilt, tilt), rnd.uniform(0, 6.283) if turn is None else turn)).to_quaternion(); G.setdefault(name, []).append((x * 100, -y * 100, (T.height(x, y) - sink) * 100, -q.x, q.y, -q.z, q.w, sc))
     track = lambda x, y, w: abs(y - TRACK) < w and abs(x) < 12.6; house = lambda x, y, k=.62: any(math.hypot(x - cx, y - cy) < sc * k for cx, cy, _, _, sc in RUINS); wide = lambda: (rnd.uniform(-17, 17), rnd.uniform(-7, 17))
-    n = 0
-    while n < 4600:   # grass grows in the same patches as the turf in the ground texture
-        x, y = (rnd.uniform(-9, 9), rnd.uniform(-5.2, 6)) if n < 2900 else wide(); g = grassy(x, y)
+    parapets(old, put, rnd); n = 0
+    while n < 6200:   # grass grows in the same patches as the turf in the ground texture
+        x, y = (rnd.uniform(-9, 9), rnd.uniform(-5.2, 6)) if n < 4600 else wide(); g = grassy(x, y)
         if g < -.14 or T.height(x, y) < -.07 or house(x, y, .42) or rnd.random() > .35 + 2 * (g + .14) or abs(abs(y - TRACK) - .33) < .12 and abs(x) < 12: continue
-        put(f'Tuft_{rnd.randrange(4)}', x, y, rnd.uniform(.17, .30) * (.7 if track(x, y, .9) else 1.), .08, .004); n += 1
+        put(f'Tuft_{rnd.randrange(4)}', x, y, rnd.uniform(.19, .34) * (.7 if track(x, y, .9) else 1.), .08, .004); n += 1
     for i in range(1500): x, y = wide(); track(x, y, .30) or put(f'Stone_{7 + rnd.randrange(3)}', x, y, rnd.uniform(.010, .036), .5, .003)
     for i in range(190):
         x, y = wide()
@@ -182,4 +241,4 @@ def trees():
             for a, l in enumerate(p.loop_indices): c = me.vertices[me.loops[l].vertex_index].co; uv.data[l].uv = ((0, 1, 1, 0)[a] * .33 + (p.index % 3) * .33, c.length * 2.2)
         o = bpy.data.objects.new('t', me); bpy.context.collection.objects.link(o); fbx(o, f'SM_Bark_{i}')
 if __name__ == '__main__':
-    for j in sys.argv[2:]: kit.reset(); dict(masks=masks, edge=edge, scans=scans, ruins=ruins, scatter=scatter, trees=trees)[j]()
+    for j in sys.argv[2:]: kit.reset(); dict(masks=masks, edge=edge, scans=scans, ruins=ruins, scatter=scatter, trees=trees, grass=grass, bags=bags)[j]()
