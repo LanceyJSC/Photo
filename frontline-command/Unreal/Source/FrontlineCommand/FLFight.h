@@ -11,6 +11,7 @@ struct IFLStage
 	virtual ~IFLStage() = default;
 	virtual float Ground(double X, double Y) const = 0;
 	virtual void Sound(const FString& Name, float Volume, float Pitch) = 0;
+	virtual void SoundAt(const FVector& At, const FString& Name, float Volume, float Pitch) { Sound(Name, Volume, Pitch); }   // heard from where it happens
 	virtual void Engine(const FString& Name, float Volume) = 0;    // starts a loop; an empty name fades it out
 	virtual void Muzzle(const FVector& Pos, const FVector& Dir, float Size) = 0;
 	virtual void Explosion(const FVector& Pos, float Size) = 0;

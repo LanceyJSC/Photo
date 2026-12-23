@@ -88,7 +88,7 @@ def land():
     Image.fromarray(((img.clip(0, 1) ** (1 / 2.2))[::-1] * 255 + .5).astype('u1')).save(os.path.join(TEX, 'T_Country_BC.jpg'), quality=90); Image.new('RGB', (16, 16), (0, 244, 0)).save(os.path.join(TEX, 'T_Country_M.jpg'))
 
 # ---------- trees close by ----------
-NEAR = {'Oak': ('island_tree_02', 2.5, 3600, 3400, 620), 'Ash': ('tree_small_02', 2.3, 3000, 2600, 560)}   # scan, height, triangles of trunk and of branches, sprigs of leaves
+NEAR = {'Oak': ('island_tree_02', 2.9, 3600, 5200, 2300), 'Ash': ('tree_small_02', 2.5, 3000, 4200, 2000)}   # scan, height, triangles of trunk and of branches, sprigs of leaves
 def plain(): 
     """Even light and nothing shiny, for photographing leaves that the game will light itself."""
     sc = bpy.context.scene; r = sc.render
